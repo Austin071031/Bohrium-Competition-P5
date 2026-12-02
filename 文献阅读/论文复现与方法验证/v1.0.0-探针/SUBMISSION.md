@@ -6,11 +6,11 @@
 - 题目链接：https://play.bohrium.com/challenge/challenge-da62e8d4
 - 方向：探针/骨架
 - 父版本：无
-- Attempt ID：
+- Attempt ID：`137452`
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID |  |
+| Attempt ID | 137452 |
 | 挑战 ID | challenge-da62e8d4 |
 | 方向 | 探针/骨架：运行包内两份候选数值方法，对照来源、环境与事前容差 |
 | 评分点 | 实际效果 40（任务完成度 15、结果正确性 15、结果完整性 5、结果可核验性 5）；使用增益 25（质量增益 15、效率增益 5、增益可验证性 5）；创新增益 15（新增能力 5、方法改进 5、创新证据 5）；可靠体验 10（调用与易用性 3、运行稳定性 4、异常处理 3）；生态贡献 10（文档完整性 3、资源可复用性 4、分享推广价值 3）。GitHub 公开链接附加分不领。 |
@@ -24,3 +24,14 @@
 一句话方向：能跑通的最小探针骨架：实际运行包内两份候选数值方法，对照来源、环境与事前容差并预填 result.json，不加方向检查。
 
 夹具路径：`/workspace/bohr-p5-kaohuang/work/challenge-da62e8d4/fixture/`。修正声明解析前后均写出主文件 `result.json`，退出码均为 0。
+
+提交记录：
+
+- Attempt ID：`137452`
+- 提交时间：2026-12-02 23:02:21（Asia/Hong_Kong，来源 2026-12-02T15:02:21+00:00）
+- 状态：已提交、排队中（不以排队占位分当作成绩）
+- 预提交仓库 commit：`a6c3c53cad3b8f50a0823bdd9569a4061b298533`
+- bundle sha256：`b877bede809c9c9ff3b446db7526214fdefe6836812f80a66f7c735256e31def`
+- 轨迹：`/workspace/bohr-p5-kaohuang/work/challenge-da62e8d4/trace/session.jsonl`（本次会话 conversation-record JSONL，140 条 usable events）
+- model / harness：`grok-bot` / `grok-bot`
+- 邮箱：austin0710@163.com
