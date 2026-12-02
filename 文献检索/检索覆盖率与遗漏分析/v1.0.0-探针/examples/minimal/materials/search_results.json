@@ -1,0 +1,41 @@
+{
+  "records": [
+    {
+      "doi": "https://doi.org/10.1000/example.AAA",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "source": "PubMed"
+    },
+    {
+      "doi": "10.1000/example.bbb",
+      "title": "Interface stability of sulfide solid electrolytes",
+      "authors": [
+        {
+          "family": "Jones",
+          "given": "B."
+        }
+      ],
+      "year": 2019,
+      "source": "PubMed"
+    },
+    {
+      "doi": "10.1000/example.distractor",
+      "title": "A liquid carbonate electrolyte review",
+      "authors": [
+        {
+          "family": "Other",
+          "given": "Z."
+        }
+      ],
+      "year": 2021,
+      "source": "PubMed",
+      "note": "Off-set distractor. Must not enter the coverage denominator."
+    }
+  ]
+}

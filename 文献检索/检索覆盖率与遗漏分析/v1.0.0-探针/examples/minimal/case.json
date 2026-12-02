@@ -1,0 +1,32 @@
+{
+  "case_id": "example-coverage-001",
+  "label": "EXAMPLE fixture only — not an official contest case",
+  "research_question": "What is the retrieval coverage of a frozen known set on sulfide electrolytes for solid-state batteries?",
+  "retrieval_scope": {
+    "topic": "sulfide electrolytes in solid-state lithium batteries",
+    "years_intended": "all years in the frozen known set",
+    "sources_intended": [
+      "PubMed",
+      "EuropePMC"
+    ]
+  },
+  "materials": {
+    "reference_set": "materials/reference_set.json",
+    "queries": "materials/queries.json",
+    "search_results": "materials/search_results.json",
+    "local_records": "materials/local_records.json"
+  },
+  "output_contract": {
+    "fields": [
+      "retrieval_results",
+      "evidence_records",
+      "status_notes",
+      "reference_set",
+      "coverage",
+      "hit_matrix",
+      "miss_classifications",
+      "supplementary_search",
+      "residual_misses"
+    ]
+  }
+}
