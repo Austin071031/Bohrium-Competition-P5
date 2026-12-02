@@ -6,11 +6,11 @@
 - 题目链接：https://play.bohrium.com/challenge/challenge-b54a152b
 - 方向：探针/骨架
 - 父版本：无
-- Attempt ID：
+- Attempt ID：138118
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID |  |
+| Attempt ID | 138118 |
 | 挑战 ID | challenge-b54a152b |
 | 方向 | 探针/骨架 |
 | 评分点 | T = 0.4 × R + 0.2 × V + 0.4 × S，R/V/S 各 100，最终总分 100，仅最终 T 四舍五入至两位小数。固定 C01—C03 等权，每例两次 A/B 配对，共六对。R1 防御性表达预防 40；R2 必要信息与科学边界 30；R3 事实与证据力度 20；R4 文章可用性与交付 10。V 复用同次 A/B 原始 R 分项，评价改进幅度与稳定性。S 按任务流程 30、边界保护 30、输入复用 20、复现记录 20，设计与实际行为各占一半。GitHub 公开链接附加分 5 分不领。 |
@@ -21,3 +21,7 @@
 一句话方向：能跑通的最小起草骨架，按来源状态写入讨论并预填 result.json，不加方向检查。
 
 夹具：`/workspace/bohr-p5-kaohuang/work/challenge-b54a152b/fixture/`（`/input/case.json`、`task.md`、研究记录与带来源状态的提纲）。主产物 `/app/output/result.json` 与可编辑正文 `discussion.md` 已写出，含 `case_id` 与 `output_contract`，`status=partial`，夹具字数 134，在 80–250 范围内。
+
+- 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-03 00:52
+- 状态：待出分（已入队，排队中的 0 不是成绩）
+- 查询命令：`playground status --attempt-id 138118 --json`
