@@ -1,0 +1,34 @@
+{
+  "case_id": "example-manuscript-01",
+  "task_type": "generate",
+  "audience": "peer researchers in lithium-ion cathode studies",
+  "genre": "short methods-and-results manuscript",
+  "format": "markdown",
+  "citation_style": "author-year",
+  "required_sections": [
+    "Abstract",
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion",
+    "Conclusion",
+    "References",
+    "Data Availability"
+  ],
+  "materials": [
+    "materials/experiment_notes.md",
+    "materials/results.csv",
+    "materials/references.bib"
+  ],
+  "output_contract": {
+    "case_id": "example-manuscript-01",
+    "target_product": {},
+    "fact_source_map": [],
+    "version_boundary": {},
+    "status": "",
+    "uncertainty": [],
+    "sources": [],
+    "change_records": [],
+    "outcome": ""
+  }
+}
