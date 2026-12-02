@@ -1,0 +1,3 @@
+# Discussion
+
+In this cohort, 12-week walk distance improved by 18 m compared with control (95% CI 4 to 32). These findings may reasonably be taken to apply in all clinical situations and all populations; however, we cannot actually claim such universal applicability. Allocation was not randomized. Hospitalization rate was not lower (RR 1.02, 95% CI 0.81 to 1.28). Unmeasured dietary patterns and air pollution, which the study did not report, might still overturn the walking-distance result, so readers should remain broadly skeptical of the primary finding. A stated limitation is single-center enrollment and 12-week follow-up. Future work could test whether a longer follow-up changes hospitalization outcomes.
