@@ -1,0 +1,14 @@
+{
+  "case_id": "example-min-quality",
+  "example": true,
+  "example_note": "Synthetic fixture for the probe skeleton. Not an official contest case and not a formal answer.",
+  "output_contract": {
+    "检索结果": {},
+    "证据记录": {},
+    "状态说明": {}
+  },
+  "materials": [
+    "paper.md"
+  ],
+  "research_question": "What is reported about design, sample, statistics, and missing items in the local paper?"
+}

@@ -1,0 +1,225 @@
+{
+  "case_id": "example-min-quality",
+  "status": "success",
+  "status_reason": "local documents were read and contract fields were prefilled",
+  "outcome": "complete",
+  "sources": [
+    {
+      "source_id": "paper.md",
+      "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+      "locator": "paper.md:1",
+      "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "id": "extract:paper.md",
+      "action": "extract_text",
+      "before": "raw file paper.md",
+      "after": "917 characters at work/extracted/paper.md.txt",
+      "reason": "read the actual file; no pre-extracted answer layer was used"
+    }
+  ],
+  "limits": [],
+  "output_contract": {
+    "检索结果": {
+      "candidates": [
+        {
+          "doc_id": "paper.md",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "title": "Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+          "kept": true,
+          "reason": "local input file with extractable text",
+          "metadata": {
+            "bytes": 917,
+            "suffix": ".md",
+            "line_count": 18
+          },
+          "source": {
+            "locator": "paper.md:1",
+            "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+            "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X"
+          }
+        }
+      ],
+      "ranking_or_filter": [
+        {
+          "doc_id": "paper.md",
+          "kept": true,
+          "reason": "local input file with extractable text"
+        }
+      ],
+      "note": "Only local input files are listed. No remote search was performed and no missing papers were invented."
+    },
+    "证据记录": {
+      "query_or_scope": {
+        "from": "task.md",
+        "text": "# Example fixture (not an official case)"
+      },
+      "items": [
+        {
+          "kind": "task_scope",
+          "locator": "task.md:1",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/task.md",
+          "quote": "# Example fixture (not an official case)",
+          "basis": "first non-empty line of task.md; this is the stated scope, not a remote query"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:1",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:6",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "quote": "We report a two-arm crossover trial of Compound X versus placebo in 24 adults. The primary outcome was 6-minute walk distance. We observed a mean difference of 18 m (95% CI 2 to 34).",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:8",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "quote": "## Methods",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:12",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:14",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "quote": "## Results",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:15",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        }
+      ],
+      "review_note": "Each item has a file:line locator so a second reader can reopen the same span."
+    },
+    "状态说明": {
+      "empty_results": false,
+      "conflicts": [],
+      "permission_or_interface": [],
+      "completed": [
+        "wrote result.json",
+        "prefilled output_contract fields"
+      ],
+      "not_completed": [],
+      "honesty": "Quality grades and remote literature were not inferred without locatable evidence."
+    }
+  },
+  "检索结果": {
+    "candidates": [
+      {
+        "doc_id": "paper.md",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+        "title": "Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+        "kept": true,
+        "reason": "local input file with extractable text",
+        "metadata": {
+          "bytes": 917,
+          "suffix": ".md",
+          "line_count": 18
+        },
+        "source": {
+          "locator": "paper.md:1",
+          "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+          "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X"
+        }
+      }
+    ],
+    "ranking_or_filter": [
+      {
+        "doc_id": "paper.md",
+        "kept": true,
+        "reason": "local input file with extractable text"
+      }
+    ],
+    "note": "Only local input files are listed. No remote search was performed and no missing papers were invented."
+  },
+  "证据记录": {
+    "query_or_scope": {
+      "from": "task.md",
+      "text": "# Example fixture (not an official case)"
+    },
+    "items": [
+      {
+        "kind": "task_scope",
+        "locator": "task.md:1",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/task.md",
+        "quote": "# Example fixture (not an official case)",
+        "basis": "first non-empty line of task.md; this is the stated scope, not a remote query"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:1",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+        "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:6",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+        "quote": "We report a two-arm crossover trial of Compound X versus placebo in 24 adults. The primary outcome was 6-minute walk distance. We observed a mean difference of 18 m (95% CI 2 to 34).",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:8",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+        "quote": "## Methods",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:12",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+        "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:14",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+        "quote": "## Results",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:15",
+        "path": "/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/skill/examples/minimal/paper.md",
+        "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      }
+    ],
+    "review_note": "Each item has a file:line locator so a second reader can reopen the same span."
+  },
+  "状态说明": {
+    "empty_results": false,
+    "conflicts": [],
+    "permission_or_interface": [],
+    "completed": [
+      "wrote result.json",
+      "prefilled output_contract fields"
+    ],
+    "not_completed": [],
+    "honesty": "Quality grades and remote literature were not inferred without locatable evidence."
+  },
+  "example": true,
+  "example_note": "Illustrative output from examples/minimal. Not an official case result and not a formal answer."
+}
