@@ -1,1 +1,126 @@
-# Bohrium-Competition-P5
+# 玻尔产品竞赛第五期（12月赛）
+
+玻尔 AI 产品挑战赛 12 月赛的期次仓库，所有赛道放在这一个私有仓库里。默认不领取 GitHub 公开链接附加分。密钥和评测轨迹不入库。
+
+- 竞赛主页：https://play.bohrium.com/challenges?contest=bohr-product&period=2026-12
+- 期次仓库：https://github.com/Austin071031/Bohrium-Competition-P5.git
+- 赛期：2026-12-02 21:00 至 2027-01-01 00:00（北京时间）
+- 共 11 个赛道、57 道题。开荒提示词汇总在根目录 `开荒提示词.md`，不放入各题目文件夹。
+
+## 目录结构
+
+```
+<赛道名称>/
+  <题目名称>/
+    SUBMISSION.md              # 题目总览
+    提交登记说明.md            # 只有对不上版本目录的 attempt 才写这里
+    vX.Y.Z-方向短名/           # 第三级是版本，开荒后再建
+      <技能文件>
+      SUBMISSION.md
+      CHANGELOG.md
+README.md                      # 仓库根索引，一行一个版本
+开荒提示词.md                  # 每题一份已填参数的开荒提示词
+```
+
+`赛道名称` 和 `题目名称` 与目录名逐字相同。新版本不覆盖旧目录。已有行只更新分数和状态，不改 attempt 绑定，也不按提交时间重排。
+
+## 赛题目录
+
+### 文献检索（6 题）
+
+- [文献筛选与智能排序](https://play.bohrium.com/challenge/challenge-2dd1f64c) — `challenge-2dd1f64c`
+- [多数据库联合检索](https://play.bohrium.com/challenge/challenge-5c918ff0) — `challenge-5c918ff0`
+- [最新文献发现与追踪](https://play.bohrium.com/challenge/challenge-1e85736f) — `challenge-1e85736f`
+- [检索覆盖率与遗漏分析](https://play.bohrium.com/challenge/challenge-0467f5db) — `challenge-0467f5db`
+- [文献研究质量评价](https://play.bohrium.com/challenge/challenge-bace1c46) — `challenge-bace1c46`
+- [专利与技术文献检索](https://play.bohrium.com/challenge/challenge-ad3e9357) — `challenge-ad3e9357`
+
+### 文献阅读（9 题）
+
+- [文献文档解析](https://play.bohrium.com/challenge/product-arena-08-3027d350) — `product-arena-08-3027d350`
+- [科研图表解析](https://play.bohrium.com/challenge/challenge-f35e4ca5) — `challenge-f35e4ca5`
+- [文献翻译](https://play.bohrium.com/challenge/product-arena-01-5a9928c1) — `product-arena-01-5a9928c1`
+- [多文档比较与整合](https://play.bohrium.com/challenge/challenge-95061011) — `challenge-95061011`
+- [公式解析与数学推理](https://play.bohrium.com/challenge/challenge-7c37626c) — `challenge-7c37626c`
+- [论文复现与方法验证](https://play.bohrium.com/challenge/challenge-da62e8d4) — `challenge-da62e8d4`
+- [文献数据清洗与标准化](https://play.bohrium.com/challenge/challenge-f4bca185) — `challenge-f4bca185`
+- [Nanopublication](https://play.bohrium.com/challenge/product-arena-09-0e8befd4) — `product-arena-09-0e8befd4`
+- [文献知识图谱构建](https://play.bohrium.com/challenge/product-arena-10-760d1a0b) — `product-arena-10-760d1a0b`
+
+### 学术写作（8 题）
+
+- [学术论文写作](https://play.bohrium.com/challenge/challenge-308a6fdc) — `challenge-308a6fdc`
+- [LaTeX 写作与编译](https://play.bohrium.com/challenge/product-arena-07-865de7e4) — `product-arena-07-865de7e4`
+- [AI 特征如何改得更好](https://play.bohrium.com/challenge/ai-e194e609) — `ai-e194e609`
+- [AI 特征是否构成编辑问题](https://play.bohrium.com/challenge/ai-53cb5f80) — `ai-53cb5f80`
+- [起草中的冗余防御性表达预防](https://play.bohrium.com/challenge/challenge-b54a152b) — `challenge-b54a152b`
+- [去除稿件中的冗余防御性表达](https://play.bohrium.com/challenge/challenge-44dab433) — `challenge-44dab433`
+- [去防御性写作 Skill 的触发与范围判断](https://play.bohrium.com/challenge/challenge-7817b701) — `challenge-7817b701`
+- [专业领域中英术语库建设](https://play.bohrium.com/challenge/challenge-4ca18f1d) — `challenge-4ca18f1d`
+
+### 资料管理（4 题）
+
+- [科研资料库与文件管理](https://play.bohrium.com/challenge/challenge-2bfd9194) — `challenge-2bfd9194`
+- [文献与资料自动分类](https://play.bohrium.com/challenge/challenge-666fefb0) — `challenge-666fefb0`
+- [科研知识库问答](https://play.bohrium.com/challenge/challenge-80dd5ddc) — `challenge-80dd5ddc`
+- [阅读批注与知识沉淀](https://play.bohrium.com/challenge/challenge-c050aaed) — `challenge-c050aaed`
+
+### 深度研究与文献综述（4 题）
+
+- [深度研究](https://play.bohrium.com/challenge/agent-f8fb8bda) — `agent-f8fb8bda`
+- [系统性文献综述](https://play.bohrium.com/challenge/challenge-51977f9b) — `challenge-51977f9b`
+- [研究前沿与趋势分析](https://play.bohrium.com/challenge/challenge-073af7d3) — `challenge-073af7d3`
+- [科研选题与创新性评估](https://play.bohrium.com/challenge/challenge-041f89c5) — `challenge-041f89c5`
+
+### 学术审查（3 题）
+
+- [引用与事实核验](https://play.bohrium.com/challenge/challenge-cbe96f01) — `challenge-cbe96f01`
+- [研究方法与统计审查](https://play.bohrium.com/challenge/challenge-9e7302fd) — `challenge-9e7302fd`
+- [论文逻辑与论证审查](https://play.bohrium.com/challenge/challenge-16d4414d) — `challenge-16d4414d`
+
+### 科研数据分析（4 题）
+
+- [科研数据清洗与处理](https://play.bohrium.com/challenge/challenge-a0e888fa) — `challenge-a0e888fa`
+- [统计分析与结果解读](https://play.bohrium.com/challenge/challenge-c0e1e220) — `challenge-c0e1e220`
+- [科研数据可视化](https://play.bohrium.com/challenge/challenge-9562cc8d) — `challenge-9562cc8d`
+- [多步骤数据分析 Agent](https://play.bohrium.com/challenge/agent-6aefb2fd) — `agent-6aefb2fd`
+
+### 科研绘图（10 题）
+
+- [系列图的素材与风格统一](https://play.bohrium.com/challenge/challenge-c6011c12) — `challenge-c6011c12`
+- [关系图的箭头校正与版面重排](https://play.bohrium.com/challenge/challenge-1233bebf) — `challenge-1233bebf`
+- [局部修改与连续版本保护](https://play.bohrium.com/challenge/challenge-0000dcf9) — `challenge-0000dcf9`
+- [文字修正与中英双语排版](https://play.bohrium.com/challenge/challenge-f2630d48) — `challenge-f2630d48`
+- [XRD 图稿自查与修复](https://play.bohrium.com/challenge/xrd-60bd1981) — `xrd-60bd1981`
+- [电池充放电与循环性能作图](https://play.bohrium.com/challenge/challenge-c855eb23) — `challenge-c855eb23`
+- [荧光显微组图与比例尺](https://play.bohrium.com/challenge/challenge-b4718418) — `challenge-b4718418`
+- [生物实验样本计数与误差线](https://play.bohrium.com/challenge/challenge-c4f793cd) — `challenge-c4f793cd`
+- [曲线图片的数据恢复与可编辑重绘](https://play.bohrium.com/challenge/challenge-c429b75d) — `challenge-c429b75d`
+- [规范导出与文件检查](https://play.bohrium.com/challenge/challenge-aa714625) — `challenge-aa714625`
+
+### 学术PPT（3 题）
+
+- [论文转学术 PPT](https://play.bohrium.com/challenge/ppt-c7b80f0d) — `ppt-c7b80f0d`
+- [学术 PPT 生成与编辑](https://play.bohrium.com/challenge/ppt-6ad93034) — `ppt-6ad93034`
+- [学术 PPT 模板与格式适配](https://play.bohrium.com/challenge/ppt-710fbc72) — `ppt-710fbc72`
+
+### 实验方案设计（4 题）
+
+- [实验方案生成与优化](https://play.bohrium.com/challenge/challenge-cf1995b5) — `challenge-cf1995b5`
+- [实验方案可行性评估](https://play.bohrium.com/challenge/challenge-2e2c5820) — `challenge-2e2c5820`
+- [实验参数优化建议](https://play.bohrium.com/challenge/challenge-ec02b694) — `challenge-ec02b694`
+- [实验结果解释与异常分析](https://play.bohrium.com/challenge/challenge-8354c69a) — `challenge-8354c69a`
+
+### 科研软件插件与自动化（2 题）
+
+- [个人科研插件：改进你自己的科研工作流程](https://play.bohrium.com/challenge/challenge-cc48cba0) — `challenge-cc48cba0`
+- [科研协作插件：改进课题组的科研协作流程](https://play.bohrium.com/challenge/challenge-8dcf809c) — `challenge-8dcf809c`
+
+合计 11 个赛道、57 道题。
+
+## 版本索引
+
+| 赛道名称 | 题目名称 | 版本 | 三级路径 | attempt | 一句话方向 |
+| --- | --- | --- | --- | --- | --- |
+
+开赛后每提交一个版本追加一行；已有行只更新分数和状态，不改 attempt 绑定，也不按时间重排。
