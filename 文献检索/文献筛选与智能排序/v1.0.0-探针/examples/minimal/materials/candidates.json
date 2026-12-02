@@ -1,0 +1,75 @@
+{
+  "note": "EXAMPLE candidate set only. Synthetic records, not official case papers.",
+  "candidates": [
+    {
+      "id": "ex-001",
+      "title": "Randomized trial of gliflozin-X in adults with heart failure with reduced ejection fraction",
+      "authors": ["Example, A.", "Sample, B."],
+      "year": 2021,
+      "doi": "10.0000/example.hfref.gliflozin-x",
+      "venue": "Example Cardiology Journal",
+      "document_type": "randomized trial",
+      "abstract": "This randomized trial enrolled adults with HFrEF and compared an SGLT2 inhibitor, gliflozin-X, with placebo on clinical outcomes between 2019 and 2021."
+    },
+    {
+      "id": "ex-001-preprint",
+      "title": "Randomized trial of gliflozin-X in adults with heart failure with reduced ejection fraction",
+      "authors": ["Example, A.", "Sample, B."],
+      "year": 2021,
+      "doi": "10.0000/example.hfref.gliflozin-x",
+      "venue": "Example Preprint Server",
+      "document_type": "preprint",
+      "is_preprint": true,
+      "abstract": "Preprint export of the same randomized trial of gliflozin-X in adults with HFrEF.",
+      "synthetic_duplicate": true,
+      "fixture": "synthetic_duplicate",
+      "note": "Labelled input fixture: duplicate export of ex-001, not a gold answer."
+    },
+    {
+      "id": "ex-002",
+      "title": "A narrative review of outpatient diabetes clinic workflows",
+      "authors": ["Other, C."],
+      "year": 2020,
+      "doi": "10.0000/example.clinic.workflows",
+      "venue": "Example Care Review",
+      "document_type": "narrative review",
+      "abstract": "This narrative review only describes appointment scheduling and clinic workflows in outpatient diabetes care. It does not report a randomized trial of SGLT2 inhibitors in HFrEF."
+    },
+    {
+      "id": "ex-003",
+      "title": "SGLT2 inhibitors in children with heart failure: a pediatric cohort study",
+      "authors": ["Child, D."],
+      "year": 2022,
+      "doi": "10.0000/example.pediatric.sglt2",
+      "venue": "Example Pediatric Journal",
+      "document_type": "cohort study",
+      "abstract": "A cohort of children and other pediatric patients treated with SGLT2 inhibitors for heart failure, without randomization and without an adult HFrEF population."
+    },
+    {
+      "id": "ex-004",
+      "title": "SGLT2 inhibitor use among adults with reduced ejection fraction heart failure",
+      "authors": ["Sparse, E."],
+      "year": null,
+      "doi": "10.0000/example.sparse.hfref",
+      "venue": "Unknown",
+      "document_type": "unknown",
+      "abstract": ""
+    },
+    {
+      "id": "ex-005",
+      "title": "Gliflozin-Y for adults with HFrEF: mixed local reviewer notes",
+      "authors": ["Split, F."],
+      "year": 2023,
+      "doi": "10.0000/example.conflict.gliflozin-y",
+      "venue": "Example Heart Journal",
+      "document_type": "randomized trial",
+      "abstract": "A randomized trial of gliflozin-Y, an SGLT2 inhibitor, in adults with HFrEF reporting clinical outcomes in 2023.",
+      "conflicting_opinions": [
+        {"reviewer": "A", "opinion": "include"},
+        {"reviewer": "B", "opinion": "exclude"}
+      ],
+      "fixture": "conflicting_opinion",
+      "note": "Labelled input fixture: conflicting opinions, not an expected screening answer."
+    }
+  ]
+}
