@@ -1,0 +1,214 @@
+{
+  "label": "EXAMPLE ONLY. Not an official contest case and not a prepared answer.",
+  "result": {
+    "case_id": "example-min-nanopub",
+    "status": "success",
+    "status_reason": "mechanical assertions written with in-source evidence quotes",
+    "answer": {
+      "summary": "mechanical assertions written with in-source evidence quotes",
+      "assertion_count": 3,
+      "span_count": 3
+    },
+    "provenance": {
+      "source_id": "example-dye-column",
+      "title": "Example Note on Dye Adsorption in a Lab Column",
+      "authors": [
+        "A. Example",
+        "B. Sample"
+      ],
+      "year": 2024,
+      "version": "example-1",
+      "identifiers": null,
+      "was_derived_from": "examples/minimal/source.md"
+    },
+    "assertions": [
+      {
+        "assertion_id": "a1",
+        "span_id": "s1",
+        "subject": "The column",
+        "relation": "removed",
+        "object": "82% of the dye after 30 minutes",
+        "conditions": [],
+        "assertion_text": "The column removed 82% of the dye after 30 minutes.",
+        "evidence_quote": "The column removed 82% of the dye after 30 minutes.",
+        "evidence_kind": "direct",
+        "evidence_locator": {
+          "file": "examples/minimal/source.md",
+          "page": 1,
+          "paragraph": 4,
+          "line": 1,
+          "file_line": "examples/minimal/source.md:1"
+        },
+        "confidence": "medium",
+        "confidence_basis": "mechanical sentence split; evidence_quote is the source sentence",
+        "provenance": {
+          "source_id": "example-dye-column",
+          "title": "Example Note on Dye Adsorption in a Lab Column",
+          "authors": [
+            "A. Example",
+            "B. Sample"
+          ],
+          "year": 2024,
+          "version": "example-1",
+          "identifiers": null,
+          "was_derived_from": "examples/minimal/source.md"
+        }
+      },
+      {
+        "assertion_id": "a2",
+        "span_id": "s2",
+        "subject": "Removal",
+        "relation": "increased",
+        "object": "when the flow rate was 2 mL/min",
+        "conditions": [],
+        "assertion_text": "Removal increased when the flow rate was 2 mL/min.",
+        "evidence_quote": "Removal increased when the flow rate was 2 mL/min.",
+        "evidence_kind": "direct",
+        "evidence_locator": {
+          "file": "examples/minimal/source.md",
+          "page": 1,
+          "paragraph": 4,
+          "line": 1,
+          "file_line": "examples/minimal/source.md:1"
+        },
+        "confidence": "medium",
+        "confidence_basis": "mechanical sentence split; evidence_quote is the source sentence",
+        "provenance": {
+          "source_id": "example-dye-column",
+          "title": "Example Note on Dye Adsorption in a Lab Column",
+          "authors": [
+            "A. Example",
+            "B. Sample"
+          ],
+          "year": 2024,
+          "version": "example-1",
+          "identifiers": null,
+          "was_derived_from": "examples/minimal/source.md"
+        }
+      },
+      {
+        "assertion_id": "a3",
+        "span_id": "s3",
+        "subject": "The authors",
+        "relation": "did not report",
+        "object": "the column diameter",
+        "conditions": [],
+        "assertion_text": "The authors did not report the column diameter.",
+        "evidence_quote": "The authors did not report the column diameter.",
+        "evidence_kind": "direct",
+        "evidence_locator": {
+          "file": "examples/minimal/source.md",
+          "page": 1,
+          "paragraph": 4,
+          "line": 1,
+          "file_line": "examples/minimal/source.md:1"
+        },
+        "confidence": "medium",
+        "confidence_basis": "mechanical sentence split; evidence_quote is the source sentence",
+        "provenance": {
+          "source_id": "example-dye-column",
+          "title": "Example Note on Dye Adsorption in a Lab Column",
+          "authors": [
+            "A. Example",
+            "B. Sample"
+          ],
+          "year": 2024,
+          "version": "example-1",
+          "identifiers": null,
+          "was_derived_from": "examples/minimal/source.md"
+        }
+      }
+    ],
+    "rejected_spans": [],
+    "spans": [
+      {
+        "span_id": "s1",
+        "text": "The column removed 82% of the dye after 30 minutes.",
+        "locator": {
+          "file": "examples/minimal/source.md",
+          "page": 1,
+          "paragraph": 4,
+          "line": 1
+        }
+      },
+      {
+        "span_id": "s2",
+        "text": "Removal increased when the flow rate was 2 mL/min.",
+        "locator": {
+          "file": "examples/minimal/source.md",
+          "page": 1,
+          "paragraph": 4,
+          "line": 1
+        }
+      },
+      {
+        "span_id": "s3",
+        "text": "The authors did not report the column diameter.",
+        "locator": {
+          "file": "examples/minimal/source.md",
+          "page": 1,
+          "paragraph": 4,
+          "line": 1
+        }
+      }
+    ],
+    "quality_checks": [
+      {
+        "check": "evidence_quote_in_source",
+        "passed": true,
+        "detail": "all quotes found in extracted text"
+      }
+    ],
+    "sources": [
+      {
+        "path": "examples/minimal/source.md",
+        "exists": true,
+        "extract_method": "plain-text"
+      },
+      {
+        "provenance": {
+          "source_id": "example-dye-column",
+          "title": "Example Note on Dye Adsorption in a Lab Column",
+          "authors": [
+            "A. Example",
+            "B. Sample"
+          ],
+          "year": 2024,
+          "version": "example-1",
+          "identifiers": null,
+          "was_derived_from": "examples/minimal/source.md"
+        }
+      }
+    ],
+    "uncertainty": [],
+    "change_records": [
+      {
+        "step": "classify",
+        "detail": "examples/minimal/case.json"
+      },
+      {
+        "step": "repair",
+        "detail": "examples/minimal/source.md"
+      },
+      {
+        "step": "classify",
+        "detail": "ok: inputs readable"
+      },
+      {
+        "step": "verify",
+        "detail": "3 assertions, 3 spans, 0 quote problems"
+      },
+      {
+        "step": "prefill",
+        "detail": "fields=['case_id', 'status', 'status_reason', 'answer', 'provenance', 'assertions', 'rejected_spans', 'spans', 'quality_checks', 'sources', 'uncertainty', 'change_records', 'limits']",
+        "at": "2026-12-02T14:55:04.470181+00:00"
+      }
+    ],
+    "limits": [
+      "This is a mechanical probe skeleton: sentence-level split and quote binding only.",
+      "It does not add extra direction checks (quality rules, controlled vocab, dedup).",
+      "subject/relation/object may be marked draft when the sentence does not parse.",
+      "Year, DOI and other identifiers are copied from case metadata only; never invented."
+    ]
+  }
+}

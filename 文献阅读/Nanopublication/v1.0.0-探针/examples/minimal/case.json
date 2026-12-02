@@ -1,0 +1,32 @@
+{
+  "case_id": "example-min-nanopub",
+  "label": "EXAMPLE ONLY. Not an official contest case.",
+  "paper_provenance": {
+    "source_id": "example-dye-column",
+    "title": "Example Note on Dye Adsorption in a Lab Column",
+    "authors": [
+      "A. Example",
+      "B. Sample"
+    ],
+    "year": 2024,
+    "version": "example-1",
+    "identifiers": null
+  },
+  "materials": {
+    "source": "source.md"
+  },
+  "output_contract": {
+    "fields": [
+      "answer",
+      "provenance",
+      "assertions",
+      "rejected_spans",
+      "spans",
+      "quality_checks",
+      "sources",
+      "uncertainty",
+      "change_records",
+      "limits"
+    ]
+  }
+}

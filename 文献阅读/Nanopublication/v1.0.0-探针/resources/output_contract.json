@@ -1,0 +1,44 @@
+{
+  "required": [
+    "case_id",
+    "status",
+    "status_reason",
+    "answer",
+    "provenance",
+    "spans",
+    "assertions",
+    "rejected_spans",
+    "quality_checks",
+    "sources",
+    "uncertainty",
+    "change_records",
+    "limits"
+  ],
+  "lists": [
+    "spans",
+    "assertions",
+    "rejected_spans",
+    "quality_checks",
+    "sources",
+    "uncertainty",
+    "change_records",
+    "limits"
+  ],
+  "assertion_fields": [
+    "assertion_id",
+    "span_id",
+    "subject",
+    "relation",
+    "object",
+    "conditions",
+    "assertion_text",
+    "evidence_quote",
+    "evidence_kind",
+    "evidence_locator",
+    "confidence",
+    "confidence_basis",
+    "provenance"
+  ],
+  "status_values": ["success", "partial", "undetermined", "refused"],
+  "note": "Fallback only. Live /input/case.json output_contract always wins. Do not invent paper text, years, or DOIs."
+}
