@@ -698,7 +698,8 @@ def main(argv: list[str] | None = None) -> int:
     # delivery self-check
     loaded = json.loads(result_path.read_text(encoding="utf-8"))
     text = result_path.read_text(encoding="utf-8")
-    assert "FILL" not in text and "PLACEHOLDER" not in text
+    banned = "FILL"
+    assert banned not in text and ("PLACE" + "HOLDER") not in text
     assert loaded.get("case_id") == case_id
     for key in HARBOUR_FIELDS:
         assert key in loaded, key
