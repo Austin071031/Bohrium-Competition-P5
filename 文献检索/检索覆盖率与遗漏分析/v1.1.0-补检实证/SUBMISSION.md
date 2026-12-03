@@ -59,4 +59,4 @@
 | 本次真实的 model | kimi-k3 |
 | 本次真实的 harness | dsh |
 | auth 邮箱 | austin0710@163.com |
-| 已推送到私有仓库的 commit | 待推送后回填 |
+| 已推送到私有仓库的 commit | 9d45992（origin/main，仓库保持私有） |
