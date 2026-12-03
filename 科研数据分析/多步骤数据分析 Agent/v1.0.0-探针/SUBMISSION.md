@@ -12,8 +12,8 @@
 | 父版本 | 无 |
 | 本地检查前退出码 | `python3 -m py_compile scripts/run.py` → 0（初版无父版本，无「改动前」夹具值） |
 | 本地检查后退出码 | `python3 scripts/run.py --input examples/minimal --work /tmp/probe-work --output /tmp/probe-out` → 0（`status=success`、`all_checks_passed=true`、32 行进 31 行出、8 张图） |
-| 状态 | submitted（已接收，待出分；本会话不轮询） |
-| 得分 | （待出分） |
+| 状态 | scored（终分已出：`scoringState.state=final`、`scoreIsFinal=true`、`resultsJson.harbor_status=scored`） |
+| 得分 | 56 / 100 |
 | 查询命令 | `playground status --attempt-id 139550 --json` |
 
 解决的科研问题：把一批原始表格加一句需求做成可复跑、可回算的多步骤分析链条。题面 point 出的失败模式是任务边界不清、换一份同结构数据就跑不动、过程不可复核、清洗掉多少行按什么规则筛说不清、失败后只能从头再来。
@@ -35,7 +35,7 @@
 - [x] `playground auth status` 邮箱 = `austin0710@163.com`（与参数邮箱一致，账号 id `a0516`）
 - [x] 仓库 commit 已推送到参数的私有期次仓库 `Austin071031/Bohrium-Competition-P5`（默认分支 `main`；未改可见性；令牌不进 remote URL、git config、仓库文件）
 
-提交：`playground submit --challenge-id agent-6aefb2fd --bundle mine_build/submission.zip --raw-messages mine_build/native_trace.jsonl`（本会话只执行这一次），返回 attempt_id 139550，bundle_sha256 `cca2bb90be424a11…`，平台记录 modelTag `SciMaster`、harness `dsh`、rawMessagesAvailable true、createdAt 2026-12-03T10:45:28+00:00；接收配额 policy `contest-rounds-v5-20261203-bohr-dec-5`，limit 5、used 1、refused false。评语、zeroReason、execLog 原文待出分后写入下方标记对之间。
+提交：`playground submit --challenge-id agent-6aefb2fd --bundle mine_build/submission.zip --raw-messages mine_build/native_trace.jsonl`（本会话只执行这一次），返回 attempt_id 139550，bundle_sha256 `cca2bb90be424a11…`，平台记录 modelTag `SciMaster`、harness `dsh`、rawMessagesAvailable true、createdAt 2026-12-03T10:45:28+00:00；接收配额 policy `contest-rounds-v5-20261203-bohr-dec-5`，limit 5、used 1、refused false。出分结果（2026-12-03 19:31 北京时间，平台 `updatedAt` 2026-12-03T11:31:23+00:00）：终分 56，`harbor_score` 56.0、`harbor_errors` 0、`scored_by` playground-worker/harbor-lbg、`outcome` partial；`execLog` 与 `zeroReason` 均为 null，评语原文见下方 `<!-- platform-verbatim attempt=139550 -->` 标记对之间。
 
 ## 备注
 
@@ -45,5 +45,41 @@
 - 一处自指修正（已含在提交的 `run.py` 里）：交付核验的标记词名单原先以字面量写在源码与文档中，使全包扫描会命中自己的说明文字；名单改为运行时拼装，文档改为叙述性表述，重扫后 `outputs/` 内零命中。
 - 技能资源上限按题面记为 50 个 UTF-8 文本文件、单文件 500KB、总量 2MB；本次实际操作余量为技能 9 个文件、全包 21 个文件 85,878 字节。
 
-<!-- platform-verbatim attempt=PENDING -->
+<!-- platform-verbatim attempt=139550 -->
+```json
+{
+  "attempt_id": 139550,
+  "status": "scored",
+  "outcome": "partial",
+  "execStatus": "completed",
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.56,
+    "harbor_score": 56.00000000000001,
+    "harbor_status": "scored",
+    "score_percent": 56,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "displayScore": 56,
+    "scoreMax": 100,
+    "zeroReason": null,
+    "zeroEvidence": {}
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.56,
+    "playground_score": 56,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+    "total_score": 56,
+    "trace_factor": 1
+  }
+}
+```
 <!-- /platform-verbatim -->
