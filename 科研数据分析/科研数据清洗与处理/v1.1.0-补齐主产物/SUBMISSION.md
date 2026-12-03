@@ -3,9 +3,9 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | challenge-a0e888fa |
-| Attempt ID | （提交后填写） |
-| 状态 | 已提交（提交后填写出分状态） |
-| 得分 | （提交后填写） |
+| Attempt ID | 140023 |
+| 状态 | 已提交（待出分，queued） |
+| 得分 | 待出分 |
 | 父版本 | v1.0.0-初版（attempt 139083，终分 55.6667） |
 | 方向 | 补齐主产物：多表读取与跨表主键去重、数据字典驱动的单位换算、工作单驱动的动作执行、质量报告的重复组与影响范围 |
 
@@ -70,5 +70,10 @@
 
 所有夹具均为标记 EXAMPLE（非官方案例、非正式答案）。
 
-<!-- platform-verbatim attempt=（提交后填写） -->
-<!-- /platform-verbatim attempt=（提交后填写） -->
+<!-- platform-verbatim attempt=140023 -->
+- status：`submitted`；scoringState.state：`queued`；scoringState.scoreIsFinal：`false`；score：`0`（显示分，未出分）；resultsJson：`null`
+- outcome：`null`；execStatus：`null`；execLog：`null`
+- countsTowardQuota：`false`（接口字段）；提交回执 contest_upload_quota used=`2`（本账号本题累计 2 次，未超 5 次上限）
+- createdAt：2026-12-03 14:51:00 UTC（北京时间 2026-12-03 22:51:00）
+- 分类：待出分（提交后首次查询，尚未进入评分）
+<!-- /platform-verbatim attempt=140023 -->
