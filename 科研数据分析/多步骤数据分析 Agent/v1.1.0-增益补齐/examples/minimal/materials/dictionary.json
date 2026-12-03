@@ -1,0 +1,20 @@
+{
+  "table": "curing_strength",
+  "primary_key": "specimen_id",
+  "group_field": "curing_regime",
+  "fields": {
+    "specimen_id": {"type": "text", "description": "cylinder id, unique per specimen", "aliases": ["sample_id", "spec_id"]},
+    "curing_regime": {"type": "categorical", "unit": null, "description": "moisture / steam / air"},
+    "curing_age_d": {"type": "int", "unit": "d", "min": 0, "max": 365, "aliases": ["age"], "description": "age at testing"},
+    "water_cement": {"type": "float", "unit": "ratio", "min": 0.2, "max": 0.9, "aliases": ["w/c"], "description": "water-to-cement mass ratio"},
+    "curing_temp_c": {"type": "float", "unit": "degC", "min": -5, "max": 120, "description": "curing temperature"},
+    "strength_28d_mpa": {"type": "float", "unit": "MPa", "min": 0, "max": 200, "aliases": ["strength"], "missing_sentinels": ["N/A", "pending"], "description": "compressive strength"},
+    "porosity_pct": {"type": "float", "unit": "%", "min": 0, "max": 50, "description": "air void content"}
+  },
+  "unit_conversions": {
+    "kPa->MPa": 0.001,
+    "ratio->%": 100
+  },
+  "missing_sentinels": ["N/A", "n/a", "-", "pending", ""],
+  "notes": "EXAMPLE fixture dictionary. Values, ranges and sentinels are synthetic and illustrative only."
+}
