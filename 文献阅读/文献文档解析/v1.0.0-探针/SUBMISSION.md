@@ -12,5 +12,13 @@
 
 夹具：`/workspace/bohr-p5-kaohuang/work/product-arena-08-3027d350/fixture/`（`/input/case.json`、`task.md`、无预抽取文本旁路的 `paper.pdf`）。主产物 `/app/output/result.json` 已写出，含 `case_id` 与 `output_contract`，`status=partial`。
 - 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-02 22:59
-- 状态：待出分（已入队，排队中的 0 不是成绩）
+- 状态：已出分
+- 得分：50.6667（满分 100）
 - 查询命令：`playground status --attempt-id 137432 --json`
+- 查询时间（北京时间）：2026-12-03 11:03
+
+<!-- platform-verbatim attempt=137432 -->
+评语（原文）：Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+execLog：null
+harbor_status：scored｜harbor_score：50.666667｜scoreIsFinal：true｜state：final
+<!-- /platform-verbatim attempt=137432 -->
