@@ -5,7 +5,7 @@
 - 竞赛主页：https://play.bohrium.com/challenges?contest=bohr-product&period=2026-12
 - 期次仓库：https://github.com/Austin071031/Bohrium-Competition-P5.git
 - 赛期：2026-12-02 21:00 至 2027-01-01 00:00（北京时间）
-- 共 11 个赛道、57 道题。开荒提示词汇总在根目录 `开荒提示词.md`，不放入各题目文件夹。
+- 共 11 个赛道、57 道题。开荒提示词汇总在根目录 `开荒提示词.md`。学术 PPT 模板与格式适配的第一次提交不用那份通用探针，提示词在 `学术PPT/学术 PPT 模板与格式适配/第一次提交提示词.md`。
 
 ## 目录结构
 
