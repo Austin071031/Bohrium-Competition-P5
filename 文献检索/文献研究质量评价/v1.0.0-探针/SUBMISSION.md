@@ -9,5 +9,15 @@
 | 父版本 | 无 |
 | 本地检查（夹具运行前，py_compile） | 0 |
 | 本地检查（夹具运行后退出码） | 0 |
+| 状态 | 已出分 |
+| 得分 | 66 |
+| 查询命令 | `playground status --attempt-id 137664 --json` |
 
 夹具：`/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/fixture/`（`/input/case.json`、`task.md`、合成 `paper.md` 与无预抽取文本的 `paper.pdf`）。主产物 `/app/output/result.json` 已写出，含 `case_id` 与 `output_contract`。
+
+<!-- platform-verbatim attempt=137664 -->
+评语（scoringDetails.summary）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：null
+<!-- /platform-verbatim attempt=137664 -->
+
+一句话方向：能跑通的最小探针骨架，不加方向检查。
