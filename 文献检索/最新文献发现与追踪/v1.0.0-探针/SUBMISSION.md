@@ -13,5 +13,12 @@
 | model | grok-bot |
 | harness | cursor-agent |
 
-| 状态 | 已提交，待出分 |
+| 状态 | 已出分 |
+| 得分 | 68 |
+| 查询命令 | playground status --attempt-id 137632 --json |
 | 提交时间 | 2026-12-02 23:36（香港时间） |
+
+<!-- platform-verbatim attempt=137632 -->
+评语（原文）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：null
+<!-- /platform-verbatim attempt=137632 -->
