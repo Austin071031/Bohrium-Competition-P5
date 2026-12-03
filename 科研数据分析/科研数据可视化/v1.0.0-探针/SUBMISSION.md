@@ -4,8 +4,10 @@
 | --- | --- |
 | 挑战 ID | challenge-9562cc8d |
 | Attempt ID | 139268 |
-| 状态 | 待出分（queued，scoreIsFinal=false；外层 score=0 为排队占位；bundle 66277 字节、sha256 9b2871dd20cc446b87fbbf0913ec15edf2ece26db407402e00a6594af5dcb0bc；配额 used 1/5；本会话不轮询） |
-| 得分 |  |
+| 状态 | 已出分（`status=scored`，`resultsJson.harbor_status=scored`，`scoringState.state=final`，`scoreIsFinal=true`） |
+| 得分 | 74.6667 |
+| 查询命令 | `playground status --attempt-id 139268 --json` |
+| 出分时间 | 2026-12-03 18:47（北京时间；平台 `updatedAt=2026-12-03T10:47:24+00:00` 换算） |
 | 方向 | 探针骨架（不加方向检查）：五段式确定性出图管线——材料分类（CSV/TSV/SQLite/SQL 文本、逐列类型与宽长表形态）、有界机械准备（去重、强制转换失败记缺失不插补）、按数据结构与分析目的选图并按色盲安全/灰度可辨编码成图、图上元素与源表重算一致性核验、`output_contract` 全字段预填 |
 | 评分点 | 实际效果 40 分（任务完成度 15、结果正确性 15、结果完整性 5、结果可核验性 5）；使用增益 25 分（质量增益 15、效率增益 5、增益可验证性 5）；创新增益 15 分（新增能力 5、方法改进 5、创新证据 5）；可靠体验 10 分（调用与易用性 3、运行稳定性 4、异常处理 3）；生态贡献 10 分（文档完整性 3、资源可复用性 4、分享推广价值 3）。GitHub 公开链接附加分 5 分：不领取 |
 | 父版本 | 无 |
@@ -31,4 +33,12 @@
 - [x] 仓库 commit 已推送至私有期次仓库（未改为 public）
 - 领取 GitHub 附加分：否，包内不含 `GITHUB_URL.txt`
 
-评语、zeroReason、execLog 原文待出分后写入 `<!-- platform-verbatim attempt=139268 -->` 标记对之间。
+评语与 zeroReason 原文见下（`scoringDetails.summary` 与 `scoringState.zeroReason`；`execLog` 平台返回为空）。
+
+<!-- platform-verbatim attempt=139268 -->
+- scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- scoringState.zeroReason: null
+- execLog: （空，平台该字段为 null）
+- scorecard: {"harbor_replay_executed": 1, "harbor_reward": 0.74666667, "harbor_score": 74.666667, "trace_score": null}
+- outcome: partial
+<!-- /platform-verbatim attempt=139268 -->
