@@ -135,16 +135,23 @@ def fnum(v, nd=6):
 
 # ------------------------------------------------------- stage 1: classify
 
-def resolve_input_dir(cli_input: str | None) -> Path:
-    cands = [cli_input, os.environ.get("INPUT_DIR"), "/input",
-             "./examples/minimal", "examples/minimal", "."]
-    for cand in cands:
-        if cand and Path(cand, "case.json").exists():
+def resolve_input_dir(cli_input: str | None, notes: list) -> Path:
+    """An explicit --input is honoured even when it holds no case.json: guessing a
+    different directory would analyse the wrong data and be reported as the real one."""
+    for cand in (cli_input, os.environ.get("INPUT_DIR")):
+        if cand:
+            p = Path(cand)
+            if not p.exists():
+                notes.append({"kind": "missing_input", "file": cand,
+                              "detail": "given input path does not exist; nothing was "
+                                        "substituted for it"})
+            return p
+    if Path("/input", "case.json").exists():
+        return Path("/input")
+    for cand in ("./examples/minimal", "examples/minimal"):
+        if Path(cand, "case.json").exists():
             return Path(cand)
-    for cand in (cli_input, os.environ.get("INPUT_DIR"), "/input"):
-        if cand and Path(cand).exists():
-            return Path(cand)
-    return Path(".")
+    return Path("/input")
 
 
 def load_case(input_dir: Path, notes: list) -> dict:
@@ -618,6 +625,7 @@ def repair_table(raw: dict, mapping: list, dictionary: dict, notes: list,
     cols = [str(m["canonical"] or m["raw"]) for m in mapping]
     body, line_no = raw["body"], raw["line_no"]
     inferred_numeric = inferred_numeric or set()
+    top_sentinels = [str(x) for x in (dictionary.get("missing_sentinels") or [])]
 
     rows, flagged = [], []
     seen_pk: dict[str, int] = {}
@@ -637,6 +645,9 @@ def repair_table(raw: dict, mapping: list, dictionary: dict, notes: list,
         sig = []
         for name, raw_cell in zip(cols, cells[:len(cols)]):
             spec = fields.get(name, {}) or {}
+            if top_sentinels and isinstance(spec, dict):
+                merged = list(spec.get("missing_sentinels") or []) + top_sentinels
+                spec = {**spec, "missing_sentinels": merged}
             declared = str(spec.get("type") or "").lower()
             if not declared and name in inferred_numeric:
                 declared = "float"  # basis recorded in rules.type_inference
@@ -1202,7 +1213,9 @@ def main() -> int:
     ap.add_argument("--case", default=None, help="explicit case.json path")
     args = ap.parse_args()
 
-    input_dir = Path(args.case).parent if args.case else resolve_input_dir(args.input)
+    boot_notes: list = []
+    input_dir = Path(args.case).parent if args.case else resolve_input_dir(args.input,
+                                                                           boot_notes)
     out_dir = Path(args.output or os.environ.get("OUTPUT_DIR") or "/app/output")
     work_dir = Path(args.work or os.environ.get("WORK_DIR") or "/app/work")
     for d in (out_dir, work_dir):
@@ -1216,7 +1229,7 @@ def main() -> int:
         print(f"output dir {out_dir} not writable; using {fallback}", file=sys.stderr)
         out_dir = fallback
 
-    notes: list = []
+    notes: list = list(boot_notes)
     counters = {k: 0 for k in (
         "missing_empty", "missing_sentinel", "missing_nan", "type_error",
         "unit_converted", "unit_unresolved", "out_of_range", "pk_conflict",
@@ -1239,9 +1252,16 @@ def main() -> int:
     materials = classify_materials(input_dir, case, notes)
 
     # ---- early deliverable: result.json exists before any analysis happens
+    early_contract = {k: {"draft": True, "declared_requirement": str(v)[:400],
+                          "measured": "pipeline still running when this snapshot was "
+                                      "written; nothing was computed yet"}
+                      for k, v in contract.items()}
     early = {"case_id": case_id, "status": "partial", "generated_at": now(),
              "skill": {"name": SKILL_NAME, "version": VERSION},
              "stage": "classify",
+             "contract_results": early_contract,
+             "draft_contract_fields": list(contract),
+             "results": {"status": "partial"},
              "input_identifiers": {"case_json": str(input_dir / "case.json"),
                                    "task_md": str(task_path) if task_path.exists() else None,
                                    "materials": {r: str(i["path"]) for r, i in materials.items()}},
