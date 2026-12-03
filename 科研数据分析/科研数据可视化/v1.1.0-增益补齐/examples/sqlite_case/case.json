@@ -1,0 +1,16 @@
+{
+ "case_id": "example-concrete-age-sqlite-002",
+ "label": "EXAMPLE sqlite-dump fixture (illustrative only, not an official case, not a formal answer)",
+ "title": "Compressive strength versus curing age from a SQL dump database",
+ "materials": {
+  "data": "materials/concrete_table.sql",
+  "workorder": "materials/task.md"
+ },
+ "output_contract": {
+  "figure": "relative path under /app/output of the main figure",
+  "caption": "relative path under /app/output of the standalone caption",
+  "quality_checks": "relative path under /app/output of the element-vs-source checks",
+  "exceptions": "list of anomalies with file:line evidence",
+  "status": "one of: success | partial | refused"
+ }
+}
