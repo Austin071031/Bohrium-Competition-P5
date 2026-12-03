@@ -11,9 +11,18 @@
 | 失败夹具检查（改动后·本版本）退出码 | 0 |
 | 守成夹具检查（改动前·父版本）退出码 | 0 |
 | 守成夹具检查（改动后·本版本）退出码 | 0 |
-| 状态 | 已提交，待出分 |
+| 状态 | 已出分 |
+| 得分 | 73 |
+| 查询命令 | `playground status --attempt-id 138679 --json` |
+
+<!-- platform-verbatim attempt=138679 -->
+评语（scoringDetails.summary）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：（空）
+<!-- /platform-verbatim attempt=138679 -->
 
 一句话方向：补检命中必须落在本地导入记录中真实存在的记录上；不在本地库的漏检条目不再被自身标题词伪造成补检命中，保持残余漏检。
+
+> 终分回填：attempt 138679 终分 **73**（scored / final，2026-12-03 12:21 北京时间更新），低于父版本 75 分，涨幅 −2。父版本判定不变（父版本仍为 v1.0.0-探针）。
 
 ## 归因表（平台只回总分，无分项分；判断列只能写「推断」）
 
