@@ -1,0 +1,18 @@
+{
+  "records": [
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/sup.aaa",
+      "title": "Thin film sulfide electrolyte",
+      "authors": [
+        {
+          "family": "Muller",
+          "given": "F."
+        }
+      ],
+      "year": 2022,
+      "abstract": "Thin-film sulfide electrolytes deposited for solid-state batteries."
+    }
+  ],
+  "note": "EXAMPLE organizer-local Crossref import. Not a live API response."
+}

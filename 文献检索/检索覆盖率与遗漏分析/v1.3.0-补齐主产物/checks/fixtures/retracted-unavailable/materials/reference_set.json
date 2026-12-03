@@ -1,0 +1,54 @@
+{
+  "version": "frozen-v1-EXAMPLE",
+  "records": [
+    {
+      "record_id": "R-001",
+      "doi": "10.1000/retr.aaa",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; hit by the initial results.",
+      "flags": []
+    },
+    {
+      "record_id": "R-002",
+      "doi": "10.1000/retr.bbb",
+      "title": "Argyrodite conductors in solid-state batteries",
+      "authors": [
+        {
+          "family": "Chen",
+          "given": "C."
+        }
+      ],
+      "year": 2018,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; missed initially but present in the local imports, so a real supplementary hit exists.",
+      "flags": []
+    },
+    {
+      "record_id": "R-003",
+      "doi": "10.1000/retr.ret",
+      "title": "Retracted conductivity claim for sulfide electrolytes",
+      "authors": [
+        {
+          "family": "Lee",
+          "given": "G."
+        }
+      ],
+      "year": 2016,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; retained but marked retracted. It must stay residual, never recovered.",
+      "flags": [
+        "retracted",
+        "unavailable"
+      ],
+      "unavailable_reason": "retracted"
+    }
+  ]
+}

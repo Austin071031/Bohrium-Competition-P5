@@ -1,0 +1,20 @@
+{
+  "version": "frozen-v1-EXAMPLE",
+  "records": [
+    {
+      "record_id": "R-1",
+      "doi": "10.1000/sup.aaa",
+      "title": "Thin film sulfide electrolyte",
+      "authors": [
+        {
+          "family": "Muller",
+          "given": "F."
+        }
+      ],
+      "year": 2022,
+      "source": "EuropePMC",
+      "inclusion_reason": "EXAMPLE frozen seed; missed initially but present in the local imports under a Crossref provider label.",
+      "flags": []
+    }
+  ]
+}

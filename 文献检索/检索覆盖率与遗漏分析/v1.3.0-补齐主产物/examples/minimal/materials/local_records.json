@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/example.aaa",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "abstract": "A review of sulfide electrolytes in solid-state lithium batteries.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/example.bbb",
+      "title": "Interface stability of sulfide solid electrolytes",
+      "authors": [
+        {
+          "family": "Jones",
+          "given": "B."
+        }
+      ],
+      "year": 2019,
+      "abstract": "Interface reactions of sulfide solid electrolytes.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/example.ccc",
+      "title": "Argyrodite conductors in solid-state batteries",
+      "authors": [
+        {
+          "family": "Chen",
+          "given": "C."
+        }
+      ],
+      "year": 2018,
+      "abstract": "Li6PS5Cl argyrodite conductors used as sulfide solid electrolytes.",
+      "source": "PubMed",
+      "synonyms": [
+        "argyrodite",
+        "Li6PS5Cl"
+      ]
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/example.ddd",
+      "title": "Early sulfide electrolyte synthesis routes",
+      "authors": [
+        {
+          "family": "Wang",
+          "given": "D."
+        }
+      ],
+      "year": 2015,
+      "abstract": "Early synthesis of sulfide electrolytes for solid-state batteries.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/example.eee",
+      "title": "Ceramic processing of lithium conductors",
+      "authors": [
+        {
+          "family": "Patel",
+          "given": "E."
+        }
+      ],
+      "year": 2021,
+      "abstract": "Processing routes for a sulfide electrolyte in a solid-state battery stack.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "EuropePMC",
+      "doi": "10.1000/example.fff",
+      "title": "Sulfide electrolyte thin films for solid-state batteries",
+      "authors": [
+        {
+          "family": "Muller",
+          "given": "F."
+        }
+      ],
+      "year": 2022,
+      "abstract": "Thin-film sulfide electrolytes deposited for solid-state batteries.",
+      "source": "EuropePMC"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/example.ret",
+      "title": "Retracted claim on sulfide electrolyte conductivity",
+      "authors": [
+        {
+          "family": "Lee",
+          "given": "G."
+        }
+      ],
+      "year": 2016,
+      "abstract": "This record is marked retracted in the local import.",
+      "source": "PubMed",
+      "flags": [
+        "retracted"
+      ]
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/example.distractor",
+      "title": "A liquid carbonate electrolyte review",
+      "authors": [
+        {
+          "family": "Other",
+          "given": "Z."
+        }
+      ],
+      "year": 2021,
+      "abstract": "Liquid electrolytes only.",
+      "source": "PubMed"
+    }
+  ],
+  "note": "EXAMPLE organizer-local Crossref/EuropePMC imports. Not live API responses."
+}

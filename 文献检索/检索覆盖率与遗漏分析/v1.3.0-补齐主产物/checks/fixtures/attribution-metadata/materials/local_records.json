@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/attr.aaa",
+      "title": "Sulfide electrolyte review",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "abstract": "A review of sulfide electrolytes in solid-state batteries.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/attr.bbb",
+      "title": "Early sulfide electrolyte synthesis",
+      "authors": [
+        {
+          "family": "Wang",
+          "given": "D."
+        }
+      ],
+      "year": 2018,
+      "abstract": "Early synthesis of sulfide electrolytes for solid-state batteries.",
+      "source": "PubMed"
+    }
+  ],
+  "note": "EXAMPLE organizer-local Crossref imports. Not live API responses."
+}

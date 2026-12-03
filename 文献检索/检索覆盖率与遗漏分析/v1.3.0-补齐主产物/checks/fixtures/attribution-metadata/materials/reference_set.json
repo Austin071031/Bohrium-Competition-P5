@@ -1,0 +1,35 @@
+{
+  "version": "frozen-v1-EXAMPLE",
+  "records": [
+    {
+      "record_id": "R-1",
+      "doi": "10.1000/attr.aaa",
+      "title": "Sulfide electrolyte review",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "source": "EuropePMC",
+      "inclusion_reason": "EXAMPLE frozen seed; the reference set records it in EuropePMC, but the local import labels it PubMed.",
+      "flags": []
+    },
+    {
+      "record_id": "R-2",
+      "doi": "10.1000/attr.bbb",
+      "title": "Early sulfide electrolyte synthesis",
+      "authors": [
+        {
+          "family": "Wang",
+          "given": "D."
+        }
+      ],
+      "year": 2015,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; the reference set records year 2015, but the local import labels it 2018.",
+      "flags": []
+    }
+  ]
+}
