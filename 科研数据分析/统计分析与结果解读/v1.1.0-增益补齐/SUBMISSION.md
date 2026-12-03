@@ -5,8 +5,8 @@
 | 挑战 ID | challenge-c0e1e220 |
 | 父版本 | v1.0.0-初版（attempt 139097，已出分 59，rank 28） |
 | 本版本 | v1.1.0-增益补齐 |
-| Attempt ID | （提交后回填） |
-| 状态 | 待出分 |
+| Attempt ID | 140123 |
+| 状态 | 待出分（queued） |
 | 方向 | 四条主产物检查：整数编码分组识别、预测/回归目标识别、`output_contract` 统计字段填计算值、结构化结论绑定效应量与区间 |
 | 父版本归因 | 59 = partial，评语「push your agent for a more complete, genuinely-derived solution」；本版不据评语推导，只用父版本在固定案例类型上的可证伪失败 |
 
@@ -99,8 +99,17 @@
 
 - 评分点原文和分值：见上文覆盖表与归因表（题面分值表：实际效果 40、使用增益 25、创新增益 15、可靠体验 10、生态贡献 10）。
 - 检查前后退出码：见上表。
-- 包自检：（提交前完成，见脚本输出）
-- 真实轨迹路径：（提交前回填）
+- 包自检：outputs 根只有 1 份 SKILL.md；23 个文件、133128 字节；无 PLACEHOLDER/independent_characterization_pending；无符号链接；全部 UTF-8；JSON 可解析；py_compile 通过；native_trace 恰好一份且与 --raw-messages 轨迹一致（sha256 4bc111ee…）；无 GITHUB_URL.txt。
+- 真实轨迹路径：`traces/统计分析与结果解读-v1.1.0.jsonl`
 - 本次 model 与 harness：harness=`dsh`（`DSH_SHELL=1`，`DSH_SESSION_ID` 存在）；model=`dspro-high`（本会话 assistant 模型，沙箱未暴露 LLM id，按会话上下文记录）。
 - auth 邮箱：austin0710@163.com
-- 已推送到私有仓库的 commit：（提交后回填）
+- 已推送到私有仓库的 commit：6fcc240（提交前代码入库）；attempt 回填 commit 见后。
+
+<!-- platform-verbatim attempt=140123 -->
+status: submitted
+score: 0
+outcome: null
+scoringState: {"state": "queued", "scoreIsFinal": false}
+scoringQueue: {"stage": "awaiting_receipt"}
+quota: used=2
+<!-- platform-verbatim-end attempt=140123 -->
