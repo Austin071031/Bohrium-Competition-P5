@@ -1,0 +1,16 @@
+{
+  "records": [
+    {
+      "query_id": "Q1",
+      "query": "electrolyte AND solid-state",
+      "fields": [
+        "title"
+      ],
+      "time_window": {
+        "start": 2017,
+        "end": 2024
+      },
+      "source": "PubMed"
+    }
+  ]
+}

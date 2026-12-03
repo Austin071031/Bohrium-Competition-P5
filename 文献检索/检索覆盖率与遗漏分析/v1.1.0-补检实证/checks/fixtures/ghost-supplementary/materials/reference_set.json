@@ -1,0 +1,50 @@
+{
+  "version": "frozen-v1-EXAMPLE",
+  "records": [
+    {
+      "record_id": "G-001",
+      "doi": "10.1000/ghost.aaa",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; hit by the initial results.",
+      "flags": []
+    },
+    {
+      "record_id": "G-002",
+      "doi": "10.1000/ghost.bbb",
+      "title": "Argentite conductors for solid-state cells",
+      "authors": [
+        {
+          "family": "Chen",
+          "given": "C."
+        }
+      ],
+      "year": 2018,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; missed initially but present in the local imports, so a real supplementary hit exists.",
+      "flags": []
+    },
+    {
+      "record_id": "G-003",
+      "doi": "10.1000/ghost.ccc",
+      "title": "Halide electrolytes beyond the local corpus",
+      "authors": [
+        {
+          "family": "Zhou",
+          "given": "D."
+        }
+      ],
+      "year": 2021,
+      "source": "EuropePMC",
+      "inclusion_reason": "EXAMPLE frozen seed; deliberately absent from the local imports, so no honest supplementary hit can exist.",
+      "flags": []
+    }
+  ]
+}

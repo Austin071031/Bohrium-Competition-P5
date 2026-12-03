@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/ghost.aaa",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "abstract": "A review of sulfide electrolytes in solid-state lithium batteries.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/ghost.bbb",
+      "title": "Argentite conductors for solid-state cells",
+      "authors": [
+        {
+          "family": "Chen",
+          "given": "C."
+        }
+      ],
+      "year": 2018,
+      "abstract": "Argentite is a sulfide electrolyte family for solid-state cells; this record sits in the organizer-local imports.",
+      "source": "EuropePMC"
+    }
+  ]
+}

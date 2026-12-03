@@ -1,0 +1,32 @@
+{
+  "case_id": "example-ghost-supp-001",
+  "label": "EXAMPLE fixture only - not an official contest case",
+  "research_question": "EXAMPLE: does the supplementary pass fabricate hits for references absent from organizer-local imports?",
+  "retrieval_scope": {
+    "topic": "solid-state battery electrolytes (EXAMPLE fixture)",
+    "years_intended": "all years in the frozen known set",
+    "sources_intended": [
+      "PubMed",
+      "EuropePMC"
+    ]
+  },
+  "materials": {
+    "reference_set": "materials/reference_set.json",
+    "queries": "materials/queries.json",
+    "search_results": "materials/search_results.json",
+    "local_records": "materials/local_records.json"
+  },
+  "output_contract": {
+    "fields": [
+      "retrieval_results",
+      "evidence_records",
+      "status_notes",
+      "reference_set",
+      "coverage",
+      "hit_matrix",
+      "miss_classifications",
+      "supplementary_search",
+      "residual_misses"
+    ]
+  }
+}
