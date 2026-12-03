@@ -1,0 +1,10 @@
+{
+  "month": {"label": "监测月份", "type": "date-month", "format": "YYYY-MM", "note": "2024 annual cycle"},
+  "station": {"label": "采样站位", "type": "categorical", "values": ["上游", "库心", "坝前"]},
+  "tp_unit": {"label": "总磷单位", "type": "unit-column"},
+  "total_phosphorus": {"label": "总磷", "unit": "mg/L", "type": "numeric", "physical_range": [0, 5], "missing_sentinels": ["", "-999", "未检测"]},
+  "chlorophyll_a": {"label": "叶绿素a", "unit": "μg/L", "type": "numeric", "physical_range": [0, 200], "missing_sentinels": ["", "-999", "ND"]},
+  "dissolved_oxygen": {"label": "溶解氧", "unit": "mg/L", "type": "numeric", "physical_range": [0, 14], "missing_sentinels": ["", "-999", "ND"]},
+  "chl_flag": {"label": "叶绿素a检测标记", "note": "ND=未检出, mg/L=正常"},
+  "method": {"label": "采样方式", "type": "categorical"}
+}

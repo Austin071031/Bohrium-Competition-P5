@@ -1,0 +1,22 @@
+{
+ "case_id": "example-reservoir-trend-001",
+ "label": "EXAMPLE minimal fixture (illustrative only, not an official case, not a formal answer)",
+ "title": "Reservoir water-quality monthly trend figure from a transcribed CSV",
+ "materials": {
+  "data": "materials/reservoir_monthly.csv",
+  "dictionary": "materials/dictionary.json",
+  "workorder": "materials/workorder.md"
+ },
+ "output_contract": {
+  "figure": "relative path under /app/output of the main figure (png, >=300 dpi)",
+  "figure_vector": "relative path under /app/output of the vector export",
+  "plotting_code": "relative path under /app/output of the rerunnable plotting script",
+  "caption": "relative path under /app/output of the standalone figure caption",
+  "data_summary": "relative path under /app/output of the descriptive statistics table",
+  "clean_table": "relative path under /app/output of the prepared table with source-line mapping",
+  "quality_checks": "relative path under /app/output of the element-vs-source consistency checks",
+  "chart_selection_rationale": "chart type chosen, why, and which types were rejected with reasons",
+  "exceptions": "list of missing, duplicate, coercion and unreadable items with file:line evidence",
+  "status": "one of: success | partial | refused"
+ }
+}
