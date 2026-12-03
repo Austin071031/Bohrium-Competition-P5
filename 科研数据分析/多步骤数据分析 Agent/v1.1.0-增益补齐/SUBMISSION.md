@@ -5,11 +5,11 @@
 | 挑战 ID | `agent-6aefb2fd` |
 | 题目链接 | https://play.bohrium.com/challenge/agent-6aefb2fd |
 | 父版本 | `v1.0.0-探针`（attempt 139550，已出分 56） |
-| Attempt ID | 待填 |
+| Attempt ID | 140215 |
 | 赛道名称 | 科研数据分析 |
 | 题目名称 | 多步骤数据分析 Agent |
 | 方向 | 四条主产物行为一次补齐：整数编码分组列识别、回归目标识别与回归分析、假设校验（正态性 + 多重比较事后检验）、结构化结论绑定效应量与区间 |
-| 查询命令 | `playground status --attempt-id 待填 --json` |
+| 查询命令 | `playground status --attempt-id 140215 --json` |
 
 父版本归因：56 = partial，评语「push your agent for a more complete, genuinely-derived solution」。本版不据评语推导，只用父版本在固定案例类型上的可证伪失败（Wine 整数 `class` 被当数值、Concrete 预测目标未识别、组间比较缺正态性与多重比较、`result.json` 缺可机器核对结论）。
 
@@ -92,10 +92,25 @@
 - [x] 真实轨迹路径：`mine_build/native_trace.jsonl`（本次会话真实对话导出，24 行 conversation-record JSONL，`playground trace validate` 返回 `jsonl_events: 24 / usable_events: 24 / valid: true`；不入仓库，`.gitignore` 已排除 `*.jsonl`）。
 - [x] 本次 model 与 harness：model `dspro-high`（本会话 assistant 模型）、harness `dsh`（`DSH_SHELL=1`、`DSH_SESSION_ID` 存在），经 `--model`/`--harness` 传入写入包内 `submission.json`。
 - [x] auth 邮箱：`austin0710@163.com`（`playground auth status` 返回 id `a0516`，与参数邮箱一致）。
-- [x] 已推送到私有仓库的 commit：待填（提交前代码入库）；attempt 回填 commit 见后。
+- [x] 已推送到私有仓库的 commit：`bb6889c`（提交前代码入库）；attempt 回填 commit 见后。
 
-提交：`playground submit --challenge-id agent-6aefb2fd --bundle mine_build/submission.zip --raw-messages mine_build/native_trace.jsonl --model dspro-high --harness dsh`（本会话只执行这一次）。
+提交：`playground submit --challenge-id agent-6aefb2fd --bundle mine_build/submission.zip --raw-messages mine_build/native_trace.jsonl --model dspro-high --harness dsh`（本会话只执行这一次），返回 attempt_id 140215，bundle_sha256 `b4e6b0d97e25529a…`，平台记录 modelTag `dspro-high`、harness `dsh`、rawMessagesAvailable true、createdAt 2026-12-03T16:26:27+00:00；接收配额 policy `contest-rounds-v5-20261203-bohr-dec-5`，limit 5、used 2、refused false。出分结果待回填（守到出分为否，本会话不轮询）。
 
-<!-- platform-verbatim attempt=待填 -->
-（出分原文待回填）
+<!-- platform-verbatim attempt=140215 -->
+```json
+{
+  "attempt_id": 140215,
+  "challenge_id": "agent-6aefb2fd",
+  "status": "submitted",
+  "createdAt": "2026-12-03T16:26:27+00:00",
+  "modelTag": "dspro-high",
+  "harness": "dsh",
+  "rawMessagesAvailable": true,
+  "authorId": "a0516",
+  "bundle_sha256": "b4e6b0d97e25529a1c9ad3ded02c2cee8b202b506ee13aac4b0609ccb1c6f47a",
+  "bundle_bytes": 64437,
+  "contest_upload_quota": {"policy": "contest-rounds-v5-20261203-bohr-dec-5", "limit": 5, "used": 2, "refused": false},
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.59."
+}
+```
 <!-- /platform-verbatim -->
