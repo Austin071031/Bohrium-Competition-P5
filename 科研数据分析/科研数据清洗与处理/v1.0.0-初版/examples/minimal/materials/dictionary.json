@@ -1,0 +1,71 @@
+{
+  "table": "water_quality_raw",
+  "primary_key": ["record_id", "site", "sampled_on", "analyte"],
+  "dedup": {
+    "mode": "primary_key",
+    "keep": "first",
+    "normalize": ["trim", "collapse_whitespace", "casefold"]
+  },
+  "fields": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "role": "record/sample identifier",
+      "normalize": "trim + collapse internal whitespace"
+    },
+    {
+      "name": "site",
+      "type": "string",
+      "role": "sampling site name",
+      "normalize": "trim + collapse internal whitespace"
+    },
+    {
+      "name": "sampled_on",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "normalize": "accept YYYY/MM/DD and YYYY.MM.DD, output YYYY-MM-DD"
+    },
+    {
+      "name": "analyte",
+      "type": "enum",
+      "values": ["nitrate", "lead"],
+      "normalize": "trim + casefold"
+    },
+    {
+      "name": "value",
+      "type": "numeric",
+      "missing_sentinels": ["", " ", "-999", "NA", "N/A", "未检测", "<LOD", "ND", "null"],
+      "distinguish_zero": true,
+      "note": "0 is a real measured zero, not missing; 未检测/<LOD are below detection, never merged with 0"
+    },
+    {
+      "name": "unit",
+      "type": "unit",
+      "canonical_by_analyte": {"nitrate": "mg/L", "lead": "μg/L"},
+      "aliases": {
+        "ug/L": "μg/L",
+        "ug/l": "μg/L",
+        "µg/L": "μg/L",
+        "Î¼g/L": "μg/L",
+        "mg/L": "mg/L",
+        "mg/l": "mg/L"
+      },
+      "note": "µg/L (U+00B5) and its latin-1 mojibake Î¼g/L are the same unit; mg/L -> μg/L multiplies by 1000"
+    },
+    {
+      "name": "flag",
+      "type": "string",
+      "role": "free-text QC flag"
+    }
+  ],
+  "physical_bounds": {
+    "nitrate": {"unit": "mg/L", "min": 0.0, "max": 2000.0},
+    "lead": {"unit": "μg/L", "min": 0.0, "max": 200.0}
+  },
+  "rules": {
+    "missing_policy": "mark missing as a missing_type column; never impute; never treat missing as zero",
+    "outlier_policy": "flag against physical_bounds; keep the row; a value above max is flagged, not deleted",
+    "precision_policy": "preserve the value as a decimal string; do not round silently",
+    "unit_policy": "convert to the analyte canonical unit; record original value, unit and factor in the change log"
+  }
+}
