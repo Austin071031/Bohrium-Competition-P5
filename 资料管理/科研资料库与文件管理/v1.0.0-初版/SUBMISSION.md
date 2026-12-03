@@ -1,0 +1,18 @@
+# v1.0.0-初版 提交记录
+
+| 项目 | 内容 |
+| --- | --- |
+| 挑战 ID | challenge-2bfd9194 |
+| Attempt ID | 待填 |
+| 状态 | 待出分 |
+| 得分 | 待出分 |
+| 方向 | 108118 原样 |
+| 父版本 | 108118 |
+| 源提交 | b84a2045ff0df6b8bb62feae78fc7c929c6e5890（科研资料库与文件管理/v2.2.0-元数据正确性强化） |
+| 本地检查 | `python3 -m py_compile scripts/*.py` 退出码 0；`python3 scripts/preflight_check.py --output /tmp/library-preflight.json` 退出码 0 |
+
+- 解决的科研问题：把混着改名备份和管理备注的资料落成带哈希和字段出处的库。
+- 怎么运行：先 `finalize.py --partial`，再 `provenance_pipeline.py`。
+- 输入：`/input/case.json`、`task.md` 和资料文件。
+- 输出：`/app/output` 的 `result.json`、`library/`、manifest 和 `provenance.jsonl`。
+- 相对手工完成，少做的一步是：逐字段写出处并按内容而不是文件名判断重复和版本。
