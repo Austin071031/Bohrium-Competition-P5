@@ -2,7 +2,7 @@
 
 | 字段 | 值 |
 | --- | --- |
-| Attempt ID | （待填） |
+| Attempt ID | 138978 |
 | 挑战 ID | ppt-710fbc72 |
 | 方向 | 74063 原样（平台未评后重交） |
 | 父版本 | v1.0.0-初版（attempt 138687，evaluation_error） |
