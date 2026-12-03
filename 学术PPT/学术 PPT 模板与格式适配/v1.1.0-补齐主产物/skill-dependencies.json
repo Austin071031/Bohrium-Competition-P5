@@ -1,0 +1,5 @@
+{
+  "python": ">=3.9",
+  "packages": [],
+  "optional_commands": ["pdftotext", "soffice", "libreoffice", "pdftoppm", "fc-list", "tesseract"]
+}
