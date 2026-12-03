@@ -3,12 +3,12 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | challenge-0467f5db |
-| Attempt ID | 待回填（submit 后写入） |
+| Attempt ID | 140012 |
 | 方向 | 补齐主产物：漏检归因以参考集自身元数据为准；补检不因本地记录来源/provider 标签不一致误拒真实记录 |
 | 父版本 | v1.2.0-不可用处置（终分 78.3333，attempt 139061） |
 | 评分点 | 实际效果 → 结果正确性 15 分（漏检归因是否成立）；结果完整性/可核验性（补检命中是否真实下降） |
-| 已接收次数 | 3（137449=75 / 138679=73 / 139061=78.3333），在途 0，本次提交 1 |
-| 状态 | 待出分 |
+| 已接收次数 | 4（137449=75 / 138679=73 / 139061=78.3333 / 140012=待出分），在途 0，本次提交 1 |
+| 状态 | 待出分（queued，attempt 140012） |
 
 一句话方向：父版本两处主产物行为还没做对——漏检的来源/年份归因用了本地导入记录元数据而非参考集元数据，补检命中判定拿本地记录的来源/provider 标签当索引位置误拒真实记录。本版本一次补齐两条，各自带失败夹具与守成夹具。
 
@@ -55,9 +55,9 @@
 | 行为 A 失败夹具退出码（父版本 / 本版本） | 1 / 0 |
 | 行为 B 失败夹具退出码（父版本 / 本版本） | 1 / 0 |
 | 守成夹具退出码（父版本 / 本版本） | 0 / 0（`clean-no-unavailable` 两行为均 0；`reasons[].code` 不变，仅 evidence 定位点改为参考集） |
-| 包自检 | 待回填（打包后写） |
-| 真实轨迹路径 | 待回填 |
+| 包自检 | 通过：outputs/SKILL.md 唯一且在 outputs 根；21 个文件、109259 字节（≤50 文件/2MB 硬上限）；全部 UTF-8 文本；无符号链接；无 *.pyc/__pycache__；全部 JSON 可解析；run.py 通过 py_compile；无真实占位标记；无 GITHUB_URL.txt；native_trace/native_trace.jsonl 恰好一份且 submission.json 的 outputs sha256 与打包文件一致 |
+| 真实轨迹路径 | work3/native_trace.jsonl（conversation-record JSONL，本会话真实对话导出；未入库） |
 | 本次真实的 model / harness | claude / dsh |
 | auth 邮箱 | austin0710@163.com |
-| 已推送到私有仓库的 commit | 待回填（origin/main，仓库保持私有） |
+| 已推送到私有仓库的 commit | 15cf41c（origin/main，仓库保持私有） |
 | 领取 GitHub 附加分 | 否（无 GITHUB_URL.txt） |
