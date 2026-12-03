@@ -1,0 +1,25 @@
+{
+  "table": "cadmium_transcription",
+  "primary_key": ["record_id"],
+  "fields": [
+    {"name": "record_id", "type": "string"},
+    {"name": "site", "type": "string"},
+    {"name": "sampled_on", "type": "date", "format": "YYYY-MM-DD"},
+    {"name": "analyte", "type": "enum", "values": ["cadmium"]},
+    {"name": "value", "type": "numeric", "distinguish_zero": true},
+    {"name": "unit", "type": "unit",
+     "canonical_by_analyte": {"cadmium": "μg/L"},
+     "aliases": {"ug/mL": "μg/mL", "ug/L": "μg/L", "μg/mL": "μg/mL"},
+     "conversion": {
+       "μg/mL": {"μg/L": 1000.0, "μg/mL": 1.0},
+       "μg/L": {"μg/mL": 0.001, "μg/L": 1.0}
+     }},
+    {"name": "flag", "type": "string"}
+  ],
+  "physical_bounds": {"cadmium": {"unit": "μg/L", "min": 0.0, "max": 100.0}},
+  "rules": {
+    "missing_policy": "mark missing, never impute",
+    "outlier_policy": "flag against physical_bounds, keep",
+    "unit_policy": "convert to the analyte canonical unit; record original value, unit and factor"
+  }
+}

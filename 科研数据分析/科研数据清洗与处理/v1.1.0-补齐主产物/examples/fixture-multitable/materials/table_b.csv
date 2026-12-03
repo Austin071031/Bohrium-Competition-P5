@@ -1,0 +1,4 @@
+record_id,site,sampled_on,analyte,value,unit,flag
+M2,Lake B,2024-01-01,nitrate,2.0,mg/L,
+M4,Lake D,2024-01-01,nitrate,4.0,mg/L,
+M5,Lake E,2024-01-01,nitrate,5.0,mg/L,

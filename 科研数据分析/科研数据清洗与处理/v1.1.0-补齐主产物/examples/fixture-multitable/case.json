@@ -1,0 +1,18 @@
+{
+  "case_id": "example-multitable-001",
+  "label": "EXAMPLE failure fixture for cross-table dedup (illustrative only, not an official case)",
+  "title": "Same sample transcribed in two tables",
+  "materials": {
+    "data": ["materials/table_a.csv", "materials/table_b.csv"],
+    "dictionary": "materials/dictionary.json",
+    "workorder": "materials/workorder.md"
+  },
+  "output_contract": {
+    "cleaned_table": "relative path under /app/output of the merged, deduplicated table",
+    "quality_report": "relative path under /app/output of the field-level quality report",
+    "change_log": "relative path under /app/output of the applied-rule change log",
+    "exceptions": "list of missing/anomaly/duplicate/conversion items with evidence",
+    "uncertainty": "list of limits and items that need human confirmation",
+    "status": "one of: success | partial | refused"
+  }
+}

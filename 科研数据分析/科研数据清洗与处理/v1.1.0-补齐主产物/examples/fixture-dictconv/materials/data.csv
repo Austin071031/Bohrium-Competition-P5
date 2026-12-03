@@ -1,0 +1,3 @@
+record_id,site,sampled_on,analyte,value,unit,flag
+D1,Site A,2024-01-01,cadmium,0.004,μg/mL,
+D2,Site B,2024-01-01,cadmium,1.0,μg/L,

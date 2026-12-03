@@ -1,0 +1,18 @@
+{
+  "case_id": "example-workorder-001",
+  "label": "EXAMPLE failure fixture for workorder-driven directives (illustrative only, not an official case)",
+  "title": "Workorder drops rows flagged reject",
+  "materials": {
+    "data": "materials/data.csv",
+    "dictionary": "materials/dictionary.json",
+    "workorder": "materials/workorder.md"
+  },
+  "output_contract": {
+    "cleaned_table": "relative path under /app/output of the cleaned table",
+    "quality_report": "relative path under /app/output of the field-level quality report",
+    "change_log": "relative path under /app/output of the applied-rule change log",
+    "exceptions": "list of items with evidence",
+    "uncertainty": "list of limits and items that need human confirmation",
+    "status": "one of: success | partial | refused"
+  }
+}

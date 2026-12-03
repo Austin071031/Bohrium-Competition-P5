@@ -1,0 +1,4 @@
+record_id,site,sampled_on,analyte,value,unit,flag
+W1,Lake A,2024-01-01,nitrate,1.0,mg/L,
+W2,Lake B,2024-01-01,nitrate,2.0,mg/L,reject
+W3,Lake C,2024-01-01,nitrate,3.0,mg/L,

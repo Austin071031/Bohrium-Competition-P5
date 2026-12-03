@@ -1,0 +1,21 @@
+{
+  "table": "nitrate_transcription",
+  "primary_key": ["record_id"],
+  "fields": [
+    {"name": "record_id", "type": "string"},
+    {"name": "site", "type": "string"},
+    {"name": "sampled_on", "type": "date", "format": "YYYY-MM-DD"},
+    {"name": "analyte", "type": "enum", "values": ["nitrate"]},
+    {"name": "value", "type": "numeric", "distinguish_zero": true},
+    {"name": "unit", "type": "unit",
+     "canonical_by_analyte": {"nitrate": "mg/L"},
+     "aliases": {"mg/L": "mg/L", "mg/l": "mg/L"}},
+    {"name": "flag", "type": "string"}
+  ],
+  "physical_bounds": {"nitrate": {"unit": "mg/L", "min": 0.0, "max": 2000.0}},
+  "rules": {
+    "missing_policy": "mark missing, never impute",
+    "outlier_policy": "flag against physical_bounds, keep",
+    "dedup_policy": "primary key, keep first, log dropped"
+  }
+}
