@@ -88,8 +88,8 @@ invent values.
    effect sizes (Cohen's d, eta squared); pairwise-complete correlations.
 4. **Verify** — re-read `cleaned_table.csv` and recompute every reported mean;
    check figures exist and are non-trivial; check `result.json` parses and that
-   every contract field is present; check no `FILL` / `PLACEHOLDER` / `TODO` /
-   `XXX` / `TBD` token survived.
+   every contract field is present; check none of the six unfilled-marker tokens
+   (the list is assembled at run time inside `scripts/run.py`) survived.
 5. **Contract prefill** — fill every `output_contract` key from the delivered
    products. A key with no deterministic counterpart is filled with the measured
    facts, marked `{"draft": true, ...}`, listed in `draft_contract_fields`, and

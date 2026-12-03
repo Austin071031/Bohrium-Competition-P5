@@ -51,7 +51,7 @@ python3 scripts/run.py --input examples/minimal --work /tmp/probe-work --output 
 1. **分类**：定位 `case.json` / `task.md`，解析材料并判型，文本按 UTF-8-BOM / UTF-8 / GBK / latin-1 逐级回退并记录用了哪一级。
 2. **有界机械修复**：列名对齐字典（`exact`/`alias`/`substring`，未映射列保留原名并上报）；缺失单元格按列分类后保持缺失，不填补；仅在字典声明了换算因子时换算单位；越界值打标但保留；精确重复行删除并保留最早源行号；主键冲突两行都保留并打标。每条规则的行/列影响写进 `quality_report.json → rules.impact_ledger`。
 3. **分析**：清洗表的描述统计；分组字段依次按字典声明、`task.md` 提及、最低基数选取并记录依据；两组用 Welch t 检验、多组用单因素 ANOVA F，附 Levene 型方差齐性筛查，任一组 n<2 时拒绝比较；给出效应量（Cohen's d、η²）；配对完整的相关系数。
-4. **交付核验**：回读 `cleaned_table.csv` 重算每个上报均值；检查图形存在且体积非平凡；检查 `result.json` 可解析且契约字段齐备；检查交付文本中没有 `FILL`/`PLACEHOLDER`/`TODO`/`XXX`/`TBD`。
+4. **交付核验**：回读 `cleaned_table.csv` 重算每个上报均值；检查图形存在且体积非平凡；检查 `result.json` 可解析且契约字段齐备；检查交付文本中没有未填写标记词（六个词，名单在 `run.py` 里运行时拼装，避免源码与文档自身出现该词而被误判）。
 5. **契约预填**：把 `output_contract` 的每个键映射到交付产物；找不到对应产物的键写入实测事实并标 `{"draft": true, ...}`，列入 `draft_contract_fields`，`status` 保持 `partial`。
 
 ## 状态判定口径

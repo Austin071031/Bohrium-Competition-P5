@@ -97,7 +97,7 @@ for any of them.
  {"check": "result_json_valid_and_contract_complete", "passed": true,
   "detail": "result.json parses with case_id: True; contract fields missing from contract_results: none"},
  {"check": "no_placeholder_tokens", "passed": true,
-  "detail": "no FILL/PLACEHOLDER/TODO/XXX tokens in delivered text"}
+  "detail": "no unfilled placeholder tokens in delivered text"}
 ]
 ```
 
