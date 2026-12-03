@@ -1,0 +1,16 @@
+{
+  "records": [
+    {
+      "doi": "https://doi.org/10.1000/retr.AAA",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "source": "PubMed"
+    }
+  ]
+}

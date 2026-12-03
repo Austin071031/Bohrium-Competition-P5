@@ -1,0 +1,35 @@
+{
+  "version": "frozen-v1-EXAMPLE",
+  "records": [
+    {
+      "record_id": "C-001",
+      "doi": "10.1000/clean.aaa",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; hit by the initial results.",
+      "flags": []
+    },
+    {
+      "record_id": "C-002",
+      "doi": "10.1000/clean.bbb",
+      "title": "Argyrodite conductors in solid-state batteries",
+      "authors": [
+        {
+          "family": "Chen",
+          "given": "C."
+        }
+      ],
+      "year": 2018,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; missed initially but present in the local imports.",
+      "flags": []
+    }
+  ]
+}
