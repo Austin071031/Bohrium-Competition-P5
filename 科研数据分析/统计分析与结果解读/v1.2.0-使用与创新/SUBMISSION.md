@@ -5,8 +5,8 @@
 | 挑战 ID | challenge-c0e1e220 |
 | 父版本 | v1.1.0-增益补齐（attempt 140123，已出分 65，harbor_errors=0，outcome=partial） |
 | 本版本 | v1.2.0-使用与创新 |
-| Attempt ID | （提交后回填） |
-| 状态 | 已提交，待出分 |
+| Attempt ID | 140739 |
+| 状态 | 已提交，待出分（queued，`score: 0` 为排队占位，非成绩） |
 | 得分 | （出分后回填） |
 | 方向 | 列级单位绑定、多预测变量多重回归主结果、跨结局家族 Holm 与图选择、SQLite 按行数选表 |
 
@@ -138,4 +138,15 @@ EXAMPLE，不进包、不进期次仓库）验证。这不是平台的 3 个隐�
 - 父版本 attempt：140123（65）。
 - 领取 GitHub 附加分：否（仓库保持私有）。
 
-<!-- platform-verbatim attempt=PLACEHOLDER（提交后回填） -->
+<!-- platform-verbatim attempt=140739 -->
+status: queued (awaiting_receipt)
+score: 0（排队占位，非成绩）
+outcome: null
+resultsJson: null
+scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "queued", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
+scoringQueue: {"notReceivedAfterMinutes": 30, "queuePosition": null, "stage": "awaiting_receipt", "submittedAt": "2026-12-04T03:44:14+00:00", "waitingSeconds": 0, "workerReceivedAt": null}
+execStatus: null
+countsTowardQuota: false
+harness: dsh
+modelTag: SciMaster
+<!-- platform-verbatim-end attempt=140739 -->
