@@ -1,0 +1,771 @@
+{
+  "case_id": "example-min-quality",
+  "status": "success",
+  "status_reason": "local documents were read and contract fields were prefilled",
+  "outcome": "complete",
+  "sources": [
+    {
+      "source_id": "paper.md",
+      "path": "examples/minimal/paper.md",
+      "locator": "paper.md:1",
+      "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "id": "extract:paper.md",
+      "action": "extract_text",
+      "before": "raw file paper.md",
+      "after": "917 characters at work/extracted/paper.md.txt",
+      "reason": "read the actual file; no pre-extracted answer layer was used"
+    }
+  ],
+  "limits": [],
+  "output_contract": {
+    "检索结果": {
+      "candidates": [
+        {
+          "doc_id": "paper.md",
+          "path": "examples/minimal/paper.md",
+          "title": "Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+          "kept": true,
+          "reason": "local input file with extractable text",
+          "metadata": {
+            "bytes": 917,
+            "suffix": ".md",
+            "line_count": 18
+          },
+          "source": {
+            "locator": "paper.md:1",
+            "path": "examples/minimal/paper.md",
+            "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X"
+          },
+          "quality": {
+            "study_type": "crossover",
+            "overall_level": "高风险",
+            "human_review_item_count": 0,
+            "resolved_without_review_count": 11
+          }
+        }
+      ],
+      "ranking_or_filter": [
+        {
+          "doc_id": "paper.md",
+          "kept": true,
+          "reason": "local input file with extractable text",
+          "overall_level": "高风险"
+        }
+      ],
+      "quality_by_doc": [
+        {
+          "doc_id": "paper.md",
+          "study_type": "crossover",
+          "overall_level": "高风险",
+          "overall_threshold": "any applicable bias_risk grade is 明确存在",
+          "from_items": [
+            "allocation_sequence",
+            "blinding",
+            "washout",
+            "paired_analysis"
+          ],
+          "human_review_item_count": 0
+        }
+      ],
+      "note": "Only local input files are listed. No remote search was performed and no missing papers were invented. Grades in 证据记录.appraisal follow a file:line quote or an explicit abstention."
+    },
+    "证据记录": {
+      "query_or_scope": {
+        "from": "task.md",
+        "text": "# Example fixture (not an official case)"
+      },
+      "items": [
+        {
+          "kind": "task_scope",
+          "locator": "task.md:1",
+          "path": "examples/minimal/task.md",
+          "quote": "# Example fixture (not an official case)",
+          "basis": "first non-empty line of task.md; this is the stated scope, not a remote query"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:1",
+          "path": "examples/minimal/paper.md",
+          "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:6",
+          "path": "examples/minimal/paper.md",
+          "quote": "We report a two-arm crossover trial of Compound X versus placebo in 24 adults. The primary outcome was 6-minute walk distance. We observed a mean difference of 18 m (95% CI 2 to 34).",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:8",
+          "path": "examples/minimal/paper.md",
+          "quote": "## Methods",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:12",
+          "path": "examples/minimal/paper.md",
+          "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:14",
+          "path": "examples/minimal/paper.md",
+          "quote": "## Results",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        },
+        {
+          "kind": "source_excerpt",
+          "locator": "paper.md:15",
+          "path": "examples/minimal/paper.md",
+          "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+          "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+        }
+      ],
+      "appraisal": [
+        {
+          "doc_id": "paper.md",
+          "study_type": "crossover",
+          "study_type_confidence": "methods_or_body",
+          "study_type_locator": "paper.md:9",
+          "study_type_quote": "Design: open-label two-period crossover; no washout period is stated.",
+          "overall": {
+            "level": "高风险",
+            "threshold": "any applicable bias_risk grade is 明确存在",
+            "from_items": [
+              "allocation_sequence",
+              "blinding",
+              "washout",
+              "paired_analysis"
+            ]
+          },
+          "rows": [
+            {
+              "item_id": "design_statement",
+              "family": "study_design",
+              "rule_id": "study_design.design_statement.v1",
+              "applicable": true,
+              "judgment": "支持",
+              "grade": "支持",
+              "locator": "paper.md:9",
+              "quote": "Design: open-label two-period crossover; no washout period is stated.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "study type is named in methods, results, or body text",
+              "threshold": "a methods/results sentence must name the design; the abstract cannot",
+              "conflict": false
+            },
+            {
+              "item_id": "sample_size",
+              "family": "evidence_sufficiency",
+              "rule_id": "evidence_sufficiency.sample_size.v1",
+              "applicable": true,
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": "paper.md:10",
+              "quote": "Participants: 24 adults were enrolled; the allocation sequence is not described.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "locatable reporting sentence",
+              "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+              "conflict": false
+            },
+            {
+              "item_id": "sample_size_calculation",
+              "family": "evidence_sufficiency",
+              "rule_id": "evidence_sufficiency.sample_size_calculation.v1",
+              "applicable": true,
+              "judgment": "未报告",
+              "grade": "证据不足",
+              "locator": "paper.md:12",
+              "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "the paper states this item is not reported",
+              "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+              "conflict": false
+            },
+            {
+              "item_id": "outcome_defined",
+              "family": "evidence_sufficiency",
+              "rule_id": "evidence_sufficiency.outcome_defined.v1",
+              "applicable": true,
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": "paper.md:11",
+              "quote": "Outcome: 6-minute walk distance measured once at the end of each period.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "locatable reporting sentence",
+              "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+              "conflict": false
+            },
+            {
+              "item_id": "effect_estimate",
+              "family": "reporting_completeness",
+              "rule_id": "reporting_completeness.effect_estimate.v1",
+              "applicable": true,
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": "paper.md:15",
+              "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+              "section": "results",
+              "abstain": false,
+              "reason": "locatable reporting sentence",
+              "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+              "conflict": false
+            },
+            {
+              "item_id": "uncertainty",
+              "family": "reporting_completeness",
+              "rule_id": "reporting_completeness.uncertainty.v1",
+              "applicable": true,
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": "paper.md:15",
+              "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+              "section": "results",
+              "abstain": false,
+              "reason": "locatable reporting sentence",
+              "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+              "conflict": false
+            },
+            {
+              "item_id": "harms_or_limitations",
+              "family": "reporting_completeness",
+              "rule_id": "reporting_completeness.harms_or_limitations.v1",
+              "applicable": true,
+              "judgment": "未报告",
+              "grade": "证据不足",
+              "locator": "paper.md:15",
+              "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+              "section": "results",
+              "abstain": false,
+              "reason": "the paper states this item is not reported",
+              "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+              "conflict": false
+            },
+            {
+              "item_id": "allocation_sequence",
+              "family": "bias_risk",
+              "rule_id": "bias_risk.allocation_sequence.v1",
+              "applicable": true,
+              "judgment": "未报告",
+              "grade": "证据不足",
+              "locator": "paper.md:10",
+              "quote": "Participants: 24 adults were enrolled; the allocation sequence is not described.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "the paper states this item is not reported",
+              "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+              "conflict": false
+            },
+            {
+              "item_id": "blinding",
+              "family": "bias_risk",
+              "rule_id": "bias_risk.blinding.v1",
+              "applicable": true,
+              "judgment": "风险信号",
+              "grade": "明确存在",
+              "locator": "paper.md:9",
+              "quote": "Design: open-label two-period crossover; no washout period is stated.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "explicit risk sentence in methods or results",
+              "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+              "conflict": false
+            },
+            {
+              "item_id": "washout",
+              "family": "bias_risk",
+              "rule_id": "bias_risk.washout.v1",
+              "applicable": true,
+              "judgment": "未报告",
+              "grade": "证据不足",
+              "locator": "paper.md:9",
+              "quote": "Design: open-label two-period crossover; no washout period is stated.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "the paper states this item is not reported",
+              "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+              "conflict": false
+            },
+            {
+              "item_id": "paired_analysis",
+              "family": "bias_risk",
+              "rule_id": "bias_risk.paired_analysis.v1",
+              "applicable": true,
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": "paper.md:12",
+              "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+              "section": "methods",
+              "abstain": false,
+              "reason": "protection sentence in methods or results",
+              "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+              "conflict": false
+            }
+          ],
+          "review_queue": [],
+          "resolved_without_review": [
+            "design_statement",
+            "sample_size",
+            "sample_size_calculation",
+            "outcome_defined",
+            "effect_estimate",
+            "uncertainty",
+            "harms_or_limitations",
+            "allocation_sequence",
+            "blinding",
+            "washout",
+            "paired_analysis"
+          ],
+          "human_review_item_count": 0,
+          "exceptions": {
+            "full_text_unavailable": false,
+            "abstract_only": false,
+            "figure_or_table_unparsed": false,
+            "preprint": false,
+            "missing_key_evidence": []
+          },
+          "conflicts": []
+        }
+      ],
+      "scale": {
+        "name": "local-study-quality-v1",
+        "evidence_priority": [
+          "methods",
+          "results",
+          "body",
+          "abstract"
+        ],
+        "abstract_cannot_assign": [
+          "支持",
+          "未见迹象",
+          "明确存在"
+        ],
+        "overall_threshold": {
+          "高风险": "any applicable bias_risk grade is 明确存在",
+          "中等风险": "no 明确存在, and at least one applicable bias_risk grade is 可能存在",
+          "低风险": "every applicable bias_risk grade is 未见迹象",
+          "证据不足": "a bias item is 证据不足, or the study type is unclear",
+          "不可评价": "the document has no extractable text"
+        },
+        "abstain_when": "no methods/results sentence supports a grade; silence is not evidence of low risk",
+        "boundary": {
+          "not_a_substitute_for": [
+            "peer review",
+            "a full CONSORT or PRISMA checklist",
+            "RoB 2 or ROBINS-I",
+            "a clinical or policy decision"
+          ],
+          "versus_generic_summary": "a row is a dimension, a judgment, a file:line quote, and a grade",
+          "versus_reporting_checklist": "已报告 needs the sentence; 未报告 needs the paper's own absence sentence; silence is 证据不足",
+          "versus_editor_screen": "the overall level is computed from bias-item grades by overall_threshold"
+        }
+      },
+      "review_note": "Each excerpt and each appraisal row has a file:line locator. review_queue is the list a second reader still opens; resolved_without_review items already quote the sentence."
+    },
+    "状态说明": {
+      "empty_results": false,
+      "conflicts": [],
+      "appraisal_exceptions": {
+        "full_text_unavailable": false,
+        "abstract_only": false,
+        "figure_or_table_unparsed": false,
+        "preprint": false,
+        "missing_key_evidence": {
+          "paper.md": []
+        }
+      },
+      "permission_or_interface": [],
+      "completed": [
+        "wrote result.json",
+        "prefilled output_contract fields",
+        "wrote dimension-judgment-evidence-grade rows"
+      ],
+      "not_completed": [],
+      "honesty": "A grade is tied to a file:line quote or marked 证据不足 or 不可评价. Silence is not graded as low risk. No remote paper was invented."
+    }
+  },
+  "检索结果": {
+    "candidates": [
+      {
+        "doc_id": "paper.md",
+        "path": "examples/minimal/paper.md",
+        "title": "Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+        "kept": true,
+        "reason": "local input file with extractable text",
+        "metadata": {
+          "bytes": 917,
+          "suffix": ".md",
+          "line_count": 18
+        },
+        "source": {
+          "locator": "paper.md:1",
+          "path": "examples/minimal/paper.md",
+          "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X"
+        },
+        "quality": {
+          "study_type": "crossover",
+          "overall_level": "高风险",
+          "human_review_item_count": 0,
+          "resolved_without_review_count": 11
+        }
+      }
+    ],
+    "ranking_or_filter": [
+      {
+        "doc_id": "paper.md",
+        "kept": true,
+        "reason": "local input file with extractable text",
+        "overall_level": "高风险"
+      }
+    ],
+    "quality_by_doc": [
+      {
+        "doc_id": "paper.md",
+        "study_type": "crossover",
+        "overall_level": "高风险",
+        "overall_threshold": "any applicable bias_risk grade is 明确存在",
+        "from_items": [
+          "allocation_sequence",
+          "blinding",
+          "washout",
+          "paired_analysis"
+        ],
+        "human_review_item_count": 0
+      }
+    ],
+    "note": "Only local input files are listed. No remote search was performed and no missing papers were invented. Grades in 证据记录.appraisal follow a file:line quote or an explicit abstention."
+  },
+  "证据记录": {
+    "query_or_scope": {
+      "from": "task.md",
+      "text": "# Example fixture (not an official case)"
+    },
+    "items": [
+      {
+        "kind": "task_scope",
+        "locator": "task.md:1",
+        "path": "examples/minimal/task.md",
+        "quote": "# Example fixture (not an official case)",
+        "basis": "first non-empty line of task.md; this is the stated scope, not a remote query"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:1",
+        "path": "examples/minimal/paper.md",
+        "quote": "# Sample Size and Reporting in a Two-Arm Crossover Trial of Compound X",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:6",
+        "path": "examples/minimal/paper.md",
+        "quote": "We report a two-arm crossover trial of Compound X versus placebo in 24 adults. The primary outcome was 6-minute walk distance. We observed a mean difference of 18 m (95% CI 2 to 34).",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:8",
+        "path": "examples/minimal/paper.md",
+        "quote": "## Methods",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:12",
+        "path": "examples/minimal/paper.md",
+        "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:14",
+        "path": "examples/minimal/paper.md",
+        "quote": "## Results",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      },
+      {
+        "kind": "source_excerpt",
+        "locator": "paper.md:15",
+        "path": "examples/minimal/paper.md",
+        "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+        "basis": "line matches a methods/results/statistics cue, or first non-empty line"
+      }
+    ],
+    "appraisal": [
+      {
+        "doc_id": "paper.md",
+        "study_type": "crossover",
+        "study_type_confidence": "methods_or_body",
+        "study_type_locator": "paper.md:9",
+        "study_type_quote": "Design: open-label two-period crossover; no washout period is stated.",
+        "overall": {
+          "level": "高风险",
+          "threshold": "any applicable bias_risk grade is 明确存在",
+          "from_items": [
+            "allocation_sequence",
+            "blinding",
+            "washout",
+            "paired_analysis"
+          ]
+        },
+        "rows": [
+          {
+            "item_id": "design_statement",
+            "family": "study_design",
+            "rule_id": "study_design.design_statement.v1",
+            "applicable": true,
+            "judgment": "支持",
+            "grade": "支持",
+            "locator": "paper.md:9",
+            "quote": "Design: open-label two-period crossover; no washout period is stated.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "study type is named in methods, results, or body text",
+            "threshold": "a methods/results sentence must name the design; the abstract cannot",
+            "conflict": false
+          },
+          {
+            "item_id": "sample_size",
+            "family": "evidence_sufficiency",
+            "rule_id": "evidence_sufficiency.sample_size.v1",
+            "applicable": true,
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": "paper.md:10",
+            "quote": "Participants: 24 adults were enrolled; the allocation sequence is not described.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "locatable reporting sentence",
+            "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+            "conflict": false
+          },
+          {
+            "item_id": "sample_size_calculation",
+            "family": "evidence_sufficiency",
+            "rule_id": "evidence_sufficiency.sample_size_calculation.v1",
+            "applicable": true,
+            "judgment": "未报告",
+            "grade": "证据不足",
+            "locator": "paper.md:12",
+            "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "the paper states this item is not reported",
+            "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+            "conflict": false
+          },
+          {
+            "item_id": "outcome_defined",
+            "family": "evidence_sufficiency",
+            "rule_id": "evidence_sufficiency.outcome_defined.v1",
+            "applicable": true,
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": "paper.md:11",
+            "quote": "Outcome: 6-minute walk distance measured once at the end of each period.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "locatable reporting sentence",
+            "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+            "conflict": false
+          },
+          {
+            "item_id": "effect_estimate",
+            "family": "reporting_completeness",
+            "rule_id": "reporting_completeness.effect_estimate.v1",
+            "applicable": true,
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": "paper.md:15",
+            "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+            "section": "results",
+            "abstain": false,
+            "reason": "locatable reporting sentence",
+            "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+            "conflict": false
+          },
+          {
+            "item_id": "uncertainty",
+            "family": "reporting_completeness",
+            "rule_id": "reporting_completeness.uncertainty.v1",
+            "applicable": true,
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": "paper.md:15",
+            "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+            "section": "results",
+            "abstain": false,
+            "reason": "locatable reporting sentence",
+            "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+            "conflict": false
+          },
+          {
+            "item_id": "harms_or_limitations",
+            "family": "reporting_completeness",
+            "rule_id": "reporting_completeness.harms_or_limitations.v1",
+            "applicable": true,
+            "judgment": "未报告",
+            "grade": "证据不足",
+            "locator": "paper.md:15",
+            "quote": "All 24 participants completed both periods. Mean difference 18 m (95% CI 2 to 34; p = 0.03). Adverse events are not reported.",
+            "section": "results",
+            "abstain": false,
+            "reason": "the paper states this item is not reported",
+            "threshold": "reporting uses a locatable sentence; an absence sentence stays 证据不足 and does not become a risk grade",
+            "conflict": false
+          },
+          {
+            "item_id": "allocation_sequence",
+            "family": "bias_risk",
+            "rule_id": "bias_risk.allocation_sequence.v1",
+            "applicable": true,
+            "judgment": "未报告",
+            "grade": "证据不足",
+            "locator": "paper.md:10",
+            "quote": "Participants: 24 adults were enrolled; the allocation sequence is not described.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "the paper states this item is not reported",
+            "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+            "conflict": false
+          },
+          {
+            "item_id": "blinding",
+            "family": "bias_risk",
+            "rule_id": "bias_risk.blinding.v1",
+            "applicable": true,
+            "judgment": "风险信号",
+            "grade": "明确存在",
+            "locator": "paper.md:9",
+            "quote": "Design: open-label two-period crossover; no washout period is stated.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "explicit risk sentence in methods or results",
+            "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+            "conflict": false
+          },
+          {
+            "item_id": "washout",
+            "family": "bias_risk",
+            "rule_id": "bias_risk.washout.v1",
+            "applicable": true,
+            "judgment": "未报告",
+            "grade": "证据不足",
+            "locator": "paper.md:9",
+            "quote": "Design: open-label two-period crossover; no washout period is stated.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "the paper states this item is not reported",
+            "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+            "conflict": false
+          },
+          {
+            "item_id": "paired_analysis",
+            "family": "bias_risk",
+            "rule_id": "bias_risk.paired_analysis.v1",
+            "applicable": true,
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": "paper.md:12",
+            "quote": "Statistics: paired t-test; no protocol-specified sample size calculation is reported.",
+            "section": "methods",
+            "abstain": false,
+            "reason": "protection sentence in methods or results",
+            "threshold": "bias grades require a methods/results sentence; silence is 证据不足",
+            "conflict": false
+          }
+        ],
+        "review_queue": [],
+        "resolved_without_review": [
+          "design_statement",
+          "sample_size",
+          "sample_size_calculation",
+          "outcome_defined",
+          "effect_estimate",
+          "uncertainty",
+          "harms_or_limitations",
+          "allocation_sequence",
+          "blinding",
+          "washout",
+          "paired_analysis"
+        ],
+        "human_review_item_count": 0,
+        "exceptions": {
+          "full_text_unavailable": false,
+          "abstract_only": false,
+          "figure_or_table_unparsed": false,
+          "preprint": false,
+          "missing_key_evidence": []
+        },
+        "conflicts": []
+      }
+    ],
+    "scale": {
+      "name": "local-study-quality-v1",
+      "evidence_priority": [
+        "methods",
+        "results",
+        "body",
+        "abstract"
+      ],
+      "abstract_cannot_assign": [
+        "支持",
+        "未见迹象",
+        "明确存在"
+      ],
+      "overall_threshold": {
+        "高风险": "any applicable bias_risk grade is 明确存在",
+        "中等风险": "no 明确存在, and at least one applicable bias_risk grade is 可能存在",
+        "低风险": "every applicable bias_risk grade is 未见迹象",
+        "证据不足": "a bias item is 证据不足, or the study type is unclear",
+        "不可评价": "the document has no extractable text"
+      },
+      "abstain_when": "no methods/results sentence supports a grade; silence is not evidence of low risk",
+      "boundary": {
+        "not_a_substitute_for": [
+          "peer review",
+          "a full CONSORT or PRISMA checklist",
+          "RoB 2 or ROBINS-I",
+          "a clinical or policy decision"
+        ],
+        "versus_generic_summary": "a row is a dimension, a judgment, a file:line quote, and a grade",
+        "versus_reporting_checklist": "已报告 needs the sentence; 未报告 needs the paper's own absence sentence; silence is 证据不足",
+        "versus_editor_screen": "the overall level is computed from bias-item grades by overall_threshold"
+      }
+    },
+    "review_note": "Each excerpt and each appraisal row has a file:line locator. review_queue is the list a second reader still opens; resolved_without_review items already quote the sentence."
+  },
+  "状态说明": {
+    "empty_results": false,
+    "conflicts": [],
+    "appraisal_exceptions": {
+      "full_text_unavailable": false,
+      "abstract_only": false,
+      "figure_or_table_unparsed": false,
+      "preprint": false,
+      "missing_key_evidence": {
+        "paper.md": []
+      }
+    },
+    "permission_or_interface": [],
+    "completed": [
+      "wrote result.json",
+      "prefilled output_contract fields",
+      "wrote dimension-judgment-evidence-grade rows"
+    ],
+    "not_completed": [],
+    "honesty": "A grade is tied to a file:line quote or marked 证据不足 or 不可评价. Silence is not graded as low risk. No remote paper was invented."
+  }
+}
