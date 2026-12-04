@@ -8,6 +8,9 @@
 | 父版本 | v1.0.1-打包修复（attempt 138978，第五期终分 62.3333；与 74063 字节同源） |
 | 源提交 | be36a0197097e7f8e313f7edb0154d11be8acaad |
 | 本地 selftest 退出码 | 0 |
+| 状态 | 已出分（scored，final） |
+| 得分 | 62.3333 |
+| 查询命令 | `playground status --attempt-id 140040 --json`（2026-12-04 09:22 北京时间查询一次） |
 | model | Kimi (Moonshot AI) |
 | harness | SciMaster |
 
@@ -43,3 +46,15 @@
 
 - status=scored，harbor_status=scored，scoreIsFinal=true，state=final，终分 62.3333。
 - scoringDetails.summary：`Received and graded in full. Solid — refine for a more complete and rigorous solution.`（原文归档于 v1.0.1-打包修复/SUBMISSION.md，评语不用于决定本版改动。）
+
+## 平台回读（本版 140040）
+
+- status=scored，resultsJson.harbor_status=scored，scoringState.scoreIsFinal=true，scoringState.state=final，终分 62.3333。
+- 相对父版 138978（62.3333）涨幅为 0（<3）。按规则：本版不得再作为后续父版本，原生表格移植这一处也不得再单独重交。
+- zeroReason：无（null）；execLog：空（0 字符）。
+
+<!-- platform-verbatim attempt=140040 -->
+scoringDetails.summary: "Received and graded in full. Solid — refine for a more complete and rigorous solution."
+execLog: （空）
+zeroReason: null
+
