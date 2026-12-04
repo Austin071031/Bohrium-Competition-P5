@@ -3,11 +3,11 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | challenge-0467f5db |
-| Attempt ID | 待回填（submit 后写入） |
+| Attempt ID | 140583 |
 | 方向 | 定向增益：按漏检主类各做一条本地补检查询（分次 pass）+ 同参考集前后对照 |
 | 父版本 | v1.2.0-不可用处置（attempt 139061，终分 78.3333） |
 | 评分点 | 使用增益 25（质量增益 15、效率增益 5、增益可验证性 5）+ 创新增益 15（新增能力 5、方法改进 5、创新证据 5） |
-| 状态 | 待出分 |
+| 状态 | 待出分（queued，attempt 140583） |
 
 一句话方向：父版本 v1.2.0 把使用增益、创新增益全写成「还没碰过」。本份只改补检策略——把原来一条混着所有原因的 `supplement-001`，改成按漏检主类各做一条定向本地查询，每条查询单独成一次 pass、命中断只属于该 pass，并写 `same_reference_set_comparison` 前后对照。归因元数据读取、不可用处置均沿用 v1.2.0，不并入 v1.1.0 与 v1.3.0 的三处改动。
 
@@ -57,9 +57,9 @@
 | 失败夹具退出码（父版本 / 本版本） | 1 / 0（`directed-supplement`） |
 | 守成夹具退出码（父版本 / 本版本） | 0 / 0（`retracted-unavailable`、`clean-no-unavailable` 均 0） |
 | examples/minimal 分母 | 7（参考集条数，非检索结果条数）；撤稿条目仍残余 |
-| 包自检 | 待回填（打包后写） |
-| 真实轨迹路径 | 待回填 |
+| 包自检 | 通过：outputs/SKILL.md 唯一且在 outputs 根（name=retrieval-coverage-audit）；21 个文件、116284 字节（≤25 文件/200KB，也低于 50 文件/2MB 硬上限）；全部 UTF-8；无符号链接；无 *.pyc/__pycache__；全部 JSON 可解析；run.py 通过 py_compile；无占位标记；无 GITHUB_URL.txt；无 results/logs/checks/fixtures；native_trace/native_trace.jsonl 恰好一份且 submission.json 的 outputs sha256 与打包一致 |
+| 真实轨迹路径 | work5/native_trace.jsonl（conversation-record JSONL，本会话真实对话导出；未入库） |
 | 本次真实的 model / harness | claude / dsh |
 | auth 邮箱 | austin0710@163.com |
-| 已推送到私有仓库的 commit | 待回填（origin/main，仓库保持私有） |
+| 已推送到私有仓库的 commit | b2ec053（origin/main，仓库保持私有） |
 | 领取 GitHub 附加分 | 否（无 GITHUB_URL.txt，仓库保持私有） |
