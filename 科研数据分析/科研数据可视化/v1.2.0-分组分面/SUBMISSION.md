@@ -3,10 +3,10 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | challenge-9562cc8d |
-| Attempt ID | 待填 |
-| 状态 | 待填 |
-| 得分 | 待填 |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| Attempt ID | 140710 |
+| 状态 | 已提交，待出分（bundle 53607 字节、sha256 a4d46ab3544a5f9673f8bf2e176b842d79e10a01347b5ebb8ad2cf4933192bb7；native_trace sha256 910e38a0…266df6；配额 used 3/5；本会话不轮询） |
+| 得分 | 待出分 |
+| 查询命令 | `playground status --attempt-id 140710 --json` |
 | 父版本 | v1.0.0-探针（attempt 139268，终分 74.6667）。**不是** v1.1.0-增益补齐（attempt 140112，终分 66） |
 | 方向 | 分组分面：低基数整数类别改分组轴、多项测量分面、每个成分对结果的分面散点；另加箱线逐组核验与 `analysis.encoding_check` |
 
