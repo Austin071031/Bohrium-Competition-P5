@@ -11,6 +11,8 @@
 | v1.0.0-探针 | 科研数据分析/多步骤数据分析 Agent/v1.0.0-探针 | 139550 | 已出分（scored，final） | 56 | 探针骨架：分类→有界机械修复→分析→交付核验→契约预填五段一条命令串通，预填 result.json 全部契约字段（不加方向检查） |
 | v1.1.0-增益补齐 | 科研数据分析/多步骤数据分析 Agent/v1.1.0-增益补齐 | 140215 | 已出分（scored，final） | 60.6667 | 补齐整数编码分组识别、回归目标识别与回归分析、正态性+多重比较、结构化结论（父版本 v1.0.0 56） |
 
+第三次提交尚未交。提示词在同目录 `第三次提交提示词.md`。父版本取 v1.1.0-增益补齐，不退回 v1.0.0-探针。
+
 ## 榜单
 
 统计口径：本题本账号提交共 2 次（`playground attempt list --challenge-id agent-6aefb2fd --limit 100 --json` 两页拉完，`page 1` 返回 2 条、`next_cursor` 为空，无其他分页）；两个号 139550、140215 都在版本目录 `SUBMISSION.md` 里写过，无榜外 attempt，未建 `提交登记说明.md`。分类依据 `playground status --attempt-id ID --json` 的 `status`、`resultsJson.harbor_status`、`scoringState.scoreIsFinal`、`scoringState.state`、`non_scored_subtype` 与 `execLog`。
