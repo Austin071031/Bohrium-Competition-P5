@@ -7,7 +7,14 @@
 | 方向 | 定向增益：按漏检主类各做一条本地补检查询（分次 pass）+ 同参考集前后对照 |
 | 父版本 | v1.2.0-不可用处置（attempt 139061，终分 78.3333） |
 | 评分点 | 使用增益 25（质量增益 15、效率增益 5、增益可验证性 5）+ 创新增益 15（新增能力 5、方法改进 5、创新证据 5） |
-| 状态 | 待出分（queued，attempt 140583） |
+| 状态 | 待出分（`status=submitted`，`scoringState.state=queued`，`scoreIsFinal=false`） |
+| 得分 | —（尚未出分；当前 `score` 为 0 是排队占位，不计成绩） |
+| 查询命令 | `playground status --attempt-id 140583 --json` |
+
+<!-- platform-verbatim attempt=140583 -->
+评语（scoringDetails）：null（尚未评分）
+execLog：null
+<!-- /platform-verbatim attempt=140583 -->
 
 一句话方向：父版本 v1.2.0 把使用增益、创新增益全写成「还没碰过」。本份只改补检策略——把原来一条混着所有原因的 `supplement-001`，改成按漏检主类各做一条定向本地查询，每条查询单独成一次 pass、命中断只属于该 pass，并写 `same_reference_set_comparison` 前后对照。归因元数据读取、不可用处置均沿用 v1.2.0，不并入 v1.1.0 与 v1.3.0 的三处改动。
 
