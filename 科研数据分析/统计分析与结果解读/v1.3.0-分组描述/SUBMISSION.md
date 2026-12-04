@@ -5,8 +5,8 @@
 | 挑战 ID | challenge-c0e1e220 |
 | 父版本 | v1.1.0-增益补齐（attempt 140123，已出分 65，harbor_errors=0，outcome=partial） |
 | 本版本 | v1.3.0-分组描述 |
-| Attempt ID | （提交后回填） |
-| 状态 | （提交后回填） |
+| Attempt ID | 141333 |
+| 状态 | 已提交，待出分（queued，`score: 0` 为排队占位，非成绩） |
 | 得分 | （出分后回填） |
 | 方向 | 只追加一块：组间任务的分组描述统计 `analysis.descriptive_by_group` |
 
@@ -83,6 +83,18 @@
   GITHUB_URL.txt。
 - 领取 GitHub 附加分：否（仓库保持私有）。
 
-<!-- platform-verbatim attempt=PENDING -->
-（提交后回填平台原文）
-<!-- platform-verbatim-end attempt=PENDING -->
+<!-- platform-verbatim attempt=141333 -->
+status: submitted (queued)
+score: 0（排队占位，非成绩）
+outcome: null
+resultsJson: null
+scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "queued", "workerStatus": "queued", "zeroEvidence": {}, "zeroReason": null}
+scoringQueue: {"notReceivedAfterMinutes": 30, "queuePosition": 1131, "stage": "queued", "submittedAt": "2026-12-04T07:56:53+00:00", "waitingSeconds": 23, "workerReceivedAt": null}
+execStatus: null
+countsTowardQuota: false
+harness: dsh
+modelTag: kimi-k3
+createdAt: 2026-12-04T15:56:53+08:00（北京时间）
+bundle_sha256: 5c7c2173a4fb99797d5858dc8d2f51e331bac2bd4d212d9f9e9ef973037ab38b
+查询命令: playground status --attempt-id 141333 --json
+<!-- platform-verbatim-end attempt=141333 -->
