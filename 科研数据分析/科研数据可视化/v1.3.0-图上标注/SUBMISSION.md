@@ -3,10 +3,10 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | challenge-9562cc8d |
-| Attempt ID | 待填 |
-| 状态 | 待填 |
-| 得分 | 待填 |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| Attempt ID | 141403 |
+| 状态 | 已提交，待出分（bundle 47161 字节、sha256 9506775012b2b593919812c8f8c46bdc664f651f8acb8658284ac47603d72ddf；native_trace sha256 fe5083410656af1070b41b2bf206681d4464d40d143a84d9f7791879d2d51c42；配额 used 4/5；本会话不轮询） |
+| 得分 | 待出分 |
+| 查询命令 | `playground status --attempt-id 141403 --json` |
 | 父版本 | v1.0.0-探针（attempt 139268，终分 74.6667）。**不是** v1.1.0-增益补齐（140112，66），**不是** v1.2.0-分组分面（140710，65.3333） |
 | 方向 | 图上标注：柱/箱线补图上 n、柱补 `error bars: SD`、散点图注 n 改绘制点数、字典单位键增加 `单位`；选图与数据几何与 v1.0.0 完全一致 |
 
