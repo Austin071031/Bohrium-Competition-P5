@@ -4,8 +4,9 @@
 | --- | --- |
 | 挑战 ID | challenge-9562cc8d |
 | Attempt ID | 140710 |
-| 状态 | 已提交，待出分（bundle 53607 字节、sha256 a4d46ab3544a5f9673f8bf2e176b842d79e10a01347b5ebb8ad2cf4933192bb7；native_trace sha256 910e38a0…266df6；配额 used 3/5；本会话不轮询） |
-| 得分 | 待出分 |
+| 状态 | 已出分（`status=scored`，`resultsJson.harbor_status=scored`，`scoringState.state=final`，`scoreIsFinal=true`）；`outcome=partial` |
+| 得分 | 65.3333 |
+| 出分时间 | 2026-12-04 12:24（北京时间；平台 `updatedAt=2026-12-04T04:24:04+00:00` 换算） |
 | 查询命令 | `playground status --attempt-id 140710 --json` |
 | 父版本 | v1.0.0-探针（attempt 139268，终分 74.6667）。**不是** v1.1.0-增益补齐（attempt 140112，终分 66） |
 | 方向 | 分组分面：低基数整数类别改分组轴、多项测量分面、每个成分对结果的分面散点；另加箱线逐组核验与 `analysis.encoding_check` |
@@ -65,3 +66,13 @@
 - [x] 包形状按 v1.0.0 落点；`name` 仍为 `scientific-data-visualization`；一条运行命令
 - [x] 不领 GitHub 公开链接 5 分（包内无 `GITHUB_URL.txt`，仓库保持私有）
 - 出分后在此回填终分与评语
+
+评语与 zeroReason 原文见下（`scoringDetails.summary` 与 `scoringState.zeroReason`；`execLog` 平台返回为空）。
+
+<!-- platform-verbatim attempt=140710 -->
+- scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- scoringState.zeroReason: null
+- execLog: （空，平台该字段为 null）
+- scorecard: {"harbor_replay_executed": 1, "harbor_reward": 0.65333333, "harbor_score": 65.33333300000001, "trace_score": null}
+- outcome: partial
+<!-- /platform-verbatim attempt=140710 -->
