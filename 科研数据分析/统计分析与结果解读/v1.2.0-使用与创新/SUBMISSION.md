@@ -6,8 +6,10 @@
 | 父版本 | v1.1.0-增益补齐（attempt 140123，已出分 65，harbor_errors=0，outcome=partial） |
 | 本版本 | v1.2.0-使用与创新 |
 | Attempt ID | 140739 |
-| 状态 | 已提交，待出分（queued，`score: 0` 为排队占位，非成绩） |
-| 得分 | （出分后回填） |
+| 状态 | 已出分（status=scored，harbor_status=scored，scoreIsFinal=true，state=final，harbor_errors=0，outcome=partial） |
+| 得分 | 57.33（低于父本 65，本版不作为后续父本） |
+| 查询命令 | `playground status --attempt-id 140739 --json` |
+| 查询时间 | 2026-12-04 14:43（北京时间） |
 | 方向 | 列级单位绑定、多预测变量多重回归主结果、跨结局家族 Holm 与图选择、SQLite 按行数选表 |
 
 ## 父本与保留行为
@@ -139,14 +141,20 @@ EXAMPLE，不进包、不进期次仓库）验证。这不是平台的 3 个隐�
 - 领取 GitHub 附加分：否（仓库保持私有）。
 
 <!-- platform-verbatim attempt=140739 -->
-status: queued (awaiting_receipt)
-score: 0（排队占位，非成绩）
-outcome: null
-resultsJson: null
-scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "queued", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
-scoringQueue: {"notReceivedAfterMinutes": 30, "queuePosition": null, "stage": "awaiting_receipt", "submittedAt": "2026-12-04T03:44:14+00:00", "waitingSeconds": 0, "workerReceivedAt": null}
-execStatus: null
+status: scored
+score: 57.3333
+outcome: partial
+non_scored_subtype: null
+resultsJson: {"harbor_errors": 0, "harbor_reward": 0.57333333, "harbor_score": 57.333332999999996, "harbor_status": "scored", "score_percent": 57.333333, "scored_by": "playground-worker/harbor-lbg", "trace_score": null, "trace_score_engine": null}
+scoringState: {"actionNeeded": false, "displayScore": 57.3333, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": true, "scoreMax": 100, "state": "final", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
+zeroReason: null
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+scoringDetails: {"gradable": true, "harbor_reward": 0.57333333, "playground_score": 57.333333, "source": "harbor_worker", "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.", "total_score": 57.333333, "trace_factor": 1}
+execStatus: completed
 countsTowardQuota: false
+execLog: （空，平台未返回执行日志文本）
 harness: dsh
 modelTag: SciMaster
+createdAt: 2026-12-04T11:44:14+08:00（北京时间）
+updatedAt: 2026-12-04T12:35:04+08:00（北京时间）
 <!-- platform-verbatim-end attempt=140739 -->

@@ -6,8 +6,10 @@
 | 父版本 | v1.0.0-初版（attempt 139097，已出分 59，rank 28） |
 | 本版本 | v1.1.0-增益补齐 |
 | Attempt ID | 140123 |
-| 状态 | 已出分 |
+| 状态 | 已出分（status=scored，harbor_status=scored，scoreIsFinal=true，state=final） |
 | 得分 | 65 |
+| 查询命令 | `playground status --attempt-id 140123 --json` |
+| 查询时间 | 2026-12-04 14:43（北京时间） |
 | 方向 | 四条主产物检查：整数编码分组识别、预测/回归目标识别、`output_contract` 统计字段填计算值、结构化结论绑定效应量与区间 |
 | 父版本归因 | 59 = partial，评语「push your agent for a more complete, genuinely-derived solution」；本版不据评语推导，只用父版本在固定案例类型上的可证伪失败 |
 
