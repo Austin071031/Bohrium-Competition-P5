@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/retr.aaa",
+      "title": "Sulfide electrolytes for solid-state lithium batteries",
+      "authors": [
+        {
+          "family": "Smith",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "abstract": "A review of sulfide electrolytes in solid-state lithium batteries.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/retr.bbb",
+      "title": "Argyrodite conductors in solid-state batteries",
+      "authors": [
+        {
+          "family": "Chen",
+          "given": "C."
+        }
+      ],
+      "year": 2018,
+      "abstract": "Li6PS5Cl argyrodite conductors used as sulfide solid electrolytes.",
+      "source": "PubMed",
+      "synonyms": [
+        "argyrodite",
+        "Li6PS5Cl"
+      ]
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/retr.ret",
+      "title": "Retracted conductivity claim for sulfide electrolytes",
+      "authors": [
+        {
+          "family": "Lee",
+          "given": "G."
+        }
+      ],
+      "year": 2016,
+      "abstract": "This record is marked retracted in the local import.",
+      "source": "PubMed",
+      "flags": [
+        "retracted"
+      ]
+    }
+  ],
+  "note": "EXAMPLE organizer-local Crossref imports. Not live API responses."
+}

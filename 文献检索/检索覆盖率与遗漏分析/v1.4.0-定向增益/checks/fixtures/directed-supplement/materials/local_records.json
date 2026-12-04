@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/dir.aaa",
+      "title": "Thiophosphate argyrodite conductors",
+      "authors": [
+        {
+          "family": "Liang",
+          "given": "X."
+        }
+      ],
+      "year": 2020,
+      "abstract": "Thiophosphate argyrodite ceramics for all-solid batteries.",
+      "source": "PubMed"
+    },
+    {
+      "provider": "Crossref",
+      "doi": "10.1000/dir.bbb",
+      "title": "Sulfide electrolyte thin films",
+      "authors": [
+        {
+          "family": "Muller",
+          "given": "F."
+        }
+      ],
+      "year": 2021,
+      "abstract": "Sulfide electrolyte thin films for solid-state batteries.",
+      "source": "EuropePMC"
+    }
+  ],
+  "note": "EXAMPLE organizer-local Crossref imports. Not live API responses."
+}

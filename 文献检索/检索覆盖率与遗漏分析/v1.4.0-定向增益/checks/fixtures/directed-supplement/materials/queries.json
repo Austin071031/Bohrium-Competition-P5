@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "query_id": "Q1",
+      "query": "sulfide electrolyte",
+      "fields": [
+        "title"
+      ],
+      "source": "PubMed"
+    }
+  ]
+}

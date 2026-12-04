@@ -1,0 +1,24 @@
+{
+  "case_id": "example-dir-001",
+  "label": "EXAMPLE fixture only — not an official contest case",
+  "research_question": "Supplementary search must run one directed query per miss class, not one mixed query.",
+  "materials": {
+    "reference_set": "materials/reference_set.json",
+    "queries": "materials/queries.json",
+    "search_results": "materials/search_results.json",
+    "local_records": "materials/local_records.json"
+  },
+  "output_contract": {
+    "fields": [
+      "retrieval_results",
+      "evidence_records",
+      "status_notes",
+      "reference_set",
+      "coverage",
+      "hit_matrix",
+      "miss_classifications",
+      "supplementary_search",
+      "residual_misses"
+    ]
+  }
+}

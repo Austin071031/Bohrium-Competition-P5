@@ -1,0 +1,35 @@
+{
+  "version": "frozen-v1-EXAMPLE",
+  "records": [
+    {
+      "record_id": "R-1",
+      "doi": "10.1000/dir.aaa",
+      "title": "Thiophosphate argyrodite conductors",
+      "authors": [
+        {
+          "family": "Liang",
+          "given": "X."
+        }
+      ],
+      "year": 2020,
+      "source": "PubMed",
+      "inclusion_reason": "EXAMPLE frozen seed; missed because the query terms are absent and only a synonym (thiophosphate) is present.",
+      "flags": []
+    },
+    {
+      "record_id": "R-2",
+      "doi": "10.1000/dir.bbb",
+      "title": "Sulfide electrolyte thin films",
+      "authors": [
+        {
+          "family": "Muller",
+          "given": "F."
+        }
+      ],
+      "year": 2021,
+      "source": "EuropePMC",
+      "inclusion_reason": "EXAMPLE frozen seed; missed because its source EuropePMC was not searched.",
+      "flags": []
+    }
+  ]
+}
