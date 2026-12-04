@@ -1,0 +1,28 @@
+{
+  "case_id": "example-two-group",
+  "output_contract": {
+    "cleaned_table": "cleaned dataset path",
+    "statistical_results": "statistical results path",
+    "figures": "figures path",
+    "analysis_report": "interpretation report path"
+  },
+  "data": {
+    "columns": ["subject_id", "group", "biomarker", "age"],
+    "rows": [
+      ["s01", "treatment", 12.3, 45],
+      ["s02", "control", 8.1, 52],
+      ["s03", "treatment", 11.8, 41],
+      ["s04", "control", 7.9, 55],
+      ["s05", "treatment", 13.1, 48],
+      ["s06", "control", 8.6, 50],
+      ["s07", "treatment", null, 44],
+      ["s08", "control", 8.2, 53],
+      ["s09", "treatment", 85.0, 47],
+      ["s10", "control", 7.7, 51],
+      ["s11", "treatment", "12.9", 43],
+      ["s12", "control", 8.4, 54],
+      ["s03", "treatment", 11.8, 41],
+      ["s04", "control", 7.9, 55]
+    ]
+  }
+}
