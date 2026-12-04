@@ -6,7 +6,8 @@
 | 父版本 | v1.0.0-初版（attempt 139097，已出分 59，rank 28） |
 | 本版本 | v1.1.0-增益补齐 |
 | Attempt ID | 140123 |
-| 状态 | 待出分（queued） |
+| 状态 | 已出分 |
+| 得分 | 65 |
 | 方向 | 四条主产物检查：整数编码分组识别、预测/回归目标识别、`output_contract` 统计字段填计算值、结构化结论绑定效应量与区间 |
 | 父版本归因 | 59 = partial，评语「push your agent for a more complete, genuinely-derived solution」；本版不据评语推导，只用父版本在固定案例类型上的可证伪失败 |
 
@@ -106,10 +107,16 @@
 - 已推送到私有仓库的 commit：6fcc240（提交前代码入库）；attempt 回填 commit 见后。
 
 <!-- platform-verbatim attempt=140123 -->
-status: submitted
-score: 0
-outcome: null
-scoringState: {"state": "queued", "scoreIsFinal": false}
-scoringQueue: {"stage": "awaiting_receipt"}
-quota: used=2
+status: scored
+score: 65
+outcome: partial
+non_scored_subtype: null
+resultsJson: {"harbor_errors": 0, "harbor_reward": 0.65, "harbor_score": 65, "harbor_status": "scored", "score_percent": 65, "scored_by": "playground-worker/harbor-lbg", "trace_score": null, "trace_score_engine": null}
+scoringState: {"actionNeeded": false, "displayScore": 65, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": true, "scoreMax": 100, "state": "final", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
+zeroReason: null
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+scoringDetails: {"gradable": true, "harbor_reward": 0.65, "playground_score": 65, "source": "harbor_worker", "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.", "total_score": 65, "trace_factor": 1}
+execStatus: completed
+countsTowardQuota: false
+execLog: （空，平台未返回执行日志文本）
 <!-- platform-verbatim-end attempt=140123 -->
