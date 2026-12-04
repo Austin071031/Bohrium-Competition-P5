@@ -9,7 +9,7 @@
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-探针 | 科研数据分析/科研数据可视化/v1.0.0-探针 | 139268 | 已出分 | 74.6667 | 五段式出图骨架：材料分类→有界机械准备→按数据结构选图并色盲安全编码→图上元素与源表重算核验→契约全字段预填（不加方向检查） |
-| v1.1.0-增益补齐 | 科研数据分析/科研数据可视化/v1.1.0-增益补齐 | 140112 | 待出分 |  | 增益补齐：对数轴检测 + 分组显著性标注（Welch t/ANOVA）+ 目标期刊栏宽适配，父版本 v1.0.0-探针 |
+| v1.1.0-增益补齐 | 科研数据分析/科研数据可视化/v1.1.0-增益补齐 | 140112 | 已出分 | 66 | 增益补齐：对数轴检测 + 分组显著性标注（Welch t/ANOVA）+ 目标期刊栏宽适配，父版本 v1.0.0-探针 |
 
 ## 出分回填记录
 
@@ -19,21 +19,26 @@
 
 ## 榜单
 
-统计口径：本题本账号的提交共 1 次（`playground attempt list --challenge-id challenge-9562cc8d --limit 100 --json` 只有 1 条，`next_cursor` 为空，无其他分页）。分类依据 `playground status --attempt-id ID --json` 的 `status`、`resultsJson.harbor_status`、`resultsJson.non_scored_subtype`、`scoringState.scoreIsFinal`、`scoringState.state` 与 `execLog`。
+统计口径：本题本账号的提交共 2 次（`playground attempt list --challenge-id challenge-9562cc8d --limit 100 --json` 单页返回 2 条，`next_cursor` 为空，无其他分页），全部已在版本目录登记，无「平台上有、仓库没写过」的 attempt，因此 `提交登记说明.md` 无新增条目。分类依据 `playground status --attempt-id ID --json` 的 `status`、`resultsJson.harbor_status`、`resultsJson.non_scored_subtype`、`scoringState.scoreIsFinal`、`scoringState.state` 与 `execLog`。
+
+| attempt | 版本 | status | harbor_status | scoreIsFinal / state | 分类 | score |
+| --- | --- | --- | --- | --- | --- | --- |
+| 139268 | v1.0.0-探针 | scored | scored | true / final | 已出分 | 74.6667 |
+| 140112 | v1.1.0-增益补齐 | scored | scored | true / final | 已出分 | 66 |
 
 | 项 | 值 |
 | --- | --- |
-| 已出分次数（含 0 分） | 1 |
+| 已出分次数（含 0 分） | 2 |
 | evaluation_error 次数 | 0 |
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
 | 待出分次数 | 0 |
-| 最高终分（已出分记录最大 score） | 74.6667（attempt 139268） |
+| 最高终分（已出分记录最大 score） | 74.6667（attempt 139268，v1.0.0-探针） |
 | 榜单分 | 74.67 |
 | rank | 8 |
 | 上一名差距 | 0.33（rank 7 Lanlan，score 75.0，attempts 5；75.0 − 74.67 = 0.33） |
 | 下一名差距 | 0.34（rank 9 henry，score 74.33，attempts 4；74.67 − 74.33 = 0.34） |
-| 查询时间 | 2026-12-03 23:08（北京时间） |
+| 查询时间 | 2026-12-04 10:44（北京时间） |
 
-榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-9562cc8d`，本账号行 `userId=a0516`、`name=A0516`，直接采用该行 `rank` 与 `score`。仓库最高终分 74.6667 与榜单分 74.67 为同一记录的两种精度（`score` 保留四位、榜单两位），数值一致，无分歧。附加分：状态中无 `github_reason: not_found`，仓库保持私有，未领 GitHub 公开链接 5 分。
+榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-9562cc8d`（单题榜，查询参数名为 `challenge_id`；本榜 28 行），本账号行 `userId=a0516`、`name=A0516`，直接采用该行 `rank=8` 与 `score=74.67`，未自行重排。仓库最高终分 74.6667 与榜单分 74.67 为同一条记录（attempt 139268）的两种精度，数值一致，无分歧。后提交的 v1.1.0-增益补齐 终分 66 低于父版本，本题最高分仍取 74.6667，不取最新一次提交。附加分：状态中无 `github_reason: not_found`，仓库保持私有，未领 GitHub 公开链接 5 分。

@@ -4,8 +4,10 @@
 | --- | --- |
 | 挑战 ID | challenge-9562cc8d |
 | Attempt ID | 140112 |
-| 状态 | 已提交，待出分（bundle 57459 字节、sha256 0c6e350efc0650293a79738c28936a9d911b145cf12a1f8b4094e5dd0a4e6c12；配额 used 2/5；本会话不轮询） |
-| 得分 |  |
+| 状态 | 已出分（`status=scored`，`resultsJson.harbor_status=scored`，`scoringState.state=final`，`scoreIsFinal=true`） |
+| 得分 | 66 |
+| 查询命令 | `playground status --attempt-id 140112 --json` |
+| 出分时间 | 2026-12-04 01:24（北京时间；平台 `updatedAt=2026-12-03T17:24:11+00:00` 换算） |
 | 父版本 | v1.0.0-探针（attempt 139268，终分 74.6667） |
 | 方向 | 增益补齐：在父版本五段式出图骨架上，一次补齐使用增益与创新增益中「还没落地」的三项主产物能力——(1) 对数轴检测（编码方式·对数变换）、(2) 分组显著性标注（标注与图注·显著性标记/统计标注自动生成）、(3) 目标期刊栏宽适配（发表级导出·画布尺寸与栏宽匹配）。实际效果、可靠体验、生态贡献保持父版本原样，不再占一轮 |
 | 评分点 | 实际效果 40 分（任务完成度 15、结果正确性 15、结果完整性 5、结果可核验性 5）；使用增益 25 分（质量增益 15、效率增益 5、增益可验证性 5）；创新增益 15 分（新增能力 5、方法改进 5、创新证据 5）；可靠体验 10 分；生态贡献 10 分。GitHub 公开链接附加分 5 分：不领取 |
@@ -75,3 +77,13 @@
 - [x] auth 邮箱 = austin0710@163.com
 - [x] 仓库 commit 已推送至私有期次仓库（未改为 public）
 - 领取 GitHub 附加分：否，包内不含 `GITHUB_URL.txt`
+
+评语与 zeroReason 原文见下（`scoringDetails.summary` 与 `scoringState.zeroReason`；`execLog` 平台返回为空）。
+
+<!-- platform-verbatim attempt=140112 -->
+- scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- scoringState.zeroReason: null
+- execLog: （空，平台该字段为 null）
+- scorecard: {"harbor_replay_executed": 1, "harbor_reward": 0.66, "harbor_score": 66.0, "trace_score": null}
+- outcome: partial
+<!-- /platform-verbatim attempt=140112 -->
