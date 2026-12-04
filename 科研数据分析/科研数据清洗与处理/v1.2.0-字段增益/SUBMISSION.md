@@ -3,9 +3,10 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | challenge-a0e888fa |
-| Attempt ID | （提交后填写） |
-| 状态 | 已提交（提交后填写） |
-| 得分 | （提交后填写） |
+| Attempt ID | 140625 |
+| 状态 | 已提交（待出分，queued） |
+| 得分 | 待出分 |
+| 查询命令 | `playground status --attempt-id 140625 --json` |
 | 父版本 | v1.0.0-初版（attempt 139083，终分 55.6667）——不是 v1.1.0 |
 | 方向 | 字段增益：宽指标列字段规则、工作单步骤账（拒绝填补/删行）、可逆一致性记录 |
 
@@ -39,5 +40,10 @@
 - 本地字典对 arsenic/cadmium/lead/mercury 四列给 `canonical_unit=μg/L, factor=1000`；跑父版本与本版本，父版本数值不变，本版本 `0.01→10`、`0.003→3`、`0.006→6`，`imputed_cell_count = 0`、`status = success`。
 - 这不是平台的 3 个隐藏案例，本地通过不等于平台分数。
 
-<!-- platform-verbatim attempt=（提交后填写） -->
-<!-- /platform-verbatim attempt=（提交后填写） -->
+<!-- platform-verbatim attempt=140625 -->
+- status：`submitted`；scoringState.state：`queued`；scoringState.scoreIsFinal：`false`；score：`0`（显示分，未出分）
+- outcome：`null`；execStatus：`null`；execLog：（空）
+- countsTowardQuota：`false`（接口字段）；提交回执 contest_upload_quota used=`3`（本账号本题累计 3 次，未超 5 次上限）
+- createdAt：2026-12-04 02:29:01 UTC（北京时间 2026-12-04 10:29:01）
+- 分类：待出分（提交后首次查询，尚未进入评分）
+<!-- /platform-verbatim attempt=140625 -->
