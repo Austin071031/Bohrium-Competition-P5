@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 挑战 ID | challenge-ad3e9357 |
-| Attempt ID | 待提交 |
+| Attempt ID | 141287 |
 | 方向 | 使用增益 + 创新增益 |
 | 父版本 | v1.0.0-探针（attempt 137577，终分 62.3333） |
 | 新增内容 | 检索式分流（query expression + 候选 literature_class）、同族口径（family_scope / observed_links / priority_links）、法律状态分级（register_class / current_official_status）、权利要求定位（claims locator）、红标降级（degraded_capabilities / displayed_fields）、复核队列（review_queue / human_review_item_count）与方法边界（evidence_records.method.boundary） |
