@@ -1,0 +1,65 @@
+{
+  "case_id": "fixture-F8-damaged",
+  "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+  "example": true,
+  "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+  "retrieval_scope": {
+    "population": "adults with HFrEF",
+    "intervention": "SGLT2 inhibitors",
+    "study_type": "randomized trials"
+  },
+  "inclusion": [
+    "adults",
+    "HFrEF or heart failure with reduced ejection fraction",
+    "SGLT2 inhibitor",
+    "randomized trial"
+  ],
+  "exclusion": [
+    "pediatric or children",
+    "narrative review only"
+  ],
+  "materials": {
+    "candidates": "materials/candidates.csv",
+    "garbled": "materials/garbled.csv"
+  },
+  "output_contract": {
+    "fields": [
+      "检索结果",
+      "证据记录",
+      "状态说明"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "f8-good",
+      "title": "A valid randomized trial of an SGLT2 inhibitor in adults with HFrEF",
+      "authors": [
+        "Solid, G."
+      ],
+      "year": 2023,
+      "doi": "10.0000/fixture.f8.good",
+      "venue": "Example Journal",
+      "document_type": "randomized trial",
+      "abstract": "A randomized trial of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction reporting clinical outcomes."
+    },
+    {
+      "authors": [
+        "Broken, B."
+      ],
+      "year": "not-a-year",
+      "venue": "Example Journal",
+      "abstract": ""
+    },
+    {
+      "id": "f8-yearstr",
+      "title": "A second study of SGLT2 inhibitors in adults with HFrEF",
+      "authors": [
+        "Data, D."
+      ],
+      "year": "2021.0",
+      "venue": "Example Journal",
+      "document_type": "cohort study",
+      "abstract": "A cohort study of SGLT2 inhibitors in adults with heart failure with reduced ejection fraction."
+    }
+  ]
+}

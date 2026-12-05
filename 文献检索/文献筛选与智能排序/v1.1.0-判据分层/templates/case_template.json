@@ -1,0 +1,31 @@
+{
+  "case_id": "template-case-000",
+  "label": "EXAMPLE template only — fill with a real research question; not an official contest case",
+  "research_question": "研究问题：在【人群/对象】中，【干预】对【结局】的影响是什么？限定【研究类型】，发表时间【起-止】。",
+  "retrieval_scope": {
+    "population": "（必填）adults with ... / children / patients with ...",
+    "intervention": "（必填）drug / therapy / method / exposure",
+    "comparison": "placebo / standard care / 无",
+    "outcome": "primary outcomes",
+    "study_type": "randomized trials / cohort studies / systematic reviews",
+    "years": "2018-2024"
+  },
+  "inclusion": [
+    "（必填）逐条写出纳入条件，作为判据 I1…",
+    "第二条"
+  ],
+  "exclusion": [
+    "（必填）逐条写出排除条件，作为判据 E1…：如 children, animal studies, case reports"
+  ],
+  "annotation_standard": "（可选）标注标准/判据手册原文；存在时优先于 inclusion/exclusion",
+  "k": 10,
+  "materials": {
+    "candidates": "materials/candidates.json"
+  },
+  "queries": [
+    "检索式（仅记录）"
+  ],
+  "output_contract": {
+    "fields": ["检索结果", "证据记录", "状态说明"]
+  }
+}

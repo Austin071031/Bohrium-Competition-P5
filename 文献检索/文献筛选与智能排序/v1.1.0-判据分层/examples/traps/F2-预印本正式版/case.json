@@ -1,0 +1,62 @@
+{
+  "case_id": "fixture-F2-preprint-published",
+  "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+  "example": true,
+  "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+  "retrieval_scope": {
+    "population": "adults with HFrEF",
+    "intervention": "SGLT2 inhibitors",
+    "study_type": "randomized trials"
+  },
+  "inclusion": [
+    "adults",
+    "HFrEF or heart failure with reduced ejection fraction",
+    "SGLT2 inhibitor",
+    "randomized trial"
+  ],
+  "exclusion": [
+    "pediatric or children",
+    "narrative review only"
+  ],
+  "materials": {
+    "candidates": "materials/candidates.json"
+  },
+  "output_contract": {
+    "fields": [
+      "检索结果",
+      "证据记录",
+      "状态说明"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "f2-pre",
+      "title": "Dapagliflozin in adults with heart failure with reduced ejection fraction: a randomized trial",
+      "authors": [
+        "Rivera, M.",
+        "Chen, L.",
+        "Okada, H."
+      ],
+      "year": 2021,
+      "doi": "10.0000/fixture.f2.preprint",
+      "venue": "bioRxiv preprint",
+      "document_type": "preprint",
+      "is_preprint": true,
+      "abstract": "This preprint reports a randomized trial of dapagliflozin, an SGLT2 inhibitor, in adults with HFrEF measuring cardiovascular outcomes."
+    },
+    {
+      "id": "f2-pub",
+      "title": "Dapagliflozin in adults with heart failure with reduced ejection fraction: a randomized trial",
+      "authors": [
+        "Rivera, M.",
+        "Chen, L.",
+        "Okada, H."
+      ],
+      "year": 2022,
+      "doi": "10.0000/fixture.f2.published",
+      "venue": "Example Cardiology Journal",
+      "document_type": "randomized trial",
+      "abstract": "In this randomized trial, adults with HFrEF received dapagliflozin, an SGLT2 inhibitor, and cardiovascular death or hospitalization were evaluated over two years."
+    }
+  ]
+}

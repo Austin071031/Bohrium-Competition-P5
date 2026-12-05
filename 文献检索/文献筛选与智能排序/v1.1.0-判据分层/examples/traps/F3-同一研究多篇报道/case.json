@@ -1,0 +1,59 @@
+{
+  "case_id": "fixture-F3-companion",
+  "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+  "example": true,
+  "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+  "retrieval_scope": {
+    "population": "adults with HFrEF",
+    "intervention": "SGLT2 inhibitors",
+    "study_type": "randomized trials"
+  },
+  "inclusion": [
+    "adults",
+    "HFrEF or heart failure with reduced ejection fraction",
+    "SGLT2 inhibitor",
+    "randomized trial"
+  ],
+  "exclusion": [
+    "pediatric or children",
+    "narrative review only"
+  ],
+  "materials": {
+    "candidates": "materials/candidates.json"
+  },
+  "output_contract": {
+    "fields": [
+      "检索结果",
+      "证据记录",
+      "状态说明"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "f3-a",
+      "title": "SGLT2 inhibitor therapy and mortality in heart failure with reduced ejection fraction: a randomized trial",
+      "authors": [
+        "Nakamura, K.",
+        "Silva, P."
+      ],
+      "year": 2021,
+      "doi": "10.0000/fixture.f3.mortality",
+      "venue": "Example Heart Journal",
+      "document_type": "randomized trial",
+      "abstract": "This randomized trial tested an SGLT2 inhibitor in adults with HFrEF and reports cardiovascular mortality over twelve months."
+    },
+    {
+      "id": "f3-b",
+      "title": "SGLT2 inhibitor therapy and quality of life in heart failure with reduced ejection fraction: exploratory analyses",
+      "authors": [
+        "Nakamura, K.",
+        "Silva, P."
+      ],
+      "year": 2022,
+      "doi": "10.0000/fixture.f3.qol",
+      "venue": "Example Heart Journal",
+      "document_type": "randomized trial",
+      "abstract": "A randomized trial of an SGLT2 inhibitor in adults with HFrEF reporting patient-reported quality of life and hospitalization as exploratory outcomes."
+    }
+  ]
+}
