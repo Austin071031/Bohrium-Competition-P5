@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "academic-ppt-template-result.v1",
+  "title": "Academic PPT template run result",
+  "type": "object",
+  "required": ["case_id", "status", "uncertainty", "artifacts"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"enum": ["success", "partial", "failed"]},
+    "limits": {"type": "array", "items": {"type": "string"}},
+    "uncertainty": {"type": "array"},
+    "brief": {
+      "type": "object",
+      "description": "实测记录，仅供计划作者参考；v1.3.0 起不再据此删行/移行。",
+      "properties": {
+        "audience": {"type": ["string", "null"], "enum": ["lay", "expert", null]},
+        "minutes": {"type": ["integer", "null"]},
+        "slide_count_requested": {"type": ["integer", "null"]}
+      }
+    },
+    "content_mode": {"enum": ["autopilot", "model-plan", "autopilot-fallback"]},
+    "plan_validation": {
+      "type": "object",
+      "properties": {
+        "passed": {"type": "boolean"},
+        "iterations": {"type": "integer"},
+        "checks": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "passed": {"type": "boolean"}, "detail": {"type": "string"}}}}
+      }
+    },
+    "figure_registry": {
+      "type": "object",
+      "properties": {
+        "count": {"type": "integer"},
+        "ids": {"type": "array", "items": {"type": "string"}},
+        "referenced": {"type": "array", "items": {"type": "string"}},
+        "placed": {"type": "array", "items": {"type": "string"}},
+        "missing": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "deck_pptx": {"type": ["string", "null"]},
+        "speaker_notes": {"type": ["string", "null"]},
+        "slides": {"type": ["string", "null"]},
+        "evidence_map": {"type": ["string", "null"]},
+        "template_report": {"type": ["string", "null"]},
+        "change_log": {"type": ["string", "null"]},
+        "render_report": {"type": ["string", "null"]},
+        "preview_pdf": {"type": ["string", "null"]},
+        "preview_png": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "description": "案例 output_contract 中的其他字段也必须出现。脚本能对应到产物时填相对路径或实测值，否则为 null。"
+}

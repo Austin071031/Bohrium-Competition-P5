@@ -1,0 +1,6 @@
+{
+  "python": ">=3.9",
+  "packages": [],
+  "optional_commands": ["pdftotext", "soffice", "libreoffice", "pdftoppm", "fc-list", "tesseract", "pdffonts"],
+  "note": "缺任一可选命令时 pptx 仍写出，limits/render_report 记录缺口；pdffonts 用于导出字体替换实测。"
+}
