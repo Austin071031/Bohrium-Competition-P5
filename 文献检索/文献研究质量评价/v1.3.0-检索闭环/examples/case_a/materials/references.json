@@ -1,0 +1,13 @@
+{
+  "graph": "retained",
+  "edges": [
+    {
+      "from": "10.1000/example.p1",
+      "to": "10.1000/example.q2"
+    }
+  ],
+  "cited": [
+    "10.9999/unavailable.1",
+    "10.9999/unavailable.2"
+  ]
+}

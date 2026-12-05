@@ -1,96 +1,87 @@
-# v1.2.0-判断落地
+# v1.3.0-检索闭环
 
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | `challenge-bace1c46` |
-| Attempt ID | 144575 |
-| 方向 | 判断落地：页码级定位、引文校验、算术核对、scale_effects、独立 recheck |
-| 评分点 | 使用增益 25（质量增益 15、效率增益 5、增益可验证性 5）；创新增益 15（新增能力 5、方法改进 5、创新证据 5）。实际效果、可靠体验、生态贡献沿用前两版骨架并扩文档。GitHub 公开链接附加分不领。 |
-| 父版本 | v1.1.0-增益补齐（attempt 141155，`.pyc` 进包未评测）→ v1.0.0-探针（attempt 137664，终分 66） |
-| 本地检查（夹具运行前，py_compile） | 0 |
-| 本地检查（夹具运行后退出码） | 0 |
-| 状态 | 已提交，评测中（submitted / scoringState.state=evaluating / scoreIsFinal=false） |
-| 得分 |  |
-| 查询命令 | `playground status --attempt-id 144575 --json` |
-| 提交时间（北京时间） | 2026-12-05 15:11 |
-| 查询时间（北京时间） | 2026-12-05 15:13 |
-| 包 sha256 | `06343407303771a306b3369e081a6e456f2bc7e75eec4935f213ddc434d9c6bc` |
-| 仓库 commit | 见本次推送 |
+| Attempt ID | 待回填 |
+| 方向 | 检索闭环：检索→筛选→排序→迭代→遗漏结构化；分级做实（overall.bounds 区间）；增益可复跑（full-vs-generic 对照 + 16 格评审导览） |
+| 父版本 | v1.2.0-判断落地（attempt 144575，终分 75.3333）→ v1.0.0-探针（attempt 137664，终分 66）；v1.1.0-增益补齐（attempt 141155，`.pyc` 进包未评测） |
+| GitHub 公开链接 | 不领（未写 `GITHUB_URL.txt`，仓库保持私有） |
+| 状态 | 已提交（待出分回填） |
+| 得分 | 待回填 |
+| 查询命令 | `playground status --attempt-id <id> --json` |
 
-<!-- platform-verbatim attempt=144575 -->
-status: submitted
-scoringState.state: evaluating
-scoringState.scoreIsFinal: false
-score: 0
-<!-- /platform-verbatim attempt=144575 -->
+## 本版相对 v1.2.0 的变化
 
-排队中的 score 0 不是终分。
+- **检索闭环 A**：`scripts/retrieve.py` 作为唯一输入发现源——文件角色判定
+  （query_log / response / reference_graph / full_text），`record_type` 三态
+  （full_text / abstract_only / metadata_only）；每个候选带
+  `screening{decision, criteria[], reason, quote, locator}` 与
+  `relevance{basis, quote}`；四步排序（直接性/证据等级/年份/可核验性）；
+  iterations 与六类 gap_notes；元数据核验 match/mismatch/not_available；
+  `missing_metadata[]` 与 `access_limits[]`；无查询日志时降级语料筛选并
+  明示 local_synthetic。
+- **关键分界**：`metadata_only` 记录不进评价表（`appraisal_ref=null`，
+  `状态说明.not_appraised[]`）；`abstract_only` 只出摘要级行，不给决定性等级。
+- **分级做实 B**：`overall.bounds{optimistic, point, pessimistic,
+  unresolved[]}` 区间敏感性；未决行（证据不足/可能存在）按最好/最坏情形
+  代入同一条阈值阶梯；`overall.decision_rule` 写明点估计用于结论、区间
+  只做敏感性说明。
+- **增益可复跑 C**：`scripts/contrast.py` + `scripts/generic.py` 同批输入
+  full vs 泛化摘要对照表（`docs/GAIN.md` 首行声明「本地自建对照，非平台
+  白板」）；`docs/REVIEWER_MAP.md` 16 行评分点→产物位置→复跑命令。
+- 类型二次复核 `study_type_check`（方法/结果侧 vs 标题/摘要侧，agree=false
+  时保留两段引文进 type_conflict 与 adjudication）。
+- 保护句规则族 `EXTRA_PROTECT/EXTRA_PRESENT`（随机化/分配隐藏/盲法/样本量/
+  失访/预设结局/利益冲突/数据可得；recheck 镜像同一份）。
+- 判级—引文极性自检（`grade_quote_conflicts`）：决定性等级与自身引文极性
+  矛盾时降为 证据不足，只减错判不增判级。
+- 适用性裁剪扩展（`SKIP_FIXED_BIAS`）到观察性/横断面/诊断/病例报告：
+  不把「治疗分配盲法」这类不适用构念硬判成证据不足。
+- `checks.py` 扩到 8 项：`baseline_imbalance`、`timepoint_missing`；修复
+  n_enrolled_vs_analyzed 双序解析。
+- 裁决回流：`证据记录.adjudication[]`（risk-vs-protect / type_conflict /
+  跨文档 / 元数据四类，含 ruling、rule_id、reviewer_note、scale_amendment）。
+- 文档七份：SCALE / RECHECK / GAIN / BOUNDARY / REVIEWER_MAP / CASES /
+  failure_notes（五条真实失败）。
+- examples 三合成案例（case_a 检索日志+响应+引用图+全文；case_b 仅全文
+  语料筛选；case_c 元数据冲突+缺标识符），标 illustrative。
 
-## 本版相对 v1.1.0 的变化
+## 本地验收（tests/assert_fixtures.py 与本机复跑，脚本不进包）
 
-- 页码级定位：`extract.py` 按 `pdftotext` 分页符拆页，locator 到
-  {file, page, line, section, table}，标题行单独成节只作摘要级证据。
-- 引文校验：`--finalize` 合并 agent 行时逐条校验引文是否存在于所标页，
-  通不过进 `rejected_rows` 并回落规则行；`verification` 记
-  quotes_checked/verified/rejected。
-- 算术核对 `checks.py`：`n_enrolled_vs_analyzed`、`group_sum`、
-  `percent_denominator`、`ci_p_mismatch`、`effect_from_means`、
-  `events_exceed_n`，每条 calc 行带双数字原文片段与
-  `{a, b, op, tolerance, verdict}`，解析不唯一只记 ambiguous_calcs 不猜。
-- `scale_effects`：abstract_downgrade / absence_not_risk 含前后等级与
-  双引文。
-- 独立复核 `recheck.py`：重抽原文、验引文、用自带重放表复核判级一致性、
-  重算总等级与队列，写 `/app/output/recheck.json`，不导入判级聚合代码。
-- 三段式：第一段确定性兜底 <20s 写完整 result.json；第二段 agent 读
-  `span_pack.md` 写 `fill/<doc_id>.json`；第三段 `--finalize` 幂等合并。
-- 量表扩到 15 种研究类型与 9 组类型检查点；固定偏倚条目与类型检查点
-  按构念去重，消除重复计队。
-- 文档：`docs/SCALE.md`、`docs/RECHECK.md`、`docs/failure_notes.md`。
+- F1–F10 夹具断言全过（交叉试验、仅摘要、扫描 PDF、数字不一致、系统综述、
+  双文档、缺 case.json、检索案例、元数据冲突、受限与缺元数据）。
+- 9 篇材料第一阶段 <30 秒；同一输入两跑 `(item_id, grade, quote)` 一致。
+- 三个合成案例：`decisive_ratio ≥ 0.80`、队列 ≤3/篇、`recheck` FAIL = 0、
+  `bounds` 端点可重算、`adjudication ≥ 2` 含 scale_amendment、两跑一致。
+- 真实材料（本机验证，不进包、不进仓库正文）：
+  - Farjo R 等，*Efficient non-viral ocular gene transfer with compacted DNA
+    nanoparticles*，PLoS One 2006-12-20，DOI `10.1371/journal.pone.0000038`，
+    PMID 17183666，PMC1762345。type=animal_preclinical，19 行，
+    decisive_ratio 0.7368（0.74——原文确实未报告随机化/盲法/失访/注册，
+    诚实上限），队列 5，overall=证据不足，bounds
+    {低风险 / 证据不足 / 高风险}，recheck 全 PASS；
+  - *A Lingual Slip: Intraoral Retrieval of an Extraosseously Displaced
+    Mandibular Third Molar Fragment From the Submandibular Space*，Cureus
+    2026-11-03，DOI `10.7759/cureus.119050`，PMC13832232。type=case_report，
+    15 行（观察性适用性裁剪后），decisive_ratio 0.9333，队列 1，
+    overall=证据不足（attrition 项无保护句），bounds
+    {不可评价 / 证据不足 / 高风险}，recheck 全 PASS。
+- `contrast.py`（examples/case_a）：rows_total 37 vs 2；decisive_ratio 0.946
+  vs 0.5；type_checkpoints_covered 11 vs 0；label_traced_to_threshold 37 vs 0。
 
-## 夹具断言（本地，tests/assert_fixtures.py 不进包）
+## 打包闸门
 
-F1 交叉试验：≥14 行、四族非空、blinding_*=明确存在、washout=证据不足、
-overall=高风险、队列 ≤3、scale_effects 在案、recheck 全 PASS。
-F2 仅摘要：abstract_only、盲法 证据不足、总等级非低风险、
-abstract_downgrade 在案。F3 扫描 PDF：全行 不可评价、status=partial、
-full_text_unavailable、无编造引文。F4 数字不一致：calc 行引文含 120
-与 96、overall=高风险、recheck PASS。F5 系统综述：
-dual_screening/heterogeneity/publication_bias 有行、未报告与证据不足
-分开。F6 双文档：跨文档 washout 不一致写 状态说明.conflicts。F7 缺
-case.json：status=refused、result.json 仍写出、退出码 0。
-`--finalize` 幂等。全部断言通过。
-
-fill 合并实测：编造引文拒收、未知 item_id 拒收、越枚举等级拒收，合法行
-以 merged/agent 标注，quotes_rejected 计数正确。
-
-## 真实材料（本机验证，不进包、不进仓库的正文）
-
-- Farjo R 等，*Efficient non-viral ocular gene transfer with compacted DNA
-  nanoparticles*，PLoS One，2006-12-20，DOI `10.1371/journal.pone.0000038`，
-  PMID 17183666，PMC1762345（全文 PDF 8 页）。type=animal_preclinical，
-  19 行，弃权率 0%，队列 5，overall=证据不足，quotes_verified 8/8，
-  recheck PASS；连跑两次 `(item_id, grade, quote)` 集合完全一致。
-- Cureus 病例报告（*A Lingual Slip: Intraoral Retrieval of an
-  Extraosseously Displaced Mandibular Third Molar Fragment…*，2026，DOI
-  `10.7759/cureus.119050`，约 4 页）。首轮 cross-sectional imaging 误判
-  已修（类型模式收紧）；type=case_report，19 行，弃权率 0%，队列 5，
-  recheck PASS。
-
-## 打包闸门（第 12 节九项）
-
-白名单 + UTF-8 + 单文件 ≤500KB 审计对最终 zip 的 outputs/ 跑，bad=[]；
-`outputs/SKILL.md` 恰好一份在根上；`native_trace/native_trace.jsonl` 恰好
-一份（本次会话真实轨迹）；无 `results/`、`logs/`、`GITHUB_URL.txt`、
-`session_trace.jsonl`、二进制、符号链接；全包 27 文件、306,832 字节；
-`zipinfo | grep -E 'pyc$|__pycache__|\.git'` 无输出；`example_result.json`
-JSON 合法；干净副本按 /skills/weekly-skill 相对结构零参数跑通；
-`src/reproduce.py` 为真实复现脚本（在示例夹具上跑 outputs/scripts/run.py），
-本地复跑 exit=0。
+`build_pack.py`（本机）最终 zip 审计：bad=[]、无 `__pycache__`/`.pyc`、
+`outputs/SKILL.md` 恰一份、`native_trace/native_trace.jsonl` 恰一份真实轨迹、
+无 `results/`/`logs/`/`GITHUB_URL.txt`/`session_trace.jsonl`；干净副本
+`run.py --self-check` 退出 0；examples JSON 合法。
 
 ## 出分卡
 
 - 包：`outputs/SKILL.md` 在根上且只有一条；无 `results/`；无 `GITHUB_URL.txt`
-- 轨迹：本次会话的 conversation-record JSONL
-- model：`grok-4.7`
-- harness：`cursor-agent`
+- 轨迹：本次会话真实轨迹（`native_trace/native_trace.jsonl`）
 - 邮箱：`austin0710@163.com`
+- 提交：只提交一次；预检失败才允许重交一次
+
+<!-- 出分后回填 attempt id、终分、harbor_status、scoreIsFinal、评语原文 -->

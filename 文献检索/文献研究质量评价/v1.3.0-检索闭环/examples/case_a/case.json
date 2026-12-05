@@ -1,0 +1,36 @@
+{
+  "case_id": "example-case-a",
+  "research_question": "检索并筛选与糖尿病治疗相关的随机试验文献，评估其研究质量",
+  "scope": {
+    "doc_types": [
+      "randomized trial",
+      "cohort study"
+    ],
+    "date_range": "2019-2026",
+    "languages": [
+      "en"
+    ]
+  },
+  "metadata": [
+    {
+      "title": "A randomized trial of Drug P in type 2 diabetes",
+      "year": 2023,
+      "doi": "10.1000/example.p1"
+    },
+    {
+      "title": "Drug Q exposure and renal outcomes: a cohort study",
+      "year": 2023,
+      "doi": "10.1000/example.q2"
+    }
+  ],
+  "files": [
+    "materials/queries.json",
+    "materials/responses.json",
+    "materials/references.json"
+  ],
+  "output_contract": [
+    "检索结果",
+    "证据记录",
+    "状态说明"
+  ]
+}

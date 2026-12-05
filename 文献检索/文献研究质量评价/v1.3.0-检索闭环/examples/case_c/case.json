@@ -1,0 +1,20 @@
+{
+  "case_id": "example-case-c",
+  "research_question": "核验候选文献元数据一致性并评价研究质量",
+  "metadata": [
+    {
+      "title": "Randomized Trial of Drug L in Asthma",
+      "year": 2005,
+      "doi": "10.1000/example.l"
+    },
+    {
+      "title": "Recording of Diastolic Function by Echocardiography",
+      "year": 2021
+    }
+  ],
+  "output_contract": [
+    "检索结果",
+    "证据记录",
+    "状态说明"
+  ]
+}

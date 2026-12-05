@@ -52,18 +52,26 @@ def _finding(calc_id: str, a: float, b: float, op: str, tol: float, verdict: str
     }
 
 
+def _search_with_both_orders(doc: Document, noun: str, verbs: str) -> tuple[re.Match, DocLine] | None:
+    """Search "NNN noun ... verb" or "verb ... NNN noun" with the number in group(1)."""
+    pat_a = _NUM + r"\s+" + noun + r"\b[^.;]{0,60}?\b" + verbs + r"\b"
+    pat_b = verbs + r"\b[^.;]{0,40}?" + _NUM + r"\s+" + noun + r"\b"
+    for pat in (pat_a, pat_b):
+        rx = re.compile(pat, re.I)
+        for ln in _sentences(doc):
+            m = rx.search(ln.text)
+            if m:
+                return m, ln
+    return None
+
+
 def check_enrolled_vs_analyzed(doc: Document) -> tuple[list[dict], list[str]]:
     """Enrolled/randomized N vs analysed N inconsistent without an explanation."""
-    enrolled = _search(
-        doc,
-        _NUM + r"\s+(?:participants|patients|subjects|adults|mice|rats|animals)\b[^.;]{0,60}?\b(?:were |was )?(?:enrolled|randomi[sz]ed|recruited)\b"
-        r"|(?:enrolled|randomi[sz]ed|recruited)\b[^.;]{0,40}?" + _NUM + r"\s+(?:participants|patients|subjects|adults|mice|rats|animals)\b",
-    )
-    analyzed = _search(
-        doc,
-        _NUM + r"\s+(?:participants|patients|subjects|adults|mice|rats|animals)\b[^.;]{0,60}?\b(?:were |was )?(?:analy[sz]ed|included in the (?:final )?analysis|completed (?:the study|both periods))\b"
-        r"|(?:analy[sz]ed|included in the (?:final )?analysis)\b[^.;]{0,40}?" + _NUM + r"\s+(?:participants|patients|subjects|adults|mice|rats|animals)\b",
-    )
+    noun = r"(?:participants|patients|subjects|adults|mice|rats|animals)"
+    ev = r"(?:were |was )?(?:enrolled|randomi[sz]ed|recruited)"
+    av = r"(?:were |was )?(?:analy[sz]ed|included in the (?:final )?analysis|completed (?:the study|both periods))"
+    enrolled = _search_with_both_orders(doc, noun, ev)
+    analyzed = _search_with_both_orders(doc, noun, av)
     if not enrolled or not analyzed:
         return [], ["n_enrolled_vs_analyzed: enrolled or analyzed count not locatable"]
     (m_e, ln_e), (m_a, ln_a) = enrolled, analyzed
@@ -219,6 +227,79 @@ def check_effect_from_means(doc: Document) -> tuple[list[dict], list[str]]:
     return [], ["effect_from_means: no sentence carried both means and the difference"]
 
 
+def check_baseline_imbalance(doc: Document) -> tuple[list[dict], list[str]]:
+    """A 'baseline balanced' claim alongside a large numeric baseline difference."""
+    claim_rx = re.compile(
+        r"baseline (characteristics|demographics|variables|data).{0,60}"
+        r"(similar|balanced|comparable|no significant differences)|"
+        r"groups were (similar|balanced|comparable) at baseline|"
+        r"组间基线(均衡|相似|一致|无显著差异)|基线(特征)?(均衡|相似)",
+        re.I,
+    )
+    diff_rx = re.compile(
+        r"(?:age|BMI|weight|score|cells?|protein|level|浓度|年龄|体重)[^.;]{0,30}?"
+        + _NUM + r"[^.;]{0,25}?(?:vs\.?|versus|and|与|比)[^.;]{0,25}?" + _NUM,
+        re.I,
+    )
+    claim_ln = next((ln for ln in _sentences(doc) if claim_rx.search(ln.text)), None)
+    if not claim_ln:
+        return [], ["baseline_imbalance: no balance claim locatable"]
+    for ln in _sentences(doc):
+        m = diff_rx.search(ln.text)
+        if not m:
+            continue
+        a, b = float(m.group(1)), float(m.group(2))
+        if a == b:
+            continue
+        rel = abs(a - b) / max(abs(a), abs(b))
+        if rel > 0.10:
+            return [
+                _finding("baseline_imbalance", a, b, "!=", 0.10, "mismatch", ln, claim_ln,
+                         f"文中声称基线均衡，但 {ln.text[:80]} 显示基线数值 {a} vs {b} 相差 {rel:.0%}")
+            ], []
+    return [], ["baseline_imbalance: balance claim found but no large numeric difference"]
+
+
+def check_timepoint_missing(doc: Document) -> tuple[list[dict], list[str]]:
+    """Claims follow-up to time T but results only report an intermediate timepoint."""
+    claim_rx = re.compile(
+        r"(?:follow(?:ed|ed-up)?|follow[- ]?up|随访)(?:[^.;]{0,30}?)(?:for|up to|to|of|至|达)[^0-9]{0,10}?"
+        + _NUM + r"\s*(?:months?|years?|weeks?|days?|月|年|周|天)",
+        re.I,
+    )
+    reported_rx = re.compile(r"(?:at|after|by|the)[^0-9]{0,10}?" + _NUM + r"\s*(?:months?|years?|weeks?|days?|月|年|周|天)", re.I)
+    claim_ln = next((ln for ln in _sentences(doc) if claim_rx.search(ln.text)), None)
+    if not claim_ln:
+        return [], ["timepoint_missing: no follow-up duration claim locatable"]
+    m = claim_rx.search(claim_ln.text)
+    claimed = float(m.group(1))
+    unit = m.group(2)
+    # normalize to months
+    if unit.startswith("year"):
+        claimed *= 12
+    elif unit.startswith("week"):
+        claimed = claimed * 12 / 52.0
+    elif unit.startswith("day"):
+        claimed = claimed * 12 / 365.0
+    reported = max(
+        (float(mm.group(1)) * (12 if mm.group(2).startswith("year") else
+                               12 / 52.0 if mm.group(2).startswith("week") else
+                               12 / 365.0 if mm.group(2).startswith("day") else 1)
+         for ln in _sentences(doc)
+         if ln.line != claim_ln.line
+         for mm in [reported_rx.search(ln.text)]
+         if mm),
+        default=0.0,
+    )
+    if claimed and reported and reported < claimed * 0.5:
+        return [
+            _finding("timepoint_missing", claimed, reported, "timepoint", claimed * 0.5, "mismatch",
+                     claim_ln, next((ln for ln in _sentences(doc) if reported_rx.search(ln.text) and ln.line != claim_ln.line), claim_ln),
+                     f"声称随访 {m.group(1)} {unit}，但结果只报告到更早时点（≤{reported:.0f} 个月）")
+        ], []
+    return [], ["timepoint_missing: claimed endpoint reported or no earlier timepoint"]
+
+
 CHECKS = (
     check_enrolled_vs_analyzed,
     check_group_sum,
@@ -226,6 +307,8 @@ CHECKS = (
     check_ci_p,
     check_events_exceed_n,
     check_effect_from_means,
+    check_baseline_imbalance,
+    check_timepoint_missing,
 )
 
 

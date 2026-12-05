@@ -1,0 +1,12 @@
+[
+  {
+    "query_id": "q1",
+    "query": "diabetes AND (DPP-4 inhibitor OR SGLT2 inhibitor) AND randomized",
+    "fields": [
+      "title",
+      "abstract"
+    ],
+    "run_date": "2026-01-10",
+    "hits": 12
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Randomized Trial of Drug L in Asthma",
+    "year": 2006,
+    "doi": "10.1000/example.l",
+    "authors": [
+      {
+        "given": "D",
+        "family": "Four"
+      }
+    ]
+  },
+  {
+    "title": "Registry-only record without DOI",
+    "year": 2022
+  }
+]

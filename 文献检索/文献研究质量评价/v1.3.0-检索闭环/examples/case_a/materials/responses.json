@@ -1,0 +1,37 @@
+[
+  {
+    "title": "A randomized trial of Drug P in type 2 diabetes",
+    "year": 2024,
+    "doi": "10.1000/example.p1",
+    "pmid": "90000001",
+    "authors": [
+      {
+        "given": "A",
+        "family": "One"
+      }
+    ]
+  },
+  {
+    "title": "Drug Q exposure and renal outcomes: a cohort study",
+    "year": 2023,
+    "doi": "10.1000/example.q2",
+    "pmid": "90000002",
+    "authors": [
+      {
+        "given": "B",
+        "family": "Two"
+      }
+    ]
+  },
+  {
+    "title": "Biochemical mechanism of compound R",
+    "year": 2019,
+    "doi": "10.1000/example.r3",
+    "authors": [
+      {
+        "given": "C",
+        "family": "Three"
+      }
+    ]
+  }
+]

@@ -488,6 +488,79 @@ DECISIVE_BY_FAMILY = {
     "reporting_completeness": set(),
 }
 
+# -- v1.3.0: expanded protection-sentence rule family (§10.2) -----------------
+# Real papers state protective features in many phrasings; the v1.2.0 set was
+# too narrow and left honest protective sentences unresolvable as 证据不足.
+# Each entry extends the item's "protect" pattern so the sentence, when present,
+# is found — evidence is located, judgments are never loosened. recheck.py must
+# mirror these exact additions (its replay table is a copy of the scale data).
+EXTRA_PROTECT: dict[str, str] = {
+    "randomization_sequence": (
+        r"randomi[sz]ation (was )?(performed|done|carried out)|"
+        r"randomly assigned|random assignment|random digit|random table|"
+        r"randomi[sz]ed (into|to) (the )?(groups|arms|interventions)|"
+        r"计算机(生成)?随机|随机(分配|分组)由"
+    ),
+    "allocation_concealment": (
+        r"concealed allocation|allocation was concealed|"
+        r"central(ized)? (allocation|randomi[sz]ation)|"
+        r"opaque sealed|sealed (and )?numbered envelope|不透明密封信封|中心化分配"
+    ),
+    "blinding_participants": (
+        r"participants and (personnel|investigators) (were|are) blinded|"
+        r"blinding was maintained|double[- ]blind|双盲|参与者与(研究者|工作人员)均设盲"
+    ),
+    "blinding_outcome_assessor": (
+        r"blinded (outcome )?(assessment|evaluation|review)|"
+        r"assessors? were masked|结局评估(设盲|盲法)|盲法评估结局"
+    ),
+    "attrition_bias": (
+        r"all \d+ participants (completed|were analyzed)|"
+        r"no (participants|subjects|mice|rats) (withdrew|dropped)|"
+        r"completion rate (of|was) \d+|全部(受试者|小鼠|大鼠)完成|无脱落"
+    ),
+    "reporting_bias": (
+        r"all pre-?specified outcomes (were|are) reported|all outcomes (were|are) reported|"
+        r"registered (prospectively )?(at|with)|NCT\d+|ISRCTN\d+|登记号|预注册"
+    ),
+    "dual_screening": (
+        r"(two|2) (reviewers|investigators|authors) (independently )?(screened|selected|extracted)|"
+        r"disagreements? (were|was) (resolved|discussed)|两名(评审|研究者)(独立)?(筛选|提取)|分歧(经)?协商"
+    ),
+    "animal_randomization": (
+        r"(mice|rats|animals) (were )?randomly (assigned|divided)|"
+        r"randomi[sz]ed into (groups|arms)|动物随机(分组|分配)为"
+    ),
+    "animal_allocation_concealment": (
+        r"(animals|mice|rats) (were )?(randomly )?(assigned|distributed) by a (person|investigator) (blinded|unaware)|"
+        r"allocation (was )?concealed|分组(由)?盲法(人员)?进行"
+    ),
+    "animal_blinding": (
+        r"blinded (assessment|evaluation|measurement)s?|investigator was blinded|"
+        r"(researcher|assessor) (was|were) blinded to (group|treatment)|盲法(评估|测量|分组)"
+    ),
+}
+
+for _extra_item, _extra_pat in EXTRA_PROTECT.items():
+    if _extra_item in BIAS_SPECS:
+        cur = BIAS_SPECS[_extra_item].get("protect", "")
+        BIAS_SPECS[_extra_item]["protect"] = (cur + "|" + _extra_pat).strip("|")
+
+# presence-side additions for reporting/sufficiency items (v1.3.0)
+EXTRA_PRESENT: dict[str, str] = {
+    "funding_coi": r"no conflict(s)? of interest|conflict(s)? of interest (were|are) (declared|stated)|无利益冲突|利益冲突(已)?声明",
+    "data_availability": r"data (are|is) available|available (from|upon) (the )?authors|available upon (reasonable )?request|数据(可|已)(公开|共享|索取)",
+    "primary_outcome": r"primary (outcome|endpoint) (was|were)|主要(结局|终点)(为|是)",
+    "sample_size_justification": r"power (calculation|analysis)|sample size (was )?calculated|80% power|检验效能|把握度",
+}
+for _extra_item, _extra_pat in EXTRA_PRESENT.items():
+    if _extra_item in REPORT_SPECS:
+        cur = REPORT_SPECS[_extra_item].get("present", "")
+        REPORT_SPECS[_extra_item]["present"] = (cur + "|" + _extra_pat).strip("|")
+    if _extra_item in SUFF_SPECS:
+        cur = SUFF_SPECS[_extra_item].get("strong", "")
+        SUFF_SPECS[_extra_item]["strong"] = (cur + "|" + _extra_pat).strip("|")
+
 ALL_ITEM_IDS = {item for item, _ in FIXED_ITEMS}
 for _checks in TYPE_CHECKS.values():
     for _item, _fam in _checks:
@@ -495,12 +568,22 @@ for _checks in TYPE_CHECKS.values():
 
 # Fixed bias items whose construct is operationalized by a type checkpoint:
 # they are not duplicated, the checkpoint row carries the evidence.
+# v1.3.0 extends applicability to observational designs (方向 3：按文献类型
+# 选择适用的偏倚领域) — 观察性/横断面/诊断研究没有「治疗分配盲法」构念，
+# performance_bias（或连同 selection/detection）由设计类检查点承担，不出重复行。
+# case_report: a single-case report has no control arm, no allocation and no
+# pre-specified outcome set; these bias areas are not applicable.
 SKIP_FIXED_BIAS = {
     "rct_parallel": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
     "rct_crossover": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
     "cluster_rct": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
+    "quasi_experimental": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
+    "cohort": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
+    "case_control": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
+    "cross_sectional": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
     "animal_preclinical": ("selection_bias", "performance_bias", "detection_bias"),
-    "diagnostic": ("selection_bias", "detection_bias"),
+    "diagnostic": ("selection_bias", "performance_bias", "detection_bias"),
+    "case_report": ("selection_bias", "performance_bias", "detection_bias", "reporting_bias"),
 }
 
 
@@ -552,13 +635,8 @@ def _best_hit(lines: list[DocLine], pattern: str, positive: bool) -> tuple[DocLi
     return None, "none"
 
 
-def detect_type(lines: list[DocLine]) -> tuple[str, DocLine | None, str]:
-    # ordered: first matching type with a methods/results or body sentence wins
-    found: dict[str, tuple[DocLine, str]] = {}
-    for label, pattern in TYPE_PATTERNS:
-        ln, tier = _best_hit(lines, pattern, positive=True)
-        if ln and tier != "none":
-            found[label] = (ln, tier)
+def _select_type(found: dict[str, tuple[DocLine, str]]) -> tuple[str, DocLine | None, str]:
+    """Ordered type selection shared by both independent detectors."""
     if "meta_analysis" in found:
         ln, tier = found["meta_analysis"]
         return "meta_analysis", ln, tier
@@ -590,6 +668,26 @@ def detect_type(lines: list[DocLine]) -> tuple[str, DocLine | None, str]:
             ln, tier = found[label]
             return label, ln, tier
     return "unclear", None, "none"
+
+
+def detect_type(lines: list[DocLine]) -> tuple[str, DocLine | None, str]:
+    # ordered: first matching type with a methods/results or body sentence wins
+    found: dict[str, tuple[DocLine, str]] = {}
+    for label, pattern in TYPE_PATTERNS:
+        ln, tier = _best_hit(lines, pattern, positive=True)
+        if ln and tier != "none":
+            found[label] = (ln, tier)
+    return _select_type(found)
+
+
+def detect_type_secondary(lines: list[DocLine]) -> tuple[str, DocLine | None, str]:
+    """Second independent type reading: title/abstract naming sentences only."""
+    found: dict[str, tuple[DocLine, str]] = {}
+    for label, pattern in TYPE_PATTERNS:
+        ln = _hit(lines, pattern, ("abstract", "title"), positive=True)
+        if ln:
+            found[label] = (ln, "abstract")
+    return _select_type(found)
 
 
 def _mk_row(
@@ -746,21 +844,44 @@ def _abstract_downgrade(
     return None
 
 
+def _ladder_level(rows: list[dict[str, Any]]) -> str:
+    """The single threshold ladder: 高风险 > 中等风险 > 证据不足 > 低风险 > 不可评价."""
+    graded = [r for r in rows if r["grade"] in ("明确存在", "可能存在", "未见迹象", "证据不足")]
+    if not graded:
+        return "不可评价"
+    if any(r["grade"] == "明确存在" for r in graded):
+        return "高风险"
+    if any(r["grade"] == "可能存在" for r in graded):
+        return "中等风险"
+    if any(r["grade"] == "证据不足" for r in graded):
+        return "证据不足"
+    if len(graded) >= 3 and all(r["grade"] == "未见迹象" for r in graded):
+        return "低风险"
+    return "不可评价"
+
+
 def _overall(rows: list[dict[str, Any]], no_text: bool) -> dict[str, Any]:
     bias = [r for r in rows if r["family"] == "bias_risk" and not r["abstain"]]
     graded = [r for r in bias if r["grade"] in ("明确存在", "可能存在", "未见迹象", "证据不足")]
     if no_text or not graded:
         level = "不可评价"
-    elif any(r["grade"] == "明确存在" for r in graded):
-        level = "高风险"
-    elif any(r["grade"] == "可能存在" for r in graded):
-        level = "中等风险"
-    elif any(r["grade"] == "证据不足" for r in graded):
-        level = "证据不足"
-    elif len(graded) >= 3 and all(r["grade"] == "未见迹象" for r in graded):
-        level = "低风险"
     else:
-        level = "不可评价"
+        level = _ladder_level(bias)
+
+    # interval grading (v1.3.0 §10.3): substitute unresolved bias rows with the
+    # best (未见迹象) / worst (明确存在) case and re-run the same ladder.
+    unresolved = [r for r in bias if r["grade"] in ("证据不足", "可能存在")]
+    optimistic_rows = [
+        {**r, "grade": "未见迹象"} if r["grade"] in ("证据不足", "可能存在") else r
+        for r in bias
+    ]
+    pessimistic_rows = [
+        {**r, "grade": "明确存在"} if r["grade"] in ("证据不足", "可能存在") else r
+        for r in bias
+    ]
+    optimistic = _ladder_level(optimistic_rows)
+    pessimistic = _ladder_level(pessimistic_rows)
+
     counts: dict[str, int] = {}
     for r in rows:
         counts[r["grade"]] = counts.get(r["grade"], 0) + 1
@@ -769,6 +890,16 @@ def _overall(rows: list[dict[str, Any]], no_text: bool) -> dict[str, Any]:
         "threshold": f"{SCALE['overall_threshold'].get(level, '无可判定行')}（命中此条）",
         "from_items": [r["item_id"] for r in graded],
         "counts": counts,
+        "bounds": {
+            "optimistic": {"level": optimistic,
+                           "threshold": f"{SCALE['overall_threshold'].get(optimistic, '无可判定行')}（最好情形：未决行按『未见迹象』代入）"},
+            "point": {"level": level,
+                      "threshold": f"{SCALE['overall_threshold'].get(level, '无可判定行')}（点估计：原阶梯）"},
+            "pessimistic": {"level": pessimistic,
+                            "threshold": f"{SCALE['overall_threshold'].get(pessimistic, '无可判定行')}（最坏情形：未决行按『明确存在』代入）"},
+            "unresolved": [r["item_id"] for r in unresolved],
+        },
+        "decision_rule": "点估计用于结论；bounds 为敏感性说明，把未决行替换为最好/最坏情形重跑同一条阶梯，不改等级",
     }
 
 
@@ -809,6 +940,63 @@ def _coverage(rows: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
     return out
 
 
+def _polarity_selfcheck(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """v1.3.0 §10.5: grade-quote consistency self-check.
+
+    For every bias_risk row with a quote, compare the grade's implied polarity
+    against the item's risk/protect patterns. A row graded 未见迹象 whose quote
+    carries the risk pattern (but not the protect pattern), or a row graded
+    明确存在 whose quote carries the protect pattern (but not the risk pattern),
+    is self-contradictory and is downgraded to 证据不足. It never upgrades a
+    grade — it only removes wrong decisive grades — so it cannot inflate the
+    decisive ratio. Returns (rows, conflicts).
+    """
+    out: list[dict[str, Any]] = []
+    conflicts: list[dict[str, Any]] = []
+    for row in rows:
+        if row["family"] != "bias_risk":
+            out.append(row)
+            continue
+        grade = row["grade"]
+        quote = row.get("quote") or ""
+        if grade not in ("明确存在", "未见迹象") or not quote:
+            out.append(row)
+            continue
+        spec = BIAS_SPECS.get(row["item_id"])
+        if spec is None:
+            out.append(row)
+            continue
+        risk_m = spec.get("risk") and re.search(spec["risk"], quote, re.I)
+        prot_m = spec.get("protect") and re.search(spec["protect"], quote, re.I)
+        downgrade = False
+        reason = ""
+        if grade == "未见迹象" and risk_m and not prot_m:
+            downgrade = True
+            reason = "引文含风险信号却判『未见迹象』"
+        elif grade == "明确存在" and prot_m and not risk_m:
+            downgrade = True
+            reason = "引文含保护句却判『明确存在』"
+        if downgrade:
+            new_row = dict(row)
+            new_row["grade"] = "证据不足"
+            new_row["threshold"] = (row.get("threshold") or "") + "；判级—引文一致性自检：引文极性与本级矛盾，降为证据不足"
+            new_row["conflict"] = True
+            conflicts.append({
+                "kind": "grade_quote_conflict",
+                "row_id": row["row_id"],
+                "item_id": row["item_id"],
+                "quote": quote[:200],
+                "grade_before": grade,
+                "grade_after": "证据不足",
+                "reason": reason,
+                "rule_id": "polarity.selfcheck.v1.3",
+            })
+            out.append(new_row)
+        else:
+            out.append(row)
+    return out, conflicts
+
+
 def _no_text_appraisal(doc: Document, reason: str) -> dict[str, Any]:
     rows = []
     for item_id, family in FIXED_ITEMS:
@@ -842,12 +1030,18 @@ def _no_text_appraisal(doc: Document, reason: str) -> dict[str, Any]:
         "study_type_quote": "",
         "study_type_locator": {"file": doc.doc_id, "page": None, "line": None, "section": None},
         "study_type_confidence": "none",
+        "study_type_check": {
+            "primary": "unclear", "secondary": "unclear", "agree": True,
+            "primary_quote": "", "primary_locator": None,
+            "secondary_quote": "", "secondary_locator": None,
+        },
         "coverage_matrix": _coverage(rows),
         "rows": rows,
         "overall": _overall(rows, True),
         "review_queue": review,
         "resolved_without_review": resolved,
         "human_review_item_count": len(review),
+        "grade_quote_conflicts": 0,
         "exceptions": {
             "full_text_unavailable": True,
             "abstract_only": False,
@@ -878,8 +1072,35 @@ def grade_document(doc: Document) -> dict[str, Any]:
     table_unparsable = mentions_table and not has_numeric
 
     study_type, type_ln, type_tier = detect_type(doc.lines)
+    sec_type, sec_ln, _ = detect_type_secondary(doc.lines)
     if abstract_only and type_tier != "none":
         type_tier = "abstract"
+
+    # v1.3.0: two independent type readings (methods/results vs title/abstract)
+    type_agree = study_type == sec_type or sec_type == "unclear"
+    study_type_check = {
+        "primary": study_type,
+        "secondary": sec_type,
+        "agree": type_agree,
+        "primary_quote": type_ln.text[:200] if type_ln else "",
+        "primary_locator": doc.locator(type_ln) if type_ln else None,
+        "secondary_quote": sec_ln.text[:200] if sec_ln else "",
+        "secondary_locator": doc.locator(sec_ln) if sec_ln else None,
+    }
+    type_conflicts: list[dict[str, Any]] = []
+    if not type_agree and study_type != "unclear" and sec_type != "unclear":
+        type_conflicts.append(
+            {
+                "kind": "type_conflict",
+                "item_id": "study_type",
+                "methods_reading": {"type": study_type, "quote": type_ln.text[:200] if type_ln else "",
+                                    "locator": doc.locator(type_ln) if type_ln else None},
+                "abstract_reading": {"type": sec_type, "quote": sec_ln.text[:200] if sec_ln else "",
+                                     "locator": doc.locator(sec_ln) if sec_ln else None},
+                "resolution": "两套独立类型读数不一致，取方法/结果侧的读数；保留两段引文等待人工裁决",
+                "rule_id": "study_type.second_check.v1.3",
+            }
+        )
 
     rows: list[dict[str, Any]] = []
     conflicts: list[dict[str, Any]] = []
@@ -1038,6 +1259,7 @@ def grade_document(doc: Document) -> dict[str, Any]:
         if conflict and ln is not None and other is not None:
             conflicts.append(
                 {
+                    "kind": "risk_vs_protect",
                     "item_id": item_id,
                     "kept_grade": final,
                     "risk": {"locator": row["locator"], "quote": row["quote"]},
@@ -1106,6 +1328,7 @@ def grade_document(doc: Document) -> dict[str, Any]:
         if conflict and ln is not None and other is not None:
             conflicts.append(
                 {
+                    "kind": "risk_vs_protect",
                     "item_id": item_id,
                     "kept_grade": row["grade"],
                     "risk": {"locator": row["locator"], "quote": row["quote"]},
@@ -1114,6 +1337,11 @@ def grade_document(doc: Document) -> dict[str, Any]:
                 }
             )
         rows.append(row)
+
+    # v1.3.0: grade-quote polarity self-check before queue/overall aggregation
+    rows, polarity_conflicts = _polarity_selfcheck(rows)
+    conflicts.extend(polarity_conflicts)
+    conflicts.extend(type_conflicts)
 
     review, resolved = _queue(rows)
     # a silent item still gets one unique place to open: the methods section
@@ -1134,12 +1362,14 @@ def grade_document(doc: Document) -> dict[str, Any]:
         "study_type_quote": type_quote,
         "study_type_locator": type_loc,
         "study_type_confidence": type_tier if study_type != "unclear" else "none",
+        "study_type_check": study_type_check,
         "coverage_matrix": _coverage(rows),
         "rows": rows,
         "overall": _overall(rows, False),
         "review_queue": review,
         "resolved_without_review": resolved,
         "human_review_item_count": len(review),
+        "grade_quote_conflicts": len(polarity_conflicts),
         "exceptions": {
             "full_text_unavailable": False,
             "abstract_only": abstract_only,

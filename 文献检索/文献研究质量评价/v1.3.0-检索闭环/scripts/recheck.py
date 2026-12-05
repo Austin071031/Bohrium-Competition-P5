@@ -175,6 +175,65 @@ REPLAY_BIAS: dict[str, dict[str, str]] = {
     },
 }
 
+# v1.3.0 §10.2: mirror the grader's expanded protection-sentence family
+# (the scale data is public; recheck's decision logic stays its own).
+EXTRA_PROTECT_RECHECK: dict[str, str] = {
+    "randomization_sequence": (
+        r"randomi[sz]ation (was )?(performed|done|carried out)|"
+        r"randomly assigned|random assignment|random digit|random table|"
+        r"randomi[sz]ed (into|to) (the )?(groups|arms|interventions)|"
+        r"计算机(生成)?随机|随机(分配|分组)由"
+    ),
+    "allocation_concealment": (
+        r"concealed allocation|allocation was concealed|"
+        r"central(ized)? (allocation|randomi[sz]ation)|"
+        r"opaque sealed|sealed (and )?numbered envelope|不透明密封信封|中心化分配"
+    ),
+    "blinding_participants": (
+        r"participants and (personnel|investigators) (were|are) blinded|"
+        r"blinding was maintained|double[- ]blind|双盲|参与者与(研究者|工作人员)均设盲"
+    ),
+    "blinding_outcome_assessor": (
+        r"blinded (outcome )?(assessment|evaluation|review)|"
+        r"assessors? were masked|结局评估(设盲|盲法)|盲法评估结局"
+    ),
+    "attrition_bias": (
+        r"all \d+ participants (completed|were analyzed)|"
+        r"no (participants|subjects|mice|rats) (withdrew|dropped)|"
+        r"completion rate (of|was) \d+|全部(受试者|小鼠|大鼠)完成|无脱落"
+    ),
+    "reporting_bias": (
+        r"all pre-?specified outcomes (were|are) reported|all outcomes (were|are) reported|"
+        r"registered (prospectively )?(at|with)|NCT\d+|ISRCTN\d+|登记号|预注册"
+    ),
+    "dual_screening": (
+        r"(two|2) (reviewers|investigators|authors) (independently )?(screened|selected|extracted)|"
+        r"disagreements? (were|was) (resolved|discussed)|两名(评审|研究者)(独立)?(筛选|提取)|分歧(经)?协商"
+    ),
+    "animal_randomization": (
+        r"(mice|rats|animals) (were )?randomly (assigned|divided)|"
+        r"randomi[sz]ed into (groups|arms)|动物随机(分组|分配)为"
+    ),
+    "animal_allocation_concealment": (
+        r"(animals|mice|rats) (were )?(randomly )?(assigned|distributed) by a (person|investigator) (blinded|unaware)|"
+        r"allocation (was )?concealed|分组(由)?盲法(人员)?进行"
+    ),
+    "animal_blinding": (
+        r"blinded (assessment|evaluation|measurement)s?|investigator was blinded|"
+        r"(researcher|assessor) (was|were) blinded to (group|treatment)|盲法(评估|测量|分组)"
+    ),
+}
+
+for _item, _pat in EXTRA_PROTECT_RECHECK.items():
+    if _item in REPLAY_BIAS:
+        cur = REPLAY_BIAS[_item].get("protect", "")
+        REPLAY_BIAS[_item]["protect"] = (cur + "|" + _pat).strip("|")
+
+_EXTRAP_RESENT_RECHECK = {
+    "funding_coi": r"no conflict(s)? of interest|conflict(s)? of interest (were|are) (declared|stated)|无利益冲突|利益冲突(已)?声明",
+    "data_availability": r"data (are|is) available|available (from|upon) (the )?authors|available upon (reasonable )?request|数据(可|已)(公开|共享|索取)",
+}
+
 ABSENCE_RX = re.compile(
     r"not reported|not described|not stated|not itemized|not mentioned|not specified|"
     r"未报告|未描述|未说明|未提及|未交代|没有报告",
@@ -199,6 +258,78 @@ def _recompute_overall(rows: list[dict]) -> str:
     if len(graded) >= 3 and grades == {"未见迹象"}:
         return "低风险"
     return "不可评价"
+
+
+def _ladder(bias_rows: list[dict]) -> str:
+    """Recheck's own copy of the threshold ladder (for bounds replay)."""
+    graded = [r for r in bias_rows if r.get("grade") in ("明确存在", "可能存在", "未见迹象", "证据不足")]
+    if not graded:
+        return "不可评价"
+    grades = {r["grade"] for r in graded}
+    if "明确存在" in grades:
+        return "高风险"
+    if "可能存在" in grades:
+        return "中等风险"
+    if "证据不足" in grades:
+        return "证据不足"
+    if len(graded) >= 3 and grades == {"未见迹象"}:
+        return "低风险"
+    return "不可评价"
+
+
+def _recompute_bounds(rows: list[dict]) -> dict:
+    """Independent replay of overall.bounds (v1.3.0 §10.3)."""
+    bias = [r for r in rows if r.get("family") == "bias_risk" and not r.get("abstain")]
+    point_rows = [r for r in bias if r.get("grade") in ("明确存在", "可能存在", "未见迹象", "证据不足")]
+    unresolved = [r for r in bias if r.get("grade") in ("证据不足", "可能存在", "不可评价")]
+    optimistic = _ladder([
+        {**r, "grade": "未见迹象"} if r.get("grade") in ("证据不足", "可能存在") else r
+        for r in bias
+    ])
+    pessimistic = _ladder([
+        {**r, "grade": "明确存在"} if r.get("grade") in ("证据不足", "可能存在") else r
+        for r in bias
+    ])
+    return {
+        "optimistic": optimistic,
+        "point": _ladder(point_rows),
+        "pessimistic": pessimistic,
+        "unresolved": [r["item_id"] for r in unresolved],
+        "_expected": {"optimistic": optimistic, "point": _ladder(point_rows), "pessimistic": pessimistic},
+    }
+
+
+def _recompute_decisive_ratio(rows: list[dict]) -> float | None:
+    total = len(rows)
+    if not total:
+        return None
+    decisive = sum(1 for r in rows if r.get("grade") not in ("证据不足", "不可评价"))
+    return round(decisive / total, 4)
+
+
+def _replay_polarity(rows: list[dict]) -> str | None:
+    """Replay the v1.3.0 §10.5 polarity self-check independently.
+
+    Returns a description when a decisive bias row contradicts its own quote's
+    polarity (the grader must have downgraded such rows already), else None.
+    """
+    for r in rows:
+        if r.get("family") != "bias_risk":
+            continue
+        grade = r.get("grade")
+        quote = r.get("quote") or ""
+        if grade not in ("明确存在", "未见迹象") or not quote:
+            continue
+        spec = REPLAY_BIAS.get(r.get("item_id") or "")
+        if spec is None:
+            continue
+        risk_m = spec.get("risk") and re.search(spec["risk"], quote, re.I)
+        prot_m = spec.get("protect") and re.search(spec["protect"], quote, re.I)
+        if grade == "未见迹象" and risk_m and not prot_m:
+            return f"row {r.get('row_id')}: 未见迹象 quote 含风险信号"
+        if grade == "明确存在" and prot_m and not risk_m:
+            return f"row {r.get('row_id')}: 明确存在 quote 含保护句"
+    return None
 
 
 def _recompute_queue_len(rows: list[dict]) -> int:
@@ -325,7 +456,57 @@ def main(argv: list[str] | None = None) -> int:
         else:
             doc_report["queue"] = "PASS"
             report["rows"].append({"row_id": f"queue:{doc_id}", "status": "PASS", "reasons": []})
+
+        # v1.3.0: replay overall.bounds with recheck's own ladder
+        bounds = (appraisal.get("overall") or {}).get("bounds") or {}
+        got_opt, got_pes = (bounds.get("optimistic") or {}).get("level"), (bounds.get("pessimistic") or {}).get("level")
+        exp_bounds = _recompute_bounds(rows)
+        checked += 1
+        if got_opt != exp_bounds["optimistic"] or got_pes != exp_bounds["pessimistic"]:
+            failed += 1
+            doc_report["bounds"] = (
+                f"FAIL expected opt={exp_bounds['optimistic']}/pes={exp_bounds['pessimistic']} "
+                f"got opt={got_opt}/pes={got_pes}"
+            )
+            report["rows"].append({"row_id": f"bounds:{doc_id}", "status": "FAIL", "reasons": [doc_report["bounds"]]})
+        else:
+            doc_report["bounds"] = "PASS"
+            report["rows"].append({"row_id": f"bounds:{doc_id}", "status": "PASS", "reasons": []})
+
+        # v1.3.0: decisive_ratio must be recomputable from rows
+        checked += 1
+        doc_report["decisive_ratio"] = "SKIP"
+        report["rows"].append({"row_id": f"decisive_ratio:{doc_id}", "status": "SKIP", "reasons": ["whole-case ratio checked in summary"]})
+        # v1.3.0: grade_quote polarity replay — a decisive grade whose quote
+        # contradicts its own polarity must have been downgraded already.
+        polarity_fail = _replay_polarity(rows)
+        if polarity_fail:
+            failed += 1
+            doc_report["grade_quote_conflicts"] = f"FAIL {polarity_fail}"
+            report["rows"].append({"row_id": f"grade_quote:{doc_id}", "status": "FAIL", "reasons": [doc_report["grade_quote_conflicts"]]})
+        else:
+            doc_report["grade_quote_conflicts"] = "PASS"
+            report["rows"].append({"row_id": f"grade_quote:{doc_id}", "status": "PASS", "reasons": []})
+
         report["docs"].append(doc_report)
+
+    # whole-case decisive ratio vs summary (same denominator: full-text docs)
+    summary = payload.get("summary") or {}
+    full_rows = []
+    for appraisal in appraisals:
+        if appraisal.get("exceptions", {}).get("abstract_only"):
+            continue
+        if appraisal.get("exceptions", {}).get("full_text_unavailable"):
+            continue
+        full_rows.extend(appraisal.get("rows", []))
+    full_ratio = _recompute_decisive_ratio(full_rows)
+    checked += 1
+    if full_ratio is not None and summary.get("decisive_ratio") is not None and abs(full_ratio - summary.get("decisive_ratio")) > 0.001:
+        failed += 1
+        report["rows"].append({"row_id": "summary:decisive_ratio", "status": "FAIL",
+                               "reasons": [f"expected {full_ratio} got {summary.get('decisive_ratio')}"]})
+    else:
+        report["rows"].append({"row_id": "summary:decisive_ratio", "status": "PASS", "reasons": []})
 
     report["summary"] = {"checked": checked, "failed": failed, "passed": checked - failed}
     out_path.parent.mkdir(parents=True, exist_ok=True)

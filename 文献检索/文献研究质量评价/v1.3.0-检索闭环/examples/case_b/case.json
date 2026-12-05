@@ -1,0 +1,9 @@
+{
+  "case_id": "example-case-b",
+  "research_question": "评估三篇本地文献的研究设计与报告质量",
+  "output_contract": [
+    "检索结果",
+    "证据记录",
+    "状态说明"
+  ]
+}
