@@ -12,8 +12,8 @@
 | 本地断言 | tests/assert_fixtures.py（本机，不进包）58 项全过；每夹具 recheck 全 PASS；两跑 documents/families/answers 逐字一致 |
 | 真实著录验证 | US 8,697,359 B1（USPTO 公开著录）+ WO 2014/093622 A1（WIPO 公开著录），共享临时申请 61/736,527；本机跑通：2 文献、1 简单族、族内边带 file:line、期限 2033-10-15、recheck 17/17。来源为公开专利著录页转录，仅本机验证，不进仓库、不进包 |
 | 领取 GitHub 附加分 | 否 |
-| 状态 | 已提交，待出分（2026-12-05 15:56 北京时间，scoringState.state=queued） |
-| 得分 | 待填 |
+| 状态 | 已出分（终分 0，outcome=failed） |
+| 得分 | 0 |
 | 查询命令 | playground status --attempt-id 144698 --json |
 | 提交包 | patent-tech-v1.2.0-arm.zip（sha256 e6b9dfad21b0e7f106769735d781606067109d15d51061ccffa0884e648806e3，316032 字节，31 文件，解包 1322675 字节）；CLI dry-run 官方打包后清洗：删 results/ 与 logs/ 镜像、替换占位 Dockerfile/requirements.txt/src/reproduce.py 与 characterization pending 项、声明 model=qwen4-max harness=deepseek-harness |
 | 轨迹 | native_trace/native_trace.jsonl（本次 DSH 会话真实导出，452 步，令牌脱敏、长正文截断并带 body_truncated 标记）；--raw-messages 同一文件 |
@@ -27,3 +27,9 @@
 修复对照 v1.1.0 产物五处硬伤：重复候选（文献级去重）、假同族（族只认共享优先权）、号码类型不一致（形态判定+核心一致）、论文进状态表（只含专利）、检索式数字碎片（terms 过滤+查询侧定型）。详见 `docs/failure_notes.md`。
 
 不写预计得分、不写增益对照分数。
+
+<!-- platform-verbatim attempt=144698 -->
+评语（原文）：Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.
+scoringDetails：gradable true，harbor_reward 0，playground_score 0，source harbor_worker，trace_factor 1；outcome=failed；harbor_status=scored；harbor_errors=0；execStatus=completed
+execLog：null
+<!-- /platform-verbatim attempt=144698 -->
