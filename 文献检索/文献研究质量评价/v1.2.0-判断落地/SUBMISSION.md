@@ -9,22 +9,25 @@
 | 父版本 | v1.1.0-增益补齐（attempt 141155，`.pyc` 进包未评测）→ v1.0.0-探针（attempt 137664，终分 66） |
 | 本地检查（夹具运行前，py_compile） | 0 |
 | 本地检查（夹具运行后退出码） | 0 |
-| 状态 | 已提交，评测中（submitted / scoringState.state=evaluating / scoreIsFinal=false） |
-| 得分 |  |
+| 状态 | 已出分（status=scored / harbor_status=scored / scoringState.state=final / scoreIsFinal=true） |
+| 得分 | 75.3333（resultsJson.harbor_score 75.333333） |
 | 查询命令 | `playground status --attempt-id 144575 --json` |
 | 提交时间（北京时间） | 2026-12-05 15:11 |
-| 查询时间（北京时间） | 2026-12-05 15:13 |
+| 查询时间（北京时间） | 2026-12-05 17:11 |
 | 包 sha256 | `06343407303771a306b3369e081a6e456f2bc7e75eec4935f213ddc434d9c6bc` |
 | 仓库 commit | 见本次推送 |
 
 <!-- platform-verbatim attempt=144575 -->
-status: submitted
-scoringState.state: evaluating
-scoringState.scoreIsFinal: false
-score: 0
+status: scored
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 75.3333
+resultsJson.harbor_score: 75.333333
+评语（scoringDetails.summary）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：null
 <!-- /platform-verbatim attempt=144575 -->
 
-排队中的 score 0 不是终分。
+提交当时的排队快照（submitted / evaluating / score 0）已由上方终评记录替换。
 
 ## 本版相对 v1.1.0 的变化
 
