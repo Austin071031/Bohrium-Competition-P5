@@ -9,9 +9,10 @@
 | 父版本 | v1.0.0-探针，attempt 137664，终分 66 |
 | 本地检查（夹具运行前，py_compile 与 appraise 自检） | 0 |
 | 本地检查（夹具运行后退出码） | 0 |
-| 状态 | 待出分 |
-| 得分 |  |
+| 状态 | 预检失败（未进入沙箱评测，不扣次数） |
+| 得分 | —（未评测，不计分） |
 | 查询命令 | `playground status --attempt-id 141155 --json` |
+| 查询时间（北京时间） | 2026-12-05 11:06 |
 | 提交时间（北京时间） | 2026-12-04 14:28 |
 | 包 sha256 | `77f934f92e4ffdf71f2041b5deedee8ca66fb2c43f4094f41bc28e096ab5b9ac` |
 | 仓库 commit | `4581c11f3af2dff94671b4f00e60b59ba621bba5` |
@@ -25,7 +26,9 @@ contest_upload_quota.used: 2
 contest_upload_quota.limit: 5
 <!-- /platform-verbatim attempt=141155 -->
 
-排队中的 score 0 不是终分。
+排队中的 score 0 不是终分。上方 verbatim 块保留提交当时的排队状态，不重复粘贴。
+
+2026-12-05 11:06（北京时间）复查：平台判定预检失败，未进入沙箱评测，不扣提交次数。原因是包内 `outputs/scripts/__pycache__/` 下的 `.pyc` 属不支持的文件类型（unsupported Skill resource）。该次提交无终分，本题最高分仍取 v1.0.0-探针 的 66。
 
 父版本在真实材料上的 `证据记录` 没有 `appraisal`。这一版的判断依据是主产物字段，平台没有分项分，下表的「落地」都是推断。
 
