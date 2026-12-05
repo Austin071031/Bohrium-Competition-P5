@@ -1,0 +1,3713 @@
+{
+  "case_id": "example-patent-tech-001",
+  "status": "partial",
+  "status_reason": "local number/topic search written; official legal status and exhaustive families were not verified",
+  "output_contract": {
+    "case_id": "example-patent-tech-001",
+    "status": "partial",
+    "sources": [
+      {
+        "role": "case",
+        "path": "examples/minimal/case.json:1",
+        "queried_at": "2026-12-05T07:39:18.399400+00:00",
+        "queried_at_kind": "local_run",
+        "source_version": null
+      },
+      {
+        "role": "task",
+        "path": "examples/minimal/task.md:1",
+        "queried_at": "2026-12-05T07:39:18.399400+00:00",
+        "queried_at_kind": "local_run",
+        "source_version": null
+      },
+      {
+        "role": "patent_text",
+        "path": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:1",
+        "queried_at": "2026-12-05T07:39:18.399400+00:00",
+        "queried_at_kind": "local_run",
+        "source_version": null
+      },
+      {
+        "role": "queries",
+        "path": "examples/minimal/materials/queries.json:1",
+        "queried_at": "2026-12-05T07:39:18.399400+00:00",
+        "queried_at_kind": "local_run",
+        "source_version": null
+      },
+      {
+        "role": "scientific_paper",
+        "path": "examples/minimal/materials/papers.json:1",
+        "queried_at": "2026-12-05T07:39:18.399400+00:00",
+        "queried_at_kind": "local_run",
+        "source_version": null
+      },
+      {
+        "role": "patent",
+        "path": "examples/minimal/materials/patents.json:1",
+        "queried_at": "2026-12-05T07:39:18.399400+00:00",
+        "queried_at_kind": "local_run",
+        "source_version": null
+      }
+    ],
+    "uncertainty": [
+      {
+        "kind": "legal_status_unknown",
+        "detail": "no official legal status in local materials",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+      },
+      {
+        "kind": "legal_status_unknown",
+        "detail": "no official legal status in local materials",
+        "source": "examples/minimal/materials/papers.json:7"
+      },
+      {
+        "kind": "legal_status_unknown",
+        "detail": "no official legal status in local materials",
+        "source": "examples/minimal/materials/patents.json:7"
+      },
+      {
+        "kind": "legal_status_unknown",
+        "detail": "no official legal status in local materials",
+        "source": "examples/minimal/materials/patents.json:37"
+      },
+      {
+        "kind": "authorization",
+        "detail": "source license grade yellow",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+      }
+    ],
+    "change_records": [
+      {
+        "action": "load_case",
+        "source": "examples/minimal/case.json:1",
+        "at": "2026-12-05T07:39:18.333673+00:00"
+      },
+      {
+        "action": "load_task",
+        "source": "examples/minimal/task.md:1",
+        "at": "2026-12-05T07:39:18.335001+00:00"
+      },
+      {
+        "action": "classify_source",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:1",
+        "kind": "patent_text",
+        "at": "2026-12-05T07:39:18.337662+00:00"
+      },
+      {
+        "action": "classify_source",
+        "source": "examples/minimal/materials/queries.json:1",
+        "kind": "queries",
+        "at": "2026-12-05T07:39:18.340139+00:00"
+      },
+      {
+        "action": "classify_source",
+        "source": "examples/minimal/materials/papers.json:1",
+        "kind": "scientific_paper",
+        "at": "2026-12-05T07:39:18.341049+00:00"
+      },
+      {
+        "action": "classify_source",
+        "source": "examples/minimal/materials/patents.json:1",
+        "kind": "patent",
+        "at": "2026-12-05T07:39:18.348745+00:00"
+      },
+      {
+        "action": "extract_records",
+        "record_count": 4,
+        "query_count": 2,
+        "at": "2026-12-05T07:39:18.349717+00:00"
+      },
+      {
+        "action": "apply_gains",
+        "at": "2026-12-05T07:39:18.402771+00:00"
+      }
+    ],
+    "retrieval_results": {
+      "queries": [
+        {
+          "id": "q-number",
+          "type": "number",
+          "query": "US 8,697,359",
+          "numbers": [
+            {
+              "raw": "US 8,697,359",
+              "normalized": "US8697359",
+              "core": "US8697359",
+              "country": "US",
+              "serial": "8697359",
+              "kind": "",
+              "number_type": "grant",
+              "document_role": "granted_patent",
+              "type_basis": "kind_code",
+              "type_confidence": "high",
+              "field": null
+            }
+          ],
+          "ipc": [],
+          "expression": [
+            {
+              "literature_class": "patent",
+              "numbers": [
+                {
+                  "raw": "US 8,697,359",
+                  "normalized": "US8697359",
+                  "core": "US8697359",
+                  "country": "US",
+                  "serial": "8697359",
+                  "kind": "",
+                  "number_type": "grant",
+                  "document_role": "granted_patent",
+                  "type_basis": "kind_code",
+                  "type_confidence": "high",
+                  "field": null
+                }
+              ],
+              "terms": [],
+              "ipc_cpc": [],
+              "applicant": null,
+              "fields": [
+                "numbers",
+                "title",
+                "abstract",
+                "claims"
+              ],
+              "rule_id": "QUERY-CLASS"
+            }
+          ],
+          "hits": [
+            {
+              "doc_id": "DOC-US8697359B1",
+              "score": 0.9,
+              "features": [
+                "number_core"
+              ],
+              "rank": 1
+            }
+          ],
+          "answer": {
+            "conclusion_grade": "B_线索级",
+            "conclusion": "本地语料 4 条记录中，本查询命中 1 篇文献（1 件专利、0 篇技术文献），另有 2 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+          }
+        },
+        {
+          "id": "q-topic",
+          "type": "topic",
+          "query": "CRISPR-Cas systems for altering expression of gene products",
+          "numbers": [],
+          "ipc": [
+            "C12N15/00",
+            "C12N9/22"
+          ],
+          "expression": [
+            {
+              "literature_class": "patent",
+              "numbers": [],
+              "terms": [
+                "altering",
+                "cas",
+                "crispr",
+                "expression",
+                "gene",
+                "products"
+              ],
+              "ipc_cpc": [
+                "C12N15/00",
+                "C12N9/22"
+              ],
+              "applicant": null,
+              "fields": [
+                "title",
+                "abstract",
+                "claims",
+                "ipc_cpc",
+                "applicant"
+              ],
+              "rule_id": "QUERY-CLASS"
+            },
+            {
+              "literature_class": "technical",
+              "numbers": [],
+              "terms": [
+                "altering",
+                "cas",
+                "crispr",
+                "expression",
+                "gene",
+                "products"
+              ],
+              "ipc_cpc": [],
+              "applicant": null,
+              "fields": [
+                "title",
+                "abstract",
+                "doi"
+              ],
+              "rule_id": "QUERY-CLASS"
+            }
+          ],
+          "hits": [
+            {
+              "doc_id": "DOC-US8697359B1",
+              "score": 1.0,
+              "features": [
+                "title_term",
+                "abstract_term",
+                "ipc_exact"
+              ],
+              "rank": 1
+            },
+            {
+              "doc_id": "DOC-DOI-10-1126-science-1225829",
+              "score": 0.2,
+              "features": [
+                "abstract_term"
+              ],
+              "rank": 2
+            }
+          ],
+          "answer": {
+            "conclusion_grade": "B_线索级",
+            "conclusion": "本地语料 4 条记录中，本查询命中 2 篇文献（1 件专利、1 篇技术文献），另有 1 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+          }
+        }
+      ],
+      "candidate_count": 3,
+      "record_count": 4,
+      "document_count": 3,
+      "candidates": [
+        {
+          "rank": 1,
+          "query_id": "q-number",
+          "doc_id": "DOC-US8697359B1",
+          "record_ids": [
+            "r1",
+            "r3"
+          ],
+          "document_type": "patent",
+          "literature_class": "patent",
+          "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+          "numbers": [
+            {
+              "raw": "US 8,697,359 B1",
+              "normalized": "US8697359B1",
+              "core": "US8697359",
+              "country": "US",
+              "serial": "8697359",
+              "kind": "B1",
+              "number_type": "grant",
+              "document_role": "granted_patent",
+              "type_basis": "kind_code",
+              "type_confidence": "high",
+              "field": "grant",
+              "line": 5,
+              "fields_seen_in": [
+                "text_line_5",
+                "grant"
+              ]
+            },
+            {
+              "raw": "14/054,414",
+              "normalized": "US14/054414",
+              "core": "US14/054414",
+              "country": "US",
+              "serial": "14/054414",
+              "kind": "",
+              "number_type": "application",
+              "document_role": "non_provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "application",
+              "line": 12,
+              "fields_seen_in": [
+                "text_line_12",
+                "application"
+              ]
+            },
+            {
+              "raw": "61/736,527",
+              "normalized": "US61/736527",
+              "core": "US61/736527",
+              "country": "US",
+              "serial": "61/736527",
+              "kind": "",
+              "number_type": "provisional",
+              "document_role": "provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "provisional",
+              "line": 16,
+              "fields_seen_in": [
+                "text_line_16",
+                "priority"
+              ]
+            }
+          ],
+          "doi": null,
+          "inventors": [
+            "Feng Zhang"
+          ],
+          "applicants": [
+            "The Broad Institute, Inc.",
+            "Massachusetts Institute of Technology"
+          ],
+          "ipc_cpc": [
+            "C12N9/22",
+            "C12N15/00",
+            "C12Q1/68",
+            "C12N9/14",
+            "C12N9/52",
+            "C07H21/02",
+            "C07H21/04"
+          ],
+          "year": "2014-04-15",
+          "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+          "relevance_reasons": [
+            "number_core:0.9"
+          ],
+          "score": 0.9,
+          "features": [
+            "number_core"
+          ],
+          "observed_legal_status": null,
+          "official_legal_status_verified": false,
+          "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+          "family_id": null
+        },
+        {
+          "rank": 1,
+          "query_id": "q-topic",
+          "doc_id": "DOC-US8697359B1",
+          "record_ids": [
+            "r1",
+            "r3"
+          ],
+          "document_type": "patent",
+          "literature_class": "patent",
+          "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+          "numbers": [
+            {
+              "raw": "US 8,697,359 B1",
+              "normalized": "US8697359B1",
+              "core": "US8697359",
+              "country": "US",
+              "serial": "8697359",
+              "kind": "B1",
+              "number_type": "grant",
+              "document_role": "granted_patent",
+              "type_basis": "kind_code",
+              "type_confidence": "high",
+              "field": "grant",
+              "line": 5,
+              "fields_seen_in": [
+                "text_line_5",
+                "grant"
+              ]
+            },
+            {
+              "raw": "14/054,414",
+              "normalized": "US14/054414",
+              "core": "US14/054414",
+              "country": "US",
+              "serial": "14/054414",
+              "kind": "",
+              "number_type": "application",
+              "document_role": "non_provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "application",
+              "line": 12,
+              "fields_seen_in": [
+                "text_line_12",
+                "application"
+              ]
+            },
+            {
+              "raw": "61/736,527",
+              "normalized": "US61/736527",
+              "core": "US61/736527",
+              "country": "US",
+              "serial": "61/736527",
+              "kind": "",
+              "number_type": "provisional",
+              "document_role": "provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "provisional",
+              "line": 16,
+              "fields_seen_in": [
+                "text_line_16",
+                "priority"
+              ]
+            }
+          ],
+          "doi": null,
+          "inventors": [
+            "Feng Zhang"
+          ],
+          "applicants": [
+            "The Broad Institute, Inc.",
+            "Massachusetts Institute of Technology"
+          ],
+          "ipc_cpc": [
+            "C12N9/22",
+            "C12N15/00",
+            "C12Q1/68",
+            "C12N9/14",
+            "C12N9/52",
+            "C07H21/02",
+            "C07H21/04"
+          ],
+          "year": "2014-04-15",
+          "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+          "relevance_reasons": [
+            "title_term:0.3",
+            "abstract_term:0.2",
+            "ipc_exact:0.5"
+          ],
+          "score": 1.0,
+          "features": [
+            "title_term",
+            "abstract_term",
+            "ipc_exact"
+          ],
+          "observed_legal_status": null,
+          "official_legal_status_verified": false,
+          "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+          "family_id": null
+        },
+        {
+          "rank": 2,
+          "query_id": "q-topic",
+          "doc_id": "DOC-DOI-10-1126-science-1225829",
+          "record_ids": [
+            "r2"
+          ],
+          "document_type": "technical",
+          "literature_class": "technical",
+          "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+          "numbers": [],
+          "doi": "10.1126/science.1225829",
+          "inventors": [
+            "Martin Jinek",
+            "Krzysztof Chylinski",
+            "Ines Fonfara",
+            "Michael Hauer",
+            "Jennifer A. Doudna",
+            "Emmanuelle Charpentier"
+          ],
+          "applicants": [],
+          "ipc_cpc": [],
+          "year": null,
+          "source": "examples/minimal/materials/papers.json:7",
+          "relevance_reasons": [
+            "abstract_term:0.2"
+          ],
+          "score": 0.2,
+          "features": [
+            "abstract_term"
+          ],
+          "observed_legal_status": null,
+          "official_legal_status_verified": false,
+          "license": "Public bibliographic metadata for an example fixture.",
+          "family_id": null
+        }
+      ],
+      "completed": [
+        "local inventory",
+        "number normalization with one type per number core",
+        "record->document->family entity resolution",
+        "number and topic matching against deduplicated documents",
+        "claim versions and locators where text is present",
+        "legal-status register classes and computed term estimates",
+        "per-query conclusions with grades and guards"
+      ],
+      "not_completed": [
+        "official legal-status verification beyond local extracts",
+        "extended family / exhaustive family construction",
+        "live remote search"
+      ]
+    },
+    "evidence_records": {
+      "entries": [
+        {
+          "kind": "query_match",
+          "query_id": "q-number",
+          "query": "US 8,697,359",
+          "doc_id": "DOC-US8697359B1",
+          "features": [
+            "number_core"
+          ],
+          "score": 0.9,
+          "rule_id": "NUMBER-MATCH",
+          "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+        },
+        {
+          "kind": "query_match",
+          "query_id": "q-topic",
+          "query": "CRISPR-Cas systems for altering expression of gene products",
+          "doc_id": "DOC-US8697359B1",
+          "features": [
+            "title_term",
+            "abstract_term",
+            "ipc_exact"
+          ],
+          "score": 1.0,
+          "rule_id": "TOPIC-MATCH",
+          "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+        },
+        {
+          "kind": "query_match",
+          "query_id": "q-topic",
+          "query": "CRISPR-Cas systems for altering expression of gene products",
+          "doc_id": "DOC-DOI-10-1126-science-1225829",
+          "features": [
+            "abstract_term"
+          ],
+          "score": 0.2,
+          "rule_id": "TOPIC-MATCH",
+          "source": "examples/minimal/materials/papers.json:7"
+        }
+      ],
+      "claims": [],
+      "claim_diff": [],
+      "claim_extraction": [
+        {
+          "doc_id": "DOC-US8697359B1",
+          "version_id": "DOC-US8697359B1:grant:2014-04-15",
+          "record_id": "r1",
+          "wide_gap_ratio": 0.0
+        }
+      ],
+      "field_map": [
+        {
+          "source_key": "patent_number",
+          "output_field": "numbers[number_type=grant]"
+        },
+        {
+          "source_key": "publication_number",
+          "output_field": "numbers[number_type=publication]"
+        },
+        {
+          "source_key": "application_number",
+          "output_field": "numbers[number_type=application]"
+        },
+        {
+          "source_key": "priority_number",
+          "output_field": "numbers[number_type=provisional|application, document_role=priority_claimed]"
+        },
+        {
+          "source_key": "ipc",
+          "output_field": "ipc_cpc"
+        },
+        {
+          "source_key": "cpc",
+          "output_field": "ipc_cpc"
+        },
+        {
+          "source_key": "family_id",
+          "output_field": "family_id_local（仅本地键，不作为同族依据）"
+        },
+        {
+          "source_key": "observed_legal_status",
+          "output_field": "legal_status.current_official_status（仅 official_extract）"
+        },
+        {
+          "source_key": "legal_status_source",
+          "output_field": "legal_status.register_class"
+        },
+        {
+          "source_key": "filed",
+          "output_field": "term_estimate.inputs.filing_date"
+        },
+        {
+          "source_key": "grant_date",
+          "output_field": "term_estimate.inputs.grant_date"
+        },
+        {
+          "source_key": "priority_date",
+          "output_field": "term_estimate.inputs.priority_date"
+        },
+        {
+          "source_key": "pta_days",
+          "output_field": "term_estimate.inputs.pta_days"
+        },
+        {
+          "source_key": "license",
+          "output_field": "authorization.grade"
+        },
+        {
+          "source_key": "title",
+          "output_field": "documents.title（第一个非空）"
+        },
+        {
+          "source_key": "abstract",
+          "output_field": "documents.abstract"
+        },
+        {
+          "source_key": "doi",
+          "output_field": "documents.doi"
+        },
+        {
+          "source_key": "applicants/assignees",
+          "output_field": "documents.applicants"
+        },
+        {
+          "source_key": "authors",
+          "output_field": "documents.authors"
+        },
+        {
+          "source_key": "claims_excerpt",
+          "output_field": "claims[].quote（结构化权项字段）"
+        }
+      ],
+      "score_weights": {
+        "number_exact": 1.0,
+        "number_core": 0.9,
+        "ipc_exact": 0.5,
+        "ipc_prefix": 0.35,
+        "title_term": 0.3,
+        "claims_term": 0.25,
+        "abstract_term": 0.2,
+        "applicant": 0.2,
+        "observed_link": 0.1
+      },
+      "method": {
+        "name": "local-patent-tech-v1.2",
+        "entity_model": "record->document->family",
+        "boundary": {
+          "comparison_objects": [
+            {
+              "object": "commercial patent database",
+              "mechanism_difference": "商用库直接给官方状态与扩展族，但需授权与付费；本技能只在本地授权语料上做可复算的实体解析与核验，证据不足时显式降级为 null/线索级，不冒充登记结论"
+            },
+            {
+              "object": "generic retrieval agent",
+              "mechanism_difference": "通用 Agent 把主题词丢进搜索再拼网页摘要，公开号/授权号混用、互引当同族；本技能按记录→文献→同族三级解析，号码核心全篇单一类型，同族只认共享优先权，结论分 A/B/C 级并带守卫"
+            },
+            {
+              "object": "manual search",
+              "mechanism_difference": "人工查新逐条回官方库核对、口径因人而异；本技能把检查合并成动作级 review_queue（带 where/covers），并用 recheck.py 让第二个人仅凭 result.json 与输入重算全部结论"
+            }
+          ],
+          "not": [
+            "商用专利数据库替代",
+            "在线登记簿实时核验",
+            "自由实施意见",
+            "侵权意见",
+            "价值评估"
+          ],
+          "limits": [
+            "没有官方登记摘录时现势状态保持 null",
+            "看到的链接不是穷尽同族，也不是权利要求范围等同",
+            "WO/OCR 粘连边界按原文保留",
+            "期限推算是计算值，未计 PTE 与未载明调整，非法律意见"
+          ]
+        }
+      }
+    },
+    "status_notes": [
+      {
+        "kind": "legal_status",
+        "detail": "official legal status was not checked against a patent-office register"
+      },
+      {
+        "kind": "claim_text_absent",
+        "detail": "no locatable claim text for DOC-US4683202A in local materials",
+        "source": "examples/minimal/materials/patents.json:37"
+      },
+      {
+        "kind": "claim_text_absent",
+        "detail": "no locatable claim text for DOC-US8697359B1 in local materials",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+      },
+      {
+        "kind": "remote_not_used",
+        "detail": "本地-only 运行：不发起 HTTP，限流/鉴权异常不适用；如接官方库需另行授权"
+      }
+    ],
+    "patent_families": [],
+    "legal_status": [
+      {
+        "doc_id": "DOC-US4683202A",
+        "title": "Process for amplifying nucleic acid sequences",
+        "numbers": [
+          {
+            "raw": "US 4,683,202 A",
+            "normalized": "US4683202A",
+            "core": "US4683202",
+            "country": "US",
+            "serial": "4683202",
+            "kind": "A",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "fields_seen_in": [
+              "grant"
+            ]
+          },
+          {
+            "raw": "06/791,308",
+            "normalized": "US06/791308",
+            "core": "US06/791308",
+            "country": "US",
+            "serial": "06/791308",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "fields_seen_in": [
+              "application"
+            ]
+          }
+        ],
+        "register_class": "absent",
+        "current_official_status": null,
+        "as_of": null,
+        "lag_note": "官方登记簿未核验；现势状态未知",
+        "events": [],
+        "status_source": null,
+        "rule_id": "STATUS-ABSENT",
+        "term_estimate": {
+          "inputs": {
+            "filing_date": "1985-10-25",
+            "grant_date": "1987-07-28",
+            "priority_date": null,
+            "pta_days": 0
+          },
+          "formula": "max(grant_date+17y, filing_date+20y)",
+          "computed": "2005-10-25",
+          "label": "computed_estimate",
+          "basis": "filing_date < 1995-06-08",
+          "note": "计算值（computed_estimate）；未计 PTE 与材料未载明的调整，非法律意见",
+          "rule_id": "TERM-PRE1995-TRANSITION"
+        },
+        "source": "examples/minimal/materials/patents.json:37"
+      },
+      {
+        "doc_id": "DOC-US8697359B1",
+        "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+        "numbers": [
+          {
+            "raw": "US 8,697,359 B1",
+            "normalized": "US8697359B1",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "B1",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "line": 5,
+            "fields_seen_in": [
+              "text_line_5",
+              "grant"
+            ]
+          },
+          {
+            "raw": "14/054,414",
+            "normalized": "US14/054414",
+            "core": "US14/054414",
+            "country": "US",
+            "serial": "14/054414",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "line": 12,
+            "fields_seen_in": [
+              "text_line_12",
+              "application"
+            ]
+          },
+          {
+            "raw": "61/736,527",
+            "normalized": "US61/736527",
+            "core": "US61/736527",
+            "country": "US",
+            "serial": "61/736527",
+            "kind": "",
+            "number_type": "provisional",
+            "document_role": "provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "provisional",
+            "line": 16,
+            "fields_seen_in": [
+              "text_line_16",
+              "priority"
+            ]
+          }
+        ],
+        "register_class": "absent",
+        "current_official_status": null,
+        "as_of": null,
+        "lag_note": "官方登记簿未核验；现势状态未知",
+        "events": [],
+        "status_source": null,
+        "rule_id": "STATUS-ABSENT",
+        "term_estimate": {
+          "inputs": {
+            "filing_date": "2013-10-15",
+            "grant_date": "2014-04-15",
+            "priority_date": null,
+            "pta_days": 0
+          },
+          "formula": "filing_date+20y+PTA",
+          "computed": "2033-10-15",
+          "label": "computed_estimate",
+          "basis": "filing_date >= 1995-06-08",
+          "note": "计算值（computed_estimate）；未计 PTE 与材料未载明的调整，非法律意见",
+          "rule_id": "TERM-POST1995-20Y"
+        },
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+      }
+    ],
+    "authorization": [
+      {
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+        "doc_id": "DOC-US8697359B1",
+        "license": "not stated in local file",
+        "grade": "yellow",
+        "display_policy": "only locally provided fields; no paywall bypass"
+      },
+      {
+        "source": "examples/minimal/materials/papers.json:7",
+        "doc_id": "DOC-DOI-10-1126-science-1225829",
+        "license": "Public bibliographic metadata for an example fixture.",
+        "grade": "green",
+        "display_policy": "only locally provided fields; no paywall bypass"
+      },
+      {
+        "source": "examples/minimal/materials/patents.json:7",
+        "doc_id": "DOC-US8697359B1",
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "grade": "green",
+        "display_policy": "only locally provided fields; no paywall bypass"
+      },
+      {
+        "source": "examples/minimal/materials/patents.json:37",
+        "doc_id": "DOC-US4683202A",
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "grade": "green",
+        "display_policy": "only locally provided fields; no paywall bypass"
+      }
+    ],
+    "risk_flags": [
+      {
+        "flag": "official_status_absent",
+        "detail": "2 件专利无官方登记摘录，现势状态为 null",
+        "doc_ids": [
+          "DOC-US4683202A",
+          "DOC-US8697359B1"
+        ]
+      },
+      {
+        "flag": "claims_missing",
+        "detail": "2 件专利未见可定位权项文本",
+        "doc_ids": [
+          "DOC-US4683202A",
+          "DOC-US8697359B1"
+        ]
+      },
+      {
+        "flag": "number_type_resolved",
+        "detail": "1 处号码类型按规则统一，明细见 number_conflicts[]"
+      }
+    ],
+    "review_queue": [
+      {
+        "item_id": "RQ-001",
+        "action": "verify_status",
+        "what": "打开 USPTO Patent Center / EPO Register 核对 US4683202A 的现势登记状态；本地为 absent",
+        "where": "DOC-US4683202A",
+        "covers": [
+          "DOC-US4683202A:status"
+        ],
+        "priority": "high",
+        "rule_id": "HUMAN-REVIEW"
+      },
+      {
+        "item_id": "RQ-002",
+        "action": "verify_status",
+        "what": "打开 USPTO Patent Center / EPO Register 核对 US8697359B1 的现势登记状态；本地为 absent",
+        "where": "DOC-US8697359B1",
+        "covers": [
+          "DOC-US8697359B1:status"
+        ],
+        "priority": "high",
+        "rule_id": "HUMAN-REVIEW"
+      },
+      {
+        "item_id": "RQ-003",
+        "action": "obtain_claims",
+        "what": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5 索取授权公告全文权利要求书；本地未见可定位权项文本",
+        "where": "DOC-US8697359B1",
+        "covers": [
+          "DOC-US8697359B1:claims"
+        ],
+        "priority": "medium",
+        "rule_id": "HUMAN-REVIEW"
+      },
+      {
+        "item_id": "RQ-004",
+        "action": "confirm_hit",
+        "what": "打开 DOC-DOI-10-1126-science-1225829 的题名/摘要核对与查询「CRISPR-Cas systems for altering expression of gene products」的相关性（弱命中 0.2）",
+        "where": "DOC-DOI-10-1126-science-1225829",
+        "covers": [
+          "DOC-DOI-10-1126-science-1225829:relevance"
+        ],
+        "priority": "low",
+        "rule_id": "HUMAN-REVIEW"
+      }
+    ],
+    "human_review_item_count": 4,
+    "priority_links": [],
+    "records": {
+      "queries": [
+        {
+          "id": "q-number",
+          "type": "number",
+          "query": "US 8,697,359",
+          "numbers": [
+            {
+              "raw": "US 8,697,359",
+              "normalized": "US8697359",
+              "core": "US8697359",
+              "country": "US",
+              "serial": "8697359",
+              "kind": "",
+              "number_type": "grant",
+              "document_role": "granted_patent",
+              "type_basis": "kind_code",
+              "type_confidence": "high",
+              "field": null
+            }
+          ],
+          "ipc": [],
+          "expression": [
+            {
+              "literature_class": "patent",
+              "numbers": [
+                {
+                  "raw": "US 8,697,359",
+                  "normalized": "US8697359",
+                  "core": "US8697359",
+                  "country": "US",
+                  "serial": "8697359",
+                  "kind": "",
+                  "number_type": "grant",
+                  "document_role": "granted_patent",
+                  "type_basis": "kind_code",
+                  "type_confidence": "high",
+                  "field": null
+                }
+              ],
+              "terms": [],
+              "ipc_cpc": [],
+              "applicant": null,
+              "fields": [
+                "numbers",
+                "title",
+                "abstract",
+                "claims"
+              ],
+              "rule_id": "QUERY-CLASS"
+            }
+          ],
+          "hits": [
+            {
+              "doc_id": "DOC-US8697359B1",
+              "score": 0.9,
+              "features": [
+                "number_core"
+              ],
+              "rank": 1
+            }
+          ],
+          "answer": {
+            "conclusion_grade": "B_线索级",
+            "conclusion": "本地语料 4 条记录中，本查询命中 1 篇文献（1 件专利、0 篇技术文献），另有 2 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+          }
+        },
+        {
+          "id": "q-topic",
+          "type": "topic",
+          "query": "CRISPR-Cas systems for altering expression of gene products",
+          "numbers": [],
+          "ipc": [
+            "C12N15/00",
+            "C12N9/22"
+          ],
+          "expression": [
+            {
+              "literature_class": "patent",
+              "numbers": [],
+              "terms": [
+                "altering",
+                "cas",
+                "crispr",
+                "expression",
+                "gene",
+                "products"
+              ],
+              "ipc_cpc": [
+                "C12N15/00",
+                "C12N9/22"
+              ],
+              "applicant": null,
+              "fields": [
+                "title",
+                "abstract",
+                "claims",
+                "ipc_cpc",
+                "applicant"
+              ],
+              "rule_id": "QUERY-CLASS"
+            },
+            {
+              "literature_class": "technical",
+              "numbers": [],
+              "terms": [
+                "altering",
+                "cas",
+                "crispr",
+                "expression",
+                "gene",
+                "products"
+              ],
+              "ipc_cpc": [],
+              "applicant": null,
+              "fields": [
+                "title",
+                "abstract",
+                "doi"
+              ],
+              "rule_id": "QUERY-CLASS"
+            }
+          ],
+          "hits": [
+            {
+              "doc_id": "DOC-US8697359B1",
+              "score": 1.0,
+              "features": [
+                "title_term",
+                "abstract_term",
+                "ipc_exact"
+              ],
+              "rank": 1
+            },
+            {
+              "doc_id": "DOC-DOI-10-1126-science-1225829",
+              "score": 0.2,
+              "features": [
+                "abstract_term"
+              ],
+              "rank": 2
+            }
+          ],
+          "answer": {
+            "conclusion_grade": "B_线索级",
+            "conclusion": "本地语料 4 条记录中，本查询命中 2 篇文献（1 件专利、1 篇技术文献），另有 1 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+          }
+        }
+      ],
+      "candidate_count": 3,
+      "record_count": 4,
+      "document_count": 3,
+      "candidates": [
+        {
+          "rank": 1,
+          "query_id": "q-number",
+          "doc_id": "DOC-US8697359B1",
+          "record_ids": [
+            "r1",
+            "r3"
+          ],
+          "document_type": "patent",
+          "literature_class": "patent",
+          "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+          "numbers": [
+            {
+              "raw": "US 8,697,359 B1",
+              "normalized": "US8697359B1",
+              "core": "US8697359",
+              "country": "US",
+              "serial": "8697359",
+              "kind": "B1",
+              "number_type": "grant",
+              "document_role": "granted_patent",
+              "type_basis": "kind_code",
+              "type_confidence": "high",
+              "field": "grant",
+              "line": 5,
+              "fields_seen_in": [
+                "text_line_5",
+                "grant"
+              ]
+            },
+            {
+              "raw": "14/054,414",
+              "normalized": "US14/054414",
+              "core": "US14/054414",
+              "country": "US",
+              "serial": "14/054414",
+              "kind": "",
+              "number_type": "application",
+              "document_role": "non_provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "application",
+              "line": 12,
+              "fields_seen_in": [
+                "text_line_12",
+                "application"
+              ]
+            },
+            {
+              "raw": "61/736,527",
+              "normalized": "US61/736527",
+              "core": "US61/736527",
+              "country": "US",
+              "serial": "61/736527",
+              "kind": "",
+              "number_type": "provisional",
+              "document_role": "provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "provisional",
+              "line": 16,
+              "fields_seen_in": [
+                "text_line_16",
+                "priority"
+              ]
+            }
+          ],
+          "doi": null,
+          "inventors": [
+            "Feng Zhang"
+          ],
+          "applicants": [
+            "The Broad Institute, Inc.",
+            "Massachusetts Institute of Technology"
+          ],
+          "ipc_cpc": [
+            "C12N9/22",
+            "C12N15/00",
+            "C12Q1/68",
+            "C12N9/14",
+            "C12N9/52",
+            "C07H21/02",
+            "C07H21/04"
+          ],
+          "year": "2014-04-15",
+          "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+          "relevance_reasons": [
+            "number_core:0.9"
+          ],
+          "score": 0.9,
+          "features": [
+            "number_core"
+          ],
+          "observed_legal_status": null,
+          "official_legal_status_verified": false,
+          "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+          "family_id": null
+        },
+        {
+          "rank": 1,
+          "query_id": "q-topic",
+          "doc_id": "DOC-US8697359B1",
+          "record_ids": [
+            "r1",
+            "r3"
+          ],
+          "document_type": "patent",
+          "literature_class": "patent",
+          "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+          "numbers": [
+            {
+              "raw": "US 8,697,359 B1",
+              "normalized": "US8697359B1",
+              "core": "US8697359",
+              "country": "US",
+              "serial": "8697359",
+              "kind": "B1",
+              "number_type": "grant",
+              "document_role": "granted_patent",
+              "type_basis": "kind_code",
+              "type_confidence": "high",
+              "field": "grant",
+              "line": 5,
+              "fields_seen_in": [
+                "text_line_5",
+                "grant"
+              ]
+            },
+            {
+              "raw": "14/054,414",
+              "normalized": "US14/054414",
+              "core": "US14/054414",
+              "country": "US",
+              "serial": "14/054414",
+              "kind": "",
+              "number_type": "application",
+              "document_role": "non_provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "application",
+              "line": 12,
+              "fields_seen_in": [
+                "text_line_12",
+                "application"
+              ]
+            },
+            {
+              "raw": "61/736,527",
+              "normalized": "US61/736527",
+              "core": "US61/736527",
+              "country": "US",
+              "serial": "61/736527",
+              "kind": "",
+              "number_type": "provisional",
+              "document_role": "provisional_application",
+              "type_basis": "format",
+              "type_confidence": "high",
+              "field": "provisional",
+              "line": 16,
+              "fields_seen_in": [
+                "text_line_16",
+                "priority"
+              ]
+            }
+          ],
+          "doi": null,
+          "inventors": [
+            "Feng Zhang"
+          ],
+          "applicants": [
+            "The Broad Institute, Inc.",
+            "Massachusetts Institute of Technology"
+          ],
+          "ipc_cpc": [
+            "C12N9/22",
+            "C12N15/00",
+            "C12Q1/68",
+            "C12N9/14",
+            "C12N9/52",
+            "C07H21/02",
+            "C07H21/04"
+          ],
+          "year": "2014-04-15",
+          "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+          "relevance_reasons": [
+            "title_term:0.3",
+            "abstract_term:0.2",
+            "ipc_exact:0.5"
+          ],
+          "score": 1.0,
+          "features": [
+            "title_term",
+            "abstract_term",
+            "ipc_exact"
+          ],
+          "observed_legal_status": null,
+          "official_legal_status_verified": false,
+          "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+          "family_id": null
+        },
+        {
+          "rank": 2,
+          "query_id": "q-topic",
+          "doc_id": "DOC-DOI-10-1126-science-1225829",
+          "record_ids": [
+            "r2"
+          ],
+          "document_type": "technical",
+          "literature_class": "technical",
+          "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+          "numbers": [],
+          "doi": "10.1126/science.1225829",
+          "inventors": [
+            "Martin Jinek",
+            "Krzysztof Chylinski",
+            "Ines Fonfara",
+            "Michael Hauer",
+            "Jennifer A. Doudna",
+            "Emmanuelle Charpentier"
+          ],
+          "applicants": [],
+          "ipc_cpc": [],
+          "year": null,
+          "source": "examples/minimal/materials/papers.json:7",
+          "relevance_reasons": [
+            "abstract_term:0.2"
+          ],
+          "score": 0.2,
+          "features": [
+            "abstract_term"
+          ],
+          "observed_legal_status": null,
+          "official_legal_status_verified": false,
+          "license": "Public bibliographic metadata for an example fixture.",
+          "family_id": null
+        }
+      ],
+      "completed": [
+        "local inventory",
+        "number normalization with one type per number core",
+        "record->document->family entity resolution",
+        "number and topic matching against deduplicated documents",
+        "claim versions and locators where text is present",
+        "legal-status register classes and computed term estimates",
+        "per-query conclusions with grades and guards"
+      ],
+      "not_completed": [
+        "official legal-status verification beyond local extracts",
+        "extended family / exhaustive family construction",
+        "live remote search"
+      ]
+    },
+    "documents": [
+      {
+        "doc_id": "DOC-DOI-10-1126-science-1225829",
+        "document_type": "technical",
+        "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+        "record_ids": [
+          "r2"
+        ],
+        "numbers": [],
+        "primary_number": null,
+        "doi": "10.1126/science.1225829",
+        "ipc_cpc": [],
+        "applicants": [],
+        "inventors": [],
+        "authors": [
+          "Martin Jinek",
+          "Krzysztof Chylinski",
+          "Ines Fonfara",
+          "Michael Hauer",
+          "Jennifer A. Doudna",
+          "Emmanuelle Charpentier"
+        ],
+        "abstract": "The Streptococcus pyogenes CRISPR-Cas9 system can be programmed with a dual-RNA guide to cleave site-specific DNA.",
+        "filing_date": null,
+        "grant_date": null,
+        "publication_date": null,
+        "priority_date": null,
+        "pta_days": null,
+        "sources": [
+          "examples/minimal/materials/papers.json:7"
+        ],
+        "license": "Public bibliographic metadata for an example fixture.",
+        "family_id_local": null
+      },
+      {
+        "doc_id": "DOC-US4683202A",
+        "document_type": "patent",
+        "title": "Process for amplifying nucleic acid sequences",
+        "record_ids": [
+          "r4"
+        ],
+        "numbers": [
+          {
+            "raw": "US 4,683,202 A",
+            "normalized": "US4683202A",
+            "core": "US4683202",
+            "country": "US",
+            "serial": "4683202",
+            "kind": "A",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "fields_seen_in": [
+              "grant"
+            ]
+          },
+          {
+            "raw": "06/791,308",
+            "normalized": "US06/791308",
+            "core": "US06/791308",
+            "country": "US",
+            "serial": "06/791308",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "fields_seen_in": [
+              "application"
+            ]
+          }
+        ],
+        "primary_number": "US4683202A",
+        "doi": null,
+        "ipc_cpc": [],
+        "applicants": [
+          "Cetus Corporation"
+        ],
+        "inventors": [
+          "Kary B. Mullis"
+        ],
+        "authors": [],
+        "abstract": "A process for amplifying nucleic acid sequences.",
+        "filing_date": "1985-10-25",
+        "grant_date": "1987-07-28",
+        "publication_date": null,
+        "priority_date": null,
+        "pta_days": null,
+        "sources": [
+          "examples/minimal/materials/patents.json:37"
+        ],
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "family_id_local": null
+      },
+      {
+        "doc_id": "DOC-US8697359B1",
+        "document_type": "patent",
+        "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+        "record_ids": [
+          "r1",
+          "r3"
+        ],
+        "numbers": [
+          {
+            "raw": "US 8,697,359 B1",
+            "normalized": "US8697359B1",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "B1",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "line": 5,
+            "fields_seen_in": [
+              "text_line_5",
+              "grant"
+            ]
+          },
+          {
+            "raw": "14/054,414",
+            "normalized": "US14/054414",
+            "core": "US14/054414",
+            "country": "US",
+            "serial": "14/054414",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "line": 12,
+            "fields_seen_in": [
+              "text_line_12",
+              "application"
+            ]
+          },
+          {
+            "raw": "61/736,527",
+            "normalized": "US61/736527",
+            "core": "US61/736527",
+            "country": "US",
+            "serial": "61/736527",
+            "kind": "",
+            "number_type": "provisional",
+            "document_role": "provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "provisional",
+            "line": 16,
+            "fields_seen_in": [
+              "text_line_16",
+              "priority"
+            ]
+          }
+        ],
+        "primary_number": "US8697359B1",
+        "doi": null,
+        "ipc_cpc": [
+          "C12N9/22",
+          "C12N15/00",
+          "C12Q1/68",
+          "C12N9/14",
+          "C12N9/52",
+          "C07H21/02",
+          "C07H21/04"
+        ],
+        "applicants": [
+          "The Broad Institute, Inc.",
+          "Massachusetts Institute of Technology"
+        ],
+        "inventors": [
+          "Feng Zhang"
+        ],
+        "authors": [],
+        "abstract": "The invention provides for systems, methods, and compositions for altering expression of target gene sequences and related gene products.",
+        "filing_date": "2013-10-15",
+        "grant_date": "2014-04-15",
+        "publication_date": null,
+        "priority_date": null,
+        "pta_days": null,
+        "sources": [
+          "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+          "examples/minimal/materials/patents.json:7"
+        ],
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "family_id_local": null
+      }
+    ],
+    "families": [],
+    "answers": [
+      {
+        "query_id": "q-number",
+        "question": "US 8,697,359",
+        "facts": {
+          "records_considered": 4,
+          "documents_matched": 1,
+          "patent_hits": 1,
+          "technical_hits": 0,
+          "excluded": 2,
+          "families": 0,
+          "official_status_available": 0,
+          "claims_available": 0,
+          "restricted_sources": 0
+        },
+        "conclusion_grade": "B_线索级",
+        "conclusion": "本地语料 4 条记录中，本查询命中 1 篇文献（1 件专利、0 篇技术文献），另有 2 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。",
+        "cannot_support": [
+          {
+            "claim": "现势法律状态",
+            "why": "本地材料缺少官方登记摘录，转载页与号码形态都不能替代登记核验",
+            "missing": "官方登记簿摘录（USPTO Patent Center / EPO Register）及查询日期"
+          },
+          {
+            "claim": "扩展同族",
+            "why": "同族归并只用了本地共享优先权证据，未接入外部族数据",
+            "missing": "DocDB/INPADOC 扩展族数据"
+          },
+          {
+            "claim": "权利要求范围",
+            "why": "权项文本缺失或仅有单一版本，授权文本与公开文本的措辞差异无法完整核对",
+            "missing": "授权公告全文权利要求书（含全部版本）"
+          },
+          {
+            "claim": "侵权/自由实施（FTO）判断",
+            "why": "课题边界排除此类法律判断，本地语料也不含被控实施行为的全部技术特征比对事实",
+            "missing": "实施行为证据、官方授权公告全文、专业法律意见"
+          },
+          {
+            "claim": "专利价值评估",
+            "why": "课题不做价值评估，本地语料缺少市场、实施与许可数据",
+            "missing": "市场与许可数据、评估模型"
+          }
+        ],
+        "next_checks": [
+          {
+            "action": "verify_status",
+            "target": "DOC-US8697359B1",
+            "covers": [
+              "DOC-US8697359B1:status"
+            ]
+          },
+          {
+            "action": "obtain_claims",
+            "target": "DOC-US8697359B1",
+            "covers": [
+              "DOC-US8697359B1:claims"
+            ]
+          }
+        ]
+      },
+      {
+        "query_id": "q-topic",
+        "question": "CRISPR-Cas systems for altering expression of gene products",
+        "facts": {
+          "records_considered": 4,
+          "documents_matched": 2,
+          "patent_hits": 1,
+          "technical_hits": 1,
+          "excluded": 1,
+          "families": 0,
+          "official_status_available": 0,
+          "claims_available": 0,
+          "restricted_sources": 0
+        },
+        "conclusion_grade": "B_线索级",
+        "conclusion": "本地语料 4 条记录中，本查询命中 2 篇文献（1 件专利、1 篇技术文献），另有 1 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。",
+        "cannot_support": [
+          {
+            "claim": "现势法律状态",
+            "why": "本地材料缺少官方登记摘录，转载页与号码形态都不能替代登记核验",
+            "missing": "官方登记簿摘录（USPTO Patent Center / EPO Register）及查询日期"
+          },
+          {
+            "claim": "扩展同族",
+            "why": "同族归并只用了本地共享优先权证据，未接入外部族数据",
+            "missing": "DocDB/INPADOC 扩展族数据"
+          },
+          {
+            "claim": "权利要求范围",
+            "why": "权项文本缺失或仅有单一版本，授权文本与公开文本的措辞差异无法完整核对",
+            "missing": "授权公告全文权利要求书（含全部版本）"
+          },
+          {
+            "claim": "侵权/自由实施（FTO）判断",
+            "why": "课题边界排除此类法律判断，本地语料也不含被控实施行为的全部技术特征比对事实",
+            "missing": "实施行为证据、官方授权公告全文、专业法律意见"
+          },
+          {
+            "claim": "专利价值评估",
+            "why": "课题不做价值评估，本地语料缺少市场、实施与许可数据",
+            "missing": "市场与许可数据、评估模型"
+          }
+        ],
+        "next_checks": [
+          {
+            "action": "verify_status",
+            "target": "DOC-US8697359B1",
+            "covers": [
+              "DOC-US8697359B1:status"
+            ]
+          },
+          {
+            "action": "obtain_claims",
+            "target": "DOC-US8697359B1",
+            "covers": [
+              "DOC-US8697359B1:claims"
+            ]
+          },
+          {
+            "action": "confirm_hit",
+            "target": "DOC-DOI-10-1126-science-1225829",
+            "covers": [
+              "DOC-DOI-10-1126-science-1225829:relevance"
+            ]
+          }
+        ]
+      }
+    ],
+    "coverage_matrix": [
+      {
+        "query_id": "q-number",
+        "target_patent": {
+          "status": "covered",
+          "basis": [
+            "DOC-US8697359B1"
+          ],
+          "gap": null
+        },
+        "family": {
+          "status": "not_covered",
+          "basis": [],
+          "gap": "本地未见共享优先权证据；未接外部族数据"
+        },
+        "technical_literature": {
+          "status": "partial",
+          "basis": [],
+          "gap": "语料含技术文献但本查询未命中（号码查询不检索技术文献）"
+        },
+        "legal_status_and_scope": {
+          "status": "partial",
+          "basis": [
+            "DOC-US8697359B1"
+          ],
+          "gap": "缺官方登记摘录: DOC-US8697359B1; 缺可定位权项文本: DOC-US8697359B1"
+        },
+        "access_limits": {
+          "status": "covered",
+          "basis": [
+            "authorization[]"
+          ],
+          "gap": null
+        }
+      },
+      {
+        "query_id": "q-topic",
+        "target_patent": {
+          "status": "covered",
+          "basis": [
+            "DOC-US8697359B1"
+          ],
+          "gap": null
+        },
+        "family": {
+          "status": "not_covered",
+          "basis": [],
+          "gap": "本地未见共享优先权证据；未接外部族数据"
+        },
+        "technical_literature": {
+          "status": "covered",
+          "basis": [
+            "DOC-DOI-10-1126-science-1225829"
+          ],
+          "gap": null
+        },
+        "legal_status_and_scope": {
+          "status": "partial",
+          "basis": [
+            "DOC-US8697359B1"
+          ],
+          "gap": "缺官方登记摘录: DOC-US8697359B1; 缺可定位权项文本: DOC-US8697359B1"
+        },
+        "access_limits": {
+          "status": "covered",
+          "basis": [
+            "authorization[]"
+          ],
+          "gap": null
+        }
+      }
+    ],
+    "accounted": [
+      {
+        "record_id": "r1",
+        "doc_id": "DOC-US8697359B1",
+        "hit_query_ids": [
+          "q-number",
+          "q-topic"
+        ],
+        "excluded_reason": null
+      },
+      {
+        "record_id": "r2",
+        "doc_id": "DOC-DOI-10-1126-science-1225829",
+        "hit_query_ids": [
+          "q-topic"
+        ],
+        "excluded_reason": null
+      },
+      {
+        "record_id": "r3",
+        "doc_id": "DOC-US8697359B1",
+        "hit_query_ids": [
+          "q-number",
+          "q-topic"
+        ],
+        "excluded_reason": null
+      },
+      {
+        "record_id": "r4",
+        "doc_id": "DOC-US4683202A",
+        "hit_query_ids": [],
+        "excluded_reason": "not_relevant"
+      }
+    ],
+    "entity_model": {
+      "model": "record->document->family",
+      "records": 4,
+      "documents": 3,
+      "families": 0
+    },
+    "claims": [],
+    "claim_diff": [],
+    "number_conflicts": [
+      {
+        "raw": "US 8,697,359",
+        "field": null,
+        "by_label": null,
+        "by_format": "grant_or_publication",
+        "resolved_as": "grant",
+        "rule_id": "NUM-CORE-CONSISTENCY"
+      }
+    ],
+    "status_conflict": [],
+    "near_misses": [],
+    "observed_links": [],
+    "guards": {
+      "status_claims_blocked": 0,
+      "legal_conclusions_blocked": 0
+    },
+    "efficiency": {
+      "record_field_checks": 20,
+      "actions": 4,
+      "covered_checks": 4,
+      "consolidation": 0.2,
+      "basis": "条目数，不是工时；专利每记录 6 项检查、技术文献每记录 2 项"
+    },
+    "claim_extraction": [
+      {
+        "doc_id": "DOC-US8697359B1",
+        "version_id": "DOC-US8697359B1:grant:2014-04-15",
+        "record_id": "r1",
+        "wide_gap_ratio": 0.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "role": "case",
+      "path": "examples/minimal/case.json:1",
+      "queried_at": "2026-12-05T07:39:18.399400+00:00",
+      "queried_at_kind": "local_run",
+      "source_version": null
+    },
+    {
+      "role": "task",
+      "path": "examples/minimal/task.md:1",
+      "queried_at": "2026-12-05T07:39:18.399400+00:00",
+      "queried_at_kind": "local_run",
+      "source_version": null
+    },
+    {
+      "role": "patent_text",
+      "path": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:1",
+      "queried_at": "2026-12-05T07:39:18.399400+00:00",
+      "queried_at_kind": "local_run",
+      "source_version": null
+    },
+    {
+      "role": "queries",
+      "path": "examples/minimal/materials/queries.json:1",
+      "queried_at": "2026-12-05T07:39:18.399400+00:00",
+      "queried_at_kind": "local_run",
+      "source_version": null
+    },
+    {
+      "role": "scientific_paper",
+      "path": "examples/minimal/materials/papers.json:1",
+      "queried_at": "2026-12-05T07:39:18.399400+00:00",
+      "queried_at_kind": "local_run",
+      "source_version": null
+    },
+    {
+      "role": "patent",
+      "path": "examples/minimal/materials/patents.json:1",
+      "queried_at": "2026-12-05T07:39:18.399400+00:00",
+      "queried_at_kind": "local_run",
+      "source_version": null
+    }
+  ],
+  "uncertainty": [
+    {
+      "kind": "legal_status_unknown",
+      "detail": "no official legal status in local materials",
+      "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+    },
+    {
+      "kind": "legal_status_unknown",
+      "detail": "no official legal status in local materials",
+      "source": "examples/minimal/materials/papers.json:7"
+    },
+    {
+      "kind": "legal_status_unknown",
+      "detail": "no official legal status in local materials",
+      "source": "examples/minimal/materials/patents.json:7"
+    },
+    {
+      "kind": "legal_status_unknown",
+      "detail": "no official legal status in local materials",
+      "source": "examples/minimal/materials/patents.json:37"
+    },
+    {
+      "kind": "authorization",
+      "detail": "source license grade yellow",
+      "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+    }
+  ],
+  "change_records": [
+    {
+      "action": "load_case",
+      "source": "examples/minimal/case.json:1",
+      "at": "2026-12-05T07:39:18.333673+00:00"
+    },
+    {
+      "action": "load_task",
+      "source": "examples/minimal/task.md:1",
+      "at": "2026-12-05T07:39:18.335001+00:00"
+    },
+    {
+      "action": "classify_source",
+      "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:1",
+      "kind": "patent_text",
+      "at": "2026-12-05T07:39:18.337662+00:00"
+    },
+    {
+      "action": "classify_source",
+      "source": "examples/minimal/materials/queries.json:1",
+      "kind": "queries",
+      "at": "2026-12-05T07:39:18.340139+00:00"
+    },
+    {
+      "action": "classify_source",
+      "source": "examples/minimal/materials/papers.json:1",
+      "kind": "scientific_paper",
+      "at": "2026-12-05T07:39:18.341049+00:00"
+    },
+    {
+      "action": "classify_source",
+      "source": "examples/minimal/materials/patents.json:1",
+      "kind": "patent",
+      "at": "2026-12-05T07:39:18.348745+00:00"
+    },
+    {
+      "action": "extract_records",
+      "record_count": 4,
+      "query_count": 2,
+      "at": "2026-12-05T07:39:18.349717+00:00"
+    },
+    {
+      "action": "apply_gains",
+      "at": "2026-12-05T07:39:18.402771+00:00"
+    }
+  ],
+  "limits": [
+    "Local files only; no live USPTO/EPO/WIPO or commercial-database requests.",
+    "Publication, application, grant and priority numbers are normalized but kept as distinct number types; they are not treated as interchangeable.",
+    "Family grouping is not an extended-family or equal-claim-scope conclusion.",
+    "Official legal status is unknown unless an official register extract is present in the case materials."
+  ],
+  "outcome": "partial",
+  "pipeline": {
+    "classify": "case.json, task.md, local patent records, facsimiles, papers, and query files",
+    "repair": "UTF-8 loading, patent-number and IPC normalization; unreadable files skipped; facsimile/OCR text kept as observed",
+    "prefill": "all output_contract fields plus Harbor status/sources/uncertainty/change_records",
+    "verify": "result.json written under the output directory",
+    "command": "python3 scripts/run.py --input ... --work ... --output ..."
+  },
+  "example_fixture": true,
+  "retrieval_results": {
+    "queries": [
+      {
+        "id": "q-number",
+        "type": "number",
+        "query": "US 8,697,359",
+        "numbers": [
+          {
+            "raw": "US 8,697,359",
+            "normalized": "US8697359",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": null
+          }
+        ],
+        "ipc": [],
+        "expression": [
+          {
+            "literature_class": "patent",
+            "numbers": [
+              {
+                "raw": "US 8,697,359",
+                "normalized": "US8697359",
+                "core": "US8697359",
+                "country": "US",
+                "serial": "8697359",
+                "kind": "",
+                "number_type": "grant",
+                "document_role": "granted_patent",
+                "type_basis": "kind_code",
+                "type_confidence": "high",
+                "field": null
+              }
+            ],
+            "terms": [],
+            "ipc_cpc": [],
+            "applicant": null,
+            "fields": [
+              "numbers",
+              "title",
+              "abstract",
+              "claims"
+            ],
+            "rule_id": "QUERY-CLASS"
+          }
+        ],
+        "hits": [
+          {
+            "doc_id": "DOC-US8697359B1",
+            "score": 0.9,
+            "features": [
+              "number_core"
+            ],
+            "rank": 1
+          }
+        ],
+        "answer": {
+          "conclusion_grade": "B_线索级",
+          "conclusion": "本地语料 4 条记录中，本查询命中 1 篇文献（1 件专利、0 篇技术文献），另有 2 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+        }
+      },
+      {
+        "id": "q-topic",
+        "type": "topic",
+        "query": "CRISPR-Cas systems for altering expression of gene products",
+        "numbers": [],
+        "ipc": [
+          "C12N15/00",
+          "C12N9/22"
+        ],
+        "expression": [
+          {
+            "literature_class": "patent",
+            "numbers": [],
+            "terms": [
+              "altering",
+              "cas",
+              "crispr",
+              "expression",
+              "gene",
+              "products"
+            ],
+            "ipc_cpc": [
+              "C12N15/00",
+              "C12N9/22"
+            ],
+            "applicant": null,
+            "fields": [
+              "title",
+              "abstract",
+              "claims",
+              "ipc_cpc",
+              "applicant"
+            ],
+            "rule_id": "QUERY-CLASS"
+          },
+          {
+            "literature_class": "technical",
+            "numbers": [],
+            "terms": [
+              "altering",
+              "cas",
+              "crispr",
+              "expression",
+              "gene",
+              "products"
+            ],
+            "ipc_cpc": [],
+            "applicant": null,
+            "fields": [
+              "title",
+              "abstract",
+              "doi"
+            ],
+            "rule_id": "QUERY-CLASS"
+          }
+        ],
+        "hits": [
+          {
+            "doc_id": "DOC-US8697359B1",
+            "score": 1.0,
+            "features": [
+              "title_term",
+              "abstract_term",
+              "ipc_exact"
+            ],
+            "rank": 1
+          },
+          {
+            "doc_id": "DOC-DOI-10-1126-science-1225829",
+            "score": 0.2,
+            "features": [
+              "abstract_term"
+            ],
+            "rank": 2
+          }
+        ],
+        "answer": {
+          "conclusion_grade": "B_线索级",
+          "conclusion": "本地语料 4 条记录中，本查询命中 2 篇文献（1 件专利、1 篇技术文献），另有 1 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+        }
+      }
+    ],
+    "candidate_count": 3,
+    "record_count": 4,
+    "document_count": 3,
+    "candidates": [
+      {
+        "rank": 1,
+        "query_id": "q-number",
+        "doc_id": "DOC-US8697359B1",
+        "record_ids": [
+          "r1",
+          "r3"
+        ],
+        "document_type": "patent",
+        "literature_class": "patent",
+        "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+        "numbers": [
+          {
+            "raw": "US 8,697,359 B1",
+            "normalized": "US8697359B1",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "B1",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "line": 5,
+            "fields_seen_in": [
+              "text_line_5",
+              "grant"
+            ]
+          },
+          {
+            "raw": "14/054,414",
+            "normalized": "US14/054414",
+            "core": "US14/054414",
+            "country": "US",
+            "serial": "14/054414",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "line": 12,
+            "fields_seen_in": [
+              "text_line_12",
+              "application"
+            ]
+          },
+          {
+            "raw": "61/736,527",
+            "normalized": "US61/736527",
+            "core": "US61/736527",
+            "country": "US",
+            "serial": "61/736527",
+            "kind": "",
+            "number_type": "provisional",
+            "document_role": "provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "provisional",
+            "line": 16,
+            "fields_seen_in": [
+              "text_line_16",
+              "priority"
+            ]
+          }
+        ],
+        "doi": null,
+        "inventors": [
+          "Feng Zhang"
+        ],
+        "applicants": [
+          "The Broad Institute, Inc.",
+          "Massachusetts Institute of Technology"
+        ],
+        "ipc_cpc": [
+          "C12N9/22",
+          "C12N15/00",
+          "C12Q1/68",
+          "C12N9/14",
+          "C12N9/52",
+          "C07H21/02",
+          "C07H21/04"
+        ],
+        "year": "2014-04-15",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+        "relevance_reasons": [
+          "number_core:0.9"
+        ],
+        "score": 0.9,
+        "features": [
+          "number_core"
+        ],
+        "observed_legal_status": null,
+        "official_legal_status_verified": false,
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "family_id": null
+      },
+      {
+        "rank": 1,
+        "query_id": "q-topic",
+        "doc_id": "DOC-US8697359B1",
+        "record_ids": [
+          "r1",
+          "r3"
+        ],
+        "document_type": "patent",
+        "literature_class": "patent",
+        "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+        "numbers": [
+          {
+            "raw": "US 8,697,359 B1",
+            "normalized": "US8697359B1",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "B1",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "line": 5,
+            "fields_seen_in": [
+              "text_line_5",
+              "grant"
+            ]
+          },
+          {
+            "raw": "14/054,414",
+            "normalized": "US14/054414",
+            "core": "US14/054414",
+            "country": "US",
+            "serial": "14/054414",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "line": 12,
+            "fields_seen_in": [
+              "text_line_12",
+              "application"
+            ]
+          },
+          {
+            "raw": "61/736,527",
+            "normalized": "US61/736527",
+            "core": "US61/736527",
+            "country": "US",
+            "serial": "61/736527",
+            "kind": "",
+            "number_type": "provisional",
+            "document_role": "provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "provisional",
+            "line": 16,
+            "fields_seen_in": [
+              "text_line_16",
+              "priority"
+            ]
+          }
+        ],
+        "doi": null,
+        "inventors": [
+          "Feng Zhang"
+        ],
+        "applicants": [
+          "The Broad Institute, Inc.",
+          "Massachusetts Institute of Technology"
+        ],
+        "ipc_cpc": [
+          "C12N9/22",
+          "C12N15/00",
+          "C12Q1/68",
+          "C12N9/14",
+          "C12N9/52",
+          "C07H21/02",
+          "C07H21/04"
+        ],
+        "year": "2014-04-15",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+        "relevance_reasons": [
+          "title_term:0.3",
+          "abstract_term:0.2",
+          "ipc_exact:0.5"
+        ],
+        "score": 1.0,
+        "features": [
+          "title_term",
+          "abstract_term",
+          "ipc_exact"
+        ],
+        "observed_legal_status": null,
+        "official_legal_status_verified": false,
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "family_id": null
+      },
+      {
+        "rank": 2,
+        "query_id": "q-topic",
+        "doc_id": "DOC-DOI-10-1126-science-1225829",
+        "record_ids": [
+          "r2"
+        ],
+        "document_type": "technical",
+        "literature_class": "technical",
+        "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+        "numbers": [],
+        "doi": "10.1126/science.1225829",
+        "inventors": [
+          "Martin Jinek",
+          "Krzysztof Chylinski",
+          "Ines Fonfara",
+          "Michael Hauer",
+          "Jennifer A. Doudna",
+          "Emmanuelle Charpentier"
+        ],
+        "applicants": [],
+        "ipc_cpc": [],
+        "year": null,
+        "source": "examples/minimal/materials/papers.json:7",
+        "relevance_reasons": [
+          "abstract_term:0.2"
+        ],
+        "score": 0.2,
+        "features": [
+          "abstract_term"
+        ],
+        "observed_legal_status": null,
+        "official_legal_status_verified": false,
+        "license": "Public bibliographic metadata for an example fixture.",
+        "family_id": null
+      }
+    ],
+    "completed": [
+      "local inventory",
+      "number normalization with one type per number core",
+      "record->document->family entity resolution",
+      "number and topic matching against deduplicated documents",
+      "claim versions and locators where text is present",
+      "legal-status register classes and computed term estimates",
+      "per-query conclusions with grades and guards"
+    ],
+    "not_completed": [
+      "official legal-status verification beyond local extracts",
+      "extended family / exhaustive family construction",
+      "live remote search"
+    ]
+  },
+  "evidence_records": {
+    "entries": [
+      {
+        "kind": "query_match",
+        "query_id": "q-number",
+        "query": "US 8,697,359",
+        "doc_id": "DOC-US8697359B1",
+        "features": [
+          "number_core"
+        ],
+        "score": 0.9,
+        "rule_id": "NUMBER-MATCH",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+      },
+      {
+        "kind": "query_match",
+        "query_id": "q-topic",
+        "query": "CRISPR-Cas systems for altering expression of gene products",
+        "doc_id": "DOC-US8697359B1",
+        "features": [
+          "title_term",
+          "abstract_term",
+          "ipc_exact"
+        ],
+        "score": 1.0,
+        "rule_id": "TOPIC-MATCH",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+      },
+      {
+        "kind": "query_match",
+        "query_id": "q-topic",
+        "query": "CRISPR-Cas systems for altering expression of gene products",
+        "doc_id": "DOC-DOI-10-1126-science-1225829",
+        "features": [
+          "abstract_term"
+        ],
+        "score": 0.2,
+        "rule_id": "TOPIC-MATCH",
+        "source": "examples/minimal/materials/papers.json:7"
+      }
+    ],
+    "claims": [],
+    "claim_diff": [],
+    "claim_extraction": [
+      {
+        "doc_id": "DOC-US8697359B1",
+        "version_id": "DOC-US8697359B1:grant:2014-04-15",
+        "record_id": "r1",
+        "wide_gap_ratio": 0.0
+      }
+    ],
+    "field_map": [
+      {
+        "source_key": "patent_number",
+        "output_field": "numbers[number_type=grant]"
+      },
+      {
+        "source_key": "publication_number",
+        "output_field": "numbers[number_type=publication]"
+      },
+      {
+        "source_key": "application_number",
+        "output_field": "numbers[number_type=application]"
+      },
+      {
+        "source_key": "priority_number",
+        "output_field": "numbers[number_type=provisional|application, document_role=priority_claimed]"
+      },
+      {
+        "source_key": "ipc",
+        "output_field": "ipc_cpc"
+      },
+      {
+        "source_key": "cpc",
+        "output_field": "ipc_cpc"
+      },
+      {
+        "source_key": "family_id",
+        "output_field": "family_id_local（仅本地键，不作为同族依据）"
+      },
+      {
+        "source_key": "observed_legal_status",
+        "output_field": "legal_status.current_official_status（仅 official_extract）"
+      },
+      {
+        "source_key": "legal_status_source",
+        "output_field": "legal_status.register_class"
+      },
+      {
+        "source_key": "filed",
+        "output_field": "term_estimate.inputs.filing_date"
+      },
+      {
+        "source_key": "grant_date",
+        "output_field": "term_estimate.inputs.grant_date"
+      },
+      {
+        "source_key": "priority_date",
+        "output_field": "term_estimate.inputs.priority_date"
+      },
+      {
+        "source_key": "pta_days",
+        "output_field": "term_estimate.inputs.pta_days"
+      },
+      {
+        "source_key": "license",
+        "output_field": "authorization.grade"
+      },
+      {
+        "source_key": "title",
+        "output_field": "documents.title（第一个非空）"
+      },
+      {
+        "source_key": "abstract",
+        "output_field": "documents.abstract"
+      },
+      {
+        "source_key": "doi",
+        "output_field": "documents.doi"
+      },
+      {
+        "source_key": "applicants/assignees",
+        "output_field": "documents.applicants"
+      },
+      {
+        "source_key": "authors",
+        "output_field": "documents.authors"
+      },
+      {
+        "source_key": "claims_excerpt",
+        "output_field": "claims[].quote（结构化权项字段）"
+      }
+    ],
+    "score_weights": {
+      "number_exact": 1.0,
+      "number_core": 0.9,
+      "ipc_exact": 0.5,
+      "ipc_prefix": 0.35,
+      "title_term": 0.3,
+      "claims_term": 0.25,
+      "abstract_term": 0.2,
+      "applicant": 0.2,
+      "observed_link": 0.1
+    },
+    "method": {
+      "name": "local-patent-tech-v1.2",
+      "entity_model": "record->document->family",
+      "boundary": {
+        "comparison_objects": [
+          {
+            "object": "commercial patent database",
+            "mechanism_difference": "商用库直接给官方状态与扩展族，但需授权与付费；本技能只在本地授权语料上做可复算的实体解析与核验，证据不足时显式降级为 null/线索级，不冒充登记结论"
+          },
+          {
+            "object": "generic retrieval agent",
+            "mechanism_difference": "通用 Agent 把主题词丢进搜索再拼网页摘要，公开号/授权号混用、互引当同族；本技能按记录→文献→同族三级解析，号码核心全篇单一类型，同族只认共享优先权，结论分 A/B/C 级并带守卫"
+          },
+          {
+            "object": "manual search",
+            "mechanism_difference": "人工查新逐条回官方库核对、口径因人而异；本技能把检查合并成动作级 review_queue（带 where/covers），并用 recheck.py 让第二个人仅凭 result.json 与输入重算全部结论"
+          }
+        ],
+        "not": [
+          "商用专利数据库替代",
+          "在线登记簿实时核验",
+          "自由实施意见",
+          "侵权意见",
+          "价值评估"
+        ],
+        "limits": [
+          "没有官方登记摘录时现势状态保持 null",
+          "看到的链接不是穷尽同族，也不是权利要求范围等同",
+          "WO/OCR 粘连边界按原文保留",
+          "期限推算是计算值，未计 PTE 与未载明调整，非法律意见"
+        ]
+      }
+    }
+  },
+  "status_notes": [
+    {
+      "kind": "legal_status",
+      "detail": "official legal status was not checked against a patent-office register"
+    },
+    {
+      "kind": "claim_text_absent",
+      "detail": "no locatable claim text for DOC-US4683202A in local materials",
+      "source": "examples/minimal/materials/patents.json:37"
+    },
+    {
+      "kind": "claim_text_absent",
+      "detail": "no locatable claim text for DOC-US8697359B1 in local materials",
+      "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+    },
+    {
+      "kind": "remote_not_used",
+      "detail": "本地-only 运行：不发起 HTTP，限流/鉴权异常不适用；如接官方库需另行授权"
+    }
+  ],
+  "patent_families": [],
+  "legal_status": [
+    {
+      "doc_id": "DOC-US4683202A",
+      "title": "Process for amplifying nucleic acid sequences",
+      "numbers": [
+        {
+          "raw": "US 4,683,202 A",
+          "normalized": "US4683202A",
+          "core": "US4683202",
+          "country": "US",
+          "serial": "4683202",
+          "kind": "A",
+          "number_type": "grant",
+          "document_role": "granted_patent",
+          "type_basis": "kind_code",
+          "type_confidence": "high",
+          "field": "grant",
+          "fields_seen_in": [
+            "grant"
+          ]
+        },
+        {
+          "raw": "06/791,308",
+          "normalized": "US06/791308",
+          "core": "US06/791308",
+          "country": "US",
+          "serial": "06/791308",
+          "kind": "",
+          "number_type": "application",
+          "document_role": "non_provisional_application",
+          "type_basis": "format",
+          "type_confidence": "high",
+          "field": "application",
+          "fields_seen_in": [
+            "application"
+          ]
+        }
+      ],
+      "register_class": "absent",
+      "current_official_status": null,
+      "as_of": null,
+      "lag_note": "官方登记簿未核验；现势状态未知",
+      "events": [],
+      "status_source": null,
+      "rule_id": "STATUS-ABSENT",
+      "term_estimate": {
+        "inputs": {
+          "filing_date": "1985-10-25",
+          "grant_date": "1987-07-28",
+          "priority_date": null,
+          "pta_days": 0
+        },
+        "formula": "max(grant_date+17y, filing_date+20y)",
+        "computed": "2005-10-25",
+        "label": "computed_estimate",
+        "basis": "filing_date < 1995-06-08",
+        "note": "计算值（computed_estimate）；未计 PTE 与材料未载明的调整，非法律意见",
+        "rule_id": "TERM-PRE1995-TRANSITION"
+      },
+      "source": "examples/minimal/materials/patents.json:37"
+    },
+    {
+      "doc_id": "DOC-US8697359B1",
+      "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+      "numbers": [
+        {
+          "raw": "US 8,697,359 B1",
+          "normalized": "US8697359B1",
+          "core": "US8697359",
+          "country": "US",
+          "serial": "8697359",
+          "kind": "B1",
+          "number_type": "grant",
+          "document_role": "granted_patent",
+          "type_basis": "kind_code",
+          "type_confidence": "high",
+          "field": "grant",
+          "line": 5,
+          "fields_seen_in": [
+            "text_line_5",
+            "grant"
+          ]
+        },
+        {
+          "raw": "14/054,414",
+          "normalized": "US14/054414",
+          "core": "US14/054414",
+          "country": "US",
+          "serial": "14/054414",
+          "kind": "",
+          "number_type": "application",
+          "document_role": "non_provisional_application",
+          "type_basis": "format",
+          "type_confidence": "high",
+          "field": "application",
+          "line": 12,
+          "fields_seen_in": [
+            "text_line_12",
+            "application"
+          ]
+        },
+        {
+          "raw": "61/736,527",
+          "normalized": "US61/736527",
+          "core": "US61/736527",
+          "country": "US",
+          "serial": "61/736527",
+          "kind": "",
+          "number_type": "provisional",
+          "document_role": "provisional_application",
+          "type_basis": "format",
+          "type_confidence": "high",
+          "field": "provisional",
+          "line": 16,
+          "fields_seen_in": [
+            "text_line_16",
+            "priority"
+          ]
+        }
+      ],
+      "register_class": "absent",
+      "current_official_status": null,
+      "as_of": null,
+      "lag_note": "官方登记簿未核验；现势状态未知",
+      "events": [],
+      "status_source": null,
+      "rule_id": "STATUS-ABSENT",
+      "term_estimate": {
+        "inputs": {
+          "filing_date": "2013-10-15",
+          "grant_date": "2014-04-15",
+          "priority_date": null,
+          "pta_days": 0
+        },
+        "formula": "filing_date+20y+PTA",
+        "computed": "2033-10-15",
+        "label": "computed_estimate",
+        "basis": "filing_date >= 1995-06-08",
+        "note": "计算值（computed_estimate）；未计 PTE 与材料未载明的调整，非法律意见",
+        "rule_id": "TERM-POST1995-20Y"
+      },
+      "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5"
+    }
+  ],
+  "authorization": [
+    {
+      "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+      "doc_id": "DOC-US8697359B1",
+      "license": "not stated in local file",
+      "grade": "yellow",
+      "display_policy": "only locally provided fields; no paywall bypass"
+    },
+    {
+      "source": "examples/minimal/materials/papers.json:7",
+      "doc_id": "DOC-DOI-10-1126-science-1225829",
+      "license": "Public bibliographic metadata for an example fixture.",
+      "grade": "green",
+      "display_policy": "only locally provided fields; no paywall bypass"
+    },
+    {
+      "source": "examples/minimal/materials/patents.json:7",
+      "doc_id": "DOC-US8697359B1",
+      "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+      "grade": "green",
+      "display_policy": "only locally provided fields; no paywall bypass"
+    },
+    {
+      "source": "examples/minimal/materials/patents.json:37",
+      "doc_id": "DOC-US4683202A",
+      "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+      "grade": "green",
+      "display_policy": "only locally provided fields; no paywall bypass"
+    }
+  ],
+  "risk_flags": [
+    {
+      "flag": "official_status_absent",
+      "detail": "2 件专利无官方登记摘录，现势状态为 null",
+      "doc_ids": [
+        "DOC-US4683202A",
+        "DOC-US8697359B1"
+      ]
+    },
+    {
+      "flag": "claims_missing",
+      "detail": "2 件专利未见可定位权项文本",
+      "doc_ids": [
+        "DOC-US4683202A",
+        "DOC-US8697359B1"
+      ]
+    },
+    {
+      "flag": "number_type_resolved",
+      "detail": "1 处号码类型按规则统一，明细见 number_conflicts[]"
+    }
+  ],
+  "review_queue": [
+    {
+      "item_id": "RQ-001",
+      "action": "verify_status",
+      "what": "打开 USPTO Patent Center / EPO Register 核对 US4683202A 的现势登记状态；本地为 absent",
+      "where": "DOC-US4683202A",
+      "covers": [
+        "DOC-US4683202A:status"
+      ],
+      "priority": "high",
+      "rule_id": "HUMAN-REVIEW"
+    },
+    {
+      "item_id": "RQ-002",
+      "action": "verify_status",
+      "what": "打开 USPTO Patent Center / EPO Register 核对 US8697359B1 的现势登记状态；本地为 absent",
+      "where": "DOC-US8697359B1",
+      "covers": [
+        "DOC-US8697359B1:status"
+      ],
+      "priority": "high",
+      "rule_id": "HUMAN-REVIEW"
+    },
+    {
+      "item_id": "RQ-003",
+      "action": "obtain_claims",
+      "what": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5 索取授权公告全文权利要求书；本地未见可定位权项文本",
+      "where": "DOC-US8697359B1",
+      "covers": [
+        "DOC-US8697359B1:claims"
+      ],
+      "priority": "medium",
+      "rule_id": "HUMAN-REVIEW"
+    },
+    {
+      "item_id": "RQ-004",
+      "action": "confirm_hit",
+      "what": "打开 DOC-DOI-10-1126-science-1225829 的题名/摘要核对与查询「CRISPR-Cas systems for altering expression of gene products」的相关性（弱命中 0.2）",
+      "where": "DOC-DOI-10-1126-science-1225829",
+      "covers": [
+        "DOC-DOI-10-1126-science-1225829:relevance"
+      ],
+      "priority": "low",
+      "rule_id": "HUMAN-REVIEW"
+    }
+  ],
+  "human_review_item_count": 4,
+  "priority_links": [],
+  "records": {
+    "queries": [
+      {
+        "id": "q-number",
+        "type": "number",
+        "query": "US 8,697,359",
+        "numbers": [
+          {
+            "raw": "US 8,697,359",
+            "normalized": "US8697359",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": null
+          }
+        ],
+        "ipc": [],
+        "expression": [
+          {
+            "literature_class": "patent",
+            "numbers": [
+              {
+                "raw": "US 8,697,359",
+                "normalized": "US8697359",
+                "core": "US8697359",
+                "country": "US",
+                "serial": "8697359",
+                "kind": "",
+                "number_type": "grant",
+                "document_role": "granted_patent",
+                "type_basis": "kind_code",
+                "type_confidence": "high",
+                "field": null
+              }
+            ],
+            "terms": [],
+            "ipc_cpc": [],
+            "applicant": null,
+            "fields": [
+              "numbers",
+              "title",
+              "abstract",
+              "claims"
+            ],
+            "rule_id": "QUERY-CLASS"
+          }
+        ],
+        "hits": [
+          {
+            "doc_id": "DOC-US8697359B1",
+            "score": 0.9,
+            "features": [
+              "number_core"
+            ],
+            "rank": 1
+          }
+        ],
+        "answer": {
+          "conclusion_grade": "B_线索级",
+          "conclusion": "本地语料 4 条记录中，本查询命中 1 篇文献（1 件专利、0 篇技术文献），另有 2 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+        }
+      },
+      {
+        "id": "q-topic",
+        "type": "topic",
+        "query": "CRISPR-Cas systems for altering expression of gene products",
+        "numbers": [],
+        "ipc": [
+          "C12N15/00",
+          "C12N9/22"
+        ],
+        "expression": [
+          {
+            "literature_class": "patent",
+            "numbers": [],
+            "terms": [
+              "altering",
+              "cas",
+              "crispr",
+              "expression",
+              "gene",
+              "products"
+            ],
+            "ipc_cpc": [
+              "C12N15/00",
+              "C12N9/22"
+            ],
+            "applicant": null,
+            "fields": [
+              "title",
+              "abstract",
+              "claims",
+              "ipc_cpc",
+              "applicant"
+            ],
+            "rule_id": "QUERY-CLASS"
+          },
+          {
+            "literature_class": "technical",
+            "numbers": [],
+            "terms": [
+              "altering",
+              "cas",
+              "crispr",
+              "expression",
+              "gene",
+              "products"
+            ],
+            "ipc_cpc": [],
+            "applicant": null,
+            "fields": [
+              "title",
+              "abstract",
+              "doi"
+            ],
+            "rule_id": "QUERY-CLASS"
+          }
+        ],
+        "hits": [
+          {
+            "doc_id": "DOC-US8697359B1",
+            "score": 1.0,
+            "features": [
+              "title_term",
+              "abstract_term",
+              "ipc_exact"
+            ],
+            "rank": 1
+          },
+          {
+            "doc_id": "DOC-DOI-10-1126-science-1225829",
+            "score": 0.2,
+            "features": [
+              "abstract_term"
+            ],
+            "rank": 2
+          }
+        ],
+        "answer": {
+          "conclusion_grade": "B_线索级",
+          "conclusion": "本地语料 4 条记录中，本查询命中 2 篇文献（1 件专利、1 篇技术文献），另有 1 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。"
+        }
+      }
+    ],
+    "candidate_count": 3,
+    "record_count": 4,
+    "document_count": 3,
+    "candidates": [
+      {
+        "rank": 1,
+        "query_id": "q-number",
+        "doc_id": "DOC-US8697359B1",
+        "record_ids": [
+          "r1",
+          "r3"
+        ],
+        "document_type": "patent",
+        "literature_class": "patent",
+        "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+        "numbers": [
+          {
+            "raw": "US 8,697,359 B1",
+            "normalized": "US8697359B1",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "B1",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "line": 5,
+            "fields_seen_in": [
+              "text_line_5",
+              "grant"
+            ]
+          },
+          {
+            "raw": "14/054,414",
+            "normalized": "US14/054414",
+            "core": "US14/054414",
+            "country": "US",
+            "serial": "14/054414",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "line": 12,
+            "fields_seen_in": [
+              "text_line_12",
+              "application"
+            ]
+          },
+          {
+            "raw": "61/736,527",
+            "normalized": "US61/736527",
+            "core": "US61/736527",
+            "country": "US",
+            "serial": "61/736527",
+            "kind": "",
+            "number_type": "provisional",
+            "document_role": "provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "provisional",
+            "line": 16,
+            "fields_seen_in": [
+              "text_line_16",
+              "priority"
+            ]
+          }
+        ],
+        "doi": null,
+        "inventors": [
+          "Feng Zhang"
+        ],
+        "applicants": [
+          "The Broad Institute, Inc.",
+          "Massachusetts Institute of Technology"
+        ],
+        "ipc_cpc": [
+          "C12N9/22",
+          "C12N15/00",
+          "C12Q1/68",
+          "C12N9/14",
+          "C12N9/52",
+          "C07H21/02",
+          "C07H21/04"
+        ],
+        "year": "2014-04-15",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+        "relevance_reasons": [
+          "number_core:0.9"
+        ],
+        "score": 0.9,
+        "features": [
+          "number_core"
+        ],
+        "observed_legal_status": null,
+        "official_legal_status_verified": false,
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "family_id": null
+      },
+      {
+        "rank": 1,
+        "query_id": "q-topic",
+        "doc_id": "DOC-US8697359B1",
+        "record_ids": [
+          "r1",
+          "r3"
+        ],
+        "document_type": "patent",
+        "literature_class": "patent",
+        "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+        "numbers": [
+          {
+            "raw": "US 8,697,359 B1",
+            "normalized": "US8697359B1",
+            "core": "US8697359",
+            "country": "US",
+            "serial": "8697359",
+            "kind": "B1",
+            "number_type": "grant",
+            "document_role": "granted_patent",
+            "type_basis": "kind_code",
+            "type_confidence": "high",
+            "field": "grant",
+            "line": 5,
+            "fields_seen_in": [
+              "text_line_5",
+              "grant"
+            ]
+          },
+          {
+            "raw": "14/054,414",
+            "normalized": "US14/054414",
+            "core": "US14/054414",
+            "country": "US",
+            "serial": "14/054414",
+            "kind": "",
+            "number_type": "application",
+            "document_role": "non_provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "application",
+            "line": 12,
+            "fields_seen_in": [
+              "text_line_12",
+              "application"
+            ]
+          },
+          {
+            "raw": "61/736,527",
+            "normalized": "US61/736527",
+            "core": "US61/736527",
+            "country": "US",
+            "serial": "61/736527",
+            "kind": "",
+            "number_type": "provisional",
+            "document_role": "provisional_application",
+            "type_basis": "format",
+            "type_confidence": "high",
+            "field": "provisional",
+            "line": 16,
+            "fields_seen_in": [
+              "text_line_16",
+              "priority"
+            ]
+          }
+        ],
+        "doi": null,
+        "inventors": [
+          "Feng Zhang"
+        ],
+        "applicants": [
+          "The Broad Institute, Inc.",
+          "Massachusetts Institute of Technology"
+        ],
+        "ipc_cpc": [
+          "C12N9/22",
+          "C12N15/00",
+          "C12Q1/68",
+          "C12N9/14",
+          "C12N9/52",
+          "C07H21/02",
+          "C07H21/04"
+        ],
+        "year": "2014-04-15",
+        "source": "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+        "relevance_reasons": [
+          "title_term:0.3",
+          "abstract_term:0.2",
+          "ipc_exact:0.5"
+        ],
+        "score": 1.0,
+        "features": [
+          "title_term",
+          "abstract_term",
+          "ipc_exact"
+        ],
+        "observed_legal_status": null,
+        "official_legal_status_verified": false,
+        "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+        "family_id": null
+      },
+      {
+        "rank": 2,
+        "query_id": "q-topic",
+        "doc_id": "DOC-DOI-10-1126-science-1225829",
+        "record_ids": [
+          "r2"
+        ],
+        "document_type": "technical",
+        "literature_class": "technical",
+        "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+        "numbers": [],
+        "doi": "10.1126/science.1225829",
+        "inventors": [
+          "Martin Jinek",
+          "Krzysztof Chylinski",
+          "Ines Fonfara",
+          "Michael Hauer",
+          "Jennifer A. Doudna",
+          "Emmanuelle Charpentier"
+        ],
+        "applicants": [],
+        "ipc_cpc": [],
+        "year": null,
+        "source": "examples/minimal/materials/papers.json:7",
+        "relevance_reasons": [
+          "abstract_term:0.2"
+        ],
+        "score": 0.2,
+        "features": [
+          "abstract_term"
+        ],
+        "observed_legal_status": null,
+        "official_legal_status_verified": false,
+        "license": "Public bibliographic metadata for an example fixture.",
+        "family_id": null
+      }
+    ],
+    "completed": [
+      "local inventory",
+      "number normalization with one type per number core",
+      "record->document->family entity resolution",
+      "number and topic matching against deduplicated documents",
+      "claim versions and locators where text is present",
+      "legal-status register classes and computed term estimates",
+      "per-query conclusions with grades and guards"
+    ],
+    "not_completed": [
+      "official legal-status verification beyond local extracts",
+      "extended family / exhaustive family construction",
+      "live remote search"
+    ]
+  },
+  "documents": [
+    {
+      "doc_id": "DOC-DOI-10-1126-science-1225829",
+      "document_type": "technical",
+      "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+      "record_ids": [
+        "r2"
+      ],
+      "numbers": [],
+      "primary_number": null,
+      "doi": "10.1126/science.1225829",
+      "ipc_cpc": [],
+      "applicants": [],
+      "inventors": [],
+      "authors": [
+        "Martin Jinek",
+        "Krzysztof Chylinski",
+        "Ines Fonfara",
+        "Michael Hauer",
+        "Jennifer A. Doudna",
+        "Emmanuelle Charpentier"
+      ],
+      "abstract": "The Streptococcus pyogenes CRISPR-Cas9 system can be programmed with a dual-RNA guide to cleave site-specific DNA.",
+      "filing_date": null,
+      "grant_date": null,
+      "publication_date": null,
+      "priority_date": null,
+      "pta_days": null,
+      "sources": [
+        "examples/minimal/materials/papers.json:7"
+      ],
+      "license": "Public bibliographic metadata for an example fixture.",
+      "family_id_local": null
+    },
+    {
+      "doc_id": "DOC-US4683202A",
+      "document_type": "patent",
+      "title": "Process for amplifying nucleic acid sequences",
+      "record_ids": [
+        "r4"
+      ],
+      "numbers": [
+        {
+          "raw": "US 4,683,202 A",
+          "normalized": "US4683202A",
+          "core": "US4683202",
+          "country": "US",
+          "serial": "4683202",
+          "kind": "A",
+          "number_type": "grant",
+          "document_role": "granted_patent",
+          "type_basis": "kind_code",
+          "type_confidence": "high",
+          "field": "grant",
+          "fields_seen_in": [
+            "grant"
+          ]
+        },
+        {
+          "raw": "06/791,308",
+          "normalized": "US06/791308",
+          "core": "US06/791308",
+          "country": "US",
+          "serial": "06/791308",
+          "kind": "",
+          "number_type": "application",
+          "document_role": "non_provisional_application",
+          "type_basis": "format",
+          "type_confidence": "high",
+          "field": "application",
+          "fields_seen_in": [
+            "application"
+          ]
+        }
+      ],
+      "primary_number": "US4683202A",
+      "doi": null,
+      "ipc_cpc": [],
+      "applicants": [
+        "Cetus Corporation"
+      ],
+      "inventors": [
+        "Kary B. Mullis"
+      ],
+      "authors": [],
+      "abstract": "A process for amplifying nucleic acid sequences.",
+      "filing_date": "1985-10-25",
+      "grant_date": "1987-07-28",
+      "publication_date": null,
+      "priority_date": null,
+      "pta_days": null,
+      "sources": [
+        "examples/minimal/materials/patents.json:37"
+      ],
+      "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+      "family_id_local": null
+    },
+    {
+      "doc_id": "DOC-US8697359B1",
+      "document_type": "patent",
+      "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+      "record_ids": [
+        "r1",
+        "r3"
+      ],
+      "numbers": [
+        {
+          "raw": "US 8,697,359 B1",
+          "normalized": "US8697359B1",
+          "core": "US8697359",
+          "country": "US",
+          "serial": "8697359",
+          "kind": "B1",
+          "number_type": "grant",
+          "document_role": "granted_patent",
+          "type_basis": "kind_code",
+          "type_confidence": "high",
+          "field": "grant",
+          "line": 5,
+          "fields_seen_in": [
+            "text_line_5",
+            "grant"
+          ]
+        },
+        {
+          "raw": "14/054,414",
+          "normalized": "US14/054414",
+          "core": "US14/054414",
+          "country": "US",
+          "serial": "14/054414",
+          "kind": "",
+          "number_type": "application",
+          "document_role": "non_provisional_application",
+          "type_basis": "format",
+          "type_confidence": "high",
+          "field": "application",
+          "line": 12,
+          "fields_seen_in": [
+            "text_line_12",
+            "application"
+          ]
+        },
+        {
+          "raw": "61/736,527",
+          "normalized": "US61/736527",
+          "core": "US61/736527",
+          "country": "US",
+          "serial": "61/736527",
+          "kind": "",
+          "number_type": "provisional",
+          "document_role": "provisional_application",
+          "type_basis": "format",
+          "type_confidence": "high",
+          "field": "provisional",
+          "line": 16,
+          "fields_seen_in": [
+            "text_line_16",
+            "priority"
+          ]
+        }
+      ],
+      "primary_number": "US8697359B1",
+      "doi": null,
+      "ipc_cpc": [
+        "C12N9/22",
+        "C12N15/00",
+        "C12Q1/68",
+        "C12N9/14",
+        "C12N9/52",
+        "C07H21/02",
+        "C07H21/04"
+      ],
+      "applicants": [
+        "The Broad Institute, Inc.",
+        "Massachusetts Institute of Technology"
+      ],
+      "inventors": [
+        "Feng Zhang"
+      ],
+      "authors": [],
+      "abstract": "The invention provides for systems, methods, and compositions for altering expression of target gene sequences and related gene products.",
+      "filing_date": "2013-10-15",
+      "grant_date": "2014-04-15",
+      "publication_date": null,
+      "priority_date": null,
+      "pta_days": null,
+      "sources": [
+        "examples/minimal/materials/US8697359B1-first-page-excerpt.txt:5",
+        "examples/minimal/materials/patents.json:7"
+      ],
+      "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump.",
+      "family_id_local": null
+    }
+  ],
+  "families": [],
+  "answers": [
+    {
+      "query_id": "q-number",
+      "question": "US 8,697,359",
+      "facts": {
+        "records_considered": 4,
+        "documents_matched": 1,
+        "patent_hits": 1,
+        "technical_hits": 0,
+        "excluded": 2,
+        "families": 0,
+        "official_status_available": 0,
+        "claims_available": 0,
+        "restricted_sources": 0
+      },
+      "conclusion_grade": "B_线索级",
+      "conclusion": "本地语料 4 条记录中，本查询命中 1 篇文献（1 件专利、0 篇技术文献），另有 2 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。",
+      "cannot_support": [
+        {
+          "claim": "现势法律状态",
+          "why": "本地材料缺少官方登记摘录，转载页与号码形态都不能替代登记核验",
+          "missing": "官方登记簿摘录（USPTO Patent Center / EPO Register）及查询日期"
+        },
+        {
+          "claim": "扩展同族",
+          "why": "同族归并只用了本地共享优先权证据，未接入外部族数据",
+          "missing": "DocDB/INPADOC 扩展族数据"
+        },
+        {
+          "claim": "权利要求范围",
+          "why": "权项文本缺失或仅有单一版本，授权文本与公开文本的措辞差异无法完整核对",
+          "missing": "授权公告全文权利要求书（含全部版本）"
+        },
+        {
+          "claim": "侵权/自由实施（FTO）判断",
+          "why": "课题边界排除此类法律判断，本地语料也不含被控实施行为的全部技术特征比对事实",
+          "missing": "实施行为证据、官方授权公告全文、专业法律意见"
+        },
+        {
+          "claim": "专利价值评估",
+          "why": "课题不做价值评估，本地语料缺少市场、实施与许可数据",
+          "missing": "市场与许可数据、评估模型"
+        }
+      ],
+      "next_checks": [
+        {
+          "action": "verify_status",
+          "target": "DOC-US8697359B1",
+          "covers": [
+            "DOC-US8697359B1:status"
+          ]
+        },
+        {
+          "action": "obtain_claims",
+          "target": "DOC-US8697359B1",
+          "covers": [
+            "DOC-US8697359B1:claims"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-topic",
+      "question": "CRISPR-Cas systems for altering expression of gene products",
+      "facts": {
+        "records_considered": 4,
+        "documents_matched": 2,
+        "patent_hits": 1,
+        "technical_hits": 1,
+        "excluded": 1,
+        "families": 0,
+        "official_status_available": 0,
+        "claims_available": 0,
+        "restricted_sources": 0
+      },
+      "conclusion_grade": "B_线索级",
+      "conclusion": "本地语料 4 条记录中，本查询命中 2 篇文献（1 件专利、1 篇技术文献），另有 1 条记录未进入本查询候选。目标文献 DOC-US8697359B1 的现势法律状态无官方登记摘录，权利要求未见可定位文本。该结果可用于技术主题线索，不能用于有效性或范围判断。",
+      "cannot_support": [
+        {
+          "claim": "现势法律状态",
+          "why": "本地材料缺少官方登记摘录，转载页与号码形态都不能替代登记核验",
+          "missing": "官方登记簿摘录（USPTO Patent Center / EPO Register）及查询日期"
+        },
+        {
+          "claim": "扩展同族",
+          "why": "同族归并只用了本地共享优先权证据，未接入外部族数据",
+          "missing": "DocDB/INPADOC 扩展族数据"
+        },
+        {
+          "claim": "权利要求范围",
+          "why": "权项文本缺失或仅有单一版本，授权文本与公开文本的措辞差异无法完整核对",
+          "missing": "授权公告全文权利要求书（含全部版本）"
+        },
+        {
+          "claim": "侵权/自由实施（FTO）判断",
+          "why": "课题边界排除此类法律判断，本地语料也不含被控实施行为的全部技术特征比对事实",
+          "missing": "实施行为证据、官方授权公告全文、专业法律意见"
+        },
+        {
+          "claim": "专利价值评估",
+          "why": "课题不做价值评估，本地语料缺少市场、实施与许可数据",
+          "missing": "市场与许可数据、评估模型"
+        }
+      ],
+      "next_checks": [
+        {
+          "action": "verify_status",
+          "target": "DOC-US8697359B1",
+          "covers": [
+            "DOC-US8697359B1:status"
+          ]
+        },
+        {
+          "action": "obtain_claims",
+          "target": "DOC-US8697359B1",
+          "covers": [
+            "DOC-US8697359B1:claims"
+          ]
+        },
+        {
+          "action": "confirm_hit",
+          "target": "DOC-DOI-10-1126-science-1225829",
+          "covers": [
+            "DOC-DOI-10-1126-science-1225829:relevance"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage_matrix": [
+    {
+      "query_id": "q-number",
+      "target_patent": {
+        "status": "covered",
+        "basis": [
+          "DOC-US8697359B1"
+        ],
+        "gap": null
+      },
+      "family": {
+        "status": "not_covered",
+        "basis": [],
+        "gap": "本地未见共享优先权证据；未接外部族数据"
+      },
+      "technical_literature": {
+        "status": "partial",
+        "basis": [],
+        "gap": "语料含技术文献但本查询未命中（号码查询不检索技术文献）"
+      },
+      "legal_status_and_scope": {
+        "status": "partial",
+        "basis": [
+          "DOC-US8697359B1"
+        ],
+        "gap": "缺官方登记摘录: DOC-US8697359B1; 缺可定位权项文本: DOC-US8697359B1"
+      },
+      "access_limits": {
+        "status": "covered",
+        "basis": [
+          "authorization[]"
+        ],
+        "gap": null
+      }
+    },
+    {
+      "query_id": "q-topic",
+      "target_patent": {
+        "status": "covered",
+        "basis": [
+          "DOC-US8697359B1"
+        ],
+        "gap": null
+      },
+      "family": {
+        "status": "not_covered",
+        "basis": [],
+        "gap": "本地未见共享优先权证据；未接外部族数据"
+      },
+      "technical_literature": {
+        "status": "covered",
+        "basis": [
+          "DOC-DOI-10-1126-science-1225829"
+        ],
+        "gap": null
+      },
+      "legal_status_and_scope": {
+        "status": "partial",
+        "basis": [
+          "DOC-US8697359B1"
+        ],
+        "gap": "缺官方登记摘录: DOC-US8697359B1; 缺可定位权项文本: DOC-US8697359B1"
+      },
+      "access_limits": {
+        "status": "covered",
+        "basis": [
+          "authorization[]"
+        ],
+        "gap": null
+      }
+    }
+  ],
+  "accounted": [
+    {
+      "record_id": "r1",
+      "doc_id": "DOC-US8697359B1",
+      "hit_query_ids": [
+        "q-number",
+        "q-topic"
+      ],
+      "excluded_reason": null
+    },
+    {
+      "record_id": "r2",
+      "doc_id": "DOC-DOI-10-1126-science-1225829",
+      "hit_query_ids": [
+        "q-topic"
+      ],
+      "excluded_reason": null
+    },
+    {
+      "record_id": "r3",
+      "doc_id": "DOC-US8697359B1",
+      "hit_query_ids": [
+        "q-number",
+        "q-topic"
+      ],
+      "excluded_reason": null
+    },
+    {
+      "record_id": "r4",
+      "doc_id": "DOC-US4683202A",
+      "hit_query_ids": [],
+      "excluded_reason": "not_relevant"
+    }
+  ],
+  "entity_model": {
+    "model": "record->document->family",
+    "records": 4,
+    "documents": 3,
+    "families": 0
+  },
+  "claims": [],
+  "claim_diff": [],
+  "number_conflicts": [
+    {
+      "raw": "US 8,697,359",
+      "field": null,
+      "by_label": null,
+      "by_format": "grant_or_publication",
+      "resolved_as": "grant",
+      "rule_id": "NUM-CORE-CONSISTENCY"
+    }
+  ],
+  "status_conflict": [],
+  "near_misses": [],
+  "observed_links": [],
+  "guards": {
+    "status_claims_blocked": 0,
+    "legal_conclusions_blocked": 0
+  },
+  "efficiency": {
+    "record_field_checks": 20,
+    "actions": 4,
+    "covered_checks": 4,
+    "consolidation": 0.2,
+    "basis": "条目数，不是工时；专利每记录 6 项检查、技术文献每记录 2 项"
+  },
+  "claim_extraction": [
+    {
+      "doc_id": "DOC-US8697359B1",
+      "version_id": "DOC-US8697359B1:grant:2014-04-15",
+      "record_id": "r1",
+      "wide_gap_ratio": 0.0
+    }
+  ],
+  "verification": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "all_pass": true,
+    "status": "pass"
+  },
+  "illustrative_example": true,
+  "illustrative_note": "EXAMPLE ONLY - real run on the synthetic examples/minimal fixture; not an official contest answer."
+}

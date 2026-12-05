@@ -1,0 +1,55 @@
+{
+  "source_note": "EXAMPLE bibliographic fields transcribed from the public USPTO first page / public Google Patents record. Not an official legal-status extract. Not a formal contest case.",
+  "patents": [
+    {
+      "document_type": "patent",
+      "title": "CRISPR-Cas systems and methods for altering expression of gene products",
+      "patent_number": "US 8,697,359 B1",
+      "application_number": "14/054,414",
+      "priority_number": "61/736,527",
+      "filed": "2013-10-15",
+      "grant_date": "2014-04-15",
+      "inventors": [
+        "Feng Zhang"
+      ],
+      "assignees": [
+        "The Broad Institute, Inc.",
+        "Massachusetts Institute of Technology"
+      ],
+      "ipc": [
+        "C12Q 1/68",
+        "C12N 9/14",
+        "C12N 9/22",
+        "C12N 9/52",
+        "C12N 15/00",
+        "C07H 21/02",
+        "C07H 21/04"
+      ],
+      "abstract": "The invention provides for systems, methods, and compositions for altering expression of target gene sequences and related gene products.",
+      "family_id": null,
+      "observed_legal_status": null,
+      "legal_status_source": null,
+      "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump."
+    },
+    {
+      "document_type": "patent",
+      "title": "Process for amplifying nucleic acid sequences",
+      "patent_number": "US 4,683,202 A",
+      "application_number": "06/791,308",
+      "filed": "1985-10-25",
+      "grant_date": "1987-07-28",
+      "inventors": [
+        "Kary B. Mullis"
+      ],
+      "assignees": [
+        "Cetus Corporation"
+      ],
+      "ipc": [],
+      "abstract": "A process for amplifying nucleic acid sequences.",
+      "family_id": null,
+      "observed_legal_status": null,
+      "legal_status_source": null,
+      "license": "Public USPTO bibliographic fields used in an example fixture; not a commercial-database dump."
+    }
+  ]
+}
