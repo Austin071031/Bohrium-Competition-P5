@@ -4,8 +4,8 @@
 | --- | --- |
 | 挑战 ID | challenge-a0e888fa |
 | Attempt ID | 140625 |
-| 状态 | 已提交（待出分，queued） |
-| 得分 | 待出分 |
+| 状态 | 已出分（scored / final） |
+| 得分 | 58 |
 | 查询命令 | `playground status --attempt-id 140625 --json` |
 | 父版本 | v1.0.0-初版（attempt 139083，终分 55.6667）——不是 v1.1.0 |
 | 方向 | 字段增益：宽指标列字段规则、工作单步骤账（拒绝填补/删行）、可逆一致性记录 |
@@ -41,9 +41,11 @@
 - 这不是平台的 3 个隐藏案例，本地通过不等于平台分数。
 
 <!-- platform-verbatim attempt=140625 -->
-- status：`submitted`；scoringState.state：`queued`；scoringState.scoreIsFinal：`false`；score：`0`（显示分，未出分）
-- outcome：`null`；execStatus：`null`；execLog：（空）
-- countsTowardQuota：`false`（接口字段）；提交回执 contest_upload_quota used=`3`（本账号本题累计 3 次，未超 5 次上限）
-- createdAt：2026-12-04 02:29:01 UTC（北京时间 2026-12-04 10:29:01）
-- 分类：待出分（提交后首次查询，尚未进入评分）
+- status：`scored`；resultsJson.harbor_status：`scored`；scoringState.scoreIsFinal：`true`；scoringState.state：`final`；score：`58`（harbor_reward 0.58，score_percent 58，total_score 58）
+- 评语（scoringDetails.summary）：Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+- zeroReason：（空）
+- execLog：（空）；harbor_errors：`0`
+- outcome：`partial`；execStatus：`completed`
+- createdAt：2026-12-04 02:29:01 UTC（北京时间 2026-12-04 10:29:01）；updatedAt：2026-12-04 22:31:45 UTC（北京时间 2026-12-05 06:31:45）
+- 分类：已出分（score 58 记这一次出分；高于父版本 139083 的 55.6667）
 <!-- /platform-verbatim attempt=140625 -->
