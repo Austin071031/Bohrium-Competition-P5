@@ -1,0 +1,3293 @@
+{
+  "case_id": "example-min-crossover",
+  "status": "success",
+  "status_reason": "local documents were read and contract fields were prefilled",
+  "outcome": "complete",
+  "sources": [
+    {
+      "source_id": "paper.md",
+      "path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md",
+      "locator": "paper.md",
+      "quote": "# An open-label randomized crossover trial of Compound X in adults with stable COPD"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "id": "extract:paper.md",
+      "action": "extract_text",
+      "before": "raw file paper.md",
+      "after": "1328 characters, 1 page(s)",
+      "reason": "read the actual file; no pre-extracted answer layer was used"
+    }
+  ],
+  "limits": [],
+  "output_contract": {
+    "检索结果": {
+      "candidates": [
+        {
+          "doc_id": "paper.md",
+          "path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md",
+          "title": "# An open-label randomized crossover trial of Compound X in adults with stable COPD",
+          "kept": true,
+          "reason": "local input file with extractable text",
+          "metadata": {
+            "suffix": ".md",
+            "page_count": 1,
+            "line_count": 21
+          },
+          "source": {
+            "locator": "paper.md",
+            "path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md"
+          },
+          "quality": {
+            "doc_id": "paper.md",
+            "study_type": "rct_crossover",
+            "overall_level": "高风险",
+            "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+            "human_review_item_count": 1
+          }
+        }
+      ],
+      "ranking_or_filter": [
+        {
+          "doc_id": "paper.md",
+          "kept": true,
+          "reason": "local input file with extractable text",
+          "overall_level": "高风险"
+        }
+      ],
+      "scope": {
+        "from": "task.md",
+        "text": "对 paper.md 这篇交叉试验做研究质量评价：给出维度—判断—证据—等级评价表、总等级与需要人工复核的条目。合成夹具，仅用于说明接口。",
+        "locator": "task.md:1"
+      },
+      "quality_by_doc": [
+        {
+          "doc_id": "paper.md",
+          "study_type": "rct_crossover",
+          "overall_level": "高风险",
+          "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+          "human_review_item_count": 1
+        }
+      ],
+      "note": "Only local input files are listed; no remote search was performed and no missing papers were invented. Grades in 证据记录.appraisal follow a page/line quote or an explicit abstention."
+    },
+    "证据记录": {
+      "query_or_scope": {
+        "from": "task.md",
+        "text": "对 paper.md 这篇交叉试验做研究质量评价：给出维度—判断—证据—等级评价表、总等级与需要人工复核的条目。合成夹具，仅用于说明接口。"
+      },
+      "items": [
+        {
+          "kind": "task_scope",
+          "locator": "task.md:1",
+          "quote": "对 paper.md 这篇交叉试验做研究质量评价：给出维度—判断—证据—等级评价表、总等级与需要人工复核的条目。合成夹具，仅用于说明接口。",
+          "basis": "first non-empty line of task.md; this is the stated scope, not a remote query"
+        }
+      ],
+      "scale": {
+        "name": "local-study-quality-v1",
+        "version": "1.2.0",
+        "families": {
+          "study_design": "研究设计是否被命名、与问题相称、特征齐备",
+          "evidence_sufficiency": "样本量、精度与多重性是否支撑结论",
+          "bias_risk": "选择、实施、测量、失访、报告五类偏倚的具体表现",
+          "reporting_completeness": "结局、危害、局限、资助与数据可得性是否报告"
+        },
+        "grade_enum": {
+          "study_design": [
+            "支持",
+            "部分支持",
+            "不支持",
+            "不可评价"
+          ],
+          "evidence_sufficiency": [
+            "充分",
+            "不足",
+            "不可评价"
+          ],
+          "bias_risk": [
+            "明确存在",
+            "可能存在",
+            "未见迹象",
+            "证据不足",
+            "不可评价"
+          ],
+          "reporting_completeness": [
+            "已报告",
+            "部分报告",
+            "未报告",
+            "不可评价"
+          ]
+        },
+        "evidence_priority": [
+          "methods",
+          "results",
+          "body",
+          "abstract"
+        ],
+        "overall_threshold": {
+          "高风险": "任一适用 bias_risk 行为『明确存在』",
+          "中等风险": "无『明确存在』且任一适用 bias_risk 行为『可能存在』",
+          "证据不足": "以上都不是且任一适用 bias_risk 行为『证据不足』",
+          "低风险": "适用 bias_risk 行 ≥3 且全部为『未见迹象』",
+          "不可评价": "没有可判定的 bias_risk 行（如无文本层）"
+        },
+        "abstain_when": "该章节无任何文本，或研究类型 unclear；条目适用但无支持句也不是缺失句时写 证据不足，不写 不可评价",
+        "boundary": {
+          "versus_generic_summary": "泛化摘要复述结论；本量表每行是 维度—判断—证据—等级，等级可由 rule_id 与 threshold 重放",
+          "versus_reporting_checklist": "报告清单只查有无；本量表把『原文自述未报告』与『找不到句子』分开，前者有引文后者进复核队列",
+          "versus_editor_screen": "编辑初筛给整体印象；本量表的总等级由 bias_risk 适用行按 overall_threshold 机械汇总，可重算",
+          "not_a_substitute_for": [
+            "同行评审",
+            "完整 CONSORT/PRISMA 清单",
+            "RoB 2 或 ROBINS-I 评估",
+            "临床或政策决策"
+          ]
+        }
+      },
+      "appraisal": [
+        {
+          "doc_id": "paper.md",
+          "source_path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md",
+          "page_count": 1,
+          "study_type": "rct_crossover",
+          "study_type_quote": "This was an open-label, two-period, randomized crossover trial.",
+          "study_type_locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 7,
+            "section": "methods"
+          },
+          "study_type_confidence": "methods_results",
+          "study_type_check": {
+            "primary": "rct_crossover",
+            "secondary": "rct_crossover",
+            "agree": true,
+            "primary_quote": "This was an open-label, two-period, randomized crossover trial.",
+            "primary_locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "secondary_quote": "# An open-label randomized crossover trial of Compound X in adults with stable COPD",
+            "secondary_locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 1,
+              "section": "title"
+            }
+          },
+          "coverage_matrix": {
+            "study_design": {
+              "applicable": 3,
+              "judged": 3,
+              "abstained": 0
+            },
+            "evidence_sufficiency": {
+              "applicable": 5,
+              "judged": 5,
+              "abstained": 0
+            },
+            "bias_risk": {
+              "applicable": 9,
+              "judged": 9,
+              "abstained": 0
+            },
+            "reporting_completeness": {
+              "applicable": 6,
+              "judged": 6,
+              "abstained": 0
+            }
+          },
+          "rows": [
+            {
+              "row_id": "rule:paper.md:design_statement",
+              "family": "study_design",
+              "item_id": "design_statement",
+              "type_scope": "fixed",
+              "judgment": "设计在methods_results中有命名句",
+              "grade": "支持",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "study_design.design_statement.v1.2",
+              "threshold": "方法/结果/正文中的命名句给『支持』；仅摘要命名降为『部分支持』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:design_matches_question",
+              "family": "study_design",
+              "item_id": "design_matches_question",
+              "type_scope": "fixed",
+              "judgment": "命名设计与研究问题相称",
+              "grade": "支持",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "study_design.design_matches_question.v1.2",
+              "threshold": "与 design_statement 同源：命名句成立则相称性『支持』，摘要来源降一级",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:design_features",
+              "family": "study_design",
+              "item_id": "design_features",
+              "type_scope": "fixed",
+              "judgment": "该类型的关键特征在原文出现",
+              "grade": "支持",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "study_design.design_features.v1.2",
+              "threshold": "类型特征句在方法/结果/正文出现给『支持』，仅摘要降一级",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:sample_size",
+              "family": "evidence_sufficiency",
+              "item_id": "sample_size",
+              "type_scope": "fixed",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 15,
+                "section": "methods"
+              },
+              "quote": "24 adults were enrolled.",
+              "rule_id": "evidence_sufficiency.sample_size.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:sample_size_justification",
+              "family": "evidence_sufficiency",
+              "item_id": "sample_size_justification",
+              "type_scope": "fixed",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 16,
+                "section": "methods"
+              },
+              "quote": "A sample size calculation targeted 24 participants.",
+              "rule_id": "evidence_sufficiency.sample_size_justification.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:effect_estimate_precision",
+              "family": "evidence_sufficiency",
+              "item_id": "effect_estimate_precision",
+              "type_scope": "fixed",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 24,
+                "section": "results"
+              },
+              "quote": "Mean difference 18 m (95% CI 2 to 34; p = 0.03).",
+              "rule_id": "evidence_sufficiency.effect_estimate_precision.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:multiplicity",
+              "family": "evidence_sufficiency",
+              "item_id": "multiplicity",
+              "type_scope": "fixed",
+              "judgment": "证据偏弱",
+              "grade": "不足",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 26,
+                "section": "results"
+              },
+              "quote": "Multiple secondary outcomes were compared without adjustment.",
+              "rule_id": "evidence_sufficiency.multiplicity.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:attrition_bias",
+              "family": "bias_risk",
+              "item_id": "attrition_bias",
+              "type_scope": "fixed",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 23,
+                "section": "results"
+              },
+              "quote": "All 24 participants completed both periods.",
+              "rule_id": "bias_risk.attrition_bias.v1.2",
+              "threshold": "明确存在需原文『未实施/开放标签/由研究者分配』句；『未描述』句给证据不足；摘要不给决定性等级",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:primary_outcome",
+              "family": "reporting_completeness",
+              "item_id": "primary_outcome",
+              "type_scope": "fixed",
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 17,
+                "section": "methods"
+              },
+              "quote": "The primary outcome was 6-minute walk distance.",
+              "rule_id": "reporting_completeness.primary_outcome.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:harms",
+              "family": "reporting_completeness",
+              "item_id": "harms",
+              "type_scope": "fixed",
+              "judgment": "未报告",
+              "grade": "未报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 25,
+                "section": "results"
+              },
+              "quote": "Adverse events are not reported.",
+              "rule_id": "reporting_completeness.harms.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": true,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:limitations",
+              "family": "reporting_completeness",
+              "item_id": "limitations",
+              "type_scope": "fixed",
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 29,
+                "section": "discussion"
+              },
+              "quote": "Limitations include the short follow-up.",
+              "rule_id": "reporting_completeness.limitations.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:funding_coi",
+              "family": "reporting_completeness",
+              "item_id": "funding_coi",
+              "type_scope": "fixed",
+              "judgment": "未报告",
+              "grade": "未报告",
+              "locator": {
+                "file": "paper.md",
+                "page": null,
+                "line": null,
+                "section": null
+              },
+              "quote": "",
+              "rule_id": "reporting_completeness.funding_coi.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:data_availability",
+              "family": "reporting_completeness",
+              "item_id": "data_availability",
+              "type_scope": "fixed",
+              "judgment": "未报告",
+              "grade": "未报告",
+              "locator": {
+                "file": "paper.md",
+                "page": null,
+                "line": null,
+                "section": null
+              },
+              "quote": "",
+              "rule_id": "reporting_completeness.data_availability.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:randomization_sequence",
+              "family": "bias_risk",
+              "item_id": "randomization_sequence",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 9,
+                "section": "methods"
+              },
+              "quote": "A computer-generated random number sequence determined the order of treatments.",
+              "rule_id": "bias_risk.randomization_sequence.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:allocation_concealment",
+              "family": "bias_risk",
+              "item_id": "allocation_concealment",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 10,
+                "section": "methods"
+              },
+              "quote": "Allocation was concealed with sealed opaque envelopes.",
+              "rule_id": "bias_risk.allocation_concealment.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:blinding_participants",
+              "family": "bias_risk",
+              "item_id": "blinding_participants",
+              "type_scope": "rct_crossover",
+              "judgment": "风险信号",
+              "grade": "明确存在",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "bias_risk.blinding_participants.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:blinding_outcome_assessor",
+              "family": "bias_risk",
+              "item_id": "blinding_outcome_assessor",
+              "type_scope": "rct_crossover",
+              "judgment": "风险信号",
+              "grade": "明确存在",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 8,
+                "section": "methods"
+              },
+              "quote": "Participants and outcome assessors were not blinded (open-label).",
+              "rule_id": "bias_risk.blinding_outcome_assessor.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:protocol_registration",
+              "family": "reporting_completeness",
+              "item_id": "protocol_registration",
+              "type_scope": "rct_crossover",
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 11,
+                "section": "methods"
+              },
+              "quote": "The trial is registered (NCT00000000).",
+              "rule_id": "reporting_completeness.protocol_registration.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:selective_reporting",
+              "family": "bias_risk",
+              "item_id": "selective_reporting",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 11,
+                "section": "methods"
+              },
+              "quote": "The trial is registered (NCT00000000).",
+              "rule_id": "bias_risk.selective_reporting.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:washout",
+              "family": "bias_risk",
+              "item_id": "washout",
+              "type_scope": "rct_crossover",
+              "judgment": "未报告",
+              "grade": "证据不足",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 12,
+                "section": "methods"
+              },
+              "quote": "No washout period is stated.",
+              "rule_id": "bias_risk.washout.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": true,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:carryover",
+              "family": "bias_risk",
+              "item_id": "carryover",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 13,
+                "section": "methods"
+              },
+              "quote": "Carryover effects were assessed and no carryover was detected.",
+              "rule_id": "bias_risk.carryover.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:period_effect",
+              "family": "bias_risk",
+              "item_id": "period_effect",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 14,
+                "section": "methods"
+              },
+              "quote": "No period effect was detected.",
+              "rule_id": "bias_risk.period_effect.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:paired_analysis",
+              "family": "evidence_sufficiency",
+              "item_id": "paired_analysis",
+              "type_scope": "rct_crossover",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 18,
+                "section": "methods"
+              },
+              "quote": "All analyses used the paired t-test.",
+              "rule_id": "evidence_sufficiency.paired_analysis.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            }
+          ],
+          "overall": {
+            "level": "高风险",
+            "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+            "from_items": [
+              "attrition_bias",
+              "randomization_sequence",
+              "allocation_concealment",
+              "blinding_participants",
+              "blinding_outcome_assessor",
+              "selective_reporting",
+              "washout",
+              "carryover",
+              "period_effect"
+            ],
+            "counts": {
+              "支持": 3,
+              "充分": 4,
+              "不足": 1,
+              "未见迹象": 6,
+              "已报告": 3,
+              "未报告": 3,
+              "明确存在": 2,
+              "证据不足": 1
+            }
+          },
+          "review_queue": [
+            {
+              "row_id": "rule:paper.md:washout",
+              "item_id": "washout",
+              "why": "等级为证据不足，需要人工回到原文确认",
+              "opens": {
+                "file": "paper.md",
+                "page": 1,
+                "section": "methods"
+              }
+            }
+          ],
+          "resolved_without_review": [
+            "rule:paper.md:design_statement",
+            "rule:paper.md:design_matches_question",
+            "rule:paper.md:design_features",
+            "rule:paper.md:sample_size",
+            "rule:paper.md:sample_size_justification",
+            "rule:paper.md:effect_estimate_precision",
+            "rule:paper.md:multiplicity",
+            "rule:paper.md:attrition_bias",
+            "rule:paper.md:primary_outcome",
+            "rule:paper.md:harms",
+            "rule:paper.md:limitations",
+            "rule:paper.md:funding_coi",
+            "rule:paper.md:data_availability",
+            "rule:paper.md:randomization_sequence",
+            "rule:paper.md:allocation_concealment",
+            "rule:paper.md:blinding_participants",
+            "rule:paper.md:blinding_outcome_assessor",
+            "rule:paper.md:protocol_registration",
+            "rule:paper.md:selective_reporting",
+            "rule:paper.md:carryover",
+            "rule:paper.md:period_effect",
+            "rule:paper.md:paired_analysis"
+          ],
+          "human_review_item_count": 1,
+          "grade_quote_conflicts": 0,
+          "exceptions": {
+            "full_text_unavailable": false,
+            "abstract_only": false,
+            "table_unparsable": false,
+            "preprint": false,
+            "non_english": false,
+            "key_evidence_missing": [
+              "washout"
+            ]
+          },
+          "conflicts": [],
+          "scale_effects": [
+            {
+              "effect": "absence_not_risk",
+              "row_id": "rule:paper.md:harms",
+              "item_id": "harms",
+              "baseline_grade": "已报告",
+              "final_grade": "未报告",
+              "evidence_a": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 20,
+                  "section": "methods"
+                },
+                "quote": "Adverse events were monitored throughout."
+              },
+              "evidence_b": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 25,
+                  "section": "results"
+                },
+                "quote": "Adverse events are not reported."
+              },
+              "rule_id": "reporting_completeness.harms.v1.2"
+            },
+            {
+              "effect": "absence_not_risk",
+              "row_id": "rule:paper.md:washout",
+              "item_id": "washout",
+              "baseline_grade": "未见迹象",
+              "final_grade": "证据不足",
+              "evidence_a": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 12,
+                  "section": "methods"
+                },
+                "quote": "No washout period is stated."
+              },
+              "evidence_b": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 12,
+                  "section": "methods"
+                },
+                "quote": "No washout period is stated."
+              },
+              "rule_id": "bias_risk.washout.v1.2"
+            }
+          ]
+        }
+      ],
+      "scale_effects": [
+        {
+          "effect": "absence_not_risk",
+          "row_id": "rule:paper.md:harms",
+          "item_id": "harms",
+          "baseline_grade": "已报告",
+          "final_grade": "未报告",
+          "evidence_a": {
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 20,
+              "section": "methods"
+            },
+            "quote": "Adverse events were monitored throughout."
+          },
+          "evidence_b": {
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 25,
+              "section": "results"
+            },
+            "quote": "Adverse events are not reported."
+          },
+          "rule_id": "reporting_completeness.harms.v1.2"
+        },
+        {
+          "effect": "absence_not_risk",
+          "row_id": "rule:paper.md:washout",
+          "item_id": "washout",
+          "baseline_grade": "未见迹象",
+          "final_grade": "证据不足",
+          "evidence_a": {
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 12,
+              "section": "methods"
+            },
+            "quote": "No washout period is stated."
+          },
+          "evidence_b": {
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 12,
+              "section": "methods"
+            },
+            "quote": "No washout period is stated."
+          },
+          "rule_id": "bias_risk.washout.v1.2"
+        }
+      ],
+      "verification": {
+        "rows_total": 23,
+        "rows_rule": 23,
+        "rows_agent": 0,
+        "quotes_checked": 21,
+        "quotes_verified": 21,
+        "quotes_rejected": 0,
+        "overall_recomputed_matches": true,
+        "recheck": {
+          "status": "pass",
+          "checked": 23,
+          "failed": 0,
+          "stdout_tail": "recheck: 23/23 pass"
+        }
+      },
+      "review_note": "Each appraisal row carries a page/line/table locator and a rule_id with its threshold. review_queue is what a second reader still opens; resolved_without_review rows already quote the sentence."
+    },
+    "状态说明": {
+      "empty_results": [],
+      "conflicts": [],
+      "appraisal_exceptions": [
+        {
+          "doc_id": "paper.md",
+          "full_text_unavailable": false,
+          "abstract_only": false,
+          "table_unparsable": false,
+          "preprint": false,
+          "non_english": false,
+          "key_evidence_missing": [
+            "washout"
+          ]
+        }
+      ],
+      "rejected_rows": [],
+      "not_completed": [],
+      "self_check": {
+        "ambiguous_calcs": [
+          "paper.md: group_sum: total or per-group counts not locatable",
+          "paper.md: effect_from_means: no sentence carried both means and the difference",
+          "paper.md: baseline_imbalance: no balance claim locatable",
+          "paper.md: timepoint_missing: no follow-up duration claim locatable"
+        ],
+        "recheck_failed": null,
+        "quotes_rejected": 0
+      },
+      "completed": [
+        "wrote result.json",
+        "prefilled output_contract fields",
+        "wrote dimension-judgment-evidence-grade rows"
+      ],
+      "honesty": "A grade is tied to a page/line quote or marked 证据不足/不可评价. Silence is not graded as low risk. No remote paper was invented."
+    },
+    "评价表": {
+      "scale": {
+        "name": "local-study-quality-v1",
+        "version": "1.2.0",
+        "families": {
+          "study_design": "研究设计是否被命名、与问题相称、特征齐备",
+          "evidence_sufficiency": "样本量、精度与多重性是否支撑结论",
+          "bias_risk": "选择、实施、测量、失访、报告五类偏倚的具体表现",
+          "reporting_completeness": "结局、危害、局限、资助与数据可得性是否报告"
+        },
+        "grade_enum": {
+          "study_design": [
+            "支持",
+            "部分支持",
+            "不支持",
+            "不可评价"
+          ],
+          "evidence_sufficiency": [
+            "充分",
+            "不足",
+            "不可评价"
+          ],
+          "bias_risk": [
+            "明确存在",
+            "可能存在",
+            "未见迹象",
+            "证据不足",
+            "不可评价"
+          ],
+          "reporting_completeness": [
+            "已报告",
+            "部分报告",
+            "未报告",
+            "不可评价"
+          ]
+        },
+        "evidence_priority": [
+          "methods",
+          "results",
+          "body",
+          "abstract"
+        ],
+        "overall_threshold": {
+          "高风险": "任一适用 bias_risk 行为『明确存在』",
+          "中等风险": "无『明确存在』且任一适用 bias_risk 行为『可能存在』",
+          "证据不足": "以上都不是且任一适用 bias_risk 行为『证据不足』",
+          "低风险": "适用 bias_risk 行 ≥3 且全部为『未见迹象』",
+          "不可评价": "没有可判定的 bias_risk 行（如无文本层）"
+        },
+        "abstain_when": "该章节无任何文本，或研究类型 unclear；条目适用但无支持句也不是缺失句时写 证据不足，不写 不可评价",
+        "boundary": {
+          "versus_generic_summary": "泛化摘要复述结论；本量表每行是 维度—判断—证据—等级，等级可由 rule_id 与 threshold 重放",
+          "versus_reporting_checklist": "报告清单只查有无；本量表把『原文自述未报告』与『找不到句子』分开，前者有引文后者进复核队列",
+          "versus_editor_screen": "编辑初筛给整体印象；本量表的总等级由 bias_risk 适用行按 overall_threshold 机械汇总，可重算",
+          "not_a_substitute_for": [
+            "同行评审",
+            "完整 CONSORT/PRISMA 清单",
+            "RoB 2 或 ROBINS-I 评估",
+            "临床或政策决策"
+          ]
+        }
+      },
+      "documents": [
+        {
+          "doc_id": "paper.md",
+          "source_path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md",
+          "page_count": 1,
+          "study_type": "rct_crossover",
+          "study_type_quote": "This was an open-label, two-period, randomized crossover trial.",
+          "study_type_locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 7,
+            "section": "methods"
+          },
+          "study_type_confidence": "methods_results",
+          "study_type_check": {
+            "primary": "rct_crossover",
+            "secondary": "rct_crossover",
+            "agree": true,
+            "primary_quote": "This was an open-label, two-period, randomized crossover trial.",
+            "primary_locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "secondary_quote": "# An open-label randomized crossover trial of Compound X in adults with stable COPD",
+            "secondary_locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 1,
+              "section": "title"
+            }
+          },
+          "coverage_matrix": {
+            "study_design": {
+              "applicable": 3,
+              "judged": 3,
+              "abstained": 0
+            },
+            "evidence_sufficiency": {
+              "applicable": 5,
+              "judged": 5,
+              "abstained": 0
+            },
+            "bias_risk": {
+              "applicable": 9,
+              "judged": 9,
+              "abstained": 0
+            },
+            "reporting_completeness": {
+              "applicable": 6,
+              "judged": 6,
+              "abstained": 0
+            }
+          },
+          "rows": [
+            {
+              "row_id": "rule:paper.md:design_statement",
+              "family": "study_design",
+              "item_id": "design_statement",
+              "type_scope": "fixed",
+              "judgment": "设计在methods_results中有命名句",
+              "grade": "支持",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "study_design.design_statement.v1.2",
+              "threshold": "方法/结果/正文中的命名句给『支持』；仅摘要命名降为『部分支持』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:design_matches_question",
+              "family": "study_design",
+              "item_id": "design_matches_question",
+              "type_scope": "fixed",
+              "judgment": "命名设计与研究问题相称",
+              "grade": "支持",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "study_design.design_matches_question.v1.2",
+              "threshold": "与 design_statement 同源：命名句成立则相称性『支持』，摘要来源降一级",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:design_features",
+              "family": "study_design",
+              "item_id": "design_features",
+              "type_scope": "fixed",
+              "judgment": "该类型的关键特征在原文出现",
+              "grade": "支持",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "study_design.design_features.v1.2",
+              "threshold": "类型特征句在方法/结果/正文出现给『支持』，仅摘要降一级",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:sample_size",
+              "family": "evidence_sufficiency",
+              "item_id": "sample_size",
+              "type_scope": "fixed",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 15,
+                "section": "methods"
+              },
+              "quote": "24 adults were enrolled.",
+              "rule_id": "evidence_sufficiency.sample_size.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:sample_size_justification",
+              "family": "evidence_sufficiency",
+              "item_id": "sample_size_justification",
+              "type_scope": "fixed",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 16,
+                "section": "methods"
+              },
+              "quote": "A sample size calculation targeted 24 participants.",
+              "rule_id": "evidence_sufficiency.sample_size_justification.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:effect_estimate_precision",
+              "family": "evidence_sufficiency",
+              "item_id": "effect_estimate_precision",
+              "type_scope": "fixed",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 24,
+                "section": "results"
+              },
+              "quote": "Mean difference 18 m (95% CI 2 to 34; p = 0.03).",
+              "rule_id": "evidence_sufficiency.effect_estimate_precision.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:multiplicity",
+              "family": "evidence_sufficiency",
+              "item_id": "multiplicity",
+              "type_scope": "fixed",
+              "judgment": "证据偏弱",
+              "grade": "不足",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 26,
+                "section": "results"
+              },
+              "quote": "Multiple secondary outcomes were compared without adjustment.",
+              "rule_id": "evidence_sufficiency.multiplicity.v1.2",
+              "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:attrition_bias",
+              "family": "bias_risk",
+              "item_id": "attrition_bias",
+              "type_scope": "fixed",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 23,
+                "section": "results"
+              },
+              "quote": "All 24 participants completed both periods.",
+              "rule_id": "bias_risk.attrition_bias.v1.2",
+              "threshold": "明确存在需原文『未实施/开放标签/由研究者分配』句；『未描述』句给证据不足；摘要不给决定性等级",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:primary_outcome",
+              "family": "reporting_completeness",
+              "item_id": "primary_outcome",
+              "type_scope": "fixed",
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 17,
+                "section": "methods"
+              },
+              "quote": "The primary outcome was 6-minute walk distance.",
+              "rule_id": "reporting_completeness.primary_outcome.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:harms",
+              "family": "reporting_completeness",
+              "item_id": "harms",
+              "type_scope": "fixed",
+              "judgment": "未报告",
+              "grade": "未报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 25,
+                "section": "results"
+              },
+              "quote": "Adverse events are not reported.",
+              "rule_id": "reporting_completeness.harms.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": true,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:limitations",
+              "family": "reporting_completeness",
+              "item_id": "limitations",
+              "type_scope": "fixed",
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 29,
+                "section": "discussion"
+              },
+              "quote": "Limitations include the short follow-up.",
+              "rule_id": "reporting_completeness.limitations.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:funding_coi",
+              "family": "reporting_completeness",
+              "item_id": "funding_coi",
+              "type_scope": "fixed",
+              "judgment": "未报告",
+              "grade": "未报告",
+              "locator": {
+                "file": "paper.md",
+                "page": null,
+                "line": null,
+                "section": null
+              },
+              "quote": "",
+              "rule_id": "reporting_completeness.funding_coi.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:data_availability",
+              "family": "reporting_completeness",
+              "item_id": "data_availability",
+              "type_scope": "fixed",
+              "judgment": "未报告",
+              "grade": "未报告",
+              "locator": {
+                "file": "paper.md",
+                "page": null,
+                "line": null,
+                "section": null
+              },
+              "quote": "",
+              "rule_id": "reporting_completeness.data_availability.v1.2",
+              "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:randomization_sequence",
+              "family": "bias_risk",
+              "item_id": "randomization_sequence",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 9,
+                "section": "methods"
+              },
+              "quote": "A computer-generated random number sequence determined the order of treatments.",
+              "rule_id": "bias_risk.randomization_sequence.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:allocation_concealment",
+              "family": "bias_risk",
+              "item_id": "allocation_concealment",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 10,
+                "section": "methods"
+              },
+              "quote": "Allocation was concealed with sealed opaque envelopes.",
+              "rule_id": "bias_risk.allocation_concealment.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:blinding_participants",
+              "family": "bias_risk",
+              "item_id": "blinding_participants",
+              "type_scope": "rct_crossover",
+              "judgment": "风险信号",
+              "grade": "明确存在",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 7,
+                "section": "methods"
+              },
+              "quote": "This was an open-label, two-period, randomized crossover trial.",
+              "rule_id": "bias_risk.blinding_participants.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:blinding_outcome_assessor",
+              "family": "bias_risk",
+              "item_id": "blinding_outcome_assessor",
+              "type_scope": "rct_crossover",
+              "judgment": "风险信号",
+              "grade": "明确存在",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 8,
+                "section": "methods"
+              },
+              "quote": "Participants and outcome assessors were not blinded (open-label).",
+              "rule_id": "bias_risk.blinding_outcome_assessor.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:protocol_registration",
+              "family": "reporting_completeness",
+              "item_id": "protocol_registration",
+              "type_scope": "rct_crossover",
+              "judgment": "已报告",
+              "grade": "已报告",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 11,
+                "section": "methods"
+              },
+              "quote": "The trial is registered (NCT00000000).",
+              "rule_id": "reporting_completeness.protocol_registration.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:selective_reporting",
+              "family": "bias_risk",
+              "item_id": "selective_reporting",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 11,
+                "section": "methods"
+              },
+              "quote": "The trial is registered (NCT00000000).",
+              "rule_id": "bias_risk.selective_reporting.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:washout",
+              "family": "bias_risk",
+              "item_id": "washout",
+              "type_scope": "rct_crossover",
+              "judgment": "未报告",
+              "grade": "证据不足",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 12,
+                "section": "methods"
+              },
+              "quote": "No washout period is stated.",
+              "rule_id": "bias_risk.washout.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": true,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:carryover",
+              "family": "bias_risk",
+              "item_id": "carryover",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 13,
+                "section": "methods"
+              },
+              "quote": "Carryover effects were assessed and no carryover was detected.",
+              "rule_id": "bias_risk.carryover.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:period_effect",
+              "family": "bias_risk",
+              "item_id": "period_effect",
+              "type_scope": "rct_crossover",
+              "judgment": "未见该风险迹象",
+              "grade": "未见迹象",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 14,
+                "section": "methods"
+              },
+              "quote": "No period effect was detected.",
+              "rule_id": "bias_risk.period_effect.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            },
+            {
+              "row_id": "rule:paper.md:paired_analysis",
+              "family": "evidence_sufficiency",
+              "item_id": "paired_analysis",
+              "type_scope": "rct_crossover",
+              "judgment": "有定位证据",
+              "grade": "充分",
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 18,
+                "section": "methods"
+              },
+              "quote": "All analyses used the paired t-test.",
+              "rule_id": "evidence_sufficiency.paired_analysis.v1.2",
+              "threshold": "类型检查点按所属族的同一判级规则执行",
+              "absence": false,
+              "abstain": false,
+              "conflict": false,
+              "source": "rule"
+            }
+          ],
+          "overall": {
+            "level": "高风险",
+            "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+            "from_items": [
+              "attrition_bias",
+              "randomization_sequence",
+              "allocation_concealment",
+              "blinding_participants",
+              "blinding_outcome_assessor",
+              "selective_reporting",
+              "washout",
+              "carryover",
+              "period_effect"
+            ],
+            "counts": {
+              "支持": 3,
+              "充分": 4,
+              "不足": 1,
+              "未见迹象": 6,
+              "已报告": 3,
+              "未报告": 3,
+              "明确存在": 2,
+              "证据不足": 1
+            }
+          },
+          "review_queue": [
+            {
+              "row_id": "rule:paper.md:washout",
+              "item_id": "washout",
+              "why": "等级为证据不足，需要人工回到原文确认",
+              "opens": {
+                "file": "paper.md",
+                "page": 1,
+                "section": "methods"
+              }
+            }
+          ],
+          "resolved_without_review": [
+            "rule:paper.md:design_statement",
+            "rule:paper.md:design_matches_question",
+            "rule:paper.md:design_features",
+            "rule:paper.md:sample_size",
+            "rule:paper.md:sample_size_justification",
+            "rule:paper.md:effect_estimate_precision",
+            "rule:paper.md:multiplicity",
+            "rule:paper.md:attrition_bias",
+            "rule:paper.md:primary_outcome",
+            "rule:paper.md:harms",
+            "rule:paper.md:limitations",
+            "rule:paper.md:funding_coi",
+            "rule:paper.md:data_availability",
+            "rule:paper.md:randomization_sequence",
+            "rule:paper.md:allocation_concealment",
+            "rule:paper.md:blinding_participants",
+            "rule:paper.md:blinding_outcome_assessor",
+            "rule:paper.md:protocol_registration",
+            "rule:paper.md:selective_reporting",
+            "rule:paper.md:carryover",
+            "rule:paper.md:period_effect",
+            "rule:paper.md:paired_analysis"
+          ],
+          "human_review_item_count": 1,
+          "grade_quote_conflicts": 0,
+          "exceptions": {
+            "full_text_unavailable": false,
+            "abstract_only": false,
+            "table_unparsable": false,
+            "preprint": false,
+            "non_english": false,
+            "key_evidence_missing": [
+              "washout"
+            ]
+          },
+          "conflicts": [],
+          "scale_effects": [
+            {
+              "effect": "absence_not_risk",
+              "row_id": "rule:paper.md:harms",
+              "item_id": "harms",
+              "baseline_grade": "已报告",
+              "final_grade": "未报告",
+              "evidence_a": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 20,
+                  "section": "methods"
+                },
+                "quote": "Adverse events were monitored throughout."
+              },
+              "evidence_b": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 25,
+                  "section": "results"
+                },
+                "quote": "Adverse events are not reported."
+              },
+              "rule_id": "reporting_completeness.harms.v1.2"
+            },
+            {
+              "effect": "absence_not_risk",
+              "row_id": "rule:paper.md:washout",
+              "item_id": "washout",
+              "baseline_grade": "未见迹象",
+              "final_grade": "证据不足",
+              "evidence_a": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 12,
+                  "section": "methods"
+                },
+                "quote": "No washout period is stated."
+              },
+              "evidence_b": {
+                "locator": {
+                  "file": "paper.md",
+                  "page": 1,
+                  "line": 12,
+                  "section": "methods"
+                },
+                "quote": "No washout period is stated."
+              },
+              "rule_id": "bias_risk.washout.v1.2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "检索结果": {
+    "candidates": [
+      {
+        "doc_id": "paper.md",
+        "path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md",
+        "title": "# An open-label randomized crossover trial of Compound X in adults with stable COPD",
+        "kept": true,
+        "reason": "local input file with extractable text",
+        "metadata": {
+          "suffix": ".md",
+          "page_count": 1,
+          "line_count": 21
+        },
+        "source": {
+          "locator": "paper.md",
+          "path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md"
+        },
+        "quality": {
+          "doc_id": "paper.md",
+          "study_type": "rct_crossover",
+          "overall_level": "高风险",
+          "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+          "human_review_item_count": 1
+        }
+      }
+    ],
+    "ranking_or_filter": [
+      {
+        "doc_id": "paper.md",
+        "kept": true,
+        "reason": "local input file with extractable text",
+        "overall_level": "高风险"
+      }
+    ],
+    "scope": {
+      "from": "task.md",
+      "text": "对 paper.md 这篇交叉试验做研究质量评价：给出维度—判断—证据—等级评价表、总等级与需要人工复核的条目。合成夹具，仅用于说明接口。",
+      "locator": "task.md:1"
+    },
+    "quality_by_doc": [
+      {
+        "doc_id": "paper.md",
+        "study_type": "rct_crossover",
+        "overall_level": "高风险",
+        "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+        "human_review_item_count": 1
+      }
+    ],
+    "note": "Only local input files are listed; no remote search was performed and no missing papers were invented. Grades in 证据记录.appraisal follow a page/line quote or an explicit abstention."
+  },
+  "证据记录": {
+    "query_or_scope": {
+      "from": "task.md",
+      "text": "对 paper.md 这篇交叉试验做研究质量评价：给出维度—判断—证据—等级评价表、总等级与需要人工复核的条目。合成夹具，仅用于说明接口。"
+    },
+    "items": [
+      {
+        "kind": "task_scope",
+        "locator": "task.md:1",
+        "quote": "对 paper.md 这篇交叉试验做研究质量评价：给出维度—判断—证据—等级评价表、总等级与需要人工复核的条目。合成夹具，仅用于说明接口。",
+        "basis": "first non-empty line of task.md; this is the stated scope, not a remote query"
+      }
+    ],
+    "scale": {
+      "name": "local-study-quality-v1",
+      "version": "1.2.0",
+      "families": {
+        "study_design": "研究设计是否被命名、与问题相称、特征齐备",
+        "evidence_sufficiency": "样本量、精度与多重性是否支撑结论",
+        "bias_risk": "选择、实施、测量、失访、报告五类偏倚的具体表现",
+        "reporting_completeness": "结局、危害、局限、资助与数据可得性是否报告"
+      },
+      "grade_enum": {
+        "study_design": [
+          "支持",
+          "部分支持",
+          "不支持",
+          "不可评价"
+        ],
+        "evidence_sufficiency": [
+          "充分",
+          "不足",
+          "不可评价"
+        ],
+        "bias_risk": [
+          "明确存在",
+          "可能存在",
+          "未见迹象",
+          "证据不足",
+          "不可评价"
+        ],
+        "reporting_completeness": [
+          "已报告",
+          "部分报告",
+          "未报告",
+          "不可评价"
+        ]
+      },
+      "evidence_priority": [
+        "methods",
+        "results",
+        "body",
+        "abstract"
+      ],
+      "overall_threshold": {
+        "高风险": "任一适用 bias_risk 行为『明确存在』",
+        "中等风险": "无『明确存在』且任一适用 bias_risk 行为『可能存在』",
+        "证据不足": "以上都不是且任一适用 bias_risk 行为『证据不足』",
+        "低风险": "适用 bias_risk 行 ≥3 且全部为『未见迹象』",
+        "不可评价": "没有可判定的 bias_risk 行（如无文本层）"
+      },
+      "abstain_when": "该章节无任何文本，或研究类型 unclear；条目适用但无支持句也不是缺失句时写 证据不足，不写 不可评价",
+      "boundary": {
+        "versus_generic_summary": "泛化摘要复述结论；本量表每行是 维度—判断—证据—等级，等级可由 rule_id 与 threshold 重放",
+        "versus_reporting_checklist": "报告清单只查有无；本量表把『原文自述未报告』与『找不到句子』分开，前者有引文后者进复核队列",
+        "versus_editor_screen": "编辑初筛给整体印象；本量表的总等级由 bias_risk 适用行按 overall_threshold 机械汇总，可重算",
+        "not_a_substitute_for": [
+          "同行评审",
+          "完整 CONSORT/PRISMA 清单",
+          "RoB 2 或 ROBINS-I 评估",
+          "临床或政策决策"
+        ]
+      }
+    },
+    "appraisal": [
+      {
+        "doc_id": "paper.md",
+        "source_path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md",
+        "page_count": 1,
+        "study_type": "rct_crossover",
+        "study_type_quote": "This was an open-label, two-period, randomized crossover trial.",
+        "study_type_locator": {
+          "file": "paper.md",
+          "page": 1,
+          "line": 7,
+          "section": "methods"
+        },
+        "study_type_confidence": "methods_results",
+        "study_type_check": {
+          "primary": "rct_crossover",
+          "secondary": "rct_crossover",
+          "agree": true,
+          "primary_quote": "This was an open-label, two-period, randomized crossover trial.",
+          "primary_locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 7,
+            "section": "methods"
+          },
+          "secondary_quote": "# An open-label randomized crossover trial of Compound X in adults with stable COPD",
+          "secondary_locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 1,
+            "section": "title"
+          }
+        },
+        "coverage_matrix": {
+          "study_design": {
+            "applicable": 3,
+            "judged": 3,
+            "abstained": 0
+          },
+          "evidence_sufficiency": {
+            "applicable": 5,
+            "judged": 5,
+            "abstained": 0
+          },
+          "bias_risk": {
+            "applicable": 9,
+            "judged": 9,
+            "abstained": 0
+          },
+          "reporting_completeness": {
+            "applicable": 6,
+            "judged": 6,
+            "abstained": 0
+          }
+        },
+        "rows": [
+          {
+            "row_id": "rule:paper.md:design_statement",
+            "family": "study_design",
+            "item_id": "design_statement",
+            "type_scope": "fixed",
+            "judgment": "设计在methods_results中有命名句",
+            "grade": "支持",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "study_design.design_statement.v1.2",
+            "threshold": "方法/结果/正文中的命名句给『支持』；仅摘要命名降为『部分支持』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:design_matches_question",
+            "family": "study_design",
+            "item_id": "design_matches_question",
+            "type_scope": "fixed",
+            "judgment": "命名设计与研究问题相称",
+            "grade": "支持",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "study_design.design_matches_question.v1.2",
+            "threshold": "与 design_statement 同源：命名句成立则相称性『支持』，摘要来源降一级",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:design_features",
+            "family": "study_design",
+            "item_id": "design_features",
+            "type_scope": "fixed",
+            "judgment": "该类型的关键特征在原文出现",
+            "grade": "支持",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "study_design.design_features.v1.2",
+            "threshold": "类型特征句在方法/结果/正文出现给『支持』，仅摘要降一级",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:sample_size",
+            "family": "evidence_sufficiency",
+            "item_id": "sample_size",
+            "type_scope": "fixed",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 15,
+              "section": "methods"
+            },
+            "quote": "24 adults were enrolled.",
+            "rule_id": "evidence_sufficiency.sample_size.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:sample_size_justification",
+            "family": "evidence_sufficiency",
+            "item_id": "sample_size_justification",
+            "type_scope": "fixed",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 16,
+              "section": "methods"
+            },
+            "quote": "A sample size calculation targeted 24 participants.",
+            "rule_id": "evidence_sufficiency.sample_size_justification.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:effect_estimate_precision",
+            "family": "evidence_sufficiency",
+            "item_id": "effect_estimate_precision",
+            "type_scope": "fixed",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 24,
+              "section": "results"
+            },
+            "quote": "Mean difference 18 m (95% CI 2 to 34; p = 0.03).",
+            "rule_id": "evidence_sufficiency.effect_estimate_precision.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:multiplicity",
+            "family": "evidence_sufficiency",
+            "item_id": "multiplicity",
+            "type_scope": "fixed",
+            "judgment": "证据偏弱",
+            "grade": "不足",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 26,
+              "section": "results"
+            },
+            "quote": "Multiple secondary outcomes were compared without adjustment.",
+            "rule_id": "evidence_sufficiency.multiplicity.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:attrition_bias",
+            "family": "bias_risk",
+            "item_id": "attrition_bias",
+            "type_scope": "fixed",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 23,
+              "section": "results"
+            },
+            "quote": "All 24 participants completed both periods.",
+            "rule_id": "bias_risk.attrition_bias.v1.2",
+            "threshold": "明确存在需原文『未实施/开放标签/由研究者分配』句；『未描述』句给证据不足；摘要不给决定性等级",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:primary_outcome",
+            "family": "reporting_completeness",
+            "item_id": "primary_outcome",
+            "type_scope": "fixed",
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 17,
+              "section": "methods"
+            },
+            "quote": "The primary outcome was 6-minute walk distance.",
+            "rule_id": "reporting_completeness.primary_outcome.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:harms",
+            "family": "reporting_completeness",
+            "item_id": "harms",
+            "type_scope": "fixed",
+            "judgment": "未报告",
+            "grade": "未报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 25,
+              "section": "results"
+            },
+            "quote": "Adverse events are not reported.",
+            "rule_id": "reporting_completeness.harms.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": true,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:limitations",
+            "family": "reporting_completeness",
+            "item_id": "limitations",
+            "type_scope": "fixed",
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 29,
+              "section": "discussion"
+            },
+            "quote": "Limitations include the short follow-up.",
+            "rule_id": "reporting_completeness.limitations.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:funding_coi",
+            "family": "reporting_completeness",
+            "item_id": "funding_coi",
+            "type_scope": "fixed",
+            "judgment": "未报告",
+            "grade": "未报告",
+            "locator": {
+              "file": "paper.md",
+              "page": null,
+              "line": null,
+              "section": null
+            },
+            "quote": "",
+            "rule_id": "reporting_completeness.funding_coi.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:data_availability",
+            "family": "reporting_completeness",
+            "item_id": "data_availability",
+            "type_scope": "fixed",
+            "judgment": "未报告",
+            "grade": "未报告",
+            "locator": {
+              "file": "paper.md",
+              "page": null,
+              "line": null,
+              "section": null
+            },
+            "quote": "",
+            "rule_id": "reporting_completeness.data_availability.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:randomization_sequence",
+            "family": "bias_risk",
+            "item_id": "randomization_sequence",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 9,
+              "section": "methods"
+            },
+            "quote": "A computer-generated random number sequence determined the order of treatments.",
+            "rule_id": "bias_risk.randomization_sequence.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:allocation_concealment",
+            "family": "bias_risk",
+            "item_id": "allocation_concealment",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 10,
+              "section": "methods"
+            },
+            "quote": "Allocation was concealed with sealed opaque envelopes.",
+            "rule_id": "bias_risk.allocation_concealment.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:blinding_participants",
+            "family": "bias_risk",
+            "item_id": "blinding_participants",
+            "type_scope": "rct_crossover",
+            "judgment": "风险信号",
+            "grade": "明确存在",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "bias_risk.blinding_participants.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:blinding_outcome_assessor",
+            "family": "bias_risk",
+            "item_id": "blinding_outcome_assessor",
+            "type_scope": "rct_crossover",
+            "judgment": "风险信号",
+            "grade": "明确存在",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 8,
+              "section": "methods"
+            },
+            "quote": "Participants and outcome assessors were not blinded (open-label).",
+            "rule_id": "bias_risk.blinding_outcome_assessor.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:protocol_registration",
+            "family": "reporting_completeness",
+            "item_id": "protocol_registration",
+            "type_scope": "rct_crossover",
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 11,
+              "section": "methods"
+            },
+            "quote": "The trial is registered (NCT00000000).",
+            "rule_id": "reporting_completeness.protocol_registration.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:selective_reporting",
+            "family": "bias_risk",
+            "item_id": "selective_reporting",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 11,
+              "section": "methods"
+            },
+            "quote": "The trial is registered (NCT00000000).",
+            "rule_id": "bias_risk.selective_reporting.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:washout",
+            "family": "bias_risk",
+            "item_id": "washout",
+            "type_scope": "rct_crossover",
+            "judgment": "未报告",
+            "grade": "证据不足",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 12,
+              "section": "methods"
+            },
+            "quote": "No washout period is stated.",
+            "rule_id": "bias_risk.washout.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": true,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:carryover",
+            "family": "bias_risk",
+            "item_id": "carryover",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 13,
+              "section": "methods"
+            },
+            "quote": "Carryover effects were assessed and no carryover was detected.",
+            "rule_id": "bias_risk.carryover.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:period_effect",
+            "family": "bias_risk",
+            "item_id": "period_effect",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 14,
+              "section": "methods"
+            },
+            "quote": "No period effect was detected.",
+            "rule_id": "bias_risk.period_effect.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:paired_analysis",
+            "family": "evidence_sufficiency",
+            "item_id": "paired_analysis",
+            "type_scope": "rct_crossover",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 18,
+              "section": "methods"
+            },
+            "quote": "All analyses used the paired t-test.",
+            "rule_id": "evidence_sufficiency.paired_analysis.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          }
+        ],
+        "overall": {
+          "level": "高风险",
+          "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+          "from_items": [
+            "attrition_bias",
+            "randomization_sequence",
+            "allocation_concealment",
+            "blinding_participants",
+            "blinding_outcome_assessor",
+            "selective_reporting",
+            "washout",
+            "carryover",
+            "period_effect"
+          ],
+          "counts": {
+            "支持": 3,
+            "充分": 4,
+            "不足": 1,
+            "未见迹象": 6,
+            "已报告": 3,
+            "未报告": 3,
+            "明确存在": 2,
+            "证据不足": 1
+          }
+        },
+        "review_queue": [
+          {
+            "row_id": "rule:paper.md:washout",
+            "item_id": "washout",
+            "why": "等级为证据不足，需要人工回到原文确认",
+            "opens": {
+              "file": "paper.md",
+              "page": 1,
+              "section": "methods"
+            }
+          }
+        ],
+        "resolved_without_review": [
+          "rule:paper.md:design_statement",
+          "rule:paper.md:design_matches_question",
+          "rule:paper.md:design_features",
+          "rule:paper.md:sample_size",
+          "rule:paper.md:sample_size_justification",
+          "rule:paper.md:effect_estimate_precision",
+          "rule:paper.md:multiplicity",
+          "rule:paper.md:attrition_bias",
+          "rule:paper.md:primary_outcome",
+          "rule:paper.md:harms",
+          "rule:paper.md:limitations",
+          "rule:paper.md:funding_coi",
+          "rule:paper.md:data_availability",
+          "rule:paper.md:randomization_sequence",
+          "rule:paper.md:allocation_concealment",
+          "rule:paper.md:blinding_participants",
+          "rule:paper.md:blinding_outcome_assessor",
+          "rule:paper.md:protocol_registration",
+          "rule:paper.md:selective_reporting",
+          "rule:paper.md:carryover",
+          "rule:paper.md:period_effect",
+          "rule:paper.md:paired_analysis"
+        ],
+        "human_review_item_count": 1,
+        "grade_quote_conflicts": 0,
+        "exceptions": {
+          "full_text_unavailable": false,
+          "abstract_only": false,
+          "table_unparsable": false,
+          "preprint": false,
+          "non_english": false,
+          "key_evidence_missing": [
+            "washout"
+          ]
+        },
+        "conflicts": [],
+        "scale_effects": [
+          {
+            "effect": "absence_not_risk",
+            "row_id": "rule:paper.md:harms",
+            "item_id": "harms",
+            "baseline_grade": "已报告",
+            "final_grade": "未报告",
+            "evidence_a": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 20,
+                "section": "methods"
+              },
+              "quote": "Adverse events were monitored throughout."
+            },
+            "evidence_b": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 25,
+                "section": "results"
+              },
+              "quote": "Adverse events are not reported."
+            },
+            "rule_id": "reporting_completeness.harms.v1.2"
+          },
+          {
+            "effect": "absence_not_risk",
+            "row_id": "rule:paper.md:washout",
+            "item_id": "washout",
+            "baseline_grade": "未见迹象",
+            "final_grade": "证据不足",
+            "evidence_a": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 12,
+                "section": "methods"
+              },
+              "quote": "No washout period is stated."
+            },
+            "evidence_b": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 12,
+                "section": "methods"
+              },
+              "quote": "No washout period is stated."
+            },
+            "rule_id": "bias_risk.washout.v1.2"
+          }
+        ]
+      }
+    ],
+    "scale_effects": [
+      {
+        "effect": "absence_not_risk",
+        "row_id": "rule:paper.md:harms",
+        "item_id": "harms",
+        "baseline_grade": "已报告",
+        "final_grade": "未报告",
+        "evidence_a": {
+          "locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 20,
+            "section": "methods"
+          },
+          "quote": "Adverse events were monitored throughout."
+        },
+        "evidence_b": {
+          "locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 25,
+            "section": "results"
+          },
+          "quote": "Adverse events are not reported."
+        },
+        "rule_id": "reporting_completeness.harms.v1.2"
+      },
+      {
+        "effect": "absence_not_risk",
+        "row_id": "rule:paper.md:washout",
+        "item_id": "washout",
+        "baseline_grade": "未见迹象",
+        "final_grade": "证据不足",
+        "evidence_a": {
+          "locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 12,
+            "section": "methods"
+          },
+          "quote": "No washout period is stated."
+        },
+        "evidence_b": {
+          "locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 12,
+            "section": "methods"
+          },
+          "quote": "No washout period is stated."
+        },
+        "rule_id": "bias_risk.washout.v1.2"
+      }
+    ],
+    "verification": {
+      "rows_total": 23,
+      "rows_rule": 23,
+      "rows_agent": 0,
+      "quotes_checked": 21,
+      "quotes_verified": 21,
+      "quotes_rejected": 0,
+      "overall_recomputed_matches": true,
+      "recheck": {
+        "status": "pass",
+        "checked": 23,
+        "failed": 0,
+        "stdout_tail": "recheck: 23/23 pass"
+      }
+    },
+    "review_note": "Each appraisal row carries a page/line/table locator and a rule_id with its threshold. review_queue is what a second reader still opens; resolved_without_review rows already quote the sentence."
+  },
+  "状态说明": {
+    "empty_results": [],
+    "conflicts": [],
+    "appraisal_exceptions": [
+      {
+        "doc_id": "paper.md",
+        "full_text_unavailable": false,
+        "abstract_only": false,
+        "table_unparsable": false,
+        "preprint": false,
+        "non_english": false,
+        "key_evidence_missing": [
+          "washout"
+        ]
+      }
+    ],
+    "rejected_rows": [],
+    "not_completed": [],
+    "self_check": {
+      "ambiguous_calcs": [
+        "paper.md: group_sum: total or per-group counts not locatable",
+        "paper.md: effect_from_means: no sentence carried both means and the difference",
+        "paper.md: baseline_imbalance: no balance claim locatable",
+        "paper.md: timepoint_missing: no follow-up duration claim locatable"
+      ],
+      "recheck_failed": null,
+      "quotes_rejected": 0
+    },
+    "completed": [
+      "wrote result.json",
+      "prefilled output_contract fields",
+      "wrote dimension-judgment-evidence-grade rows"
+    ],
+    "honesty": "A grade is tied to a page/line quote or marked 证据不足/不可评价. Silence is not graded as low risk. No remote paper was invented."
+  },
+  "评价表": {
+    "scale": {
+      "name": "local-study-quality-v1",
+      "version": "1.2.0",
+      "families": {
+        "study_design": "研究设计是否被命名、与问题相称、特征齐备",
+        "evidence_sufficiency": "样本量、精度与多重性是否支撑结论",
+        "bias_risk": "选择、实施、测量、失访、报告五类偏倚的具体表现",
+        "reporting_completeness": "结局、危害、局限、资助与数据可得性是否报告"
+      },
+      "grade_enum": {
+        "study_design": [
+          "支持",
+          "部分支持",
+          "不支持",
+          "不可评价"
+        ],
+        "evidence_sufficiency": [
+          "充分",
+          "不足",
+          "不可评价"
+        ],
+        "bias_risk": [
+          "明确存在",
+          "可能存在",
+          "未见迹象",
+          "证据不足",
+          "不可评价"
+        ],
+        "reporting_completeness": [
+          "已报告",
+          "部分报告",
+          "未报告",
+          "不可评价"
+        ]
+      },
+      "evidence_priority": [
+        "methods",
+        "results",
+        "body",
+        "abstract"
+      ],
+      "overall_threshold": {
+        "高风险": "任一适用 bias_risk 行为『明确存在』",
+        "中等风险": "无『明确存在』且任一适用 bias_risk 行为『可能存在』",
+        "证据不足": "以上都不是且任一适用 bias_risk 行为『证据不足』",
+        "低风险": "适用 bias_risk 行 ≥3 且全部为『未见迹象』",
+        "不可评价": "没有可判定的 bias_risk 行（如无文本层）"
+      },
+      "abstain_when": "该章节无任何文本，或研究类型 unclear；条目适用但无支持句也不是缺失句时写 证据不足，不写 不可评价",
+      "boundary": {
+        "versus_generic_summary": "泛化摘要复述结论；本量表每行是 维度—判断—证据—等级，等级可由 rule_id 与 threshold 重放",
+        "versus_reporting_checklist": "报告清单只查有无；本量表把『原文自述未报告』与『找不到句子』分开，前者有引文后者进复核队列",
+        "versus_editor_screen": "编辑初筛给整体印象；本量表的总等级由 bias_risk 适用行按 overall_threshold 机械汇总，可重算",
+        "not_a_substitute_for": [
+          "同行评审",
+          "完整 CONSORT/PRISMA 清单",
+          "RoB 2 或 ROBINS-I 评估",
+          "临床或政策决策"
+        ]
+      }
+    },
+    "documents": [
+      {
+        "doc_id": "paper.md",
+        "source_path": "E:\\玻尔竞赛\\2026_12月月赛\\01文献检索\\repo\\文献检索\\文献研究质量评价\\v1.4.0-锚定判准\\examples\\minimal\\paper.md",
+        "page_count": 1,
+        "study_type": "rct_crossover",
+        "study_type_quote": "This was an open-label, two-period, randomized crossover trial.",
+        "study_type_locator": {
+          "file": "paper.md",
+          "page": 1,
+          "line": 7,
+          "section": "methods"
+        },
+        "study_type_confidence": "methods_results",
+        "study_type_check": {
+          "primary": "rct_crossover",
+          "secondary": "rct_crossover",
+          "agree": true,
+          "primary_quote": "This was an open-label, two-period, randomized crossover trial.",
+          "primary_locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 7,
+            "section": "methods"
+          },
+          "secondary_quote": "# An open-label randomized crossover trial of Compound X in adults with stable COPD",
+          "secondary_locator": {
+            "file": "paper.md",
+            "page": 1,
+            "line": 1,
+            "section": "title"
+          }
+        },
+        "coverage_matrix": {
+          "study_design": {
+            "applicable": 3,
+            "judged": 3,
+            "abstained": 0
+          },
+          "evidence_sufficiency": {
+            "applicable": 5,
+            "judged": 5,
+            "abstained": 0
+          },
+          "bias_risk": {
+            "applicable": 9,
+            "judged": 9,
+            "abstained": 0
+          },
+          "reporting_completeness": {
+            "applicable": 6,
+            "judged": 6,
+            "abstained": 0
+          }
+        },
+        "rows": [
+          {
+            "row_id": "rule:paper.md:design_statement",
+            "family": "study_design",
+            "item_id": "design_statement",
+            "type_scope": "fixed",
+            "judgment": "设计在methods_results中有命名句",
+            "grade": "支持",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "study_design.design_statement.v1.2",
+            "threshold": "方法/结果/正文中的命名句给『支持』；仅摘要命名降为『部分支持』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:design_matches_question",
+            "family": "study_design",
+            "item_id": "design_matches_question",
+            "type_scope": "fixed",
+            "judgment": "命名设计与研究问题相称",
+            "grade": "支持",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "study_design.design_matches_question.v1.2",
+            "threshold": "与 design_statement 同源：命名句成立则相称性『支持』，摘要来源降一级",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:design_features",
+            "family": "study_design",
+            "item_id": "design_features",
+            "type_scope": "fixed",
+            "judgment": "该类型的关键特征在原文出现",
+            "grade": "支持",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "study_design.design_features.v1.2",
+            "threshold": "类型特征句在方法/结果/正文出现给『支持』，仅摘要降一级",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:sample_size",
+            "family": "evidence_sufficiency",
+            "item_id": "sample_size",
+            "type_scope": "fixed",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 15,
+              "section": "methods"
+            },
+            "quote": "24 adults were enrolled.",
+            "rule_id": "evidence_sufficiency.sample_size.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:sample_size_justification",
+            "family": "evidence_sufficiency",
+            "item_id": "sample_size_justification",
+            "type_scope": "fixed",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 16,
+              "section": "methods"
+            },
+            "quote": "A sample size calculation targeted 24 participants.",
+            "rule_id": "evidence_sufficiency.sample_size_justification.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:effect_estimate_precision",
+            "family": "evidence_sufficiency",
+            "item_id": "effect_estimate_precision",
+            "type_scope": "fixed",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 24,
+              "section": "results"
+            },
+            "quote": "Mean difference 18 m (95% CI 2 to 34; p = 0.03).",
+            "rule_id": "evidence_sufficiency.effect_estimate_precision.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:multiplicity",
+            "family": "evidence_sufficiency",
+            "item_id": "multiplicity",
+            "type_scope": "fixed",
+            "judgment": "证据偏弱",
+            "grade": "不足",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 26,
+              "section": "results"
+            },
+            "quote": "Multiple secondary outcomes were compared without adjustment.",
+            "rule_id": "evidence_sufficiency.multiplicity.v1.2",
+            "threshold": "强证据句给『充分』，弱证据或无定位句给『不足』",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:attrition_bias",
+            "family": "bias_risk",
+            "item_id": "attrition_bias",
+            "type_scope": "fixed",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 23,
+              "section": "results"
+            },
+            "quote": "All 24 participants completed both periods.",
+            "rule_id": "bias_risk.attrition_bias.v1.2",
+            "threshold": "明确存在需原文『未实施/开放标签/由研究者分配』句；『未描述』句给证据不足；摘要不给决定性等级",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:primary_outcome",
+            "family": "reporting_completeness",
+            "item_id": "primary_outcome",
+            "type_scope": "fixed",
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 17,
+              "section": "methods"
+            },
+            "quote": "The primary outcome was 6-minute walk distance.",
+            "rule_id": "reporting_completeness.primary_outcome.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:harms",
+            "family": "reporting_completeness",
+            "item_id": "harms",
+            "type_scope": "fixed",
+            "judgment": "未报告",
+            "grade": "未报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 25,
+              "section": "results"
+            },
+            "quote": "Adverse events are not reported.",
+            "rule_id": "reporting_completeness.harms.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": true,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:limitations",
+            "family": "reporting_completeness",
+            "item_id": "limitations",
+            "type_scope": "fixed",
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 29,
+              "section": "discussion"
+            },
+            "quote": "Limitations include the short follow-up.",
+            "rule_id": "reporting_completeness.limitations.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:funding_coi",
+            "family": "reporting_completeness",
+            "item_id": "funding_coi",
+            "type_scope": "fixed",
+            "judgment": "未报告",
+            "grade": "未报告",
+            "locator": {
+              "file": "paper.md",
+              "page": null,
+              "line": null,
+              "section": null
+            },
+            "quote": "",
+            "rule_id": "reporting_completeness.funding_coi.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:data_availability",
+            "family": "reporting_completeness",
+            "item_id": "data_availability",
+            "type_scope": "fixed",
+            "judgment": "未报告",
+            "grade": "未报告",
+            "locator": {
+              "file": "paper.md",
+              "page": null,
+              "line": null,
+              "section": null
+            },
+            "quote": "",
+            "rule_id": "reporting_completeness.data_availability.v1.2",
+            "threshold": "原文自述未报告→『未报告』(有引文)；找不到句子→『未报告』(进队列核对)",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:randomization_sequence",
+            "family": "bias_risk",
+            "item_id": "randomization_sequence",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 9,
+              "section": "methods"
+            },
+            "quote": "A computer-generated random number sequence determined the order of treatments.",
+            "rule_id": "bias_risk.randomization_sequence.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:allocation_concealment",
+            "family": "bias_risk",
+            "item_id": "allocation_concealment",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 10,
+              "section": "methods"
+            },
+            "quote": "Allocation was concealed with sealed opaque envelopes.",
+            "rule_id": "bias_risk.allocation_concealment.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:blinding_participants",
+            "family": "bias_risk",
+            "item_id": "blinding_participants",
+            "type_scope": "rct_crossover",
+            "judgment": "风险信号",
+            "grade": "明确存在",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 7,
+              "section": "methods"
+            },
+            "quote": "This was an open-label, two-period, randomized crossover trial.",
+            "rule_id": "bias_risk.blinding_participants.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:blinding_outcome_assessor",
+            "family": "bias_risk",
+            "item_id": "blinding_outcome_assessor",
+            "type_scope": "rct_crossover",
+            "judgment": "风险信号",
+            "grade": "明确存在",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 8,
+              "section": "methods"
+            },
+            "quote": "Participants and outcome assessors were not blinded (open-label).",
+            "rule_id": "bias_risk.blinding_outcome_assessor.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:protocol_registration",
+            "family": "reporting_completeness",
+            "item_id": "protocol_registration",
+            "type_scope": "rct_crossover",
+            "judgment": "已报告",
+            "grade": "已报告",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 11,
+              "section": "methods"
+            },
+            "quote": "The trial is registered (NCT00000000).",
+            "rule_id": "reporting_completeness.protocol_registration.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:selective_reporting",
+            "family": "bias_risk",
+            "item_id": "selective_reporting",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 11,
+              "section": "methods"
+            },
+            "quote": "The trial is registered (NCT00000000).",
+            "rule_id": "bias_risk.selective_reporting.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:washout",
+            "family": "bias_risk",
+            "item_id": "washout",
+            "type_scope": "rct_crossover",
+            "judgment": "未报告",
+            "grade": "证据不足",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 12,
+              "section": "methods"
+            },
+            "quote": "No washout period is stated.",
+            "rule_id": "bias_risk.washout.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": true,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:carryover",
+            "family": "bias_risk",
+            "item_id": "carryover",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 13,
+              "section": "methods"
+            },
+            "quote": "Carryover effects were assessed and no carryover was detected.",
+            "rule_id": "bias_risk.carryover.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:period_effect",
+            "family": "bias_risk",
+            "item_id": "period_effect",
+            "type_scope": "rct_crossover",
+            "judgment": "未见该风险迹象",
+            "grade": "未见迹象",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 14,
+              "section": "methods"
+            },
+            "quote": "No period effect was detected.",
+            "rule_id": "bias_risk.period_effect.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          },
+          {
+            "row_id": "rule:paper.md:paired_analysis",
+            "family": "evidence_sufficiency",
+            "item_id": "paired_analysis",
+            "type_scope": "rct_crossover",
+            "judgment": "有定位证据",
+            "grade": "充分",
+            "locator": {
+              "file": "paper.md",
+              "page": 1,
+              "line": 18,
+              "section": "methods"
+            },
+            "quote": "All analyses used the paired t-test.",
+            "rule_id": "evidence_sufficiency.paired_analysis.v1.2",
+            "threshold": "类型检查点按所属族的同一判级规则执行",
+            "absence": false,
+            "abstain": false,
+            "conflict": false,
+            "source": "rule"
+          }
+        ],
+        "overall": {
+          "level": "高风险",
+          "threshold": "任一适用 bias_risk 行为『明确存在』（命中此条）",
+          "from_items": [
+            "attrition_bias",
+            "randomization_sequence",
+            "allocation_concealment",
+            "blinding_participants",
+            "blinding_outcome_assessor",
+            "selective_reporting",
+            "washout",
+            "carryover",
+            "period_effect"
+          ],
+          "counts": {
+            "支持": 3,
+            "充分": 4,
+            "不足": 1,
+            "未见迹象": 6,
+            "已报告": 3,
+            "未报告": 3,
+            "明确存在": 2,
+            "证据不足": 1
+          }
+        },
+        "review_queue": [
+          {
+            "row_id": "rule:paper.md:washout",
+            "item_id": "washout",
+            "why": "等级为证据不足，需要人工回到原文确认",
+            "opens": {
+              "file": "paper.md",
+              "page": 1,
+              "section": "methods"
+            }
+          }
+        ],
+        "resolved_without_review": [
+          "rule:paper.md:design_statement",
+          "rule:paper.md:design_matches_question",
+          "rule:paper.md:design_features",
+          "rule:paper.md:sample_size",
+          "rule:paper.md:sample_size_justification",
+          "rule:paper.md:effect_estimate_precision",
+          "rule:paper.md:multiplicity",
+          "rule:paper.md:attrition_bias",
+          "rule:paper.md:primary_outcome",
+          "rule:paper.md:harms",
+          "rule:paper.md:limitations",
+          "rule:paper.md:funding_coi",
+          "rule:paper.md:data_availability",
+          "rule:paper.md:randomization_sequence",
+          "rule:paper.md:allocation_concealment",
+          "rule:paper.md:blinding_participants",
+          "rule:paper.md:blinding_outcome_assessor",
+          "rule:paper.md:protocol_registration",
+          "rule:paper.md:selective_reporting",
+          "rule:paper.md:carryover",
+          "rule:paper.md:period_effect",
+          "rule:paper.md:paired_analysis"
+        ],
+        "human_review_item_count": 1,
+        "grade_quote_conflicts": 0,
+        "exceptions": {
+          "full_text_unavailable": false,
+          "abstract_only": false,
+          "table_unparsable": false,
+          "preprint": false,
+          "non_english": false,
+          "key_evidence_missing": [
+            "washout"
+          ]
+        },
+        "conflicts": [],
+        "scale_effects": [
+          {
+            "effect": "absence_not_risk",
+            "row_id": "rule:paper.md:harms",
+            "item_id": "harms",
+            "baseline_grade": "已报告",
+            "final_grade": "未报告",
+            "evidence_a": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 20,
+                "section": "methods"
+              },
+              "quote": "Adverse events were monitored throughout."
+            },
+            "evidence_b": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 25,
+                "section": "results"
+              },
+              "quote": "Adverse events are not reported."
+            },
+            "rule_id": "reporting_completeness.harms.v1.2"
+          },
+          {
+            "effect": "absence_not_risk",
+            "row_id": "rule:paper.md:washout",
+            "item_id": "washout",
+            "baseline_grade": "未见迹象",
+            "final_grade": "证据不足",
+            "evidence_a": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 12,
+                "section": "methods"
+              },
+              "quote": "No washout period is stated."
+            },
+            "evidence_b": {
+              "locator": {
+                "file": "paper.md",
+                "page": 1,
+                "line": 12,
+                "section": "methods"
+              },
+              "quote": "No washout period is stated."
+            },
+            "rule_id": "bias_risk.washout.v1.2"
+          }
+        ]
+      }
+    ]
+  }
+}
