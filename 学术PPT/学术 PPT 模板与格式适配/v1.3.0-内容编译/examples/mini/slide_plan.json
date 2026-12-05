@@ -1,0 +1,33 @@
+{
+  "_comment": "EXAMPLE ONLY. 虚构接口示例，不是正式案例答案；数字/标题不得写进真实 deck。对应 case.json（slide_count=3）与 materials/notes.md。",
+  "case_id": "example-mini-not-a-real-case",
+  "language": "zh",
+  "brief": {"audience": "expert", "minutes": null, "slide_count_requested": 3},
+  "slides": [
+    {
+      "index": 1, "role": "title", "title": "示例课题（虚构标题）",
+      "lines": [], "figure_refs": [],
+      "notes": ["EXAMPLE ONLY：真实案例封面用论文原标题与作者。"],
+      "evidence": []
+    },
+    {
+      "index": 2, "role": "result", "title": "示例结果：两组示意读数均为 1.25",
+      "lines": ["示例组的示意读数是 1.25", "对照示意读数是 1.25", "两个数相同，因为这只是接口示例"],
+      "figure_refs": [],
+      "notes": ["EXAMPLE ONLY：先报示例组，再报对照，说明口径。"],
+      "evidence": [
+        {"quote": "示例组的示意读数是 1.25，对照示意读数是 1.25。", "path": "materials/notes.md", "locator": "L3"},
+        {"quote": "两个数相同，因为这只是接口示例。", "path": "materials/notes.md", "locator": "L3"}
+      ]
+    },
+    {
+      "index": 3, "role": "close", "title": "示例结论：接口演示到此为止",
+      "lines": ["这只是接口示例，不构成科学结论", "正式运行按真实材料写主线", "示例数字不得进入其他稿件"],
+      "figure_refs": [],
+      "notes": ["EXAMPLE ONLY：收尾说明示例边界。"],
+      "evidence": [
+        {"quote": "两个数相同，因为这只是接口示例。", "path": "materials/notes.md", "locator": "L3"}
+      ]
+    }
+  ]
+}

@@ -12,23 +12,24 @@
 | 状态 | 预检失败（未进入沙箱评测，不扣次数） |
 | 得分 | —（未评测，不计分） |
 | 查询命令 | `playground status --attempt-id 141155 --json` |
-| 查询时间（北京时间） | 2026-12-05 11:06 |
+| 查询时间（北京时间） | 2026-12-05 17:11 |
 | 提交时间（北京时间） | 2026-12-04 14:28 |
 | 包 sha256 | `77f934f92e4ffdf71f2041b5deedee8ca66fb2c43f4094f41bc28e096ab5b9ac` |
 | 仓库 commit | `4581c11f3af2dff94671b4f00e60b59ba621bba5` |
 
 <!-- platform-verbatim attempt=141155 -->
-status: submitted
-scoringState.state: queued
+变更说明（changelog）：【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/scripts/__pycache__/appraise.cpython-312.pyc 属于不支持的文件类型（unsupported Skill resource: appraise.cpython-312.pyc）。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。
+execLog：同上
+status: pending_review
+scoringState.state: failed
 scoringState.scoreIsFinal: false
 score: 0
-contest_upload_quota.used: 2
-contest_upload_quota.limit: 5
+countsTowardQuota: false
 <!-- /platform-verbatim attempt=141155 -->
 
-排队中的 score 0 不是终分。上方 verbatim 块保留提交当时的排队状态，不重复粘贴。
+预检失败，未进入沙箱评测，不计入出分次数，也不按 0 分计。提交当时的排队快照已由上方权威记录替换。
 
-2026-12-05 11:06（北京时间）复查：平台判定预检失败，未进入沙箱评测，不扣提交次数。原因是包内 `outputs/scripts/__pycache__/` 下的 `.pyc` 属不支持的文件类型（unsupported Skill resource）。该次提交无终分，本题最高分仍取 v1.0.0-探针 的 66。
+2026-12-05 11:06（北京时间）复查：平台判定预检失败，未进入沙箱评测，不扣提交次数。原因是包内 `outputs/scripts/__pycache__/` 下的 `.pyc` 属不支持的文件类型（unsupported Skill resource）。该次提交无终分，不得分。2026-12-05 17:11 再次核对，结论不变；本题最高终分已由 v1.2.0-判断落地（attempt 144575）的 75.3333 接替，此前为 v1.0.0-探针 的 66。
 
 父版本在真实材料上的 `证据记录` 没有 `appraisal`。这一版的判断依据是主产物字段，平台没有分项分，下表的「落地」都是推断。
 

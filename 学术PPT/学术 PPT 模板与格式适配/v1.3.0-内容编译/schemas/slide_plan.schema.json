@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "academic-ppt-template-slide-plan.v1",
+  "title": "Agent-authored slide plan (compiled by scripts/adapt_deck.py compile)",
+  "type": "object",
+  "required": ["case_id", "language", "slides"],
+  "properties": {
+    "case_id": {"type": "string", "description": "必须与 /input/case.json 的 case_id 一致。"},
+    "language": {"enum": ["zh", "en"], "description": "必须与案例语言一致。"},
+    "brief": {
+      "type": "object",
+      "description": "设计参考（听众/时长/请求页数），来自 inventory.brief；不据此删行。",
+      "properties": {
+        "audience": {"type": ["string", "null"]},
+        "minutes": {"type": ["integer", "null"]},
+        "slide_count_requested": {"type": ["integer", "null"]}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "role", "title", "lines"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 1, "description": "等于页序（1-based，连续）。"},
+          "role": {"enum": ["title", "question", "method", "result", "figure", "limit", "close", "content"]},
+          "title": {"type": "string", "minLength": 1, "description": "页级主张，不是角色标签；zh≤40字，en≤80字符。title 页用真实论文标题。"},
+          "lines": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "title 页 0 行；figure 页 0–6 行；其余内容页 3–6 行忠实主张。每个数字逐字来自材料，且出现在本页证据 quote 中。"
+          },
+          "figure_refs": {"type": "array", "items": {"type": "string"}, "description": "inventory.figures 的注册表 id（图1..图N / Fig1..FigN）。被引用图会放置或记录缺失。"},
+          "images": {
+            "type": "array",
+            "description": "可选的显式图片放置；figure 必须是注册表 id，path 必须与注册表一致。",
+            "items": {
+              "type": "object",
+              "required": ["path", "figure"],
+              "properties": {"path": {"type": "string"}, "figure": {"type": "string"}}
+            }
+          },
+          "notes": {"type": "array", "items": {"type": "string"}, "description": "讲解顺序/口径/过渡，不是正文重复；证据 quote 自动追加。"},
+          "evidence": {
+            "type": "array",
+            "description": "非 title 页至少 1 条。quote 必须是 inventory.sentences 的原句（子串匹配），path/locator 照抄该句。",
+            "items": {
+              "type": "object",
+              "required": ["quote", "path", "locator"],
+              "properties": {
+                "quote": {"type": "string", "minLength": 1},
+                "path": {"type": "string", "minLength": 1},
+                "locator": {"type": "string", "minLength": 1, "description": "pN:Lm（材料）或 slide N（起始稿）。"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "compile 的守卫：case_id/语言一致；页数满足 bounds；title→close 覆盖；数字逐字在语料；证据可解析；行内数字⊆证据数字；figure_refs⊆注册表。任一 error → check_report.json + 退出码 2，兜底 deck 不被覆盖。"
+}

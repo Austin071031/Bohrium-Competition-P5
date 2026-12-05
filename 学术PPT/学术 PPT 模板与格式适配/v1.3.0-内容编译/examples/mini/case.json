@@ -1,0 +1,18 @@
+{
+  "case_id": "example-mini-not-a-real-case",
+  "language": "zh",
+  "audience": "示例组会",
+  "title": "示例课题",
+  "slide_count": 3,
+  "template": "template.pptx",
+  "starting_deck": "draft.pptx",
+  "output_contract": {
+    "deck_path": "可编辑演示文件的相对路径",
+    "evidence_map_path": "页级证据映射的相对路径",
+    "notes_path": "讲稿的相对路径",
+    "status": "success、partial 或 failed",
+    "uncertainty": "未确认项列表",
+    "case_id": "案例标识"
+  },
+  "note": "EXAMPLE ONLY. 接口示例。数字都是虚构的，不能当作任何正式案例的答案。"
+}
