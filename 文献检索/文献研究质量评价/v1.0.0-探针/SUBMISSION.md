@@ -12,7 +12,7 @@
 | 状态 | 已出分 |
 | 得分 | 66 |
 | 查询命令 | `playground status --attempt-id 137664 --json` |
-| 查询时间（北京时间） | 2026-12-05 17:11 |
+| 查询时间（北京时间） | 2026-12-05 22:41 |
 
 夹具：`/workspace/bohr-p5-kaohuang/work/challenge-bace1c46/fixture/`（`/input/case.json`、`task.md`、合成 `paper.md` 与无预抽取文本的 `paper.pdf`）。主产物 `/app/output/result.json` 已写出，含 `case_id` 与 `output_contract`。
 

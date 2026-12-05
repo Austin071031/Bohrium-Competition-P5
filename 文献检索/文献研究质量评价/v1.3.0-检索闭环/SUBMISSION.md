@@ -7,9 +7,10 @@
 | 方向 | 检索闭环：检索→筛选→排序→迭代→遗漏结构化；分级做实（overall.bounds 区间）；增益可复跑（full-vs-generic 对照 + 16 格评审导览） |
 | 父版本 | v1.2.0-判断落地（attempt 144575，终分 75.3333）→ v1.0.0-探针（attempt 137664，终分 66）；v1.1.0-增益补齐（attempt 141155，`.pyc` 进包未评测） |
 | GitHub 公开链接 | 不领（未写 `GITHUB_URL.txt`，仓库保持私有） |
-| 状态 | 已出分（scored / scoreIsFinal=true） |
-| 得分 | 66.6667 |
+| 状态 | 已出分（status=scored / harbor_status=scored / scoringState.state=final / scoreIsFinal=true） |
+| 得分 | 66.6667（resultsJson.harbor_score 66.666667） |
 | 查询命令 | `playground status --attempt-id 145603 --json` |
+| 查询时间（北京时间） | 2026-12-05 22:41 |
 
 <!-- platform-verbatim attempt=145603 -->
 status: scored
