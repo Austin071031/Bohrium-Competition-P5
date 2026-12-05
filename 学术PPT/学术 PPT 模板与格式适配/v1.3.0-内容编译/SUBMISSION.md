@@ -2,18 +2,22 @@
 
 | 字段 | 值 |
 | --- | --- |
-| Attempt ID | （提交后回填） |
+| Attempt ID | **145350** |
 | 挑战 ID | ppt-710fbc72 |
 | 方向 | 内容层：模型写计划 + 脚本编译模板 + 自动兜底地板；删除已证减分的行数收束 |
 | 评分父本 | v1.1.0-补齐主产物（attempt 140040，第五期最高终分 62.3333） |
 | 代码父本 | v1.2.0-增益套用（attempt 140602，终分 61） |
 | 本地 selftest 退出码 | v1.1.0=0，v1.2.0=0，v1.3.0=0 |
-| 新夹具退出码 | 见下表 |
-| 状态 | （提交后回填） |
-| 得分 | （提交后回填） |
-| model | （本会话真实标识，提交时填） |
-| harness | （本会话真实标识，提交时填） |
-| bundle sha256 | （打包后回填） |
+| 新夹具退出码 | 见下表（F1–F6 / EXAMPLE / 预算 全 0） |
+| 状态 | submitted / evaluating（已接收，人工评审中，尚未终分） |
+| 得分 | 待出分（排队 score:0 不是成绩） |
+| model | qwen4-max（provider bohrium，本会话 request/header 实测） |
+| harness | DeepSeek Harness（declared）；平台 worker harness=harbor-lbg |
+| bundle sha256 | 5996ad3e3550cb61669459448e378bab2af62d3425b776b6e67cffed931dd2c1 |
+| bundle bytes | 828308（清洗后 25 条目；outputs/ 技能包 15 文件 241146 字节，单文件最大 adapt_deck.py 179400<500KB，合计<2MB） |
+| native_trace sha256 | 0496c6255a36bcc3b173ac3c2e662770168548915424c1746b399cf93bac8193 |
+| 提交时间 | 2026-12-05T11:11:50Z（北京时间 19:11:50） |
+| 查询命令 | `playground status --attempt-id 145350 --json`（提交后查询一次） |
 
 ## 题面原文抄录（GET https://play.bohrium.com/api/challenges/ppt-710fbc72 的 content，2026-12-05 拉取）
 
@@ -120,7 +124,25 @@
 - 分数无人能保证：评委整体对照只回总分。本版第一次改动评委真正比较的内容层，F1/EXAMPLE 证明 deck.pptx 主产物差异、F6 证明删除 -1.33 回归、F2 证明保住 62.33 地板。
 - 不写增益对照表/自评分数/「相对基础 Agent 高 X 分」；文字自述不替代运行证据。
 
-## 平台回读（提交后回填）
+## 平台回读（attempt 145350，提交后查询一次）
 
-<!-- platform-verbatim attempt=（提交后回填） -->
-（提交后回填：status / resultsJson.harbor_status / scoringState.scoreIsFinal / state / harbor_errors / scoringDetails.summary / contest_upload_quota）
+提交流程留痕：版本目录先经 GitHub Git Data API 推送 main（commit 846d3222，git TCP 传输被本地网络间歇阻断，node 可达 api.github.com）；清洗后 bundle 以 `playground submit --challenge-id ppt-710fbc72 --bundle dev/pkg/final.zip --raw-messages dev/native_trace.jsonl` 一次提交成功，**未触发** 「bundle must contain exactly one native_trace file」拒绝（bundle 以 --trace 重建，native_trace/ 恰好一份），无需 --attempt-id 补传。attempt id 145350 取自首次输出，未重跑 submit、未打 /score。
+
+<!-- platform-verbatim attempt=145350 -->
+status: submitted
+execStatus: null
+scoringState.state: evaluating
+scoringState.workerStatus: evaluating
+scoringState.scoreIsFinal: false
+scoringState.displayScore: null
+resultsJson: null
+scoringQueue.stage: received
+scoringQueue.submittedAt: 2026-12-05T11:11:50+00:00
+modelTag: qwen4-max
+harness: harbor-lbg
+rawMessagesPath: traces/145350/raw_messages.jsonl
+contest_upload_quota: policy=contest-rounds-v5-20261203-bohr-dec-5, rule_id=bohr-product-2026-12, limit=5, used=4, refused=false, admitted_at=2026-12-05T11:11:51.172375Z, timezone=Asia/Shanghai
+bundle_sha256: 5996ad3e3550cb61669459448e378bab2af62d3425b776b6e67cffed931dd2c1
+native_trace_sha256: 0496c6255a36bcc3b173ac3c2e662770168548915424c1746b399cf93bac8193
+
+出分判定（待人工评审完成后复核）：需 status=scored、resultsJson.harbor_status=scored、scoringState.scoreIsFinal=true、state=final、harbor_errors=0。当前为 submitted/evaluating/received，已被平台接收（quota used 3→4，refused=false），尚未终分；本题 scoring.strategy=human_review_only，终分由评委整体对照后给出，排队中的 score:0 不是成绩。本会话提交数 1，交完即停，不为排队状态再交一版。
