@@ -1,0 +1,32 @@
+{
+  "case_id": "example-patent-tech-001",
+  "label": "EXAMPLE fixture only — not an official contest case",
+  "research_question": "Locate US 8,697,359 and find locally available patent and scientific literature on CRISPR-Cas systems for altering expression of gene products.",
+  "retrieval_scope": {
+    "topic": "CRISPR-Cas systems and methods for altering expression of gene products",
+    "number_examples": [
+      "US 8,697,359"
+    ],
+    "sources_intended": [
+      "local USPTO bibliographic extract",
+      "local scientific paper record"
+    ]
+  },
+  "materials": {
+    "patents": "materials/patents.json",
+    "papers": "materials/papers.json",
+    "queries": "materials/queries.json",
+    "facsimile": "materials/US8697359B1-first-page-excerpt.txt"
+  },
+  "output_contract": {
+    "fields": [
+      "retrieval_results",
+      "evidence_records",
+      "status_notes",
+      "patent_families",
+      "legal_status",
+      "authorization",
+      "risk_flags"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+EXAMPLE ONLY — abbreviated first-page field transcript, not a USPTO facsimile image and not an official contest artifact.
+
+United States Patent
+Zhang
+(10) Patent No.: US 8,697,359 B1
+(45) Date of Patent: * Apr. 15, 2014
+
+(54) CRISPR-CAS SYSTEMS AND METHODS FOR ALTERING EXPRESSION OF GENE PRODUCTS
+
+(71) Applicants: The Broad Institute Inc., Cambridge, MA (US); Massachusetts Institute of Technology, Cambridge, MA (US)
+(72) Inventor: Feng Zhang, Cambridge, MA (US)
+(21) Appl. No.: 14/054,414
+(22) Filed: Oct. 15, 2013
+
+Related U.S. Application Data
+Provisional application No. 61/736,527, filed on Dec. 12, 2012.
+
+Int. Cl.
+C12N 9/22 (2006.01)
+C12N 15/00 (2006.01)
+
+WO merged OCR boundary retained as observed: this excerpt is incomplete and is not an official grant copy.

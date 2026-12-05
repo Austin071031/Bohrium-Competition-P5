@@ -12,8 +12,8 @@
 | 本地断言 | tests/assert_fixtures.py（本机，不进包）58 项全过；每夹具 recheck 全 PASS；两跑 documents/families/answers 逐字一致 |
 | 真实著录验证 | US 8,697,359 B1（USPTO 公开著录）+ WO 2014/093622 A1（WIPO 公开著录），共享临时申请 61/736,527；本机跑通：2 文献、1 简单族、族内边带 file:line、期限 2033-10-15、recheck 17/17。来源为公开专利著录页转录，仅本机验证，不进仓库、不进包 |
 | 领取 GitHub 附加分 | 否 |
-| 状态 | 已提交，待出分（2026-12-05 15:56 北京时间，scoringState.state=queued） |
-| 得分 | 待填 |
+| 状态 | 已出分（2026-12-05 16:38 北京时间查询，scoringState.state=final，scoreIsFinal=true，harbor_status=scored） |
+| 得分 | 0 |
 | 查询命令 | playground status --attempt-id 144698 --json |
 | 提交包 | patent-tech-v1.2.0-arm.zip（sha256 e6b9dfad21b0e7f106769735d781606067109d15d51061ccffa0884e648806e3，316032 字节，31 文件，解包 1322675 字节）；CLI dry-run 官方打包后清洗：删 results/ 与 logs/ 镜像、替换占位 Dockerfile/requirements.txt/src/reproduce.py 与 characterization pending 项、声明 model=qwen4-max harness=deepseek-harness |
 | 轨迹 | native_trace/native_trace.jsonl（本次 DSH 会话真实导出，452 步，令牌脱敏、长正文截断并带 body_truncated 标记）；--raw-messages 同一文件 |
@@ -27,3 +27,20 @@
 修复对照 v1.1.0 产物五处硬伤：重复候选（文献级去重）、假同族（族只认共享优先权）、号码类型不一致（形态判定+核心一致）、论文进状态表（只含专利）、检索式数字碎片（terms 过滤+查询侧定型）。详见 `docs/failure_notes.md`。
 
 不写预计得分、不写增益对照分数。
+
+## 出分结果与失败分析（ attempt 144698，终分 0）
+
+平台返回：status=scored，resultsJson.harbor_status=scored，harbor_reward=0，harbor_errors=0，harbor_replay_executed=1，trace_factor=1，gradable=true，outcome=failed，execLog=null，changelog=null。scoringDetails.summary（原文）："Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting."
+
+这不是预检失败（包被完整接收并评测），是评测后 0 分。评测运行日志不对外（scoring-log 403），以下为本机可复现的缺陷排查，按证据强度排序：
+
+1. **已证实的致命缺陷：交付断言把语料词当占位符。** `run.py` 末尾 `assert "FILL" not in text` 是全文子串检查；v1.2.0 又把 `text_full`（整篇 facsimile 文本）放进了 `result.json` 的 `records[]`。真实 USPTO 全文里出现 FULFILLING/FILLING 一类词时断言崩溃、进程退出 1（result.json 虽已写盘，但执行失败）。本机用含 "FULFILLING" 的夹具复现：v1.2.0 退出 1（AssertionError），与平台 outcome=failed 一致。v1.1.0 只交付 2000 字符摘录与短引文，暴露面小得多，这解释了为何父版本能得 64.3333 而本版 0。
+2. **已证实的形状缺陷：顶层 `records` 被契约别名映射成 retrieval_results 字典。** gains 返回的 records 没有放进 extra/values，`alias_get` 沿 ALIASES 的 retrieval_results 组（含 "records"）取了字典。评审看到的 `records` 不是记录列表。
+3. 以上两处均在 `v1.2.1-交付稳健` 修复并通过全部夹具（含新增 F9 词面夹具）：精确占位符值检查、交付检查非致命化（记 status_notes，退出码恒 0）、records 显式入 values、text_full 不出现在交付 records、未捕获异常兜底写诚实 partial。v1.2.1 本会话不提交（提示词规定只提交一次）。
+
+<!-- platform-verbatim attempt=144698 -->
+评语（原文）：scoringDetails.summary = "Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting."
+resultsJson：harbor_errors 0 / harbor_reward 0 / harbor_score 0 / harbor_status scored / score_percent 0 / scored_by playground-worker/harbor-lbg / trace_score null
+scorecard：harbor_replay_executed 1 / harbor_reward 0 / harbor_score 0 / trace_score null
+execLog：null；changelog：null；zeroReason：null；zeroEvidence：{}
+<!-- /platform-verbatim attempt=144698 -->

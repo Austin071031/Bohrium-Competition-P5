@@ -1,0 +1,21 @@
+{
+  "source_note": "EXAMPLE bibliographic record for a publicly cited paper. Not an official contest case.",
+  "papers": [
+    {
+      "document_type": "scientific_paper",
+      "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+      "doi": "10.1126/science.1225829",
+      "authors": [
+        "Martin Jinek",
+        "Krzysztof Chylinski",
+        "Ines Fonfara",
+        "Michael Hauer",
+        "Jennifer A. Doudna",
+        "Emmanuelle Charpentier"
+      ],
+      "year": "2012",
+      "abstract": "The Streptococcus pyogenes CRISPR-Cas9 system can be programmed with a dual-RNA guide to cleave site-specific DNA.",
+      "license": "Public bibliographic metadata for an example fixture."
+    }
+  ]
+}
