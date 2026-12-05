@@ -3,13 +3,25 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | `challenge-bace1c46` |
-| Attempt ID | 待回填 |
+| Attempt ID | 145603 |
 | 方向 | 检索闭环：检索→筛选→排序→迭代→遗漏结构化；分级做实（overall.bounds 区间）；增益可复跑（full-vs-generic 对照 + 16 格评审导览） |
 | 父版本 | v1.2.0-判断落地（attempt 144575，终分 75.3333）→ v1.0.0-探针（attempt 137664，终分 66）；v1.1.0-增益补齐（attempt 141155，`.pyc` 进包未评测） |
 | GitHub 公开链接 | 不领（未写 `GITHUB_URL.txt`，仓库保持私有） |
-| 状态 | 已提交（待出分回填） |
-| 得分 | 待回填 |
-| 查询命令 | `playground status --attempt-id <id> --json` |
+| 状态 | 已出分（scored / scoreIsFinal=true） |
+| 得分 | 66.6667 |
+| 查询命令 | `playground status --attempt-id 145603 --json` |
+
+<!-- platform-verbatim attempt=145603 -->
+status: scored
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 66.6667
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.66666667
+scoringDetails.total_score: 66.666667
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+outcome: partial
+<!-- /platform-verbatim attempt=145603 -->
 
 ## 本版相对 v1.2.0 的变化
 
@@ -80,8 +92,24 @@
 ## 出分卡
 
 - 包：`outputs/SKILL.md` 在根上且只有一条；无 `results/`；无 `GITHUB_URL.txt`
-- 轨迹：本次会话真实轨迹（`native_trace/native_trace.jsonl`）
+- 轨迹：本次会话真实轨迹的 conversation-record 导出（`native_trace/native_trace.jsonl`，
+  `trace validate` valid=true，638 步，含 token 脱敏）
+- model：本次未显式传 `--model`/`--harness`，平台记录为 `<synthetic>` / `claude-code`
+  （对比 144575 记录为 `grok-4.7` / `cursor-agent`；137664 记录为 `grok-bot` /
+  `cursor-agent`）——这是 145603 与父版本最显著的平台记录差异
 - 邮箱：`austin0710@163.com`
-- 提交：只提交一次；预检失败才允许重交一次
+- 提交：只提交一次；无预检失败（changelog=null、harbor_errors=0）
 
-<!-- 出分后回填 attempt id、终分、harbor_status、scoreIsFinal、评语原文 -->
+## 本次教训（供最后一次上传参考，不改变 145603 已终分的事实）
+
+- 45 分钟内出分、评语与父版本完全相同的模板句、66.6667 与 66（v1.0.0 探针档）接近，
+  而父版本 75.3333 是「评价表被读到」档。反推：本次 16 格加权 Σ=200/300，
+  比父版本(226)低 26 个加权点，可能落在「实际效果」与「使用增益」若干格上。
+- 平台记录差异：前两次成功提交均显式携带真实模型标签与 harness（grok-bot/
+  grok-4.7 + cursor-agent）；本次未传 `--model/--harness`，被推定为
+  `<synthetic>`/`claude-code`。若平台对 synthetic 标记的产物采用更保守的读法，
+  这可能解释「检索闭环等新增产物没有加分」。
+- 下一次上传（若执行）至少应：①提交时显式传 `--model` 与 `--harness` 的真实值；
+  ②保留 v1.2.0 的评价表核心产物不动（它是 75.33 的锚），检索闭环作为叠加层；
+  ③在 `docs/REVIEWER_MAP.md` 的每条命令后附上产物存在性检查，降低漏读风险。
+- 本版不写「预计得分」；上表分数为平台终分原文。
