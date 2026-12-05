@@ -3,13 +3,17 @@
 | 项目 | 内容 |
 | --- | --- |
 | 挑战 ID | challenge-2bfd9194 |
-| Attempt ID | （待提交后回填） |
-| 状态 | 待出分 |
+| Attempt ID | 145575 |
+| 状态 | 待出分（已接收，submitted / queued，quota used=2/5） |
 | 得分 | — |
 | 方向 | 别名归并与约定目录 |
 | 父版本 | 138898（= 第四期 108118，v2.2.0-元数据正确性强化，终分 68.6667） |
 | 源提交 | b84a2045ff0df6b8bb62feae78fc7c929c6e5890（科研资料库与文件管理/v2.2.0-元数据正确性强化） |
 | 本地检查 | `python3 -m py_compile scripts/*.py` 退出码 0；`python3 scripts/preflight_check.py --output /tmp/library-preflight.json` 退出码 0 |
+| bundle sha256 | eeb3841c572b84559e99aa16f645ffeb844f2c50bd24bcc3fe1ce05392ec2bc8（35 条目 / 181646 字节，清洗后） |
+| native_trace sha256 | ba992a1ea88a793ce08d3c2a663b00cfe1ab66c2bca1ac7dee0d045ccbfd1ee6 |
+| 提交时间 | 2026-12-05T11:59:07Z（北京时间 19:59:07） |
+| 查询命令 | `playground status --attempt-id 145575 --json`（提交后未轮询；守到出分=否） |
 
 ## 覆盖表（行 = 本期 content 原句）
 
