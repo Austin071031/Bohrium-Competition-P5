@@ -10,7 +10,7 @@
 | 本地 selftest 退出码 | 0 |
 | 状态 | evaluation_error |
 | 得分 | evaluation_error |
-| 查询命令 | `playground status --attempt-id 138687 --json`（2026-12-03 14:20 北京时间查询一次） |
+| 查询命令 | `playground status --attempt-id 138687 --json`（2026-12-05 15:23 北京时间查询一次） |
 
 解决的科研问题是把论文和指定模板套成可编辑、可核对的学术汇报。怎么运行是 SKILL.md 里的那条 run 命令：`python3 "$ROOT/scripts/adapt_deck.py" run --input /input --work /app/work --output /app/output`。输入是 /input/case.json、task.md 和案例材料。输出是 /app/output 的 deck.pptx、result.json、evidence_map.json 和备注。相对手工完成，少做的一步是按模板母版逐页套版并给每页主张留下 file:line。
 

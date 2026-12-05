@@ -8,7 +8,9 @@
 | 父版本 | v1.1.0-补齐主产物（attempt 140040，第五期终分 62.3333） |
 | 本地 selftest 退出码 | 0 |
 | 新夹具退出码 | 见下 |
-| 状态 | 已提交，排队待出分（status=submitted，scoringState.state=queued） |
+| 状态 | 已出分（scored，final） |
+| 得分 | 61 |
+| 查询命令 | `playground status --attempt-id 140602 --json`（2026-12-05 15:23 北京时间查询一次） |
 | model | Kimi (Moonshot AI) |
 | harness | SciMaster |
 | bundle sha256 | 3cfeaaa30fd53a6ec9fe7bb203d07edf5046f5981322220d0191228c96ebaf5a |
@@ -54,9 +56,16 @@
 
 评分由平台在同一案例上做公平对照。本份只提供可复算的页级记录：`brief`（听众/分钟/请求页数/每页行数上限）、`change_log.json` 的 `spacing_steps`/`title_align`、`render_report.json` 的 `pages[]`，规则边界与实测步骤写在这些 JSON 里。
 
-## 平台回读（本版 140602，提交后）
+## 平台回读（本版 140602）
 
-- status=submitted，scoringState.state=queued，scoringQueue.queuePosition=1064，resultsJson=null，scorecard=null，execLog 空。
+- status=scored，resultsJson.harbor_status=scored，scoringState.scoreIsFinal=true，scoringState.state=final，终分 **61**。
+- 相对父版本 140040（62.3333）下降 1.3333。按规则：本版不作为后续父版本，这三处改动也不得再单独重交。
+- zeroReason：无（null）；execLog：空（0 字符）；harbor_errors: 0。
 - contest_upload_quota：policy=contest-rounds-v5-20261203-bohr-dec-5，limit=5，used=3，refused=false，admitted_at=2026-12-04T02:12:14Z。
-- 首次提交 `--bundle --raw-messages` 被平台校验拒绝（`bundle must contain exactly one native_trace file`），同一条记录 140602 已建好但包未上传；用 `--trace` 重新构建 bundle 得到 `native_trace/native_trace.jsonl`（恰好一份，等于本会话真实轨迹）并清洗后，以 `--attempt-id 140602 --bundle` 补传到同一条记录，未新建提交。排队中的 `score: 0` 不是成绩。
+- 提交流程留痕：首次 `--bundle --raw-messages` 被平台校验拒绝（`bundle must contain exactly one native_trace file`），同一条记录 140602 已建好但包未上传；用 `--trace` 重新构建 bundle 得到 `native_trace/native_trace.jsonl`（恰好一份，等于本会话真实轨迹）并清洗后，以 `--attempt-id 140602 --bundle` 补传到同一条记录，未新建提交。
+
+<!-- platform-verbatim attempt=140602 -->
+scoringDetails.summary: "Received and graded in full. Solid — refine for a more complete and rigorous solution."
+execLog: （空）
+zeroReason: null
 
