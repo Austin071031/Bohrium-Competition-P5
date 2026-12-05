@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 挑战 ID | challenge-ad3e9357 |
-| Attempt ID | 待填 |
+| Attempt ID | 144698 |
 | 方向 | 实际效果（检索与核验内容）为主，保住使用/创新增益字段 |
 | 父版本 | v1.0.0-探针（attempt 137577，终分 62.3333） |
 | 代码底稿 | v1.1.0-增益补齐（attempt 141287，终分 64.3333） |
@@ -12,9 +12,13 @@
 | 本地断言 | tests/assert_fixtures.py（本机，不进包）58 项全过；每夹具 recheck 全 PASS；两跑 documents/families/answers 逐字一致 |
 | 真实著录验证 | US 8,697,359 B1（USPTO 公开著录）+ WO 2014/093622 A1（WIPO 公开著录），共享临时申请 61/736,527；本机跑通：2 文献、1 简单族、族内边带 file:line、期限 2033-10-15、recheck 17/17。来源为公开专利著录页转录，仅本机验证，不进仓库、不进包 |
 | 领取 GitHub 附加分 | 否 |
-| 状态 | 待提交 |
+| 状态 | 已提交，待出分（2026-12-05 15:56 北京时间，scoringState.state=queued） |
 | 得分 | 待填 |
-| 查询命令 | playground status --attempt-id <ID> --json |
+| 查询命令 | playground status --attempt-id 144698 --json |
+| 提交包 | patent-tech-v1.2.0-arm.zip（sha256 e6b9dfad21b0e7f106769735d781606067109d15d51061ccffa0884e648806e3，316032 字节，31 文件，解包 1322675 字节）；CLI dry-run 官方打包后清洗：删 results/ 与 logs/ 镜像、替换占位 Dockerfile/requirements.txt/src/reproduce.py 与 characterization pending 项、声明 model=qwen4-max harness=deepseek-harness |
+| 轨迹 | native_trace/native_trace.jsonl（本次 DSH 会话真实导出，452 步，令牌脱敏、长正文截断并带 body_truncated 标记）；--raw-messages 同一文件 |
+| 配额 | contest_upload_quota：limit 5，used 3，refused false（本账号本题第 3 次上传，剩 2 次） |
+| 打包闸门 | 白名单/编码审计 bad=[]；单文件最大 491070 字节 ≤500KB；总量 ≤2MB；无 pyc/__pycache__/.git/符号链接；outputs/SKILL.md 恰好一份在根；native_trace 恰好一份；无 results/、logs/、GITHUB_URL.txt、session_trace.jsonl、二进制；干净副本零参数退出 0、不写缓存；src/reproduce.py 在解包副本上复跑 recheck 17/17。文件数 31（硬上限 50 内；30 的目标因 ARM 脚手架多 1 个文件） |
 
 ## 说明
 
