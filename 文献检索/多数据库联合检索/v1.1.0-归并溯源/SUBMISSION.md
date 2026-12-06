@@ -3,13 +3,13 @@
 | 项 | 值 |
 | --- | --- |
 | 挑战 ID | challenge-5c918ff0 |
-| Attempt ID | 待回填 |
+| Attempt ID | 148315 |
 | 方向 | 归并溯源（字段映射 / 可解释去重与仲裁 / 冲突消解 / 覆盖分析 / 全链路溯源 / 失败降级 / 方法边界） |
 | 父版本 | v1.0.0-探针（attempt 137450，终分 67.6667） |
 | 本地检查前退出码 | 0 |
 | 本地检查后退出码 | 0 |
 | 状态 | 已提交，待出分 |
-| 查询命令 | `playground status --attempt-id <Attempt ID> --json` |
+| 查询命令 | `playground status --attempt-id 148315 --json` |
 
 ## 与父版本的关系
 
