@@ -1,0 +1,35 @@
+{
+  "_note": "Illustrative synthetic example. NOT an official case.",
+  "records": [
+    {
+      "title": "Scaling Laws for Retrieval",
+      "arxiv": "2401.00001",
+      "doi": "10.5555/SCALE.2024",
+      "authors": [{ "family": "Chen" }],
+      "date": "2024-02-05",
+      "version": "v2",
+      "journal": "J. Retrieval"
+    },
+    {
+      "title": "In Window Baseline",
+      "doi": "10.5555/INWIN.2024",
+      "authors": [{ "family": "Silva" }],
+      "date": "2024-02-10",
+      "journal": "Journal D"
+    },
+    {
+      "title": "New  Increment Paper.",
+      "doi": "doi:10.5555/new.2024",
+      "authors": [{ "family": "Zhao" }],
+      "date": "2024-02-10",
+      "journal": "J. Increments"
+    },
+    {
+      "title": "Late Indexed Older Paper",
+      "doi": "10.5555/LATE.2024",
+      "authors": [{ "family": "Meyer" }],
+      "date": "2024-01-15",
+      "journal": "Journal E"
+    }
+  ]
+}

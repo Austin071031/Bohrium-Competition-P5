@@ -1,0 +1,18 @@
+{
+  "case_id": "EXAMPLE-minimal",
+  "_note": "Illustrative synthetic example for interface demonstration only. NOT an official case, NOT an official answer.",
+  "output_contract": ["检索结果", "证据记录", "状态说明"],
+  "subscription": {
+    "query": "retrieval augmented generation",
+    "sources": ["snapshot.json", "current.json"]
+  },
+  "window": {
+    "start": "2024-02-01T00:00:00Z",
+    "end": "2024-03-01T00:00:00Z",
+    "timezone": "UTC"
+  },
+  "materials": {
+    "previous_snapshot": ["snapshot.json"],
+    "current_import": ["current.json"]
+  }
+}

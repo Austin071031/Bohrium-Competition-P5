@@ -1,0 +1,57 @@
+{
+  "_comment": "Subscription template for the latest-literature tracking skill (latest-literature-tracking, v1.1.0). Copy this file, edit the values, and point the case at it. Every field is optional; the runner falls back to the case and then to honest unknowns. This file is a template, not an official case input.",
+  "subscription_id": "replace-with-your-subscription-id",
+  "query": "full-text query or topic string for this subscription",
+  "sources": [
+    "crossref-response.json",
+    "europepmc-response.json",
+    "publisher-response.json"
+  ],
+  "window": {
+    "length": "P1M",
+    "timezone": "UTC",
+    "boundary_rule": "[start, end)",
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-02-01T00:00:00Z"
+  },
+  "schedule": {
+    "cadence": "monthly",
+    "run_at_local": "06:00",
+    "timezone": "UTC",
+    "catch_up_missed_windows": true
+  },
+  "alert_policy": {
+    "merge": "one alert per identity per kind per window",
+    "suppress_across_runs": true,
+    "delivery_registry": "work/tracker_state.json",
+    "kinds": {
+      "new_find": true,
+      "venue_update": true,
+      "version_update": true,
+      "backfill": true,
+      "retraction_notice": true,
+      "correction_notice": true
+    },
+    "never_alert": [
+      "retracted_on_arrival",
+      "duplicate_identity_in_window"
+    ]
+  },
+  "identity": {
+    "dedup_key_version": "v2:doi>arxiv>title+first-author-surname",
+    "rules_file": "resources/dedup_rules.md",
+    "gray_zone": "arbitrate into review_queue, never merge automatically"
+  },
+  "state": {
+    "state_file": "work/tracker_state.json",
+    "version": 1
+  },
+  "review": {
+    "max_items_per_window": null,
+    "queue_rules": ["IDENTITY-REVIEW", "NOTICE-UNLINKED", "DEGRADE-SOURCE", "MISSING-FIELDS", "WINDOW-AFTER"]
+  },
+  "stop_conditions": [
+    "account or credential mismatch",
+    "state file unreadable and unreconstructable from local materials"
+  ]
+}

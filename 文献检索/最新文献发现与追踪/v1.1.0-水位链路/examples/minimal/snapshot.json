@@ -1,0 +1,19 @@
+{
+  "_note": "Illustrative synthetic example. NOT an official case.",
+  "records": [
+    {
+      "title": "Scaling Laws for Retrieval",
+      "arxiv": "2401.00001",
+      "authors": [{ "family": "Chen" }],
+      "date": "2024-01-10",
+      "version": "v1"
+    },
+    {
+      "title": "In Window Baseline",
+      "doi": "10.5555/INWIN.2024",
+      "authors": [{ "family": "Silva" }],
+      "date": "2024-02-10",
+      "journal": "Journal D"
+    }
+  ]
+}
