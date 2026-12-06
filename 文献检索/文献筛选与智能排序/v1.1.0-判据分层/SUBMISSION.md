@@ -10,8 +10,14 @@
 | 8 个夹具退出码 | F1–F8 全部 0 |
 | 包自检（selftest） | PASS 8/8，两跑字节一致，引文失败 0 |
 | run.py 退出码（3 个合成骨架） | 全部 0（≤0.2s/案例） |
-| 状态 | 待出分 |
+| 状态 | 已出分 |
+| 得分 | 64.6667 |
 | 查询命令 | playground status --attempt-id 145751 --json |
 
 一句话方向：把标量关键词排序换成三值判据网格，每个评分点都落到可由代码算出、
 可用夹具证伪的字段（判据编号、引文、分层、k、平局、复核队列、稳定性、对照计数）。
+
+<!-- platform-verbatim attempt=145751 -->
+评语（原文）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：null
+<!-- /platform-verbatim attempt=145751 -->
