@@ -1,0 +1,18 @@
+{
+  "queries": [
+    {
+      "id": "q-number",
+      "type": "number",
+      "query": "US 8,697,359"
+    },
+    {
+      "id": "q-topic",
+      "type": "topic",
+      "query": "CRISPR-Cas systems for altering expression of gene products",
+      "ipc": [
+        "C12N 15/00",
+        "C12N 9/22"
+      ]
+    }
+  ]
+}
