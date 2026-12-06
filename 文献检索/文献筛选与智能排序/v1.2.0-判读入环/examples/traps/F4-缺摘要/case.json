@@ -1,0 +1,70 @@
+{
+  "case_id": "fixture-F4-missing-abstract",
+  "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+  "example": true,
+  "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+  "retrieval_scope": {
+    "population": "adults with HFrEF",
+    "intervention": "SGLT2 inhibitors",
+    "study_type": "randomized trials"
+  },
+  "inclusion": [
+    "adults",
+    "HFrEF or heart failure with reduced ejection fraction",
+    "SGLT2 inhibitor",
+    "randomized trial"
+  ],
+  "exclusion": [
+    "pediatric or children",
+    "narrative review only"
+  ],
+  "materials": {
+    "candidates": "materials/candidates.json"
+  },
+  "output_contract": {
+    "fields": [
+      "检索结果",
+      "证据记录",
+      "状态说明"
+    ]
+  },
+  "k": 2,
+  "candidates": [
+    {
+      "id": "f4-full",
+      "title": "Empagliflozin in adults with heart failure with reduced ejection fraction: randomized evidence",
+      "authors": [
+        "Wu, Y."
+      ],
+      "year": 2023,
+      "doi": "10.0000/fixture.f4.good",
+      "venue": "Example Circulation",
+      "document_type": "randomized trial",
+      "abstract": "This randomized trial enrolled adults with HFrEF and compared empagliflozin, an SGLT2 inhibitor, with placebo on clinical outcomes."
+    },
+    {
+      "id": "f4-titleonly",
+      "title": "SGLT2 inhibitor use among adults with heart failure with reduced ejection fraction",
+      "authors": [
+        "Sparse, S."
+      ],
+      "year": 2021,
+      "doi": "10.0000/fixture.f4.sparse",
+      "venue": "Unknown",
+      "document_type": "unknown",
+      "abstract": ""
+    },
+    {
+      "id": "f4-extra",
+      "title": "Dapagliflozin in adults with HFrEF: results of a randomized comparison",
+      "authors": [
+        "Rao, V."
+      ],
+      "year": 2022,
+      "doi": "10.0000/fixture.f4.extra",
+      "venue": "Example Cardiology",
+      "document_type": "randomized trial",
+      "abstract": "A randomized trial of dapagliflozin, an SGLT2 inhibitor, in adults with heart failure with reduced ejection fraction reporting hospitalization outcomes."
+    }
+  ]
+}

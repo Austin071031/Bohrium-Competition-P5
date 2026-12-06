@@ -1,0 +1,70 @@
+{
+  "case_id": "fixture-F7-cut-tie",
+  "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+  "example": true,
+  "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+  "retrieval_scope": {
+    "population": "adults with HFrEF",
+    "intervention": "SGLT2 inhibitors",
+    "study_type": "randomized trials"
+  },
+  "inclusion": [
+    "adults",
+    "HFrEF or heart failure with reduced ejection fraction",
+    "SGLT2 inhibitor",
+    "randomized trial"
+  ],
+  "exclusion": [
+    "pediatric or children",
+    "narrative review only"
+  ],
+  "materials": {
+    "candidates": "materials/candidates.json"
+  },
+  "output_contract": {
+    "fields": [
+      "检索结果",
+      "证据记录",
+      "状态说明"
+    ]
+  },
+  "k": 2,
+  "candidates": [
+    {
+      "id": "f7-01",
+      "title": "Randomized evaluation 1 of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction",
+      "authors": [
+        "Author1, A."
+      ],
+      "year": 2022,
+      "doi": "10.0000/fixture.f7.01",
+      "venue": "Example Heart Journal",
+      "document_type": "randomized trial",
+      "abstract": "This randomized trial enrolled adults with HFrEF and compared an SGLT2 inhibitor against placebo on cardiovascular outcomes in adults with heart failure with reduced ejection fraction."
+    },
+    {
+      "id": "f7-02",
+      "title": "Randomized evaluation 2 of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction",
+      "authors": [
+        "Author2, A."
+      ],
+      "year": 2022,
+      "doi": "10.0000/fixture.f7.02",
+      "venue": "Example Heart Journal",
+      "document_type": "randomized trial",
+      "abstract": "This randomized trial enrolled adults with HFrEF and compared an SGLT2 inhibitor against placebo on cardiovascular outcomes in adults with heart failure with reduced ejection fraction."
+    },
+    {
+      "id": "f7-03",
+      "title": "Randomized evaluation 3 of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction",
+      "authors": [
+        "Author3, A."
+      ],
+      "year": 2022,
+      "doi": "10.0000/fixture.f7.03",
+      "venue": "Example Heart Journal",
+      "document_type": "randomized trial",
+      "abstract": "This randomized trial enrolled adults with HFrEF and compared an SGLT2 inhibitor against placebo on cardiovascular outcomes in adults with heart failure with reduced ejection fraction."
+    }
+  ]
+}
