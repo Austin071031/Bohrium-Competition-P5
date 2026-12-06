@@ -7,9 +7,9 @@
 | 祖父版本 | v1.0.0-探针（attempt 137548，60 分） |
 | 方向 | 判读入环：读和引交给评测 Agent（LLM），算和验留给脚本；判读缺失逐条回退到 v1.1.0 关键词网格 |
 | 本次改动的评分格 | 结果正确性（15）；质量增益（15）；顺带加固 结果可核验性 / 新增能力 / 方法改进 / 创新证据 / 可靠体验 |
-| Attempt ID | 待提交 |
-| 状态 | 待提交 |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| Attempt ID | 148316 |
+| 状态 | 已提交，待出分（提交响应 `status=submitted`、`scoringState.state=queued`；单次 `status` 核对 `modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`） |
+| 查询命令 | `playground status --attempt-id 148316 --json` |
 
 ## 1. 为什么改这两格（依据产物，不是平台分项）
 
@@ -139,7 +139,9 @@ OK   F5-冲突意见 (exit 0/0)
 | model 与父版本差异 | 父版本 `deepseek-v4-flash-0731`；本次 `deepseek-v4.1-flash-1017`（本会话真实值，同一 `bohrium` provider） |
 | 轨迹 | 本构建会话的**真实** conversation-record JSONL（从 DSH 原生会话文件导出：system/user/assistant/tool 逐条，含每条 assistant 的 `model=` 标注），`playground trace validate` 返回 `valid=true` |
 | 轨迹脱敏 | 会话中出现过的 GitHub PAT 与 Playground token 已替换为 `[REDACTED_*]`（不含任何真实密钥），其余逐条保留，未编造步骤 |
-| 提交后核对 | 待提交后单次 `playground status --attempt-id <ID> --json` 核对 `modelTag` / `harness` 并回填本表 |
+| 提交命令 | `playground submit --challenge-id challenge-2dd1f64c --outputs 文献检索/文献筛选与智能排序/v1.2.0-判读入环 --trace <.tmpF1/trace-2dd1f64c-v120.jsonl> --model deepseek-v4.1-flash-1017 --harness dsh` |
+| 提交响应核对 | `attempt_id=148316`、`status=submitted`、`modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`countsTowardQuota=false`、`bundle_sha256=a49de05f57d5a2222ebc9366ca7a66711d9b403da6d2d474fa231084c45908f0`；dry-run `declared_model`/`declared_harness` 来源均为 `declared` |
+| 首次推送 commit | `2f9490d`（v1.2.0 全量入仓，54 文件） |
 
 不使用预制答案，不使用官方案例输出，不改仓库可见性，不写 `GITHUB_URL.txt`。
 
