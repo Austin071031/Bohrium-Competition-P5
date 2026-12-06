@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 挑战 ID | `challenge-1e85736f` |
-| Attempt ID | 待回填 |
+| Attempt ID | 148318 |
 | 方向 | 把一次性快照差分扩成可执行的追踪链路：水位状态、窗口引擎、版本链、提醒合并抑制、独立回放 |
 | 父版本（唯一） | v1.0.0-探针（attempt 137632，终分 68，`harbor_status=scored`、`scoreIsFinal=true`、`state=final`、`harbor_errors=0`、`modelTag=grok-bot`、`harness=cursor-agent`） |
 | 本版新增机制 | ① 持久追踪状态（水位 + 身份注册表 + 投递登记 + 运行历史）② 窗口引擎（`[start, end)`、UTC 归一、跨窗连续性与缝隙/重叠、延迟入库补回）③ 显式版本链（`CHAIN-NEW/VENUE/VERSION/RETRACT/CORRECT/EXCLUDE`）④ 提醒合并与跨运行抑制（`suppressed_duplicate_delivery`）⑤ 幂等重跑与独立回放（`recheck.py`）⑥ 降级与灰区仲裁（`degraded_sources`、`review_queue`）⑦ 方法边界（`证据记录.method.boundary`） |
@@ -12,8 +12,8 @@
 | frontmatter name | `latest-literature-tracking`（不变） |
 | 夹具 | G1 + F1–F9 + 缺 `case.json` + 回退路径，`selftest.py` 全过 `PASS 92/92`；每组另过 `recheck.py` |
 | 领取 GitHub 附加分 | 否（仓库保持私有，不写 `GITHUB_URL.txt`） |
-| 状态 | 待提交 |
-| 得分 | 待出分 |
+| 状态 | 已提交，待出分（提交后单次 `status --attempt-id 148318 --json`：`status=submitted`、`scoringState.state=queued`、`scoreIsFinal=false`、`modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`rawMessagesAvailable=true`、`harbor_errors` 尚未产生） |
+| 得分 | 待出分（排队中的 `score: 0` 不是成绩） |
 
 ## 说明
 
@@ -62,9 +62,18 @@
 
 ## 提交记录
 
-- model / harness：`deepseek-v4.1-flash-1017` / `dsh`（本次会话真实标识；dry-run 的 `declared_model`/`declared_harness` 已核对）。
-- 提交命令：`playground submit --challenge-id challenge-1e85736f --bundle <清洗后的 zip> --raw-messages <trace> --model deepseek-v4.1-flash-1017 --harness dsh`。
-- 提交身份核对：提交后单次 `playground status --attempt-id ID --json`。
+- attempt：**148318**（2026-12-07 01:03 北京时间创建）。
+- 提交命令：`playground submit --challenge-id challenge-1e85736f --bundle lit-v1.1.0-arm.zip --raw-messages native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`。
+- 包：`lit-v1.1.0-arm.zip`，sha256 `cac13f377e1fe37c967758f5766347278933a1c03943623b822528b1ba208a94`，25 个文件、解包 1,156,751 字节、zip 297,080 字节；最大单文件 346,458 字节。
+- 轨迹：`native_trace/native_trace.jsonl`（本次构建会话真实轨迹的 conversation-record 导出，301 条记录、303,857 字节，令牌脱敏、超长正文截断带标记）；`playground trace validate` `valid=true`。
+- dry-run 身份核对：`declared_model=deepseek-v4.1-flash-1017`、`declared_harness=dsh`、`model_source=declared`、`harness_source=declared`。
+- 提交响应身份核对：`attempt.modelTag=deepseek-v4.1-flash-1017`、`attempt.harness=dsh`、`rawMessagesAvailable=true`。
+- 仓库 commit：`2db69c1`（首次推送）；attempt 写回为第二次推送。
+- 只提交 1 次；未跑 `/score`，未轮询。
 
-<!-- platform-verbatim attempt=TBD -->
-<!-- /platform-verbatim attempt=TBD -->
+<!-- platform-verbatim attempt=148318 -->
+提交时响应：`status=submitted`、`attempt_id=148318`、`bundle_sha256=cac13f377e1fe37c967758f5766347278933a1c03943623b822528b1ba208a94`、`attempt.modelTag=deepseek-v4.1-flash-1017`、`attempt.harness=dsh`、`attempt.rawMessagesAvailable=true`、`changelog=null`。
+提交后单次 status：`status=submitted`、`scoringState.state=queued`、`scoringState.scoreIsFinal=false`、`scoringQueue.stage=awaiting_receipt`、`resultsJson=null`、`scoringDetails=null`。
+出分后回填终分、`harbor_status`、`scoreIsFinal`、评语原文与三级写回记录。
+<!-- /platform-verbatim attempt=148318 -->
+
