@@ -10,7 +10,7 @@
 | 状态 | 已出分（status=scored / harbor_status=scored / scoringState.state=final / scoreIsFinal=true） |
 | 得分 | 66.6667（resultsJson.harbor_score 66.666667） |
 | 查询命令 | `playground status --attempt-id 145603 --json` |
-| 查询时间（北京时间） | 2026-12-05 22:41 |
+| 查询时间（北京时间） | 2026-12-06 23:46 |
 
 <!-- platform-verbatim attempt=145603 -->
 status: scored

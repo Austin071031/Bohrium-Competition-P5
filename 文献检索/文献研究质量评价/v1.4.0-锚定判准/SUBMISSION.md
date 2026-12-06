@@ -7,20 +7,31 @@
 | 方向 | 锚定判准：以 v1.2.0（75.3333）为底稿，产物形状逐字段回 v1.2.0，只移植五段判准增量；显式 `--model grok-4.7 --harness cursor-agent` 提交 |
 | 父版本 | v1.2.0-判断落地（attempt 144575，终分 75.3333）→ v1.3.0-检索闭环（attempt 145603，终分 66.6667，本版不复用其产物设计）→ v1.1.0（`.pyc` 未评测）→ v1.0.0-探针（终分 66） |
 | GitHub 公开链接 | 不领（未写 `GITHUB_URL.txt`，仓库保持私有） |
-| 状态 | 已提交（queued，待出分） |
-| 得分 | 待回填 |
+| 状态 | 已出分（status=scored / harbor_status=scored / scoringState.state=final / scoreIsFinal=true） |
+| 得分 | 75（resultsJson.harbor_score 75，harbor_reward 0.75） |
 | 提交时间 | 2026-12-05 23:46（北京时间） |
 | 查询命令 | `playground status --attempt-id 145826 --json` |
+| 查询时间（北京时间） | 2026-12-06 23:46 |
 
 <!-- platform-verbatim attempt=145826 -->
-status: submitted
-scoringState.state: queued
-scoringState.scoreIsFinal: false
+status: scored
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 75
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.75
+scoringDetails.total_score: 75
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
 modelTag: grok-4.7
 harness: cursor-agent
-countsTowardQuota: false
-contest_upload_quota: used 4 / limit 5（本次为第 4 次上传，剩 1 次）
+execLog: [Harbor Verifier Failure] [verifier test-stdout] STANDALONE_INGRESS {"kind": "standalone_submission_ingress", ..., "canonical_path": "/app/submission", "copied": true, "files": 17} / Standalone evaluation failed: JudgeUnavailable / [harbor] verifier return_code=1, verifier timed_out=False
 <!-- /platform-verbatim attempt=145826 -->
+
+提交时的排队快照（submitted / queued / scoreIsFinal=false）已由上方终评记录替换。
+execLog 记录了一次 Harbor verifier 失败（`Standalone evaluation failed: JudgeUnavailable`，
+`return_code=1`，`timed_out=False`），但 `harbor_status` 仍为 `scored`、
+`scoreIsFinal` 为 true、外层 score 75——按字段规则记为已出分，不是 evaluation_error。
+同一份包 `files: 17`、`canonical_path` 已复制，预检与打包未被判失败。
 
 ## v1.3.0 的教训与本版三个锚定
 
