@@ -8,8 +8,9 @@
 | 父版本 | v1.4.0-锚定判准（attempt 145826，终分 75）← v1.2.0-判断落地（144575，75.3333）← v1.3.0-检索闭环（145603，66.6667）← v1.0.0-探针（137664，66） |
 | 底稿 | `文献检索/文献研究质量评价/v1.4.0-锚定判准`（逐文件 diff 底稿） |
 | GitHub 公开链接 | 不领（未写 `GITHUB_URL.txt`，仓库保持私有） |
+| 得分 | 52.3333（resultsJson.harbor_score 52.333333，harbor_reward 0.52333333） |
 | 提交身份 | 显式 `--model grok-4.7 --harness cursor-agent` + 本次会话真实轨迹 |
-| 状态 | 已提交（queued，待出分） |
+| 状态 | 已出分（status=scored / scoringState.state=final / scoreIsFinal=true） |
 
 ## 1. 四次对照实验的结论（本版为什么只改这一条轴）
 
@@ -186,4 +187,51 @@ playground submit --challenge-id challenge-bace1c46 \
 二进制、无 `results/`、无 `logs/`、无 `GITHUB_URL.txt`），
 `outputs/SKILL.md` 恰一份在根上。
 
-<!-- 出分后回填终分、harbor_status、scoreIsFinal、评语原文、三级写回记录 -->
+<!-- platform-fields attempt=148320 -->
+<!-- platform-verbatim attempt=148320 -->
+status: scored
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 52.3333
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.52333333
+scoringDetails.total_score: 52.333333
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+modelTag: grok-4.7
+harness: cursor-agent
+execLog: null
+<!-- /platform-verbatim attempt=148320 -->
+
+查询命令：`playground status --attempt-id 148320 --json`；查询时间（北京时间）：2026-12-07 02:27
+<!-- /platform-fields attempt=148320 -->
+
+## 8. 出分结果与复盘（终分 52.3333）
+
+- 终分 **52.3333**（harbor_score 52.333333，harbor_reward 0.52333333），
+  `status=scored` / `harbor_status=scored` / `scoringState.state=final` /
+  `scoreIsFinal=true`，`execLog=null`（无 verifier 失败记录）。
+- 平台评语原文：**"Received and graded in full. Partial credit — push your
+  agent for a more complete, genuinely-derived solution."**
+- 本题历史终分：66（v1.0.0）→ 75.3333（v1.2.0）→ 66.6667（v1.3.0）→ 75（v1.4.0）
+  → **52.3333（本版）**；最高终分仍为 144575 的 75.3333，榜单 rank 10。
+
+事实对照（可核验，不做无据归因）：
+
+| 变量 | v1.4.0（75） | v1.5.0（52.3333） |
+| --- | --- | --- |
+| 提交身份 | grok-4.7 / cursor-agent | grok-4.7 / cursor-agent（一致） |
+| 评价行 | 19/15/26/25 行 | 与 v1.4.0 **逐行一致（G1 差异 0）** |
+| 输入路径、契约键 | — | 未改 |
+| 新增产物 | 无 | `key_results` + `证据综合` |
+| 包 | 17 文件 / 275KB | 19 文件 / 339KB |
+
+- 本机无法证伪新增块的任何技术断言：F1–F13 夹具全过、
+  `recheck` 逐例 FAIL=0、4 篇真实材料两跑一致、抽取审计 15/15 零错误，
+  并用 PyMuPDF 这条**独立于 pdftotext** 的抽取路径复核了 15 条共 41 个数字
+  字面量，全部命中（missing=0）。即：技术正确性有依据，得分下降同样有依据。
+- 平台未提供分项分，因此**无法**确定这 22.67 分掉在哪一格；能确定的只有：
+  在本题上，把交付物扩到「回答科研问题」这一次**没有**转化成分数，且低于
+  不改产物的打磨版（v1.4.0）。这与前四次对照实验合起来构成完整序列：
+  字段到位（v1.3.0）−8.67、判级更准（v1.4.0）±0、交付物扩类（本版，回答
+  科研问题）−22.67；四次里唯一提分的仍是 v1.2.0 的「可核验评价表」（+9.33）。
+- 本账号本题配额已用尽（5/5），本版为最后一次提交，不再重交。
