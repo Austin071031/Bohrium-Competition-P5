@@ -8,8 +8,27 @@
 | 父版本 | v1.0.0-探针（attempt 137450，终分 67.6667） |
 | 本地检查前退出码 | 0 |
 | 本地检查后退出码 | 0 |
-| 状态 | 已提交，待出分 |
+| 状态 | evaluation_error |
+| 得分 | evaluation_error |
 | 查询命令 | `playground status --attempt-id 148315 --json` |
+
+<!-- platform-verbatim attempt=148315 -->
+harbor_status：evaluation_error
+non_scored_subtype：（空）
+外层 status：pending_review；score：0；scoringState.scoreIsFinal：false；scoringState.state：failed
+scoringDetails.summary：（空）
+execLog：
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "076a93775e1e851ec766a61030ff9c179d4f5e71939043ebc706e63de5a574d7", "files": 7}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+<!-- /platform-verbatim attempt=148315 -->
+
+说明：本次提交没有形成分数，不计 0 分、不占有效出分次数；包已进入 standalone 入站（`copied: true`, `files: 7`），失败发生在 verifier 侧 `JudgeUnavailable`。
 
 ## 与父版本的关系
 
