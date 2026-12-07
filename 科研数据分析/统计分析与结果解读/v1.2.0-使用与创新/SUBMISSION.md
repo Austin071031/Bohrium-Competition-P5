@@ -9,7 +9,7 @@
 | 状态 | 已出分（status=scored，harbor_status=scored，scoreIsFinal=true，state=final，harbor_errors=0，outcome=partial） |
 | 得分 | 57.33（低于父本 65，本版不作为后续父本） |
 | 查询命令 | `playground status --attempt-id 140739 --json` |
-| 查询时间 | 2026-12-07 12:06（北京时间） |
+| 查询时间 | 2026-12-07 23:27（北京时间） |
 | 方向 | 列级单位绑定、多预测变量多重回归主结果、跨结局家族 Holm 与图选择、SQLite 按行数选表 |
 
 ## 父本与保留行为

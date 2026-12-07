@@ -7,7 +7,10 @@
 | 父版本 | v1.1.0-增益补齐（attempt 140123，终分 65，harbor_errors=0，outcome=partial） |
 | 本版本 | v1.4.0-解释增益 |
 | Attempt ID | 149751 |
-| 状态 | 已提交（`status=submitted`，`scoringState.state=evaluating`，`scoreIsFinal=false`；排队中的 `score: 0` 不是成绩） |
+| 状态 | 已出分（`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`，`harbor_errors=0`，`outcome=partial`） |
+| 得分 | 57（低于父本 65，本版不作为后续父本） |
+| 查询命令 | `playground status --attempt-id 149751 --json` |
+| 查询时间 | 2026-12-07 23:27（北京时间） |
 | 提交时间 | 2026-12-07 15:11（北京时间，创建于 2026-12-07T07:11:22Z） |
 | 提交命令 | `playground submit --challenge-id challenge-c0e1e220 --bundle build/final.zip --raw-messages build/native_trace.jsonl` |
 | bundle_sha256 | `775999bee62c27ae84e494dd81ef78b83f7f8509ecff6e2df90699d48ce47983`（573802 字节，25 个包条目、14 个技能文件） |
@@ -96,15 +99,23 @@
 - 领取 GitHub 附加分：否（仓库保持私有）；无 `GITHUB_URL.txt`。
 
 <!-- platform-verbatim attempt=149751 -->
-status: submitted
-score: 0
-queue: scoringState.state=evaluating, scoreIsFinal=false, workerStatus=evaluating（排队中的 score: 0 不是成绩）
-createdAt: 2026-12-07T07:11:22+00:00（北京时间 2026-12-07 15:11）
-harness: harbor-lbg（平台记录字段；本次会话声明 --harness dsh）
-modelTag: unknown（平台记录字段；本次会话声明 --model deepseek-v4.1-flash-1017）
+status: scored
+score: 57
+outcome: partial
+non_scored_subtype: null
+resultsJson: {"harbor_errors": 0, "harbor_reward": 0.57, "harbor_score": 56.99999999999999, "harbor_status": "scored", "score_percent": 57, "scored_by": "playground-worker/harbor-lbg", "trace_score": null, "trace_score_engine": null}
+scoringState: {"actionNeeded": false, "displayScore": 57, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": true, "scoreMax": 100, "state": "final", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
+zeroReason: null
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+scoringDetails: {"gradable": true, "harbor_reward": 0.57, "playground_score": 57, "source": "harbor_worker", "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.", "total_score": 57, "trace_factor": 1}
+execStatus: completed
+countsTowardQuota: false
+execLog: （空，平台未返回执行日志文本）
+harness: harbor-lbg
+modelTag: unknown
+createdAt: 2026-12-07T15:11:22+08:00（北京时间）
+updatedAt: 2026-12-07T15:35:23+08:00（北京时间）
 bundle_sha256: 775999bee62c27ae84e494dd81ef78b83f7f8509ecff6e2df90699d48ce47983
-native_trace_sha256: d1632ec48669d6c3bdf2a7ceeec7a934bdafe13fbae4cdeab3cf16cae4d2ad75
-contest_upload_quota: {"limit": 5, "used": 5, "refused": false}
 查询命令: playground status --attempt-id 149751 --json
 <!-- platform-verbatim-end attempt=149751 -->
 

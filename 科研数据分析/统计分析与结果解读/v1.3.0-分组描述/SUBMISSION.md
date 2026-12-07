@@ -9,7 +9,7 @@
 | 状态 | 已出分（status=scored，harbor_status=scored，scoreIsFinal=true，state=final，harbor_errors=0，outcome=partial） |
 | 得分 | 57.67（低于父本 65，本版不作为后续父本） |
 | 查询命令 | `playground status --attempt-id 141333 --json` |
-| 查询时间 | 2026-12-07 12:06（北京时间） |
+| 查询时间 | 2026-12-07 23:27（北京时间） |
 | 方向 | 只追加一块：组间任务的分组描述统计 `analysis.descriptive_by_group` |
 
 ## 父本与丢弃项
