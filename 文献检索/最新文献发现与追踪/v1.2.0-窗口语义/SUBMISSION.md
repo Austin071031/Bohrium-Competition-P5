@@ -13,6 +13,9 @@
 | frontmatter name | `latest-literature-tracking`（不变） |
 | 领取 GitHub 附加分 | 否（仓库保持私有，不写 `GITHUB_URL.txt`，不改可见性） |
 | 提交身份 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
+| 状态 | evaluation_error（`resultsJson.harbor_status=evaluation_error`、`non_scored_subtype=evaluation_error`、`scoringState.state=failed`、`scoreIsFinal=false`、`status=pending_review`；外层 `score: 0` 不计为 0 分） |
+| 得分 | evaluation_error（未形成分数） |
+| 查询命令 | `playground status --attempt-id 149193 --json` |
 
 ## 0. 第二次（148318）为什么没有分数
 
@@ -122,7 +125,41 @@
 - `modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`rawMessagesAvailable=true`
 - `createdAt=2026-12-07T02:59:33+00:00`、`updatedAt=2026-12-07T02:59:33+00:00`
 
-按 §11.5：不重跑 submit、不打 `/score`、不轮询；排队中的 `score: 0` 不是成绩。终态字段待平台出分后另行写回。
+按 §11.5：不重跑 submit、不打 `/score`、不轮询；排队中的 `score: 0` 不是成绩。
 
-<!-- attempt-verbatim 149193（提交响应核对；终态未产生，待出分后替换本注释） -->
+### 终态（`playground status --attempt-id 149193 --json`，2026-12-07 21:16 北京时间查询）
+
+- `status=pending_review`、`execStatus=failed`、外层 `score: 0`（不计为 0 分）
+- `resultsJson.harbor_status=evaluation_error`、`non_scored_subtype=evaluation_error`、`harbor_reward=null`、`harbor_errors=0`
+- `scoringState.state=failed`、`scoreIsFinal=false`、`displayScore=null`
+- `modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`countsTowardQuota=false`
+- `createdAt=2026-12-07T02:59:33+00:00`（10:59 北京时间）、`updatedAt=2026-12-07T03:29:59+00:00`（11:30 北京时间）
+
+包已被接收并复制到位（`copied: true`、`files: 7`），预检未报错；失败在评测阶段，与 148318 同一句 `Standalone evaluation failed: JudgeUnavailable`，`return_code=1`、`timed_out=False`。本版六处改动因此仍未获得任何评测结果，归因表里继续记为「还没碰过」。
+
+<!-- platform-verbatim attempt=149193 -->
+status: pending_review
+score: 0（外层；不计为 0 分）
+resultsJson.harbor_status: evaluation_error
+resultsJson.non_scored_subtype: evaluation_error
+resultsJson.harbor_reward: null
+resultsJson.harbor_errors: 0
+scoringState.state: failed
+scoringState.scoreIsFinal: false
+scoringDetails: null
+modelTag: deepseek-v4.1-flash-1017
+harness: dsh
+countsTowardQuota: false
+createdAt: 2026-12-07T02:59:33+00:00（2026-12-07 10:59 北京时间）
+updatedAt: 2026-12-07T03:29:59+00:00（2026-12-07 11:30 北京时间）
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]}, "source_path": "[internal-path]", "submission_sha256": "dfdd59382e818ee20f6c44ac6a166709ed35dd45d4b61572d1313899d3ceffab", "files": 7}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+<!-- /platform-verbatim attempt=149193 -->
 
