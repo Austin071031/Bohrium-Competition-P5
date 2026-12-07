@@ -1,0 +1,18 @@
+{
+  "case_id": "example-water-quality-001",
+  "label": "EXAMPLE minimal fixture (illustrative only, not an official case, not a formal answer)",
+  "title": "Water quality aggregate table transcription with injected faults",
+  "materials": {
+    "data": "materials/water_quality_raw.csv",
+    "dictionary": "materials/dictionary.json",
+    "workorder": "materials/workorder.md"
+  },
+  "output_contract": {
+    "cleaned_table": "relative path under /app/output of the cleaned data table",
+    "quality_report": "relative path under /app/output of the field-level quality report",
+    "change_log": "relative path under /app/output of the applied-rule change log",
+    "exceptions": "list of missing, anomaly, duplicate and conversion items with evidence",
+    "uncertainty": "list of limits and items that need human confirmation",
+    "status": "one of: success | partial | refused"
+  }
+}

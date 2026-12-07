@@ -5,3 +5,4 @@ credentials.env
 github.env
 native_trace/
 *.jsonl
+checks/
