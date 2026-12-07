@@ -9,8 +9,35 @@
 | 机制底稿 | v1.1.0-归并溯源（attempt 148315，`evaluation_error` / `JudgeUnavailable`，未形成分数） |
 | 本地检查前退出码 | 0 |
 | 本地检查后退出码 | 0 |
-| 状态 | 已提交·queued（待出分） |
+| 状态 | evaluation_error |
+| 得分 | evaluation_error |
 | 查询命令 | `playground status --attempt-id 149102 --json` |
+
+<!-- platform-verbatim attempt=149102 -->
+status：pending_review
+score：0（外层；不计为 0 分）
+resultsJson.harbor_status：evaluation_error
+resultsJson.harbor_errors：0
+resultsJson.harbor_score：null
+scoringState.state：failed
+scoringState.scoreIsFinal：false
+non_scored_subtype：（空）
+scoringState.zeroReason：（空）
+scoringDetails.summary：（空）
+createdAt：2026-12-07T02:34:24+00:00（2026-12-07 10:34 北京时间）
+updatedAt：2026-12-07T03:04:24+00:00（2026-12-07 11:04 北京时间）
+execLog：
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "ace9911cb5e75e9e29c13c40e329a1a78a7aa5e565ff8e2b01f8843665e2ba88", "files": 7}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+<!-- /platform-verbatim attempt=149102 -->
+
+包再次通过入站（`copied: true`、`files: 7`、`submission_sha256` 为 `ace9911c…`，与 148315 的 `076a9377…` 不同，说明是另一次打包），失败仍在 verifier 侧 `JudgeUnavailable`，`return_code=1`、`timed_out=False`。按字段规则（`harbor_status` 为 `evaluation_error`）记为 evaluation_error，不算已出分，也不算 0 分。两次 `JudgeUnavailable` 跨 34 小时出现在同一道题上，机制仍未获得评测。
 
 ## 148315 复查结果（先停条件 2）
 
@@ -100,7 +127,7 @@ playground submit --challenge-id challenge-5c918ff0 --bundle submission-arm.zip 
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | 149102 |
-| 状态 | `submitted` / `queued`（已接收，待出分） |
+| 状态 | `evaluation_error`（`harbor_status` = evaluation_error，`JudgeUnavailable`；入站已接收，verifier 未启动） |
 | 提交时间 | 2026-12-07T02:34:24Z |
 | bundle sha256 | `305bbef84dd487818a0cac51d2ee188e652084530e3681c3e02c9f595c7dd407` |
 | bundle bytes | 615294 |
