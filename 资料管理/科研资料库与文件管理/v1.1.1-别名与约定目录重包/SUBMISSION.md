@@ -5,7 +5,7 @@
 | 挑战 ID | challenge-2bfd9194 |
 | 赛道 | 资料管理 |
 | 题目 | 科研资料库与文件管理 |
-| Attempt ID | 待填 |
+| Attempt ID | 149386 |
 | 状态 | 待出分 |
 | 得分 | 待填 |
 | 方向 | v1.1.0 字节钉死重包 + 终包自检铁律 |
@@ -17,9 +17,13 @@
 | 本地检查 | `python3 -m py_compile scripts/*.py` 退出码 0；`python3 scripts/preflight_check.py --output /tmp/library-preflight.json` 退出码 0（22 文件 / 159627B / 7 gate 全 OK） |
 | 夹具与幂等 | 八组夹具（f1–f8），每组两次干净运行，两命令退出码均 0，归一化产物树摘要一致（下表） |
 | 200 文件规模 | 管线 1.145 / 1.148 / 1.181 秒（三次）；容器整轮 wall 1.34–1.55 秒，远低于 300 秒上限 |
-| 最终 zip sha256 | 待填 |
-| 提交时间 | 待填 |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| 最终 zip sha256 | 7a0d457869d439e4982dd689b76d51f19579a8c8e7b116c80334fe6232a62e9b（171698 字节 / 34 条目；单次 `python3 zipfile` 构建，终包自检全过后未再改动） |
+| 平台 bundle_sha256 | 7a0d457869d439e4982dd689b76d51f19579a8c8e7b116c80334fe6232a62e9b（与本地一致）；平台记录 bundle 171698 字节 / 34 条目 |
+| native_trace | 312 条 conversation-record（role system/user/assistant/tool，时间升序），98484 字节；令牌值脱敏、超长正文截断带标记（沿用本仓库既有约定），事件/角色/时间戳全部保留；包内 `native_trace/native_trace.jsonl` 与其逐字节相同 |
+| native_trace sha256 | 1788bc7b03e375c5d3fcc0696437e9c288a6b5ba05a0af3afc009d535098e26b（本地 == 平台记录） |
+| 提交时间 | 2026-12-07T03:47:35Z（北京时间 11:47:35） |
+| 窗口配额 | limit=5、used=3、refused=false；窗口 2026-12-02T13:00:00Z – 2026-12-31T16:00:00Z（Asia/Shanghai） |
+| 查询命令 | `playground status --attempt-id 149386 --json` |
 
 ## 22 个技能文件 hash-object 核对（复制前 = 复制后）
 
@@ -68,7 +72,7 @@
 
 ## 打包与提交协议（铁律）
 
-1. outputs 只放 22 个技能文件，SKILL.md 在根且唯一；单次构建 dry-run，解包后修正 `src/reproduce.py`（22 个 hash 逐个核对）、`characterization.json`、Dockerfile/requirements.txt/README.md，放入 `native_trace/native_trace.jsonl`（与 `--raw-messages` 逐字节相同），再用 `python3 zipfile` 单次打出 `final.zip`。
+1. outputs 只放 22 个技能文件，SKILL.md 在根且唯一；单次构建 dry-run，解包后**只删 `results/` 与 `logs/`**（CLI 生成的 `traces/trace.jsonl` 与 `traces/raw_messages.jsonl` 必须保留——`playground submit --bundle` 的格式闸门要求 `traces/trace.jsonl` 存在，另有 `arm_manifest.json` 与恰好一个 `native_trace/` 文件）；再修正 `src/reproduce.py`（22 个 hash 逐个核对）、`characterization.json`、Dockerfile/requirements.txt/README.md，放入 `native_trace/native_trace.jsonl`（与 `--raw-messages` 逐字节相同），用 `python3 zipfile` 单次打出 `final.zip`。
 2. **终包自检对着 `final.zip` 本身**：解到全新临时目录，核对 22 个 outputs blob 哈希、SKILL.md 根上唯一、无 `__pycache__`/`*.pyc`、无 BOM/CRLF、JSON 可解析、脚本可 py_compile、无符号链接、native_trace 恰一份且与轨迹逐字节一致、无占位与合成轨迹残留、不含器皿夹具与报告文件、outputs 22 文件且 zip ≤200KB、包内 grep 不到 `asp_`/`ghp_`。
 3. 自检后算 `final.zip` sha256 并写入本文件；此后改动任何字节（含轨迹）都作废该 zip，回到打包第 2 步。正式提交只跑一次，核对平台 `bundle_sha256` 与本地一致。
 
