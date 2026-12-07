@@ -11,8 +11,10 @@
 | 运行命令 | `python3 "$SKILL/scripts/run.py"`（默认 `--input /input --work /app/work --output /app/output`） |
 | 依赖 | Python 标准库；可选 matplotlib / scipy / numpy，缺失降级并记录 |
 | GitHub 公开链接附加分 | 不领取（包内无 `GITHUB_URL.txt`，仓库保持私有） |
-| Attempt ID | 由本次 `playground submit` 分配，出分后回填到仓库内本文件副本 |
-| 查询命令 | `playground status --attempt-id <id> --json` |
+| Attempt ID | **150176** |
+| 提交时间 | 2026-12-08 01:43（北京时间）；平台 `createdAt` 2026-12-07T17:43:46+00:00 |
+| 平台状态 | `status=submitted`、`scoringState.state=queued`、`workerStatus=queued`、`rawMessagesAvailable=true`（待出分） |
+| 查询命令 | `playground status --attempt-id 150176 --json` |
 
 ## 好任务：这道题解决什么真实问题
 
@@ -112,8 +114,14 @@ echo "EXIT=$?"                          # 恒为 0，包括只能交付 partial 
 
 ## 提交记录
 
-提交命令：`playground submit --challenge-id agent-6aefb2fd --bundle <清洗后的 zip> --raw-messages <本次会话真实轨迹>`（本会话只执行一次，不重跑 submit，不打 `/score`）。
+提交命令：`playground submit --challenge-id agent-6aefb2fd --bundle <清洗后的 zip> --raw-messages <本次会话真实轨迹> --model deepseek-v4.1-flash-1017 --harness dsh`（本会话只执行一次，不重跑 submit，不打 `/score`）。
 
 - 本会话提交数：1
+- Attempt ID：**150176**；平台返回 `status=submitted`、`scoringState.state=queued`、`workerStatus=queued`、`scoringState.scoreIsFinal=false`、`rawMessagesAvailable=true`
+- bundle：`final.zip`，sha256 `bb6261af50a17283a79e85fb9d45a383eb86c2a4aa3eb9a0d14d9b3890074944`，320,389 字节 / 23 条目 / 技能载荷 11 个文件（215,338 字节，最大 `scripts/run.py` 138,560 字节）
+- 轨迹：本会话真实导出，`playground trace validate` 返回 `valid: true / 408 usable events`，sha256 `23c7183643328ce45d187cbaf99342757d916da798b54f883444e2903b622b8b`；包内 `traces/trace.jsonl` 与 `raw_messages.jsonl` 均来自该轨迹；会话中出现的凭证已在导出时脱敏
+- 接收配额：policy `contest-rounds-v5-20261203-bohr-dec-5`、limit 5、used 4、refused false
+- 队列中的 `score: 0` 是占位，不是成绩
 - 出分判据：`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`harbor_errors=0`
-- 出分与 attempt id 回填到仓库内本文件的副本（`科研数据分析/多步骤数据分析 Agent/v1.3.0-交付可见/SUBMISSION.md`）。
+- 代码入库 commit：`f752c38`（提交前推送）；出分与终分的回填 commit 见仓库历史
+- 止损口径：本份终分相对父本 v1.1.0（60.6667）涨幅小于 3 或下降，则下一会话不得把 v1.3.0 当作父版本
