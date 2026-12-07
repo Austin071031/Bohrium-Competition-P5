@@ -3,13 +3,14 @@
 | 项 | 值 |
 | --- | --- |
 | 挑战 ID | challenge-5c918ff0 |
-| Attempt ID | （提交后回填） |
+| Attempt ID | 149102 |
 | 方向 | 归并复交（字段映射 / 可解释去重与仲裁 / 冲突消解 / 覆盖分析 / 全链路溯源 / 失败降级 / 方法边界）——与机制底稿 v1.1.0 完全一致，机制零改动 |
 | 归因父版本 | v1.0.0-探针（attempt 137450，终分 67.6667） |
 | 机制底稿 | v1.1.0-归并溯源（attempt 148315，`evaluation_error` / `JudgeUnavailable`，未形成分数） |
 | 本地检查前退出码 | 0 |
 | 本地检查后退出码 | 0 |
-| 状态 | 待平台评测 |
+| 状态 | 已提交·queued（待出分） |
+| 查询命令 | `playground status --attempt-id 149102 --json` |
 
 ## 148315 复查结果（先停条件 2）
 
@@ -92,4 +93,18 @@ v1.1.0-归并溯源在这些之上新增（全部落在主产物字段上，本�
 playground submit --challenge-id challenge-5c918ff0 --bundle submission-arm.zip --raw-messages trace.jsonl
 ```
 
-`--model` 与 `--harness` 填本会话真实标识，不照抄 attempt 148315 的值。提交包由 dry-run 包清洗而来：删掉 CLI 复制的 `results/` 与 `logs/`，换掉占位 `src/reproduce.py` 与 `independent_characterization_pending`，加入 `native_trace/native_trace.jsonl`（本会话真实轨迹，恰好一份）。不领取 GitHub 公开链接附加分，仓库保持私有。
+`--model` = `deepseek-v4.1-flash-1017`、`--harness` = `dsh`（取自本会话真实轨迹的 `model/selection` 与 harness 标识，不照抄 attempt 148315）。提交包由 dry-run 包清洗而来：删掉 CLI 复制的 `results/` 与 `logs/`，换掉占位 `src/reproduce.py` 与 `independent_characterization_pending`，加入 `native_trace/native_trace.jsonl`（本会话真实轨迹，恰好一份）。不领取 GitHub 公开链接附加分，仓库保持私有。
+
+### 提交结果
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 149102 |
+| 状态 | `submitted` / `queued`（已接收，待出分） |
+| 提交时间 | 2026-12-07T02:34:24Z |
+| bundle sha256 | `305bbef84dd487818a0cac51d2ee188e652084530e3681c3e02c9f595c7dd407` |
+| bundle bytes | 615294 |
+| native trace sha256 | `6e8a79db9558b32256c2dec7ddc23c45774d8a408383d5db5472c7a33a53732b` |
+| 入站文件 | `outputs/` 7 个，无 `results/`、无 `logs/` |
+
+本会话只提交 1 次，`playground submit` 只跑一次、未打 `/score`。若本份仍是 `JudgeUnavailable` 而同期其它题正常出分，则停：不再交第 4 次，把 148315 与本份两条 `execLog` 并排交人工判断，指向本题评测配置而非包内容。
