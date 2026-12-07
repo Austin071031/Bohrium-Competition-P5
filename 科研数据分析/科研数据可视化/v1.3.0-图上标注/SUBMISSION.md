@@ -4,8 +4,9 @@
 | --- | --- |
 | 挑战 ID | challenge-9562cc8d |
 | Attempt ID | 141403 |
-| 状态 | 已提交，待出分（bundle 47161 字节、sha256 9506775012b2b593919812c8f8c46bdc664f651f8acb8658284ac47603d72ddf；native_trace sha256 fe5083410656af1070b41b2bf206681d4464d40d143a84d9f7791879d2d51c42；配额 used 4/5；本会话不轮询） |
-| 得分 | 待出分 |
+| 状态 | 已出分（`status=scored`，`resultsJson.harbor_status=scored`，`scoringState.state=final`，`scoreIsFinal=true`）；`outcome=partial` |
+| 得分 | 66.3333 |
+| 出分时间 | 2026-12-04 16:56（北京时间；平台 `updatedAt=2026-12-04T08:56:06+00:00` 换算） |
 | 查询命令 | `playground status --attempt-id 141403 --json` |
 | 父版本 | v1.0.0-探针（attempt 139268，终分 74.6667）。**不是** v1.1.0-增益补齐（140112，66），**不是** v1.2.0-分组分面（140710，65.3333） |
 | 方向 | 图上标注：柱/箱线补图上 n、柱补 `error bars: SD`、散点图注 n 改绘制点数、字典单位键增加 `单位`；选图与数据几何与 v1.0.0 完全一致 |
@@ -56,3 +57,13 @@
 - [x] 包形状按 v1.0.0 落点
 - [x] 不领 GitHub 公开链接 5 分（无 `GITHUB_URL.txt`，仓库保持私有）
 - 出分后在此回填终分与评语
+
+评语与 zeroReason 原文见下（`scoringDetails.summary` 与 `scoringState.zeroReason`；`execLog` 平台返回为空）。
+
+<!-- platform-verbatim attempt=141403 -->
+- scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- scoringState.zeroReason: null
+- execLog: （空，平台该字段为 null）
+- scorecard: {"harbor_replay_executed": 1, "harbor_reward": 0.66333333, "harbor_score": 66.33333300000001, "trace_score": null}
+- outcome: partial
+<!-- /platform-verbatim attempt=141403 -->
