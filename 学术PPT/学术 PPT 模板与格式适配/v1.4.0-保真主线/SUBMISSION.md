@@ -11,7 +11,11 @@
 | 本地 selftest 退出码 | v1.1.0=0，v1.4.0=0 |
 | 开发夹具 | 30/30 断言 PASS（F1–F6 + 真实论文 EXAMPLE），harness 退出码 0 |
 | GitHub 附加分 | 否（默认；仓库保持私有，未放 `GITHUB_URL.txt`，未新建公开镜像） |
-| 状态 | 已提交（submitted / queued，scoreIsFinal=false，等待 Harbor 出分） |
+| 状态 | 已出分（scored / final，scoreIsFinal=true，harbor_errors=0） |
+| 终分 | **57.6667**（harbor_score=57.666667，harbor_reward=0.57666667） |
+| 相对父本 | 比代码父本 v1.1.0（62.3333）低 4.6666；比 v1.3.0（55.6667）高 2.0 |
+| 评委评语 | "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution." |
+| 查询命令 | `playground status --attempt-id 149748 --json`（2026-12-07 21:43 北京时间查询一次） |
 | bundle sha256 | 7bc3e5ab36d4b61911d023fe42aab1ae7b3fc665dc26544e2d33dee47c3c4fb8 |
 | bundle bytes / entries | 875298 / 23（其中 `outputs/` 技能包 12 文件） |
 | native_trace sha256 | 848a155aab040706da1f634d12fd6ee5c624150519c517e123da85f0a62ba746 |
@@ -183,3 +187,26 @@ submit response:
   execLog: null
   zeroReason: null
 
+
+出分回读（同一条记录 149748，2026-12-07 21:43 北京时间 `playground status --attempt-id 149748 --json` 查一次，未轮询）：
+
+```
+status: scored
+score: 57.6667
+execStatus: completed
+outcome: partial
+resultsJson.harbor_status: scored
+resultsJson.harbor_errors: 0
+resultsJson.harbor_score: 57.666667
+resultsJson.harbor_reward: 0.57666667
+resultsJson.scored_by: playground-worker/harbor-lbg
+scoringState.state: final
+scoringState.scoreIsFinal: true
+scoringState.scoreMax: 100
+scoringDetails.gradable: true
+scoringDetails.source: harbor_worker
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+execLog: null
+```
+
+出分判定四项全成立（`status=scored`、`harbor_status=scored`、`scoreIsFinal=true`、`state=final`），记为已出分一次。评语与 v1.3.0（145350，55.6667）逐字相同。
