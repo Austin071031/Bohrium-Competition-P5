@@ -2,7 +2,7 @@
 
 | 字段 | 值 |
 | --- | --- |
-| Attempt ID | （提交后回填） |
+| Attempt ID | **149748** |
 | 挑战 ID | ppt-710fbc72 |
 | 赛道/题目 | 学术PPT / 学术 PPT 模板与格式适配 |
 | 方向 | 保真叙事重组：原文顺序均分消灭空壳补页 + 标题逐字取自原文；零模型请求 |
@@ -11,7 +11,12 @@
 | 本地 selftest 退出码 | v1.1.0=0，v1.4.0=0 |
 | 开发夹具 | 30/30 断言 PASS（F1–F6 + 真实论文 EXAMPLE），harness 退出码 0 |
 | GitHub 附加分 | 否（默认；仓库保持私有，未放 `GITHUB_URL.txt`，未新建公开镜像） |
-| 状态 | （提交后回填） |
+| 状态 | 已提交（submitted / queued，scoreIsFinal=false，等待 Harbor 出分） |
+| bundle sha256 | 7bc3e5ab36d4b61911d023fe42aab1ae7b3fc665dc26544e2d33dee47c3c4fb8 |
+| bundle bytes / entries | 875298 / 23（其中 `outputs/` 技能包 12 文件） |
+| native_trace sha256 | 848a155aab040706da1f634d12fd6ee5c624150519c517e123da85f0a62ba746 |
+| 提交时间 | 2026-12-07T06:49:57Z（北京时间 14:49:57） |
+| 额度 | 策略 `contest-rounds-v5-20261203-bohr-dec-5`，limit=5，used=5，refused=false |
 
 ## 题面原文抄录（`GET https://play.bohrium.com/api/challenges/ppt-710fbc72` 的 `content`）
 
@@ -150,7 +155,31 @@ frontmatter `name: academic-ppt-template` 不变；description 含中文触发�
 - **分数无人能保证**，评委整体对照只回总分。本版的提分逻辑是把评委评语里唯一点名的两个问题（"more complete"、"genuinely-derived"）用确定性手段修掉；地板由 F1/selftest 锁定在 v1.1.0 行为，下注由 F2/F3 证明 deck.pptx 可见差异。
 - 不写增益对照表/自评分数/「相对基础 Agent 高 X 分」；文字自述不替代运行证据。
 
-## 平台回读（attempt 待回填）
+## 平台回读（attempt 149748）
 
-<!-- platform-verbatim attempt=PENDING -->
-status: （提交后回填）
+提交流程留痕：版本目录先以 `git -c http.extraHeader`（令牌只走当次请求头，不进 remote/git config/仓库文件/提交说明）推送 main（首次被 remote 新提交拒绝，`fetch` + `rebase origin/main` 后推送成功，commit `5f61a03`）。清洗后 bundle 以 `playground submit --challenge-id ppt-710fbc72 --bundle build/final.zip --raw-messages build/native_trace.jsonl` **一次提交成功**，未触发「bundle must contain exactly one native_trace file」拒绝（bundle 以 `--trace` 重建，`native_trace/` 恰好一份），无需 `--attempt-id` 补传。attempt id 149748 取自首次输出，未重跑 submit、未打 /score。
+
+当前状态：`submitted` / `bundle_response.status=queued`（`scoringState.state=queued`、`scoreIsFinal=false`）。排队中的 score:0 不是成绩，不为它再交一版。
+
+<!-- platform-verbatim attempt=149748 -->
+submit response:
+  status: submitted
+  attempt_id: 149748
+  createdAt: 2026-12-07T06:49:57+00:00
+  status: submitted
+  scoringState.state: queued
+  scoringState.scoreIsFinal: false
+  scoringQueue.stage: awaiting_receipt
+  bundle_response.status: queued
+  bundle_response.job_id: 120037
+  bundle.sha256: 7bc3e5ab36d4b61911d023fe42aab1ae7b3fc665dc26544e2d33dee47c3c4fb8
+  bundle.bytes: 875298
+  bundle.entries: 23
+  native_trace.sha256: 848a155aab040706da1f634d12fd6ee5c624150519c517e123da85f0a62ba746
+  native_trace.bytes: 671840
+  manifest.provenance.model: deepseek-v4.1-flash-1017 (declared)
+  manifest.provenance.harness: dsh (declared)
+  contest_upload_quota: policy=contest-rounds-v5-20261203-bohr-dec-5 limit=5 used=5 refused=false
+  execLog: null
+  zeroReason: null
+
