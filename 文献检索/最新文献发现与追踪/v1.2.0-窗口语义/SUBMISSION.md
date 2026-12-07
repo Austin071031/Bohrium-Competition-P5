@@ -4,7 +4,7 @@
 | --- | --- |
 | 挑战 ID | `challenge-1e85736f` |
 | 赛道 / 题目 | 文献检索 / 最新文献发现与追踪 |
-| Attempt ID | 待提交 |
+| Attempt ID | 149193（2026-12-07T02:59:33+00:00 创建，北京时间 10:59） |
 | 方向 | 在 v1.1.0 的窗口/水位链路上修掉六处在真实案例上会直接判错或自伤的设计；增量与投递彻底分离、按来源取发表日期、关系边并链、撤稿通知回链、窗口来源扩展到 task.md、产物单次原子写且固定四槽 |
 | 归因父版本（唯一已出分） | v1.0.0-探针，attempt 137632，终分 68（`harbor_status=scored`、`scoreIsFinal=true`、`state=final`、`harbor_errors=0`） |
 | 代码底稿 | v1.1.0-水位链路，attempt 148318，`evaluation_error`，**从未被评测**（见下节） |
@@ -106,7 +106,23 @@
 
 - 归因父版本：137632，终分 68。
 - 代码底稿：148318，未评测（`JudgeUnavailable`）。
-- 提交命令：`playground submit --challenge-id challenge-1e85736f --bundle lit-v1.2.0-arm.zip --raw-messages native_trace.jsonl`。
-- 提交响应身份、剩余额度、attempt id、终态字段：**提交后写回本文件**，然后单独推送一次。
+- 提交命令：`playground submit --challenge-id challenge-1e85736f --bundle lit-v1.2.0-arm.zip --raw-messages native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`（本会话只执行这一次，未重跑、未打 `/score`、未轮询）。
+- 包：`lit-v1.2.0-arm.zip`，sha256 `ba0c6c8cb4b77055c5d54262dc3bc12a2692b2b04d7eabab5bb5a82128268dea`，469,749 字节、17 个文件（技能载荷 7 个、112,357 字节）。
+- 轨迹：`native_trace.jsonl`（本构建会话真实 conversation-record 导出，`playground trace validate` `valid=true`），sha256 `fd9fcff8c66c39979d337df4435c676d5aaeb900fe2ab8a372d4f05be57b2ce8`；`rawMessagesPath=traces/149193/raw_messages.jsonl`，`rawMessagesAvailable=true`。
+- 身份核对：提交响应 `attempt.modelTag=deepseek-v4.1-flash-1017`、`attempt.harness=dsh`、`model_source=declared`、`harness_source=declared`、`countsTowardQuota=false`。
+- 额度（平台返回，照原样记下，不自行推算）：`policy=contest-rounds-v5-20261203-bohr-dec-5`、`limit=5`、`used=2`、`refused=false`。
+- 仓库 commit：`9cd9916`（v1.2.0 首次推送）；本次 attempt 写回为第二次推送。
+- `playground submit` 返回的提示：`--bundle 的格式可能不被平台接受,提交后请用 playground status 确认`。已用单次 `playground status --attempt-id 149193 --json` 核对，attempt 已创建、身份字段正确。
 
-<!-- attempt-verbatim 待提交后填入 -->
+### 单次 status 快照（`playground status --attempt-id 149193 --json`，2026-12-07 约 11:00 北京时间）
+
+- `status=submitted`、`execStatus=null`、`score=0`（排队中，不计为 0 分）
+- `resultsJson=null`、`harbor_status` 尚未产生
+- `scoringState={"state":"queued","workerStatus":"queued","scoreIsFinal":false,"scoreMax":100}`
+- `modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`rawMessagesAvailable=true`
+- `createdAt=2026-12-07T02:59:33+00:00`、`updatedAt=2026-12-07T02:59:33+00:00`
+
+按 §11.5：不重跑 submit、不打 `/score`、不轮询；排队中的 `score: 0` 不是成绩。终态字段待平台出分后另行写回。
+
+<!-- attempt-verbatim 149193（提交响应核对；终态未产生，待出分后替换本注释） -->
+
