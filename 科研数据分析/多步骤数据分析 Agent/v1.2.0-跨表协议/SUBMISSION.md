@@ -7,7 +7,7 @@
 | 赛道 / 题目 | 科研数据分析 / 多步骤数据分析 Agent |
 | 代码父本 | `v1.1.0-增益补齐`（attempt 140215，已出分 60.6667） |
 | 不使用的退回版本 | `v1.0.0-探针`（attempt 139550，56）——它是父本的父本，不是本版代码来源 |
-| Attempt ID | 提交后回填（见文末） |
+| Attempt ID | 149786（已提交，排队评测中 `status=submitted`、`scoringState.state=queued`；`score: 0` 为排队占位，不是成绩） |
 | GitHub 公开链接附加分 | 否 |
 | 仓库可见性 | 私有（未改） |
 | 技能目录名 / frontmatter `name` | `multi-step-data-analysis`（未改） |
@@ -82,9 +82,11 @@
 
 提交命令：`playground submit --challenge-id agent-6aefb2fd --bundle <清洗后的 zip> --raw-messages build-msda/native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`（本会话只执行一次，未重跑、未打 `/score`）。
 
-- Attempt ID：提交后回填
-- bundle sha256：提交后回填
-- createdAt / 状态：提交后回填
+- Attempt ID：149786（`/Users/austin/Desktop/玻尔竞赛/07科研数据分析/build-msda/submit.log`）
+- bundle：`build-msda/final.zip`，sha256 `b9a849a93f000bf5d3560a8bee42afd451c2773581a924a19b77ee2bd4e6e23e`，22 个条目 / 技能载荷 11 个文件 / 196,682 字节
+- 轨迹：`build-msda/native_trace.jsonl`（本会话真实导出，`playground trace validate` = `valid: true`，298 可用事件），包内 `native_trace/native_trace.jsonl` 与之逐字节相同
+- createdAt：2026-12-07T09:10:19+00:00；`harness=dsh`、`modelTag=deepseek-v4.1-flash-1017`、`rawMessagesAvailable=true`、`scoringQueue.queuePosition=1425`
+- 本会话只执行这一次 submit，未重跑、未打 `/score`
 
 <!-- platform-verbatim -->
 （本会话提交后平台仍在评测队列，评语与终分原文待下一会话按 `playground status --attempt-id <id>` 归档于此标记对内。）
