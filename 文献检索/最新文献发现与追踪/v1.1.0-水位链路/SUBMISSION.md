@@ -12,8 +12,9 @@
 | frontmatter name | `latest-literature-tracking`（不变） |
 | 夹具 | G1 + F1–F9 + 缺 `case.json` + 回退路径，`selftest.py` 全过 `PASS 92/92`；每组另过 `recheck.py` |
 | 领取 GitHub 附加分 | 否（仓库保持私有，不写 `GITHUB_URL.txt`） |
-| 状态 | 已提交，待出分（提交后单次 `status --attempt-id 148318 --json`：`status=submitted`、`scoringState.state=queued`、`scoreIsFinal=false`、`modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`rawMessagesAvailable=true`、`harbor_errors` 尚未产生） |
-| 得分 | 待出分（排队中的 `score: 0` 不是成绩） |
+| 状态 | evaluation_error（`resultsJson.harbor_status=evaluation_error`，`scoringState.state=failed`，`scoreIsFinal=false`，`status=pending_review`；外层 `score: 0` 不记为 0 分） |
+| 得分 | evaluation_error |
+| 查询命令 | `playground status --attempt-id 148318 --json` |
 
 ## 说明
 
@@ -72,8 +73,28 @@
 - 只提交 1 次；未跑 `/score`，未轮询。
 
 <!-- platform-verbatim attempt=148318 -->
-提交时响应：`status=submitted`、`attempt_id=148318`、`bundle_sha256=cac13f377e1fe37c967758f5766347278933a1c03943623b822528b1ba208a94`、`attempt.modelTag=deepseek-v4.1-flash-1017`、`attempt.harness=dsh`、`attempt.rawMessagesAvailable=true`、`changelog=null`。
-提交后单次 status：`status=submitted`、`scoringState.state=queued`、`scoringState.scoreIsFinal=false`、`scoringQueue.stage=awaiting_receipt`、`resultsJson=null`、`scoringDetails=null`。
-出分后回填终分、`harbor_status`、`scoreIsFinal`、评语原文与三级写回记录。
+status: pending_review
+score: 0（外层；不计为 0 分）
+resultsJson.harbor_status: evaluation_error
+resultsJson.harbor_errors: 0
+resultsJson.harbor_reward: null
+scoringState.state: failed
+scoringState.scoreIsFinal: false
+non_scored_subtype: null
+modelTag: deepseek-v4.1-flash-1017
+harness: dsh
+createdAt: 2026-12-06T17:03:12+00:00（2026-12-07 01:03 北京时间）
+updatedAt: 2026-12-06T18:24:45+00:00（2026-12-07 02:24 北京时间）
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "7723e3d842153cb9cc76a29018946fbad89647e4b0cf63dbc24004e752e0db3d", "files": 16}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
 <!-- /platform-verbatim attempt=148318 -->
+
+提交时的排队快照（`submitted` / `queued` / `scoreIsFinal=false` / `resultsJson=null`）已由上方评测记录替换。包已被平台接收并复制到 `/app/submission`（`copied: true`，`files: 16`），预检与打包未被判失败；失败发生在 Harbor verifier 阶段，`Standalone evaluation failed: JudgeUnavailable`，`return_code=1`，`timed_out=False`。平台侧 `submission_sha256` 为 `7723e3d8…`，与本目录提交记录里的 zip `bundle_sha256` `cac13f37…` 不是同一口径（前者按解包载荷计）；两个值照原样记下，不据此推断包内容被动过。按字段规则（`harbor_status` 为 `evaluation_error`）记为 evaluation_error，不算已出分，也不算 0 分；本题最高终分仍取 attempt 137632 的 68。
 
