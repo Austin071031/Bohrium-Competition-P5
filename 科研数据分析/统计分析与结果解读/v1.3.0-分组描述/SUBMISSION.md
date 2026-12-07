@@ -6,8 +6,10 @@
 | 父版本 | v1.1.0-增益补齐（attempt 140123，已出分 65，harbor_errors=0，outcome=partial） |
 | 本版本 | v1.3.0-分组描述 |
 | Attempt ID | 141333 |
-| 状态 | 已提交，待出分（queued，`score: 0` 为排队占位，非成绩） |
-| 得分 | （出分后回填） |
+| 状态 | 已出分（status=scored，harbor_status=scored，scoreIsFinal=true，state=final，harbor_errors=0，outcome=partial） |
+| 得分 | 57.67（低于父本 65，本版不作为后续父本） |
+| 查询命令 | `playground status --attempt-id 141333 --json` |
+| 查询时间 | 2026-12-07 12:06（北京时间） |
 | 方向 | 只追加一块：组间任务的分组描述统计 `analysis.descriptive_by_group` |
 
 ## 父本与丢弃项
@@ -84,17 +86,22 @@
 - 领取 GitHub 附加分：否（仓库保持私有）。
 
 <!-- platform-verbatim attempt=141333 -->
-status: submitted (queued)
-score: 0（排队占位，非成绩）
-outcome: null
-resultsJson: null
-scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "queued", "workerStatus": "queued", "zeroEvidence": {}, "zeroReason": null}
-scoringQueue: {"notReceivedAfterMinutes": 30, "queuePosition": 1131, "stage": "queued", "submittedAt": "2026-12-04T07:56:53+00:00", "waitingSeconds": 23, "workerReceivedAt": null}
-execStatus: null
+status: scored
+score: 57.6667
+outcome: partial
+non_scored_subtype: null
+resultsJson: {"harbor_errors": 0, "harbor_reward": 0.57666667, "harbor_score": 57.666667000000004, "harbor_status": "scored", "score_percent": 57.666667, "scored_by": "playground-worker/harbor-lbg", "trace_score": null, "trace_score_engine": null}
+scoringState: {"actionNeeded": false, "displayScore": 57.6667, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": true, "scoreMax": 100, "state": "final", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
+zeroReason: null
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+scoringDetails: {"gradable": true, "harbor_reward": 0.57666667, "playground_score": 57.666667, "source": "harbor_worker", "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.", "total_score": 57.666667, "trace_factor": 1}
+execStatus: completed
 countsTowardQuota: false
+execLog: （空，平台未返回执行日志文本）
 harness: dsh
 modelTag: kimi-k3
 createdAt: 2026-12-04T15:56:53+08:00（北京时间）
+updatedAt: 2026-12-04T16:26:44+08:00（北京时间）
 bundle_sha256: 5c7c2173a4fb99797d5858dc8d2f51e331bac2bd4d212d9f9e9ef973037ab38b
 查询命令: playground status --attempt-id 141333 --json
 <!-- platform-verbatim-end attempt=141333 -->

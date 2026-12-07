@@ -11,7 +11,7 @@
 | 父版本 | 无 |
 | 本地检查前后退出码 | 前：`python3 -m py_compile scripts/reproduce.py scripts/stat_engine.py` 退出码 0；后：`python3 scripts/reproduce.py --input examples --work /tmp/work --output /tmp/output` 退出码 0 |
 | 查询命令 | `playground status --attempt-id 139097 --json` |
-| 查询时间 | 2026-12-04 14:43（北京时间） |
+| 查询时间 | 2026-12-07 12:06（北京时间） |
 
 - 解决的科研问题：把带缺失、异常、重复记录的数据清洗到可统计状态，并完成描述统计、推断统计、效应量与置信区间，交付可读的结果解释。
 - 怎么运行：`python3 scripts/reproduce.py --input /input --work /app/work --output /app/output`。
