@@ -5,7 +5,10 @@
 | 挑战 ID | `challenge-9562cc8d` |
 | 赛道 / 题目 | 科研数据分析 / 科研数据可视化 |
 | Attempt ID | **149793** |
-| 状态 | 已提交（`status=submitted`，队列中；终分待出分后回填） |
+| 状态 | 已出分（`status=scored`，`resultsJson.harbor_status=scored`，`scoringState.state=final`，`scoreIsFinal=true`）；`outcome=partial` |
+| 得分 | 72.6667 |
+| 出分时间 | 2026-12-07 18:13（北京时间；平台 `updatedAt=2026-12-07T10:13:58+00:00` 换算） |
+| 查询命令 | `playground status --attempt-id 149793 --json` |
 | 提交时间 | 2026-12-07 17:31（北京时间；平台 `admitted_at=2026-12-07T09:31:23Z`） |
 | bundle | `final-v140.zip`，1 000 405 字节，sha256 `3a888278bad9661cea979ae19e260dd28af5321de074ba739896d20899a741c5`（本机与平台回执一致） |
 | native_trace | `native_trace/native_trace.jsonl` 恰好一份，sha256 `1e76798c4657c273c17b83ad7ce1c98e78001fda97b30d17b9ea61090c16daf3`，取自本会话 `session-5a6193be-7133-4e30-b928-cfa74568d1fe` |
@@ -139,4 +142,19 @@
 - [x] 不写增益对照表，不在 `result.json` 里写分数，不写耗时自评
 - [x] 包形状按 v1.0.0 落点
 - [x] 只提交一次（attempt 149793），未重跑 submit、未打 `/score`、未轮询
-- 出分后在此回填终分与评语（当前 `status=submitted`，队列中，不视为成绩）
+- [x] 已出分：72.6667（2026-12-07 18:13 北京时间），低于父本 74.6667，未超过本题最高终分
+
+## 九、出分结果
+
+终分 **72.6667**（`score=72.6667`，`harbor_reward=0.72666667`，`outcome=partial`）。相对父本 v1.0.0-探针的 74.6667 低 2.0 分，是三次失败改动（66 / 65.3333 / 66.3333）之后唯一回到 72 分带的版本，但仍未超过父本，本题最高终分仍为 74.6667。
+
+评语与 zeroReason 原文见下（`scoringDetails.summary` 与 `scoringState.zeroReason`；`execLog` 平台返回为 null）。
+
+<!-- platform-verbatim attempt=149793 -->
+- scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- scoringState.zeroReason: null
+- execLog: （空，平台该字段为 null）
+- scorecard: {"harbor_replay_executed": 1, "harbor_reward": 0.72666667, "harbor_score": 72.66666699999999, "trace_score": null}
+- outcome: partial
+- harness: harbor-lbg；modelTag: unknown
+<!-- /platform-verbatim attempt=149793 -->
