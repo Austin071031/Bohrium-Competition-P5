@@ -1,0 +1,19 @@
+{
+  "case_id": "example-multistep-001",
+  "label": "EXAMPLE minimal fixture (synthetic, illustrative only; not an official case and not a formal answer)",
+  "title": "Curing-regime concrete strength table: field alignment, cleaning, group comparison, figures, report",
+  "materials": {
+    "data": "materials/curing_strength_raw.csv",
+    "dictionary": "materials/dictionary.json"
+  },
+  "output_contract": {
+    "cleaned_table": "relative path under /app/output of the cleaned data table",
+    "statistics": "descriptive statistics, group comparison and correlations computed from the cleaned table",
+    "figures": "list of figure files with the variable, grouping field and the data source of every aggregate",
+    "query_results": "results of any database or table query required by the task",
+    "quality_evidence": "original snapshot, rule table, logs and row-impact ledger that let others recompute",
+    "exceptions": "missing values, anomalies, failed queries and unexplained results, with file:line evidence",
+    "uncertainty": "limits, inferred assumptions and items needing human confirmation",
+    "status": "one of: success | partial | refused"
+  }
+}
