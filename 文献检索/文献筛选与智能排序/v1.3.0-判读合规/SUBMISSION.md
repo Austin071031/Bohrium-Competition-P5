@@ -7,8 +7,8 @@
 | 分数地板父版本 | v1.1.0-判据分层（attempt 145751，终分 64.6667，`harbor_status=scored`，`scoreIsFinal=true`，`deepseek-v4-flash-0731`/`dsh`） |
 | 方向 | 把从未上过考场的判读入环合规地送进考场：包体 54 → 35 过 50 文件硬上限；判读执行率加固堵死「Agent 跳过判读直接跑一条命令收工」 |
 | Attempt ID | 149112 |
-| 状态 | submitted（已入队，预检通过：无「格式不匹配」，`scoringState.state=queued`，等待评测） |
-| 得分 | —（未评测，provisional 0 非终分） |
+| 状态 | 预检失败（未进入沙箱评测，不扣次数，`countsTowardQuota=false`） |
+| 得分 | —（未评测） |
 | 查询命令 | `playground status --attempt-id 149112 --json` |
 
 ## 1. 父版本与地板
@@ -142,6 +142,7 @@ session.v4.jsonl.zstd` 的 `model/selection` 事件）：
 | 首次推送 commit | `2d1ea3b`（v1.3.0 全量入仓，35 文件） |
 | 提交响应核对 | `attempt_id=149112`、`status=submitted`、`model_tag=deepseek-v4-pro`、`harness=dsh`、`model_source=declared`、`harness_source=declared`、`bundle_sha256=9bc97f65c7ed893a93a49656d4b6335907cfd740f40bc5fbb7fef3e2c6e444d4`、`bundle_bytes=2782727`；`contest_upload_quota{limit=5, used=3, refused=false}`（交完剩 2 次） |
 | status 核对（149112） | `modelTag=deepseek-v4-pro`、`harness=dsh`、`status=submitted`、`scoringState.state=queued`、`execStatus=null`（无预检失败，区别于 148316 的 `execStatus=failed` + 格式不匹配） |
+| status 复核（149112，2026-12-07 19:24 北京时间） | `status=pending_review`、`score=0`、`scoringState.state=failed`、`scoreIsFinal=false`、`countsTowardQuota=false`；`execLog` 命中「未进入沙箱评测 · 格式不匹配（不扣次数）」，原因为 `examples/judge/fixtures.jsonl` 属不支持的文件类型（`unsupported Skill resource`），`outputs/` 与 `results/` 各一次。提交当时读到 `status=submitted/queued` 是预检尚未跑完的中间态，最终态以本行为准 |
 
 ## 7. 已知限制与未完成项
 
@@ -151,5 +152,13 @@ session.v4.jsonl.zstd` 的 `model/selection` 事件）：
 - 本机无法拿到官方案例材料，全部验证用自建夹具；判读路径端到端用预写判读
   （F9/F10）跑通并通过 recheck/selftest，真实模型判读只会在评测端发生。
 - 不联网、不引入第三方依赖、脚本零模型调用。
-- 版本级未完成：无。attempt 149112 已提交并入队（预检通过），attempt id 已写回本节、
+- 版本级未完成：本版未进入沙箱评测。attempt 149112 预检失败：随包 `examples/judge/fixtures.jsonl`
+  属不支持的文件类型，`countsTowardQuota=false`，不扣次数，未评分。attempt id 已写回本节、
   题目级 SUBMISSION.md 版本表与根 README.md 新行。不轮询、不重交。
+- 预检教训（供下一版）：平台预检有两道独立闸门——文件数量（≤50）与文件类型（`unsupported Skill resource`）。
+  包内 `.jsonl` 一律被拒，夹具合并后必须落成 `.json`；`/app/work` 下的运行期 `.jsonl` 不受此限。
+
+<!-- platform-verbatim attempt=149112 -->
+评语（原文）：null（未进入评测，无评语）
+execLog（原文）：【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/examples/judge/fixtures.jsonl 属于不支持的文件类型（unsupported Skill resource: fixtures.jsonl）；results/examples/judge/fixtures.jsonl 属于不支持的文件类型（unsupported Skill resource: fixtures.jsonl）。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。
+<!-- /platform-verbatim attempt=149112 -->
