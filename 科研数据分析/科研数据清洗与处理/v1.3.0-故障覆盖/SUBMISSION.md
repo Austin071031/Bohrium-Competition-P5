@@ -4,10 +4,10 @@
 | --- | --- |
 | 挑战 ID | challenge-a0e888fa |
 | Attempt ID | 149756 |
-| 状态 | 已提交 · submitted/queued（evaluating，`scoreIsFinal=false`；本会话交完即停，不轮询） |
-| 得分 | 待出分 |
+| 状态 | 已出分（scored / final） |
+| 得分 | 66.3333 |
 | 查询命令 | `playground status --attempt-id 149756 --json` |
-| 父版本 | v1.2.0-字段增益（attempt 140625，终分 58，本题最高） |
+| 父版本 | v1.2.0-字段增益（attempt 140625，终分 58；本份提交时本题最高） |
 | 方向 | 故障覆盖：输入形态鲁棒性、编码/存储故障映射表、哨兵扩展与检出限分类、内嵌单位与工作单规则提取、字段级清单与近似重复保守标记 |
 
 ## 与父版本的关系
@@ -60,7 +60,10 @@
 
 <!-- platform-verbatim attempt=149756 -->
 - 提交回执：`status=submitted`、`attempt_id=149756`、`modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`model_source=declared`、`harness_source=declared`、`rawMessagesAvailable=true`、`bundle_sha256=0c8367969245d2159dfb55fa42081f8e9dcf4403c9509d6ccb9191ecd4ac301f`、`bundle_bytes=475483`。
-- 即时状态查询（2026-12-07 15:30 北京时间）：`status=submitted`、`scoringState.state=evaluating`、`scoringState.scoreIsFinal=false`、`score=0`（排队中，不是成绩）、`harbor_status=null`、`harbor_errors=null`。
-- createdAt：2026-12-07 07:30:31 UTC（北京时间 2026-12-07 15:30:31）。
-- 本会话交完即停，未为排队中的 0 再交一版，未轮询出分。
+- 出分结果（2026-12-07 22:30 北京时间查询）：`status=scored`；`resultsJson.harbor_status=scored`；`scoringState.scoreIsFinal=true`；`scoringState.state=final`；score：`66.3333`（harbor_reward 0.66333333，score_percent 66.333333，total_score 66.333333）。
+- 评语（scoringDetails.summary）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- zeroReason：（空）；execLog：（空）；harbor_errors：`0`。
+- outcome：`partial`；execStatus：`completed`。
+- createdAt：2026-12-07 07:30:31 UTC（北京时间 2026-12-07 15:30:31）；updatedAt：2026-12-07 07:52:33 UTC（北京时间 2026-12-07 15:52:33）。
+- 分类：已出分（score 66.3333 记这一次出分；高于父版本 140625 的 58，为本题当前最高终分）。
 <!-- /platform-verbatim attempt=149756 -->
