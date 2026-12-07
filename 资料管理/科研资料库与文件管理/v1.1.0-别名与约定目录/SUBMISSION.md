@@ -4,8 +4,8 @@
 | --- | --- |
 | 挑战 ID | challenge-2bfd9194 |
 | Attempt ID | 145575 |
-| 状态 | 待出分（已接收，submitted / queued，quota used=2/5） |
-| 得分 | — |
+| 状态 | 已出分 |
+| 得分 | 0 |
 | 方向 | 别名归并与约定目录 |
 | 父版本 | 138898（= 第四期 108118，v2.2.0-元数据正确性强化，终分 68.6667） |
 | 源提交 | b84a2045ff0df6b8bb62feae78fc7c929c6e5890（科研资料库与文件管理/v2.2.0-元数据正确性强化） |
@@ -13,7 +13,8 @@
 | bundle sha256 | eeb3841c572b84559e99aa16f645ffeb844f2c50bd24bcc3fe1ce05392ec2bc8（35 条目 / 181646 字节，清洗后） |
 | native_trace sha256 | ba992a1ea88a793ce08d3c2a663b00cfe1ab66c2bca1ac7dee0d045ccbfd1ee6 |
 | 提交时间 | 2026-12-05T11:59:07Z（北京时间 19:59:07） |
-| 查询命令 | `playground status --attempt-id 145575 --json`（提交后未轮询；守到出分=否） |
+| 查询命令 | `playground status --attempt-id 145575 --json`（2026-12-07 10:50 北京时间） |
+| 出分时间 | 2026-12-05T12:29:30Z（北京时间 2026-12-05 20:29:30），提交后约 30 分钟 |
 
 ## 覆盖表（行 = 本期 content 原句）
 
@@ -55,3 +56,48 @@
 - 输入是 `/input/case.json`、`task.md` 和资料文件。
 - 输出是 `/app/output` 的 `result.json`、`library/`、manifest、`provenance.jsonl` 和 `recovery_log`。
 - 相对手工完成，少做的一步是凭别名找回文件、把备注填到被点名的那一份、并按题目给出的目录模板归位。
+
+<!-- platform-verbatim attempt=145575 -->
+```json
+{
+  "id": 145575,
+  "status": "scored",
+  "score": 0,
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0,
+    "harbor_score": 0,
+    "harbor_status": "scored",
+    "score_percent": 0,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0,
+    "playground_score": 0,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.",
+    "total_score": 0,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 0,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "createdAt": "2026-12-05T11:59:07+00:00",
+  "updatedAt": "2026-12-05T12:29:30+00:00",
+  "bundlePath": null
+}
+```
+<!-- /platform-verbatim -->
