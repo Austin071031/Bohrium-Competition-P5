@@ -7,12 +7,15 @@
 | 赛道 / 题目 | 科研数据分析 / 多步骤数据分析 Agent |
 | 代码父本 | `v1.1.0-增益补齐`（attempt 140215，已出分 60.6667） |
 | 不使用的退回版本 | `v1.0.0-探针`（attempt 139550，56）——它是父本的父本，不是本版代码来源 |
-| Attempt ID | 149786（已提交，排队评测中 `status=submitted`、`scoringState.state=queued`；`score: 0` 为排队占位，不是成绩） |
+| Attempt ID | 149786 |
 | GitHub 公开链接附加分 | 否 |
 | 仓库可见性 | 私有（未改） |
 | 技能目录名 / frontmatter `name` | `multi-step-data-analysis`（未改） |
 | 运行命令 | `python3 "$SKILL/scripts/run.py"`（默认 `--input /input --work /app/work --output /app/output`） |
 | 依赖 | Python 标准库；可选 matplotlib / scipy / numpy，缺失降级并记录 |
+| 状态 | scored（终分已出：`scoringState.state=final`、`scoreIsFinal=true`、`resultsJson.harbor_status=scored`；`outcome=partial`） |
+| 得分 | 58 / 100 |
+| 查询命令 | `playground status --attempt-id 149786 --json` |
 
 ## 父本归属
 
@@ -88,6 +91,43 @@
 - createdAt：2026-12-07T09:10:19+00:00；`harness=dsh`、`modelTag=deepseek-v4.1-flash-1017`、`rawMessagesAvailable=true`、`scoringQueue.queuePosition=1425`
 - 本会话只执行这一次 submit，未重跑、未打 `/score`
 
-<!-- platform-verbatim -->
-（本会话提交后平台仍在评测队列，评语与终分原文待下一会话按 `playground status --attempt-id <id>` 归档于此标记对内。）
+<!-- platform-verbatim attempt=149786 -->
+```json
+{
+  "attempt_id": 149786,
+  "status": "scored",
+  "outcome": "partial",
+  "execStatus": "completed",
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.58,
+    "harbor_score": 57.99999999999999,
+    "harbor_status": "scored",
+    "score_percent": 58,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "displayScore": 58,
+    "scoreMax": 100,
+    "zeroReason": null,
+    "zeroEvidence": {}
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.58,
+    "playground_score": 58,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+    "total_score": 58,
+    "trace_factor": 1
+  }
+}
+```
 <!-- /platform-verbatim -->
+
+出分结果（2026-12-07 17:43 北京时间，平台 `updatedAt` 2026-12-07T09:43:34+00:00）：终分 58，`harbor_errors` 0、`outcome=partial`；`execLog` 与 `zeroReason` 均为 null。相对父版本 v1.1.0（60.6667）为 −2.6667，低于父版本，按提示词的止损口径，本版不作为下一次的父版本。
