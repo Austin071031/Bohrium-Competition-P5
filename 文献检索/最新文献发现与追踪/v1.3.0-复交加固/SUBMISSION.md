@@ -4,7 +4,7 @@
 | --- | --- |
 | 挑战 ID | `challenge-1e85736f` |
 | 赛道 / 题目 | 文献检索 / 最新文献发现与追踪 |
-| Attempt ID | 待回填（本会话第 1 次） |
+| Attempt ID | 150085（本会话第 1 次，2026-12-07T14:06:48+00:00 创建，北京时间 22:06） |
 | 方向 | 机制冻结 + 三处只读落点 + 形态收敛到已验证出分过的那一类 + 判官掉线按一等公民处理 |
 | 归因父版本（唯一已出分） | v1.0.0-探针，attempt 137632，终分 68（`harbor_status=scored`、`scoreIsFinal=true`、`state=final`、`harbor_errors=0`） |
 | 代码底稿 | v1.2.0-窗口语义，attempt 149193，`evaluation_error`，**从未被评测** |
@@ -13,7 +13,7 @@
 | frontmatter name | `latest-literature-tracking`（不变） |
 | 领取 GitHub 附加分 | 否（仓库保持私有，不写 `GITHUB_URL.txt`，不改可见性） |
 | 提交身份 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
-| 状态 | 待提交 |
+| 状态 | 已提交，待出分（提交后 `scoringState.state=queued`、`workerStatus=null`、`scoreIsFinal=false`；按会话指示不做轮询等待，终态由后续会话单次 `status` 回填） |
 
 ## 0. 为什么 149193 没有分数（照抄字段，不下结论）
 
@@ -40,14 +40,38 @@
 | zip 里**只有 `outputs/` 那 7 个文件** | `arm_manifest.json`、`results/`、`logs/`、`src/reproduce.py`、`Dockerfile`、`requirements.txt`、`characterization.json`、`execution/run.log` |
 | 固定 `--bundle <zip> --raw-messages <trace>` | 同一会话里临时换 `--outputs`/`--bundle` |
 
-固定提交命令：
+固定提交命令（**实交时 `--bundle` 被 CLI 拒绝，见下**）：
 
 ```bash
 playground submit --challenge-id challenge-1e85736f \
-  --bundle lit-v1.3.0-arm.zip \
+  --outputs <只含 7 个技能文件的暂存目录> \
   --raw-messages native_trace.jsonl \
   --model deepseek-v4.1-flash-1017 --harness dsh
 ```
+
+**`--bundle` 不可用的证据（本会话实测，未建提交、未消耗额度）**：按 §3 把 zip 做成
+「只有 `outputs/` 那 7 个文件」后执行
+
+```bash
+playground submit --challenge-id challenge-1e85736f --bundle lit-v1.3.0-arm.zip --raw-messages native_trace.jsonl …
+```
+
+CLI 0.1.61 直接拒收、**什么都没有提交（没有建提交、没有上传）**：
+
+```
+error: --bundle …\lit-v1.3.0-arm.zip 不符合平台的提交格式,什么都没有提交(没有建提交、没有上传)。
+请不带 --bundle,用 --outputs 与 --trace 让 playground submit 按默认方式打包后再交。
+```
+
+读 `@paper2arm/playground-cli` 的 `workerBundleGaps()` 可知这是评分 Worker 的入站硬要求：
+`arm_manifest.json`、`traces/trace.jsonl`、至少一个 `outputs/` 文件，缺一就 HTTP 400。
+因此「zip 里只有 7 个文件」与 `--bundle` 在 0.1.61 上互斥。为不改判定、不改技能载荷，
+本版改用 CLI 自己推荐的默认打包（`--outputs` + `--raw-messages`）：
+**入站包里 `outputs/` 仍然恰好是那 7 个文件**（`outputs count = 7`），
+`arm_manifest.json` / `traces/` / `results/` / `src/reproduce.py` / `Dockerfile` /
+`requirements.txt` / `characterization.json` 全部由 CLI 在 `outputs/` 之外生成，不是
+本版技能载荷的一部分。与 149193（`--bundle`、17 文件）相比，本次入站形态由 CLI
+默认打包产生，`copied: true` 时 Worker 记录的 `files` 仍应等于 `outputs/` 的文件数。
 
 ## 2. 三处只读落点（只加字段，不加判定分支）
 
@@ -145,8 +169,22 @@ PASS 107/107
 
 ## 7. 提交记录
 
-（本会话第 1 次提交后回填；若第一次为 `JudgeUnavailable`，按 §5.3 用同一个 zip、
-同一条命令、同一身份原样重提 1 次。）
+- 第 1 次（attempt **150085**，2026-12-07T14:06:48+00:00 创建）：命令
+  `playground submit --challenge-id challenge-1e85736f --outputs <7 文件暂存目录> --raw-messages native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`。
+  包由 CLI 默认打包生成，`bundle_sha256=1234965947a2fefb2ebace45f13cbda24de231c154a8d4ebd6395ed89be82bd7`，
+  26 个条目，其中 `outputs/` 恰好 7 个文件（技能载荷 126,814 字节）。
+- 轨迹：`native_trace.jsonl`（本次构建会话真实 conversation-record 导出，491 条记录、
+  506,117 字节，令牌脱敏、超长正文截断带标记），sha256
+  `c198119a0e78453f001cb525e6404b42860da8fc7570af9b0b190b1661b7e8f8`；
+  `playground trace validate` → `valid=true`。
+- 提交响应身份核对：`attempt.modelTag=deepseek-v4.1-flash-1017`、`attempt.harness=dsh`、
+  `rawMessagesAvailable=true`、`rawMessagesPath=traces/150085/raw_messages.jsonl`、
+  `countsTowardQuota=false`。
+- 额度（平台返回，照原样记下，不自行推算）：`policy=contest-rounds-v5-20261203-bohr-dec-5`、
+  `limit=5`、`used=2`、`refused=false`。
+- 提交时 `scoringState`：`state=queued`、`workerStatus=null`、`scoreIsFinal=false`。
+- 单次 `--bundle` 尝试：被 CLI 拒收，**未建提交、未上传、未消耗额度**（原文见 §1）。
 
-<!-- platform-verbatim attempt=PENDING -->
-<!-- /platform-verbatim attempt=PENDING -->
+<!-- platform-verbatim attempt=150085 -->
+（提交后单次 `playground status --attempt-id 150085 --json` 的终态与 `execLog` 原文待回填。）
+<!-- /platform-verbatim attempt=150085 -->
