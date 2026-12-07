@@ -6,8 +6,8 @@
 | 赛道 | 资料管理 |
 | 题目 | 科研资料库与文件管理 |
 | Attempt ID | 149386 |
-| 状态 | 待出分 |
-| 得分 | 待填 |
+| 状态 | 已出分 |
+| 得分 | 0 |
 | 方向 | v1.1.0 字节钉死重包 + 终包自检铁律 |
 | 父版本 | 145575（v1.1.0-别名与约定目录，终分 0） |
 | 父版链 | 145575 ← 138898（v1.0.0-初版 = 第四期 108118，v2.2.0-元数据正确性强化，终分 68.6667） |
@@ -79,3 +79,55 @@
 ---
 
 本份与 145575 的技能内容逐字节相同；唯一变化是打包协议——自检对着最终 zip 本身，自检后任何改动作废重打；若本份出分正常则坐实 145575 的 0 分来自打包事故。
+
+<!-- platform-verbatim attempt=149386 -->
+```json
+{
+  "id": 149386,
+  "status": "scored",
+  "score": 0,
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0,
+    "harbor_score": 0,
+    "harbor_status": "scored",
+    "score_percent": 0,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0,
+    "playground_score": 0,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.",
+    "total_score": 0,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 0,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "createdAt": "2026-12-07T03:47:35+00:00",
+  "updatedAt": "2026-12-07T04:21:02+00:00",
+  "bundlePath": null
+}
+```
+<!-- /platform-verbatim -->
+
+## 出分与归因
+
+- 提交 2026-12-07T03:47:35Z，出分 2026-12-07T04:21:02Z（北京时间 12-07 11:47:35 提交、12:21:02 出分，约 33 分钟）。
+- 查询命令：`playground status --attempt-id 149386 --json`（2026-12-07 21:58 北京时间）。
+- 判词与 145575 完全相同（not a complete, genuinely-derived solution），`gradable=true`、`trace_factor=1`、`execLog=null`。
+- 结论：字节钉死的重包（本地 zip sha256 7a0d4578…，包内 22 个文件 hash 全对）得到与 145575 相同的 0 分。上一份的「打包事故」假设因此被否定——问题不在打包，而在 v1.1.0 那套技能内容在评测运行时下的行为。v1.0.0-初版（138898）在同类判词下得 68.6667，两者唯一差异就是 v1.1.0 改动的六个脚本与两份文档。
