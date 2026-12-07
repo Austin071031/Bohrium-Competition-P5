@@ -1,0 +1,132 @@
+---
+name: multi-db-joint-search
+description: Merge local multi-database literature responses (Crossref, EuropePMC, publisher) into one de-duplicated, source-traced record set. Maps each database's raw keys to canonical fields through a field map, deduplicates by DOI, PMID/PMCID and title/author/year with an explicit arbitration queue for grey zones, resolves field conflicts by a declared priority, reports per-database coverage gaps, and keeps a file:line provenance chain per record. Use when the task is a joint search over more than one scholarly database and the responses are already on disk. Do not use for live remote crawling, single-database full-text reading, or bypassing access limits.
+---
+
+# Multi-database joint search
+
+Reads the official case inputs, inventories the local response files, maps every
+database's raw keys onto one canonical field set, merges the same paper from
+different databases into a single record, and writes `/app/output/result.json`.
+It never calls a remote API and never invents a paper, identifier or coverage
+claim.
+
+## When to use
+
+Use this when the case asks for a joint search across more than one scholarly
+database and the materials are already on disk (Crossref / EuropePMC / publisher
+responses, or other local import files).
+
+Do not use this for live web coverage claims, global novelty claims, or
+full-text reading of a single database.
+
+## One command
+
+```bash
+python3 /skills/weekly-skill/scripts/run.py
+```
+
+Defaults are Harbor paths: `--input /input --work /app/work --output /app/output`.
+The same command works against a local fixture by pointing `--input`, `--work`
+and `--output` at fixture directories.
+
+## Pipeline (one process, no model calls)
+
+1. **Classify** inputs: `case.json`, `task.md`, and local source files
+   (Crossref / EuropePMC / publisher / other), by path and payload shape.
+2. **Bounded mechanical repair**: UTF-8 loading, DOI URL stripping, list-valued
+   titles, HTML entity cleanup; unreadable files are recorded and skipped.
+3. **Map**: `resources/field_map.json` maps each database's raw keys to the
+   canonical fields (`title`, `authors`, `year`, `journal`, `type`, `volume`,
+   `issue`, `page`, `doi`, `pmid`, `pmcid`), declares each key's semantics
+   (Crossref `published-print` > `issued` > `published-online`; EuropePMC
+   `pubYear` is the journal year; publisher `coverDate` is the cover date), and
+   separates *absent* (the key does not exist) from *unknown* (the key exists but
+   cannot be parsed). Authors are normalised to `Family, Initials`.
+4. **Deduplicate** with a written rule per judgement, all of them recorded in
+   `dedup_decisions[]` with `rule_id`, member `file:line` and the raw comparison
+   values:
+   - `DEDUP-DOI` — normalised DOIs are equal.
+   - `DEDUP-EXACT-ID` — PMID or PMCID is equal.
+   - `DEDUP-TITLE-AUTHOR-YEAR` — normalised titles equal, first-author family
+     equal, years within one.
+   - `DEDUP-ARBITRATE` — grey zone: same title but different author or year,
+     same title with two different non-empty DOIs, or a shared DOI with clearly
+     different titles. Nothing is merged silently and nothing is dropped
+     silently; the pair goes to `dedup_review[]` and `review_queue[]`.
+5. **Merge** with the priority declared in the field map (bibliographic fields
+   `crossref > publisher > europepmc`; `pmid`/`pmcid` only from EuropePMC). Every
+   overridden value is written to `conflicts[]` with `rule_id`
+   `CONFLICT-PRIORITY`, the kept and dropped values and both `file:line`
+   locations; a conflict no rule covers is marked `unresolved` and routed to the
+   review queue. A year conflict within one year across different semantics
+   carries a `year_semantics` note.
+6. **Coverage**: `coverage.per_db` (files, parsed records, failures, reasons),
+   `coverage.work_db_membership`, `coverage.single_db_only`,
+   `coverage.missing_fields_by_db` (fields every record of that database lacks)
+   and `coverage.expected_missing` (databases the case named without local
+   files).
+7. **Provenance**: every record carries `provenance` with its member records
+   (`file:line`), per-field sources, the dedup decision ids, the merge rules
+   applied and a `trace_chain` that walks *database → file → raw record → field
+   map → dedup → merge*.
+8. **Contract prefill** and **delivery check**: write `/app/output/result.json`,
+   then confirm it parses, keeps `case_id`, and contains every
+   `output_contract` field plus `status`, `sources`, `uncertainty` and
+   `change_records`. No `FILL` placeholders; an undetermined contract field is
+   marked `draft`.
+
+`scripts/merge.py` does steps 3–7. If it raises for any reason, `run.py` catches
+the error, records `merge_failed` in `notes`, still writes the earlier version's
+result shape and still exits 0.
+
+## Inputs and paths
+
+- `/input/case.json` and `/input/task.md`; materials follow the case.
+- Work directory `/app/work` (intermediate `inventory.json`).
+- Output directory `/app/output` (`result.json`).
+- Field map `resources/field_map.json`; scripts `scripts/run.py`,
+  `scripts/merge.py`.
+
+No outbound HTTP request is made. A URL found in a local file is recorded, not
+fetched.
+
+## Outputs
+
+`/app/output/result.json` always includes `case_id`, every field named in the
+case `output_contract`, and `status`, `sources`, `uncertainty`,
+`change_records`. When the merge runs it also carries `search_results.records[]`
+(`rule_ids`, `dedup_comparisons`, `field_states`, `provenance`), `coverage`,
+`dedup_decisions`, `dedup_review`, `conflicts`, `review_queue`,
+`human_review_item_count`, `degraded_sources` and `evidence_records`
+(`records`, `field_map`, `method`).
+
+`search_results.record_count` is the number of distinct works;
+`raw_record_count` and `merged_away_count` sit next to it. `status` is `partial`
+whenever a database or field is missing, a file cannot be parsed, or a judgement
+still needs a human; empty results, conflicts and missing metadata are stated
+rather than hidden.
+
+## Limits
+
+- Local files only. A database's true global coverage is never inferred.
+- Grey-zone pairs are routed to human arbitration and are not auto-merged.
+- Year semantics follow the priority declared in `resources/field_map.json`.
+- The skill is not an online search service, not a reference manager, does not do
+  full-text reading, and makes no global novelty or latest-publication claim.
+
+## Minimal example (EXAMPLE ONLY, not an official case)
+
+Input: a `case.json` whose `materials.sources_dir` points at local Crossref,
+EuropePMC and publisher JSON for `10.1126/science.1225829` (present in all three
+files) and `10.1126/science.1231143` (Crossref only), plus a short `task.md`.
+
+```bash
+python3 /skills/weekly-skill/scripts/run.py --input /path/to/example/input --work /tmp/work --output /tmp/output
+```
+
+Illustrative output (EXAMPLE ONLY): `result.json` with `case_id`, `status`
+`partial`, two merged works (one with three source databases, one Crossref-only),
+a `DEDUP-DOI` decision with the member `file:line` list, a `coverage` object that
+marks `10.1126/science.1231143` as `single_db_only` and `pmid`/`pmcid` as
+systematically absent from Crossref, and a `provenance.trace_chain` per record.

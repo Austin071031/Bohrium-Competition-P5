@@ -1,0 +1,186 @@
+{
+  "schema_version": "multi-db-field-map/v1",
+  "name": "local-multidb-merge-v1 field map",
+  "description": "Cross-database field map for local Crossref / EuropePMC / publisher responses. Maps each source's raw keys to the canonical field set used by scripts/merge.py, declares the semantics of each raw key (so that a year means the same thing wherever it is read), and fixes the value priority used when the same paper arrives from more than one database.",
+  "canonical_fields": [
+    "title",
+    "authors",
+    "year",
+    "journal",
+    "type",
+    "volume",
+    "issue",
+    "page",
+    "doi",
+    "pmid",
+    "pmcid"
+  ],
+  "missing_vs_unknown": {
+    "state_values": ["present", "absent", "unknown"],
+    "present": "At least one mapped raw key for this canonical field exists in the source record and parses into the canonical form.",
+    "absent": "None of the mapped raw keys for this canonical field exists in the source record at all. This is a real coverage gap and is what coverage.missing_fields_by_db counts.",
+    "unknown": "A mapped raw key exists but its value is null, an empty string, or cannot be parsed into the canonical form. Recorded as unknown, never rewritten as absent, and never filled by guessing."
+  },
+  "author_normalization": {
+    "target_form": "«family», «initials of given names»",
+    "notes": [
+      "The target form uses the family name followed by a comma and the uppercased initials of the given names.",
+      "Two input shapes are supported and both normalize to the target form: structured family/given objects (Crossref) and the flat author string (EuropePMC).",
+      "A record whose author value cannot be parsed into either shape is reported as unknown rather than invented."
+    ],
+    "shapes": {
+      "family_given": {
+        "input_keys": ["family", "given", "last", "first", "surname", "name", "literal"],
+        "example_in": {"family": "Doudna", "given": "Jennifer A."},
+        "example_out": "Doudna, JA"
+      },
+      "author_string": {
+        "input_keys": ["authorString", "author_list", "authors"],
+        "example_in": "Doudna JA, Charpentier E",
+        "example_out": ["Doudna, JA", "Charpentier, E"]
+      }
+    }
+  },
+  "year_semantics": {
+    "labels": {
+      "published-print": "print",
+      "issued": "issued",
+      "published-online": "online",
+      "published": "published",
+      "pubYear": "journal_year",
+      "coverDate": "cover_date",
+      "publishedDate": "publisher_online_date",
+      "date": "unlabelled_date",
+      "year": "unlabelled_year"
+    },
+    "rules": [
+      "Crossref published-print is the year of the printed issue, issued is the earliest issued date registered by the publisher, published-online is the online-first date.",
+      "EuropePMC pubYear is the journal year of the issue that carries the article and is not the online-first date.",
+      "Publisher coverDate is the cover date of the issue and is not the online-first date.",
+      "When a merged year conflict stays within one year and the two sides carry different semantics, the kept value stays the priority value and the conflict entry carries a year_semantics note."
+    ]
+  },
+  "field_priority": {
+    "default": ["crossref", "publisher", "europepmc", "other"],
+    "by_field": {
+      "doi": ["crossref", "publisher", "europepmc", "other"],
+      "pmid": ["europepmc"],
+      "pmcid": ["europepmc"]
+    },
+    "rules": [
+      "Bibliographic fields default to crossref > publisher > europepmc > other.",
+      "pmid and pmcid are only accepted from europepmc; no other database can supply them.",
+      "Publisher only carries publisher-specific line fields; it never supplies pmid/pmcid.",
+      "A conflict between two records from the same database has no priority rule covering it: the first value in stable file order is kept and the conflict is marked unresolved and routed to the review queue."
+    ]
+  },
+  "sources": {
+    "crossref": {
+      "display_name": "Crossref REST response",
+      "record_shape": "message.items[]",
+      "fields": {
+        "title": {"keys": ["title", "original-title", "short-title"], "semantics": "Title registered with Crossref; may be a list of strings."},
+        "authors": {"keys": ["author"], "shape": "family_given", "semantics": "Array of contributor objects with family/given; a literal name is accepted as a fallback."},
+        "year": {
+          "keys": ["published-print", "issued", "published-online", "published"],
+          "key_priority": ["published-print", "issued", "published-online", "published"],
+          "semantics": "published-print is the printed issue year, issued is the earliest issued date, published-online is the online-first year. Priority is published-print > issued > published-online."
+        },
+        "journal": {"keys": ["container-title", "short-container-title"], "semantics": "Container title of the journal or proceedings."},
+        "type": {"keys": ["type"], "semantics": "Crossref work type, e.g. journal-article."},
+        "volume": {"keys": ["volume"], "semantics": "Journal volume."},
+        "issue": {"keys": ["issue"], "semantics": "Journal issue."},
+        "page": {"keys": ["page", "article-number"], "semantics": "Page range as registered, e.g. 1234-1240."},
+        "doi": {"keys": ["DOI", "doi", "DOI_URL"], "semantics": "Crossref DOI, normalised to lower case with any URL or doi: prefix stripped."},
+        "pmid": {"keys": [], "semantics": "Crossref never supplies a PubMed identifier; the field is absent by construction."},
+        "pmcid": {"keys": [], "semantics": "Crossref never supplies a PMC identifier; the field is absent by construction."}
+      }
+    },
+    "europepmc": {
+      "display_name": "EuropePMC REST response",
+      "record_shape": "resultList.result[]",
+      "fields": {
+        "title": {"keys": ["title", "article_title"], "semantics": "Article title as indexed by EuropePMC; frequently carries a trailing period."},
+        "authors": {"keys": ["authorString", "author_list", "authors"], "shape": "author_string", "semantics": "Flat author string, family name followed by initials, entries separated by commas."},
+        "year": {
+          "keys": ["pubYear"],
+          "semantics": "Journal year of the issue that carries the article. It is not the online-first date and must not be compared with Crossref published-online as if it were the same thing."
+        },
+        "journal": {"keys": ["journalTitle", "journal.title", "journal"], "semantics": "Journal title, sometimes with an ISO abbreviation suffix in parentheses."},
+        "type": {"keys": ["pubType", "pubTypeList.pubType", "publication_type"], "semantics": "EuropePMC publication type, e.g. journal-article or review."},
+        "volume": {"keys": ["journalVolume", "volume"], "semantics": "Journal volume."},
+        "issue": {"keys": ["issue"], "semantics": "Journal issue."},
+        "page": {"keys": ["pageInfo", "page"], "semantics": "Page information, may be a single page or a range."},
+        "doi": {"keys": ["doi", "DOI"], "semantics": "DOI as indexed by EuropePMC."},
+        "pmid": {
+          "keys": ["pmid", "PMID"],
+          "guarded_keys": [{"key": "id", "when": {"source": ["MED", "med"]}}],
+          "semantics": "PubMed identifier. The bare id key is only accepted when source is MED."
+        },
+        "pmcid": {
+          "keys": ["pmcid", "PMCID"],
+          "guarded_keys": [{"key": "id", "when": {"source": ["PMC", "pmc"]}}],
+          "semantics": "PMC identifier. The bare id key is only accepted when source is PMC."
+        }
+      }
+    },
+    "publisher": {
+      "display_name": "Publisher landing-page or export response",
+      "record_shape": "single record object or a flat list of records",
+      "fields": {
+        "title": {"keys": ["title", "articleTitle", "dc:title"], "semantics": "Publisher title; it may still contain markup or HTML entities and is normalised on read."},
+        "authors": {"keys": ["author", "authors", "dc:creator", "authorString"], "shape": "mixed", "semantics": "Either a list of name objects or a flat author string."},
+        "year": {
+          "keys": ["coverDate", "publishedDate", "date"],
+          "key_priority": ["coverDate", "publishedDate", "date"],
+          "semantics": "coverDate is the cover date of the issue, publishedDate is the publisher's own online date. Priority is coverDate > publishedDate > date."
+        },
+        "journal": {"keys": ["journalTitle", "publicationName", "journal", "container-title"], "semantics": "Journal or publication name as printed by the publisher."},
+        "type": {"keys": ["type", "articleType", "publication_type"], "semantics": "Publisher article type."},
+        "volume": {"keys": ["volume", "journalVolume"], "semantics": "Journal volume."},
+        "issue": {"keys": ["issue", "journalIssue"], "semantics": "Journal issue."},
+        "page": {"keys": ["page", "pages", "pageRange", "firstPage", "fpage"], "semantics": "Page range as printed."},
+        "doi": {"keys": ["doi", "DOI", "article_doi", "DOI_URL"], "semantics": "Publisher DOI."},
+        "pmid": {"keys": [], "semantics": "The publisher response does not carry the PubMed identifier; absent unless a publisher-specific line field supplies it."},
+        "pmcid": {"keys": [], "semantics": "The publisher response does not carry the PMC identifier; absent unless a publisher-specific line field supplies it."}
+      },
+      "publisher_only_fields": ["coverDate", "publishedDate", "articleType", "publicationName", "pageRange", "firstPage"]
+    },
+    "other": {
+      "display_name": "Unclassified local export (RIS/BibTeX/text/unknown JSON)",
+      "record_shape": "bare record list",
+      "fields": {
+        "title": {"keys": ["title", "TI", "article_title", "original-title"], "semantics": "Title from an unclassified local export."},
+        "authors": {"keys": ["author", "authors", "AU", "authorString"], "shape": "mixed", "semantics": "Author list or author string."},
+        "year": {"keys": ["year", "issued", "pubYear", "coverDate", "PY", "date"], "semantics": "Year without a database-specific meaning; the raw key is reported in the conflict record."},
+        "journal": {"keys": ["journal", "container-title", "journalTitle", "JO", "T2"], "semantics": "Journal or container title."},
+        "type": {"keys": ["type", "pubType", "publication_type"], "semantics": "Document type."},
+        "volume": {"keys": ["volume", "VL"], "semantics": "Volume."},
+        "issue": {"keys": ["issue", "IS"], "semantics": "Issue."},
+        "page": {"keys": ["page", "pages", "pageInfo", "SP"], "semantics": "Pages."},
+        "doi": {"keys": ["doi", "DOI", "DOI_URL"], "semantics": "DOI."},
+        "pmid": {"keys": ["pmid", "PMID"], "semantics": "PubMed identifier, only when the local export names it explicitly."},
+        "pmcid": {"keys": ["pmcid", "PMCID"], "semantics": "PMC identifier, only when the local export names it explicitly."}
+      }
+    }
+  },
+  "dedup_rules": {
+    "order": ["DEDUP-DOI", "DEDUP-EXACT-ID", "DEDUP-TITLE-AUTHOR-YEAR", "DEDUP-ARBITRATE"],
+    "rules": {
+      "DEDUP-DOI": "Normalised DOIs are equal. Kept from the earlier version and always applied first.",
+      "DEDUP-EXACT-ID": "PMID or PMCID is equal after normalisation (prefix and case insensitive).",
+      "DEDUP-TITLE-AUTHOR-YEAR": "Normalised titles are equal, the normalised family name of the first author is equal, and the years differ by at most one.",
+      "DEDUP-ARBITRATE": "Grey zone: the pair is not merged automatically and is routed to dedup_review[] / review_queue[]. Triggered when normalised titles are equal but the first-author family or the years disagree, when normalised titles are equal but both records carry different non-empty DOIs, or when a shared DOI comes with clearly different normalised titles.",
+      "DEDUP-SINGLE": "No duplicate candidate was found for this record under any of the rules above; it is delivered as its own merged work and still carries its identity comparison fields."
+    },
+    "title_normalization": ["unicode NFKD, drop combining marks", "lower case", "keep letters and digits, turn everything else into a space", "collapse runs of spaces"],
+    "identity_conflict_title_similarity_threshold": 0.34
+  },
+  "how_to_extend": [
+    "Add one entry under sources for each new database, keyed by the classifier kind emitted by scripts/run.py (crossref / europepmc / publisher / other).",
+    "Every canonical field takes an object with keys (raw key paths, dotted paths allowed), an optional key_priority, an optional shape, and a semantics sentence. A field with an empty keys list documents a deliberate absence.",
+    "List the database in field_priority.by_field for any field it is the only authority for, and in field_priority.default to place it in the general bibliographic order.",
+    "guarded_keys accepts a raw key only when another raw key holds one of the listed values, which is how EuropePMC's bare id key is split into pmid (source MED) and pmcid (source PMC).",
+    "scripts/merge.py reads this file at run time and records every mapping it actually used under evidence_records.field_map, so a new database can be added without touching the code."
+  ]
+}
