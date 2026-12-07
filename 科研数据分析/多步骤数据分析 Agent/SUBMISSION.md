@@ -15,7 +15,7 @@
 
 ## 榜单
 
-统计口径：本题本账号提交共 2 次（`playground attempt list --challenge-id agent-6aefb2fd --limit 100 --json` 两页拉完，`page 1` 返回 2 条、`next_cursor` 为空，无其他分页）；两个号 139550、140215 都在版本目录 `SUBMISSION.md` 里写过，无榜外 attempt，未建 `提交登记说明.md`。分类依据 `playground status --attempt-id ID --json` 的 `status`、`resultsJson.harbor_status`、`scoringState.scoreIsFinal`、`scoringState.state`、`non_scored_subtype` 与 `execLog`。
+统计口径：本题本账号提交共 2 次（`playground attempt list --challenge-id agent-6aefb2fd --limit 100 --json` 单页拉完，`next_cursor` 为空，无其他分页）；两个号 139550、140215 都在版本目录 `SUBMISSION.md` 里写过，无榜外 attempt，未建 `提交登记说明.md`。分类依据 `playground status --attempt-id ID --json` 的 `status`、`resultsJson.harbor_status`、`scoringState.scoreIsFinal`、`scoringState.state`、`non_scored_subtype` 与 `execLog`。
 
 榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=agent-6aefb2fd`（查询参数名 `challenge_id`，单题榜，非赛季总分榜），本账号行 `userId=a0516`、`name=A0516`，直接采用该行 `rank` 与 `score`。
 
@@ -29,9 +29,9 @@
 | 待出分次数 | 0 |
 | 最高终分（已出分记录最大 score） | 60.6667（attempt 140215；另一条 139550 为 56） |
 | 榜单分 | 60.67 |
-| rank | 25（单题榜共 26 行） |
-| 上一名差距 | 2.66（rank 24 zxyymx，score 63.33，attempts 1；63.33 − 60.67 = 2.66） |
-| 下一名差距 | 60.67（rank 26 陈勇润，score 0.0，attempts 8；60.67 − 0.0 = 60.67） |
-| 查询时间 | 2026-12-04 11:01（北京时间） |
+| rank | 28（单题榜共 29 行） |
+| 上一名差距 | 2.66（rank 27 周行远，userId zxyymx，score 63.33，attempts 1；63.33 − 60.67 = 2.66） |
+| 下一名差距 | 60.67（rank 29 陈勇润，score 0.0，attempts 8；60.67 − 0.0 = 60.67） |
+| 查询时间 | 2026-12-07 15:38（北京时间） |
 
 仓库最高终分 60.6667 与榜单分 60.67 为同一条记录（attempt 140215）的两种精度，数值一致，无分歧。附加分：两个 attempt 的平台状态中都没有 `github_reason: not_found` 字段，未触发附加分记 0 的条款；仓库保持私有、未改可见性。
