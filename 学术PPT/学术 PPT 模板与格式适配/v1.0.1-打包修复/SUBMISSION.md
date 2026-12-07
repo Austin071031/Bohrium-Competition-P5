@@ -10,7 +10,7 @@
 | 本地 selftest 退出码 | 0 |
 | 状态 | 已出分（scored，final） |
 | 得分 | 62.3333 |
-| 查询命令 | `playground status --attempt-id 138978 --json`（2026-12-05 15:23 北京时间查询一次） |
+| 查询命令 | `playground status --attempt-id 138978 --json`（2026-12-07 10:50 北京时间查询一次） |
 
 父版 attempt 138687 的 harbor_status 为 evaluation_error，execLog 显示 STANDALONE_INGRESS 已成功（copied=true，canonical_path=/app/submission，files=10），随后 Harbor verifier return_code=125：`lbg exec poll failed permanently: lbg exec returned no exit code … sandbox exec failed: ConnectTimedout`。包已进落点，失败在平台沙箱执行层的连接超时，是平台未评，不是路径或包内容错误。按修复路由：技能正文不动，包自检通过后把同一份清洗包再交一次。本目录十个技能文件与 v1.0.0-初版字节相同（git hash-object 逐一核对一致），未拿掉任何文件。
 

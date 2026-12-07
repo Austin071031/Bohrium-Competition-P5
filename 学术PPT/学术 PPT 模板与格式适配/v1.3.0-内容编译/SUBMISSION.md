@@ -9,15 +9,15 @@
 | 代码父本 | v1.2.0-增益套用（attempt 140602，终分 61） |
 | 本地 selftest 退出码 | v1.1.0=0，v1.2.0=0，v1.3.0=0 |
 | 新夹具退出码 | 见下表（F1–F6 / EXAMPLE / 预算 全 0） |
-| 状态 | submitted / evaluating（已接收，人工评审中，尚未终分） |
-| 得分 | 待出分（排队 score:0 不是成绩） |
+| 状态 | 已出分（scored，final） |
+| 得分 | 55.6667 |
 | model | qwen4-max（provider bohrium，本会话 request/header 实测） |
 | harness | DeepSeek Harness（declared）；平台 worker harness=harbor-lbg |
 | bundle sha256 | 5996ad3e3550cb61669459448e378bab2af62d3425b776b6e67cffed931dd2c1 |
 | bundle bytes | 828308（清洗后 25 条目；outputs/ 技能包 15 文件 241146 字节，单文件最大 adapt_deck.py 179400<500KB，合计<2MB） |
 | native_trace sha256 | 0496c6255a36bcc3b173ac3c2e662770168548915424c1746b399cf93bac8193 |
 | 提交时间 | 2026-12-05T11:11:50Z（北京时间 19:11:50） |
-| 查询命令 | `playground status --attempt-id 145350 --json`（提交后查询一次） |
+| 查询命令 | `playground status --attempt-id 145350 --json`（2026-12-07 10:50 北京时间查询一次） |
 
 ## 题面原文抄录（GET https://play.bohrium.com/api/challenges/ppt-710fbc72 的 content，2026-12-05 拉取）
 
@@ -124,25 +124,30 @@
 - 分数无人能保证：评委整体对照只回总分。本版第一次改动评委真正比较的内容层，F1/EXAMPLE 证明 deck.pptx 主产物差异、F6 证明删除 -1.33 回归、F2 证明保住 62.33 地板。
 - 不写增益对照表/自评分数/「相对基础 Agent 高 X 分」；文字自述不替代运行证据。
 
-## 平台回读（attempt 145350，提交后查询一次）
+## 平台回读（attempt 145350）
 
 提交流程留痕：版本目录先经 GitHub Git Data API 推送 main（commit 846d3222，git TCP 传输被本地网络间歇阻断，node 可达 api.github.com）；清洗后 bundle 以 `playground submit --challenge-id ppt-710fbc72 --bundle dev/pkg/final.zip --raw-messages dev/native_trace.jsonl` 一次提交成功，**未触发** 「bundle must contain exactly one native_trace file」拒绝（bundle 以 --trace 重建，native_trace/ 恰好一份），无需 --attempt-id 补传。attempt id 145350 取自首次输出，未重跑 submit、未打 /score。
 
 <!-- platform-verbatim attempt=145350 -->
-status: submitted
-execStatus: null
-scoringState.state: evaluating
-scoringState.workerStatus: evaluating
-scoringState.scoreIsFinal: false
-scoringState.displayScore: null
-resultsJson: null
-scoringQueue.stage: received
-scoringQueue.submittedAt: 2026-12-05T11:11:50+00:00
+status: scored
+execStatus: completed
+scoringState.state: final
+scoringState.scoreIsFinal: true
+scoringState.displayScore: 55.6667
+resultsJson.harbor_status: scored
+resultsJson.harbor_score: 55.666667
+resultsJson.harbor_errors: 0
+resultsJson.score_percent: 55.666667
+scoringDetails.summary: "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution."
+scoringDetails.total_score: 55.666667
+scoringDetails.gradable: true
+execLog: （空）
+zeroReason: null
+createdAt: 2026-12-05T11:11:50+00:00
+updatedAt: 2026-12-05T11:41:33+00:00
 modelTag: qwen4-max
 harness: harbor-lbg
 rawMessagesPath: traces/145350/raw_messages.jsonl
-contest_upload_quota: policy=contest-rounds-v5-20261203-bohr-dec-5, rule_id=bohr-product-2026-12, limit=5, used=4, refused=false, admitted_at=2026-12-05T11:11:51.172375Z, timezone=Asia/Shanghai
 bundle_sha256: 5996ad3e3550cb61669459448e378bab2af62d3425b776b6e67cffed931dd2c1
-native_trace_sha256: 0496c6255a36bcc3b173ac3c2e662770168548915424c1746b399cf93bac8193
 
-出分判定（待人工评审完成后复核）：需 status=scored、resultsJson.harbor_status=scored、scoringState.scoreIsFinal=true、state=final、harbor_errors=0。当前为 submitted/evaluating/received，已被平台接收（quota used 3→4，refused=false），尚未终分；本题 scoring.strategy=human_review_only，终分由评委整体对照后给出，排队中的 score:0 不是成绩。本会话提交数 1，交完即停，不为排队状态再交一版。
+出分判定（2026-12-07 10:50 北京时间复核）：status=scored、resultsJson.harbor_status=scored、scoringState.scoreIsFinal=true、state=final、harbor_errors=0，四项全部成立，已出分，**终分 55.6667**。相对评分父本 v1.1.0（140040，62.3333）下降 6.6666，相对代码父本 v1.2.0（140602，61）下降 5.3333。按规则本版不作为后续父版本，且不得原样重交。此前的 submitted/evaluating/received 记录已被平台终分取代。

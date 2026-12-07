@@ -10,7 +10,7 @@
 | 新夹具退出码 | 见下 |
 | 状态 | 已出分（scored，final） |
 | 得分 | 61 |
-| 查询命令 | `playground status --attempt-id 140602 --json`（2026-12-05 15:23 北京时间查询一次） |
+| 查询命令 | `playground status --attempt-id 140602 --json`（2026-12-07 10:50 北京时间查询一次） |
 | model | Kimi (Moonshot AI) |
 | harness | SciMaster |
 | bundle sha256 | 3cfeaaa30fd53a6ec9fe7bb203d07edf5046f5981322220d0191228c96ebaf5a |

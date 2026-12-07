@@ -10,7 +10,7 @@
 | 本地 selftest 退出码 | 0 |
 | 状态 | 已出分（scored，final） |
 | 得分 | 62.3333 |
-| 查询命令 | `playground status --attempt-id 140040 --json`（2026-12-05 15:23 北京时间查询一次） |
+| 查询命令 | `playground status --attempt-id 140040 --json`（2026-12-07 10:50 北京时间查询一次） |
 | model | Kimi (Moonshot AI) |
 | harness | SciMaster |
 
