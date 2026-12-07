@@ -4,8 +4,13 @@
 | --- | --- |
 | 挑战 ID | `challenge-9562cc8d` |
 | 赛道 / 题目 | 科研数据分析 / 科研数据可视化 |
-| Attempt ID | 待提交后回填 |
-| 状态 | 待提交 |
+| Attempt ID | **149793** |
+| 状态 | 已提交（`status=submitted`，队列中；终分待出分后回填） |
+| 提交时间 | 2026-12-07 17:31（北京时间；平台 `admitted_at=2026-12-07T09:31:23Z`） |
+| bundle | `final-v140.zip`，1 000 405 字节，sha256 `3a888278bad9661cea979ae19e260dd28af5321de074ba739896d20899a741c5`（本机与平台回执一致） |
+| native_trace | `native_trace/native_trace.jsonl` 恰好一份，sha256 `1e76798c4657c273c17b83ad7ce1c98e78001fda97b30d17b9ea61090c16daf3`，取自本会话 `session-5a6193be-7133-4e30-b928-cfa74568d1fe` |
+| 模型 / harness | `--model deepseek-v4.1-flash-1017 --harness dsh`（本次会话真实标识） |
+| 配额 | `limit=5 used=5 refused=false`（本题第 5 次、也是本期最后一次） |
 | 父版本 | `v1.0.0-探针`（attempt **139268**，终分 **74.6667**） |
 | 明确不是父本 | v1.1.0-增益补齐（140112，66）、v1.2.0-分组分面（140710，65.3333）、v1.3.0-图上标注（141403，66.3333） |
 | 方向 | 先复刻题面公开的三个真实 UCI 案例 → 父本盲测出缺陷表 → 只修「按题面原句可判错、且不在禁用集」的项。**计算层与 v1.0.0 逐字节一致**，新价值全部落在可独立复算的核验产物、逐项完整的图注、可移植复跑与 agent 交付协议上。 |
@@ -111,7 +116,17 @@
 - 技能资源只含 UTF-8 文本；运行时的 png/pdf/svg 不进包。dry-run 后删掉 `results/` 与 `logs/`，换掉占位 `src/reproduce.py`、`Dockerfile`、`requirements.txt` 与 `independent_characterization_pending`，不交 dry-run 原包。
 - `native_trace/native_trace.jsonl` 恰好一份，是本次会话的真实轨迹；`--model` 与 `--harness` 用本次会话的真实标识。
 - 不写 `GITHUB_URL.txt`，仓库保持私有，不领 GitHub 公开链接 5 分。
-- 提交：`playground submit --challenge-id challenge-9562cc8d --bundle <清洗后的 zip> --raw-messages <trace>`，只提交一次，不重跑、不打 `/score`、不轮询。
+- 提交：`playground submit --challenge-id challenge-9562cc8d --bundle <清洗后的 zip> --raw-messages <trace>`，**只提交了一次**（attempt 149793），未重跑、未打 `/score`、未轮询。提交命令与回执：
+
+  ```text
+  playground submit --challenge-id challenge-9562cc8d \
+    --bundle final-v140.zip --raw-messages native_trace/native_trace.jsonl
+  → status=submitted  attempt_id=149793
+    bundle_sha256=3a888278bad9661cea979ae19e260dd28af5321de074ba739896d20899a741c5
+    bundle_bytes=1000405   quota: limit=5 used=5 refused=false
+  ```
+
+- 包体：整包 31 个条目；技能资源 19 个 UTF-8 文本文件、187 204 字节、最大单文件 93 015 字节、无符号链接（目标 ≤25 文件 / ≤200 KB，硬上限 50 / 500 KB / 2 MB，均满足）。`outputs/SKILL.md` 在根上且只有一条。已删除 CLI 复制的 `results/` 与 `logs/`（保留 `execution/`，因 `arm_manifest.json` 的 `execution.log_path` 指向它）；`src/reproduce.py`、`Dockerfile`、`requirements.txt` 与 `characterization.json` 均已换成与本题一致的真实内容，无 `PLACEHOLDER`、无 `independent_characterization_pending`。全包扫描确认不含任何令牌或令牌片段（native trace 中 15 处 `[redacted]`）。
 
 ## 八、出分卡
 
@@ -123,4 +138,5 @@
 - [x] 五域退出码全 0；新增产物逐格生成且被独立脚本复核通过
 - [x] 不写增益对照表，不在 `result.json` 里写分数，不写耗时自评
 - [x] 包形状按 v1.0.0 落点
-- 出分后在此回填 attempt id、终分与评语
+- [x] 只提交一次（attempt 149793），未重跑 submit、未打 `/score`、未轮询
+- 出分后在此回填终分与评语（当前 `status=submitted`，队列中，不视为成绩）
