@@ -1,0 +1,49 @@
+{
+  "_comment": "Reusable data-dictionary template. Copy it next to the case materials and fill in only what the source justifies. The _comment keys do not affect parsing.",
+  "_comment_units": "stored_unit is the unit the transcription uses; canonical_unit is the unit the cleaned table must end in; factor multiplies a stored value into the canonical unit. Leave a unit empty rather than guessing it.",
+  "_comment_missing": "missing_sentinels lists the literal cell texts that mean 'no value' for this field. They join the global sentinel list and are never merged with a true measured zero.",
+  "_comment_bounds": "min and max are physical or QC bounds. A value outside them is flagged and kept, never deleted and never capped.",
+  "_comment_key": "primary_key names the columns that identify a row. A named column absent from the data is reported as primary_key_missing and de-duplication is skipped rather than invented.",
+  "table": "name of the source table",
+  "primary_key": ["record_id"],
+  "dedup": {
+    "mode": "primary_key",
+    "keep": "first",
+    "normalize": ["trim", "collapse_whitespace", "casefold"]
+  },
+  "fields": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "_comment_type": "string | numeric | measure | date | enum | unit",
+      "role": "row identifier",
+      "notes": "trim and collapse whitespace"
+    },
+    {
+      "name": "measured_value",
+      "type": "numeric",
+      "stored_unit": "mg/L",
+      "canonical_unit": "μg/L",
+      "factor": 1000,
+      "min": 0,
+      "max": 2000,
+      "missing_sentinels": ["", " ", "-999", "NA", "未检测", "<LOD", "ND", "null"],
+      "notes": "the conversion is logged with an inverse factor so it can be reversed"
+    },
+    {
+      "name": "sampled_on",
+      "type": "date",
+      "format": "YYYY-MM-DD",
+      "notes": "list the accepted inputs; anything else keeps its text and is reported as unrecognized_date_format"
+    }
+  ],
+  "physical_bounds": {
+    "analyte_name": {"unit": "μg/L", "min": 0, "max": 200}
+  },
+  "rules": {
+    "missing_policy": "classify and keep; never impute",
+    "outlier_policy": "flag against the bounds; keep the row",
+    "precision_policy": "keep the value as a decimal string",
+    "unit_policy": "convert to the canonical unit and record the factor"
+  }
+}

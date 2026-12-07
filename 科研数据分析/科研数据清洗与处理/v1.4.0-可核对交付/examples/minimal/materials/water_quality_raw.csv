@@ -1,0 +1,14 @@
+﻿record_id,site,sampled_on,analyte,value,unit,flag
+S1,East Lake A,2024-05-01,nitrate,12.5,mg/L,
+S1,East Lake A,2024-05-01,nitrate,12.5,mg/L,
+S2,West Lake B,2024-05-01,lead,-999,ug/L,below_detection_sentinel
+S3,North Lake C,2024-05-02,nitrate, 3.2 ,mg/L,
+S4,South Lake D,2024-05-02,lead,1.25,ug/L,
+S5,East Lake A,2024-05-03,nitrate,2.5e1,mg/L,
+S6,West Lake B,2024-05-03,lead,0.003,mg/L,
+S7,North Lake C,2024-05-03,lead,未检测,ug/L,
+S8,South Lake D,2024-05-04,nitrate,0,mg/L,
+s4,South Lake D,2024-05-02,lead,1.25,ug/L,
+S9,East Lake A,2024-05-04,lead,9999,ug/L,
+S10,North Lake C,2024-05-04,nitrate,15.0,Î¼g/L,
+S11,West Lake B,2024/05/05,nitrate,"1,050.0",mg/L,
