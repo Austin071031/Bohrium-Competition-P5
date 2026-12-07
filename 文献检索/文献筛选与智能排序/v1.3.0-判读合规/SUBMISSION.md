@@ -6,10 +6,10 @@
 | 内容父版本 | v1.2.0-判读入环（attempt 148316，预检失败：outputs/results 各 54 文件 > 50 上限，`countsTowardQuota=false`，沙箱评测未开始、未评分） |
 | 分数地板父版本 | v1.1.0-判据分层（attempt 145751，终分 64.6667，`harbor_status=scored`，`scoreIsFinal=true`，`deepseek-v4-flash-0731`/`dsh`） |
 | 方向 | 把从未上过考场的判读入环合规地送进考场：包体 54 → 35 过 50 文件硬上限；判读执行率加固堵死「Agent 跳过判读直接跑一条命令收工」 |
-| Attempt ID | 待提交 |
-| 状态 | 待提交 |
-| 得分 | — |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| Attempt ID | 149112 |
+| 状态 | submitted（已入队，预检通过：无「格式不匹配」，`scoringState.state=queued`，等待评测） |
+| 得分 | —（未评测，provisional 0 非终分） |
+| 查询命令 | `playground status --attempt-id 149112 --json` |
 
 ## 1. 父版本与地板
 
@@ -138,8 +138,10 @@ session.v4.jsonl.zstd` 的 `model/selection` 事件）：
 | model 与父版本差异 | 内容父版本 148316 为 `deepseek-v4.1-flash-1017`（provider bohrium）；本次 `deepseek-v4-pro`（provider deepseek-account），为本次构建会话真实值，同一账号，不伪造 |
 | 轨迹 | 本构建会话的真实 conversation-record JSONL（从 DSH 原生会话文件导出：system/user/assistant/tool 逐条，`playground trace validate` 返回 `valid=true`，usable_events=280） |
 | 轨迹脱敏 | GitHub PAT 与 Playground token 已替换为 `[REDACTED_*]`（不含任何真实密钥，`grep` 命中 0） |
-| 提交命令 | `playground submit --challenge-id challenge-2dd1f64c --outputs 文献检索/文献筛选与智能排序/v1.3.0-判读合规 --trace <trace.jsonl> --model deepseek-v4-pro --harness dsh` |
-| 首次推送 commit | 待填 |
+| 提交命令 | `playground submit --challenge-id challenge-2dd1f64c --outputs 文献检索/文献筛选与智能排序/v1.3.0-判读合规 --trace <trace-2dd1f64c-v130.jsonl> --model deepseek-v4-pro --harness dsh` |
+| 首次推送 commit | `2d1ea3b`（v1.3.0 全量入仓，35 文件） |
+| 提交响应核对 | `attempt_id=149112`、`status=submitted`、`model_tag=deepseek-v4-pro`、`harness=dsh`、`model_source=declared`、`harness_source=declared`、`bundle_sha256=9bc97f65c7ed893a93a49656d4b6335907cfd740f40bc5fbb7fef3e2c6e444d4`、`bundle_bytes=2782727`；`contest_upload_quota{limit=5, used=3, refused=false}`（交完剩 2 次） |
+| status 核对（149112） | `modelTag=deepseek-v4-pro`、`harness=dsh`、`status=submitted`、`scoringState.state=queued`、`execStatus=null`（无预检失败，区别于 148316 的 `execStatus=failed` + 格式不匹配） |
 
 ## 7. 已知限制与未完成项
 
@@ -149,4 +151,5 @@ session.v4.jsonl.zstd` 的 `model/selection` 事件）：
 - 本机无法拿到官方案例材料，全部验证用自建夹具；判读路径端到端用预写判读
   （F9/F10）跑通并通过 recheck/selftest，真实模型判读只会在评测端发生。
 - 不联网、不引入第三方依赖、脚本零模型调用。
-- 版本级未完成：无（提交后 attempt id 写回本节与题目级 SUBMISSION.md、根 README.md）。
+- 版本级未完成：无。attempt 149112 已提交并入队（预检通过），attempt id 已写回本节、
+  题目级 SUBMISSION.md 版本表与根 README.md 新行。不轮询、不重交。
