@@ -1,0 +1,113 @@
+{
+ "case_id": "example-concrete-age-sqlite-002",
+ "fixture": "examples/sqlite_case",
+ "label": "EXAMPLE expected output — illustrative only, not an official case, not a formal answer",
+ "reproduce": [
+  "python3 scripts/run.py --input examples/sqlite_case --work /tmp/viz-work --output /tmp/viz-out-sqlite_case",
+  "python3 scripts/verify_manifest.py --input examples/sqlite_case --output /tmp/viz-out-sqlite_case",
+  "cd /tmp/viz-out-sqlite_case && python3 plot_script.py"
+ ],
+ "expected": {
+  "status": "success",
+  "chart_selection": {
+   "chart": "line",
+   "x": "age_days",
+   "y": "compressive_MPa",
+   "series": null
+  },
+  "rejected": [
+   "parallel bars"
+  ],
+  "plotted_series": [
+   {
+    "name": "all",
+    "n": [
+     1,
+     2,
+     5,
+     9,
+     8,
+     4
+    ]
+   }
+  ],
+  "artifacts": [
+   "caption",
+   "clean_table",
+   "data_summary",
+   "element_manifest",
+   "figure_pdf",
+   "figure_png",
+   "figure_svg",
+   "plotting_code",
+   "quality_checks",
+   "reproduce",
+   "run_log"
+  ],
+  "output_contract_filled": {
+   "figure": true,
+   "caption": true,
+   "quality_checks": true,
+   "exceptions": true,
+   "status": true
+  },
+  "quality_checks": {
+   "column_descriptive_stats": "pass",
+   "export_png_nonempty": "pass",
+   "export_pdf_nonempty": "pass",
+   "export_svg_nonempty": "pass",
+   "missing_accounted": "pass"
+  },
+  "element_manifest": {
+   "chart": "line",
+   "totals": {
+    "element_checks": 6,
+    "observations_used": 29,
+    "not_applicable": 0,
+    "mismatches": 0
+   },
+   "sample_adequacy": {
+    "observations_used": 29,
+    "sufficient": true,
+    "note": "at least two observations reached the figure"
+   },
+   "first_elements": [
+    {
+     "kind": "line_mean",
+     "value": 7.91,
+     "matches_drawn": true
+    },
+    {
+     "kind": "line_mean",
+     "value": 12.905,
+     "matches_drawn": true
+    },
+    {
+     "kind": "line_mean",
+     "value": 19.912,
+     "matches_drawn": true
+    }
+   ]
+  },
+  "independent_recheck": {
+   "recomputed": 12,
+   "agreed": 12,
+   "disagreed": 0
+  }
+ },
+ "reference_run_digests": {
+  "note": "Digests from the reference run on macOS/Anaconda. Font resolution differs between machines, so treat the PNG digest as environment-dependent; the structure above is what must match.",
+  "figure_01.png_sha256_16": "b273ba5d5705f407",
+  "figure_01.svg_text_layer_sha256_16": "4dfc3fd23e3d6540",
+  "source_csv_sha256_16": "d2d6748e2cbb10ce"
+ },
+ "recompute_checklist": [
+  "status equals the expected status",
+  "chart/x/y/series equal the expected values",
+  "plotted_series values equal the expected values",
+  "every quality check is pass",
+  "element_manifest.totals.mismatches == 0 and totals.not_applicable equals the expected count",
+  "verify_manifest.py exits 0 with disagreed == 0",
+  "plot_script.py exits 0 and rewrites a byte-identical figure_01.png"
+ ]
+}

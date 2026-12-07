@@ -1,0 +1,157 @@
+{
+ "case_id": "example-reservoir-trend-001",
+ "fixture": "examples/minimal",
+ "label": "EXAMPLE expected output — illustrative only, not an official case, not a formal answer",
+ "reproduce": [
+  "python3 scripts/run.py --input examples/minimal --work /tmp/viz-work --output /tmp/viz-out-minimal",
+  "python3 scripts/verify_manifest.py --input examples/minimal --output /tmp/viz-out-minimal",
+  "cd /tmp/viz-out-minimal && python3 plot_script.py"
+ ],
+ "expected": {
+  "status": "success",
+  "chart_selection": {
+   "chart": "line",
+   "x": "month",
+   "y": "chlorophyll_a",
+   "series": "station"
+  },
+  "rejected": [
+   "parallel bars"
+  ],
+  "plotted_series": [
+   {
+    "name": "上游",
+    "n": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "name": "坝前",
+    "n": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "name": "库心",
+    "n": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "artifacts": [
+   "caption",
+   "clean_table",
+   "data_summary",
+   "element_manifest",
+   "figure_pdf",
+   "figure_png",
+   "figure_svg",
+   "plotting_code",
+   "quality_checks",
+   "reproduce",
+   "run_log"
+  ],
+  "output_contract_filled": {
+   "figure": true,
+   "figure_vector": true,
+   "plotting_code": true,
+   "caption": true,
+   "data_summary": true,
+   "clean_table": true,
+   "quality_checks": true,
+   "chart_selection_rationale": true,
+   "exceptions": true,
+   "status": true
+  },
+  "quality_checks": {
+   "column_descriptive_stats": "pass",
+   "export_png_nonempty": "pass",
+   "export_pdf_nonempty": "pass",
+   "export_svg_nonempty": "pass",
+   "missing_accounted": "pass"
+  },
+  "element_manifest": {
+   "chart": "line",
+   "totals": {
+    "element_checks": 35,
+    "observations_used": 35,
+    "not_applicable": 0,
+    "mismatches": 0
+   },
+   "sample_adequacy": {
+    "observations_used": 35,
+    "sufficient": true,
+    "note": "at least two observations reached the figure"
+   },
+   "first_elements": [
+    {
+     "kind": "line_mean",
+     "value": 14.6,
+     "matches_drawn": true
+    },
+    {
+     "kind": "line_mean",
+     "value": 22.7,
+     "matches_drawn": true
+    },
+    {
+     "kind": "line_mean",
+     "value": 22.4,
+     "matches_drawn": true
+    }
+   ]
+  },
+  "independent_recheck": {
+   "recomputed": 70,
+   "agreed": 70,
+   "disagreed": 0
+  }
+ },
+ "reference_run_digests": {
+  "note": "Digests from the reference run on macOS/Anaconda. Font resolution differs between machines, so treat the PNG digest as environment-dependent; the structure above is what must match.",
+  "figure_01.png_sha256_16": "8631bfa31c2e7c93",
+  "figure_01.svg_text_layer_sha256_16": "0d2343b2e2b047d9",
+  "source_csv_sha256_16": "f003f21610128e77"
+ },
+ "recompute_checklist": [
+  "status equals the expected status",
+  "chart/x/y/series equal the expected values",
+  "plotted_series values equal the expected values",
+  "every quality check is pass",
+  "element_manifest.totals.mismatches == 0 and totals.not_applicable equals the expected count",
+  "verify_manifest.py exits 0 with disagreed == 0",
+  "plot_script.py exits 0 and rewrites a byte-identical figure_01.png"
+ ]
+}
