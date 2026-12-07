@@ -4,9 +4,9 @@
 | --- | --- |
 | 挑战 ID | challenge-2bfd9194 |
 | 赛道 / 题目 | 资料管理 / 科研资料库与文件管理 |
-| Attempt ID | 待填 |
-| 状态 | 待填 |
-| 得分 | 待填 |
+| Attempt ID | 150131 |
+| 状态 | 已提交·待出分 |
+| 得分 | 待出分 |
 | 查询命令 | `playground status --attempt-id <ID> --json`（提交后查询一次，不轮询） |
 | 方向 | 原样回退：68.6667 形态零改动重交 |
 | 父版链 | 149386（v1.1.1-别名与约定目录重包，0）← 145575（v1.1.0-别名与约定目录，0）← 138898（v1.0.0-初版，68.6667） |
@@ -103,9 +103,18 @@ python3 /skills/weekly-skill/scripts/provenance_pipeline.py --input /input --wor
 | 项目 | 内容 |
 | --- | --- |
 | 打包协议 | CLI `playground submit --outputs <22 文件目录> --raw-messages <轨迹> --model deepseek-v4.1-flash-1017 --harness dsh --dry-run --bundle-out` 先出 dry 包，再解包剪裁、单次 `python3 zipfile` 打出 final.zip，自检对着 final.zip 本身 |
-| final.zip sha256 | 待填 |
-| 平台返回 bundle_sha256 | 待填 |
-| 比对 | 待填 |
+| final.zip sha256 | `92080c0640bf02048603dad1e2d7d48ccfda086436bb321fe18d31adeb11eb8b`（194306 字节，34 条目） |
+| 终包自检 | 全项 PASS：22 个 outputs 的 git blob 哈希 22/22 命中冻结清单（并用真实 `git hash-object` 交叉核对）；`SKILL.md` 在 outputs 根且唯一；无 `__pycache__`/`.pyc`；任何文件无 BOM、可 UTF-8 解码；JSON 全可解析；`outputs/scripts/*.py`（12 个）与 `src/reproduce.py` `py_compile` 退出码 0；无符号链接、无重名条目；`native_trace/` 恰好一份且与 `--raw-messages` 逐字节相同（sha256 `92d9298ec1cf0b68…`，108418 字节）；无 `PLACEHOLDER` 占位、无 `results/`、无 `logs/`、无夹具、无 `GITHUB_URL.txt`/`preflight_report.json`/`session_trace.jsonl`；包内无令牌值；zip 189.7KB ≤ 200KB。另在解包目录里跑包内自带的 `src/reproduce.py`，输出 `OK: 22/22 Skill files match their frozen git blob hashes` |
+| 平台返回 bundle_sha256 | `92080c0640bf02048603dad1e2d7d48ccfda086436bb321fe18d31adeb11eb8b` |
+| 比对 | 一致（本地 `sha256sum final.zip` 与平台 `bundle_sha256` 完全相同；平台 `native_trace.sha256` = `92d9298ec1cf0b68cc8d762b20741bd586a369aa8a1c836965fcd839dc214225`，与本地 `--raw-messages` 一致） |
+| 提交回执 | `attempt_id=150131`、`status=submitted`、`createdAt=2026-12-07T15:16:02+00:00`、`modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`bundle bytes=194306 / entries=34`；额度策略 `contest-rounds-v5-20261203-bohr-dec-5`，`limit=5`、`used=4`、`refused=false`，窗口 `2026-12-02T13:00:00Z`–`2026-12-31T16:00:00Z` |
+
+终包布局：`outputs/`（22 个技能文件，逐字节同 `v1.0.0-初版`）、`native_trace/native_trace.jsonl`、`raw_messages.jsonl`、`traces/raw_messages.jsonl`、`traces/trace.jsonl`、`arm_manifest.json`、`submission.json`、`characterization.json`、`Dockerfile`、`requirements.txt`、`README.md`、`src/reproduce.py`、`execution/run.log`；`results/` 与 `logs/` 已按规程删除。
+
+自检口径的两处说明（均为记录，不改包）：
+
+- **CRLF**：22 个技能文件带源文件的 CRLF（本仓库 `core.autocrlf=true`，工作区检出为 CRLF，`git` 存储为 LF；冻结的 hash 清单就是 LF 归一化后的 git blob 哈希，22/22 命中）。铁律禁止改动任何一个字节、禁止统一换行，且既往前述已提交的包（如 talk-organizer、latest-literature 两包）同样是 CRLF，因此不对这 22 个文件做换行归一；自检的「无 CRLF」只施加于本次打包新写的文件（Dockerfile、requirements.txt、README.md、characterization.json、src/reproduce.py、native_trace），它们全为 LF。
+- **credential 扫描**：`outputs/scripts/preflight_check.py` 自身就含 `ghp_`、`sk-`、`-----BEGIN … PRIVATE KEY` 这些**检测用正则字面量**，属技能本体、不可改；故扫描按真实凭证值（`ghp_[A-Za-z0-9]{20,}` / `asp_[A-Za-z0-9]{20,}` / `sk-[A-Za-z0-9]{20,}` / 私钥头 / 本次两个令牌原文）判定，结果为空。「PLACEHOLDER」一词仅残留在轨迹里（轨迹记录了读 CLI 占位文件的过程），骨架文件中已无。
 
 ## 已知形态（v2.2.0 既有行为，记录不改）
 
