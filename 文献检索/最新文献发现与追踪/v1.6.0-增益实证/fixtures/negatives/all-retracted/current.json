@@ -1,0 +1,46 @@
+{
+ "items": [
+  {
+   "DOI": "10.9100/r",
+   "title": "Retracted One",
+   "author": [
+    {
+     "family": "Li"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      1,
+      8
+     ]
+    ]
+   },
+   "retracted": true
+  },
+  {
+   "DOI": "10.9100/r2",
+   "title": "Retracted Two",
+   "author": [
+    {
+     "family": "Wang"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      1,
+      8
+     ]
+    ]
+   },
+   "pubTypeList": {
+    "pubType": [
+     "retracted publication"
+    ]
+   }
+  }
+ ]
+}

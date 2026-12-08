@@ -1,0 +1,442 @@
+{
+ "rehearsal": {
+  "passed": 1,
+  "total": 1,
+  "exit_codes": [
+   0,
+   0
+  ],
+  "delivery_idempotent": true,
+  "stdout": [
+   "OK case_id=FIX-FOUR new=5 updates=1 status=success"
+  ]
+ },
+ "witnesses": {
+  "passed": 18,
+  "total": 18,
+  "results": [
+   {
+    "id": "A1",
+    "pass": true,
+    "evidence_path": "result.json:检索结果.counts",
+    "message": "bucket total 8 vs current_identities 8"
+   },
+   {
+    "id": "A2",
+    "pass": true,
+    "evidence_path": "result.json:increments.new[].provenance",
+    "message": "5 new entries each carry six-field provenance"
+   },
+   {
+    "id": "A3",
+    "pass": true,
+    "evidence_path": "result.json:检索结果.window.coverage",
+    "message": "coverage seen=['crossref', 'europepmc', 'publisher'] missing=[]"
+   },
+   {
+    "id": "A4",
+    "pass": true,
+    "evidence_path": "evidence/run_manifest.json",
+    "message": "manifest carries input/code hashes and matching counts"
+   },
+   {
+    "id": "B1",
+    "pass": true,
+    "evidence_path": "evidence/boundary_ablation.json",
+    "message": "six baseline gaps and five self-consistent ablation metrics"
+   },
+   {
+    "id": "B2",
+    "pass": true,
+    "evidence_path": "evidence/run_manifest.json",
+    "message": "zero requests and the manual-review count matches the buckets"
+   },
+   {
+    "id": "B3",
+    "pass": true,
+    "evidence_path": "evidence/run_manifest.json:runs",
+    "message": "3 runs share one increments/alerts hash"
+   },
+   {
+    "id": "C1",
+    "pass": true,
+    "evidence_path": "evidence/identity_graph.json",
+    "message": "four edge types present and every alert carries rule_id/suppressed_by"
+   },
+   {
+    "id": "C2",
+    "pass": true,
+    "evidence_path": "result.json:证据记录.method",
+    "message": "two date priority chains and three integer differences"
+   },
+   {
+    "id": "C3",
+    "pass": true,
+    "evidence_path": "README.md",
+    "message": "seven matrix rows, matching counts and a matching worked_example"
+   },
+   {
+    "id": "D1",
+    "pass": true,
+    "evidence_path": "SKILL.md",
+    "message": "frontmatter name/description and a quick start are present"
+   },
+   {
+    "id": "D2",
+    "pass": true,
+    "evidence_path": "series",
+    "message": "three runs exit 0 and the second is idempotent"
+   },
+   {
+    "id": "D3",
+    "pass": true,
+    "evidence_path": "result.json:状态说明.exceptions",
+    "message": "six exception classes and a non-failed status"
+   },
+   {
+    "id": "E1",
+    "pass": true,
+    "evidence_path": "README.md",
+    "message": "seven README sections and the dependency line"
+   },
+   {
+    "id": "E2",
+    "pass": true,
+    "evidence_path": "resources/",
+    "message": "template parses, rules list four keys, README has a schema section"
+   },
+   {
+    "id": "F1",
+    "pass": true,
+    "evidence_path": "result.json:证据记录.queries",
+    "message": "1 query entry/entries with hits summing to 12"
+   },
+   {
+    "id": "F2",
+    "pass": true,
+    "evidence_path": "result.json:检索结果.quality_checks",
+    "message": "0 iteration(s) and 6 quality checks"
+   },
+   {
+    "id": "F3",
+    "pass": true,
+    "evidence_path": "evidence/judge_summary.md",
+    "message": "18 rows and the values match result/manifest"
+   }
+  ]
+ },
+ "mutations": {
+  "passed": 18,
+  "total": 18,
+  "results": [
+   {
+    "id": "A1",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "A2",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "A3",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "A4",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "B1",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "B2",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "B3",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "C1",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "C2",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "C3",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "D1",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "D2",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "D3",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "E1",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "E2",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "F1",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "F2",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   },
+   {
+    "id": "F3",
+    "target_red": true,
+    "collateral_red": [],
+    "pass": true
+   }
+  ]
+ },
+ "shapes": {
+  "passed": 3,
+  "total": 3,
+  "results": [
+   {
+    "shape": "single",
+    "exit_ok": true,
+    "same_hashes": true,
+    "runs": 3
+   },
+   {
+    "shape": "dual",
+    "exit_ok": true,
+    "same_hashes": true,
+    "runs": 3
+   },
+   {
+    "shape": "four-shapes",
+    "exit_ok": true,
+    "same_hashes": true,
+    "runs": 3
+   }
+  ]
+ },
+ "negatives": {
+  "passed": 6,
+  "total": 6,
+  "results": [
+   {
+    "negative": "empty-window",
+    "pass": true,
+    "new": 0,
+    "status": "success",
+    "rc": 0,
+    "false_new": []
+   },
+   {
+    "negative": "all-duplicate",
+    "pass": true,
+    "new": 0,
+    "status": "success",
+    "rc": 0,
+    "false_new": []
+   },
+   {
+    "negative": "all-late-index",
+    "pass": true,
+    "new": 0,
+    "status": "partial",
+    "rc": 0,
+    "false_new": []
+   },
+   {
+    "negative": "all-retracted",
+    "pass": true,
+    "new": 0,
+    "status": "partial",
+    "rc": 0,
+    "false_new": []
+   },
+   {
+    "negative": "all-missing-dates",
+    "pass": true,
+    "new": 2,
+    "status": "partial",
+    "rc": 0,
+    "false_new": []
+   },
+   {
+    "negative": "source-drift",
+    "pass": true,
+    "new": 1,
+    "status": "partial",
+    "rc": 0,
+    "false_new": []
+   }
+  ]
+ },
+ "contracts": {
+  "passed": 3,
+  "total": 3,
+  "results": [
+   {
+    "contract": "default",
+    "pass": true,
+    "missing": [],
+    "fill": false
+   },
+   {
+    "contract": "extended",
+    "pass": true,
+    "missing": [],
+    "fill": false
+   },
+   {
+    "contract": "aliased",
+    "pass": true,
+    "missing": [],
+    "fill": false
+   }
+  ]
+ },
+ "repeat": {
+  "passed": 9,
+  "total": 9,
+  "results": [
+   {
+    "shape": "single",
+    "run": 1,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(1)+updates(0)+backfill(0)+already_seen(1)+excluded(0)=2=current_identities alerts=1"
+   },
+   {
+    "shape": "single",
+    "run": 2,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(1)+updates(0)+backfill(0)+already_seen(1)+excluded(0)=2=current_identities alerts=1"
+   },
+   {
+    "shape": "single",
+    "run": 3,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(1)+updates(0)+backfill(0)+already_seen(1)+excluded(0)=2=current_identities alerts=1"
+   },
+   {
+    "shape": "dual",
+    "run": 1,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(1)+updates(0)+backfill(0)+already_seen(0)+excluded(0)=1=current_identities alerts=1"
+   },
+   {
+    "shape": "dual",
+    "run": 2,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(1)+updates(0)+backfill(0)+already_seen(0)+excluded(0)=1=current_identities alerts=1"
+   },
+   {
+    "shape": "dual",
+    "run": 3,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(1)+updates(0)+backfill(0)+already_seen(0)+excluded(0)=1=current_identities alerts=1"
+   },
+   {
+    "shape": "four-shapes",
+    "run": 1,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(5)+updates(1)+backfill(1)+already_seen(1)+excluded(0)=8=current_identities alerts=7"
+   },
+   {
+    "shape": "four-shapes",
+    "run": 2,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(5)+updates(1)+backfill(1)+already_seen(1)+excluded(0)=8=current_identities alerts=7"
+   },
+   {
+    "shape": "four-shapes",
+    "run": 3,
+    "pass": true,
+    "message": "PASS window=2025-01-06..2025-01-13 new(5)+updates(1)+backfill(1)+already_seen(1)+excluded(0)=8=current_identities alerts=7"
+   }
+  ]
+ },
+ "ablation": {
+  "passed": 1,
+  "total": 1,
+  "checks": [
+   {
+    "name": "baseline_exit",
+    "pass": true
+   },
+   {
+    "name": "five_metrics",
+    "pass": true
+   },
+   {
+    "name": "delta_identity",
+    "pass": true
+   },
+   {
+    "name": "differing_count",
+    "pass": true
+   },
+   {
+    "name": "baseline_more_new",
+    "pass": true
+   }
+  ],
+  "differing_count": 1
+ },
+ "report_sha256": "193277e04bcfa0dcba3b84ee4ecde53f63de88bdae0591f21d11dda0fcb30b3e",
+ "summary": {
+  "rehearsal": "1/1",
+  "witnesses": "18/18",
+  "mutations": "18/18",
+  "negatives": "6/6",
+  "contracts": "3/3",
+  "repeat": "9/9",
+  "ablation": "1/1",
+  "two_rounds_identical": true
+ }
+}

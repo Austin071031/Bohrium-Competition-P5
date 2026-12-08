@@ -1,0 +1,64 @@
+{
+  "_comment": "Subscription template for latest-literature-tracking v1.5.0. Copy this file and edit the values. Every field is optional; the runner falls back to case.json, then to honest unknowns. This is a template, not an official case input.",
+  "subscription_id": "replace-with-your-subscription-id",
+  "query": "full-text query or topic string for this subscription",
+  "queries": [
+    {"query": "full-text query string", "source": "case.json"}
+  ],
+  "sources": ["crossref", "europepmc", "publisher"],
+  "input_shapes": ["crossref", "europepmc", "publisher-html", "publisher-xml", "reference-graph"],
+  "window": {
+    "length": "P7D",
+    "timezone": "UTC",
+    "boundary_rule": "[start, end)",
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-01-08T00:00:00Z"
+  },
+  "schedule": {
+    "cadence": "weekly",
+    "run_at_local": "06:00",
+    "timezone": "UTC",
+    "catch_up_missed_windows": true
+  },
+  "alert_policy": {
+    "merge": "one alert per identity per kind per window",
+    "suppress_across_runs": true,
+    "delivery_registry": "work/tracker_state_<case_id>.json",
+    "kinds": {
+      "new_find": true,
+      "venue_update": true,
+      "version_update": true,
+      "backfill": true,
+      "retraction_notice": true,
+      "correction_notice": true
+    },
+    "never_alert": ["retracted_on_arrival", "notice_on_arrival", "window_after"]
+  },
+  "identity": {
+    "key_version": "v3:union-find(doi,arxiv,relation,title+author+year)",
+    "rules_file": "resources/rules.md",
+    "gray_zone": "arbitrate into review_queue, never merge automatically",
+    "reference_graph": "corroboration only; never decides a class"
+  },
+  "import_state": {
+    "fields": ["import_state", "imported_at", "indexed_at", "is_new_import", "in_previous_snapshot"],
+    "missing_policy": "IMPORT-STATE-UNKNOWN; fall back to the snapshot diff"
+  },
+  "state": {
+    "state_file": "work/tracker_state_<case_id>.json",
+    "version": 2
+  },
+  "review": {
+    "max_items_per_window": null,
+    "queue_rules": ["IDENTITY-REVIEW", "NOTICE-UNLINKED", "DEGRADE-SOURCE", "MISSING-FIELDS", "WINDOW-AFTER"]
+  },
+  "scope": {
+    "offline_snapshot": true,
+    "no_global_novelty_claim": true,
+    "limits": ["conclusions hold only for this snapshot and this window"]
+  },
+  "stop_conditions": [
+    "account or credential mismatch",
+    "state file unreadable and unreconstructable from local materials"
+  ]
+}

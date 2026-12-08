@@ -1,0 +1,22 @@
+{
+ "items": [
+  {
+   "DOI": "10.9100/d",
+   "title": "Dup Work",
+   "author": [
+    {
+     "family": "Li"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      1,
+      8
+     ]
+    ]
+   }
+  }
+ ]
+}

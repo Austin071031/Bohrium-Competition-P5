@@ -1,0 +1,25 @@
+{
+ "message": {
+  "items": [
+   {
+    "DOI": "10.9002/dual",
+    "title": "Dual Source Paper",
+    "author": [
+     {
+      "family": "Nakamura"
+     }
+    ],
+    "published-print": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       9
+      ]
+     ]
+    },
+    "container-title": "J"
+   }
+  ]
+ }
+}

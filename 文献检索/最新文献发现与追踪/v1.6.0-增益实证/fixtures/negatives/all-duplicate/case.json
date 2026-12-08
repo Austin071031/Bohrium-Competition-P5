@@ -1,0 +1,27 @@
+{
+ "case_id": "FIX-NEG-DUP",
+ "output_contract": [
+  "检索结果",
+  "证据记录",
+  "状态说明"
+ ],
+ "subscription": {
+  "query": "fixture FIX-NEG-DUP",
+  "sources": [
+   "crossref"
+  ]
+ },
+ "window": {
+  "start": "2025-01-06T00:00:00Z",
+  "end": "2025-01-13T00:00:00Z",
+  "timezone": "UTC"
+ },
+ "materials": {
+  "previous_snapshot": [
+   "snapshot.json"
+  ],
+  "current_import": [
+   "current.json"
+  ]
+ }
+}

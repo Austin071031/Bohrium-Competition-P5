@@ -1,0 +1,30 @@
+{
+ "case_id": "FIX-CON-EXT",
+ "output_contract": [
+  "case_id",
+  "检索结果",
+  "证据记录",
+  "状态说明",
+  "追踪摘要",
+  "custom_note"
+ ],
+ "subscription": {
+  "query": "fixture FIX-CON-EXT",
+  "sources": [
+   "crossref"
+  ]
+ },
+ "window": {
+  "start": "2025-01-06T00:00:00Z",
+  "end": "2025-01-13T00:00:00Z",
+  "timezone": "UTC"
+ },
+ "materials": {
+  "previous_snapshot": [
+   "snapshot.json"
+  ],
+  "current_import": [
+   "current.json"
+  ]
+ }
+}
