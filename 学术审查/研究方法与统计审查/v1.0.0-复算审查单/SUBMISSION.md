@@ -3,7 +3,10 @@
 - 挑战：`challenge-9e7302fd`
 - 版本目录：`学术审查/研究方法与统计审查/v1.0.0-复算审查单`
 - Attempt ID：150497
-- 状态：submitted/queued
+- 状态：已出分（`status=scored`，`resultsJson.harbor_status=scored`，`scoringState.scoreIsFinal=true`，`state=final`）
+- 得分：0
+- 出分时间：2026-12-08 15:34（北京时间；平台 `updatedAt=2026-12-08T07:34:56+00:00` 换算）
+- 查询命令：`playground status --attempt-id 150497 --json`
 - 方向：清点 → 抽统计事实 → 复算与缺项举证 → 判读 → 闸门 → 交付
 
 ## 好任务
@@ -83,3 +86,16 @@
 | 无稿件 | 写出 `status=failed` 的 `result.json`，退出码 0 |
 
 不写自评分、不写与基础 Agent 的分数差；对照结果由平台在同一批案例上生成。
+
+## 平台原文（attempt 150497）
+
+<!-- platform-verbatim attempt=150497 -->
+status: scored
+execStatus: completed
+outcome: failed
+score: 0.0
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.0
+scoringState: scoreIsFinal=true, state=final, scoreMax=100.0
+scoringDetails.summary: Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.
+<!-- /platform-verbatim -->
