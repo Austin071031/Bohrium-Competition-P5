@@ -114,3 +114,16 @@
   （本账号 **150550，70.3333**，2026-12-08 15:38 提交 / 16:59 出分）；本账号本题无
   在途 attempt。
 - 终态：按 §9 的 12/45/90/150 分钟阶梯读取，见下方平台标记块。
+
+<!-- platform-verbatim attempt=150646 -->
+单次只读快照（2026-12-08 17:31 北京时间，提交后约 2 分钟；按用户要求不轮询）：
+```
+status: submitted
+resultsJson: null
+scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "evaluating", "workerStatus": "evaluating", "zeroEvidence": {}, "zeroReason": null}
+modelTag: deepseek-v4.1-flash-1017
+harness: dsh
+createdAt: 2026-12-08T09:29:24+00:00
+execLog: None
+```
+<!-- /platform-verbatim attempt=150646 -->
