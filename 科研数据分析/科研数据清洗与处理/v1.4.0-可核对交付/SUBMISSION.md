@@ -5,6 +5,10 @@
 | 挑战 ID | challenge-a0e888fa |
 | 赛道 / 题目 | 科研数据分析 / 科研数据清洗与处理 |
 | 版本目录 | `科研数据分析/科研数据清洗与处理/v1.4.0-可核对交付` |
+| Attempt ID | 150150 |
+| 状态 | 已出分（scored / final） |
+| 得分 | 65 |
+| 查询命令 | `playground status --attempt-id 150150 --json` |
 | 父版本 | v1.3.0-故障覆盖（attempt 149756，终分 66.3333，评语 "Solid — refine for a more complete and rigorous solution."，本题当前最高） |
 | 方向 | 可核对交付：契约映射、故障覆盖矩阵、多源输入、可复现清单、异常分型、下游交接与模板 |
 | 运行命令 | `python3 "$SKILL/scripts/run.py"`（评测环境 `$SKILL=/skills/weekly-skill`） |
@@ -100,11 +104,14 @@
 ## 提交回执
 
 <!-- platform-verbatim attempt=150150 -->
-- 提交命令（本会话只执行这一次，未重跑、未打 `/score`）：`playground submit --challenge-id challenge-a0e888fa --bundle submission-v140.zip --raw-messages native_trace/native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`
+- 提交命令（提交会话只执行一次，未重跑、未打 `/score`）：`playground submit --challenge-id challenge-a0e888fa --bundle submission-v140.zip --raw-messages native_trace/native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`
 - 提交回执：`schema_version=playground-submission/v0`、`status=submitted`、`attempt_id=150150`、`modelTag=deepseek-v4.1-flash-1017`、`harness=dsh`、`model_source=declared`、`harness_source=declared`、`bundle_sha256=9b4d280df961bf897990107b63f0a5c8c0e229e39157e9b6a50d994c344a0487`、`bundle_bytes=216268`、`native_trace_sha256=1e387e0361ee35897c82cebf452e0d8deaeb538984c1691713cff933d768623b`。
-- 提交时判定：`status=submitted`、scoring `status=queued`、`score=0`（排队占位，不是成绩）、`zeroReason` 空、`execLog` 空。
 - 额度：`contest-rounds-v5-20261203-bohr-dec-5`，`limit=5`、`used=5`、`refused=false`（本题第 5 次，也是最后一次额度）。
-- 提交前 stop 条件复核：`playground attempt list --limit 100` 过滤 `challenge-a0e888fa` 恰好 4 条（139083 / 140023 / 140625 / 149756），全部 `status=scored`、`scoring_state=final`，没有第 5 个已被接收的 attempt，也没有未终分的在途提交。
-- 本会话提交数：1。交完即停，不再提交、不再打分、不轮询 `/score`。
+- 出分结果（2026-12-08 10:21 北京时间查询）：`status=scored`；`resultsJson.harbor_status=scored`；`scoringState.scoreIsFinal=true`；`scoringState.state=final`；score：`65`（harbor_reward 0.65，score_percent 65，total_score 65）。
+- 评语（scoringDetails.summary）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- zeroReason：（空）；execLog：（空）；harbor_errors：`0`。
+- outcome：`partial`；execStatus：`completed`。
+- createdAt：2026-12-07 16:12:38 UTC（北京时间 2026-12-08 00:12:38）；updatedAt：2026-12-07 16:40:29 UTC（北京时间 2026-12-08 00:40:29）。
+- 分类：已出分（score 65 记这一次出分；低于父版本 149756 的 66.3333，本题最高终分仍为 66.3333）。
 <!-- /platform-verbatim attempt=150150 -->
 
