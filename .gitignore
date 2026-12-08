@@ -7,3 +7,9 @@ native_trace/
 *.jsonl
 checks/
 _submit/
+_ab/
+_submit2/
+_ex/
+_t/
+_scan.py
+_content_*.json
