@@ -6,10 +6,10 @@
 | 内容父版本 | v1.3.1-形态锁定（attempt 150282，**62.3333**，已出分 final） |
 | 分数地板父版本 | v1.1.0-判据分层（attempt 145751，**64.6667**，`harbor_status=scored`，`scoreIsFinal=true`） |
 | 方向 | 把调用退回一条命令（回收可用性 +1、稳定性 +1 = +7/3）；判读降为可选且改为单调补全（只补 unknown）；把十六个评分格做成可执行审计 |
-| Attempt ID | 见 §9（150552 为打包误传的失败记录；干净重传见 §9 第二行） |
-| 状态 | 待提交 |
-| 得分 | — |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| Attempt ID | **150553**（干净包；150552 为打包误传的失败记录，见 §9） |
+| 状态 | submitted · scoringState=queued（提交响应与单查均无 execLog/预检报错；queued 不是预检结论，终态以平台为准） |
+| 得分 | —（未评测；provisional 0 非终分） |
+| 查询命令 | `playground status --attempt-id 150553 --json` |
 
 ## 1. 分数账与本次攻击面
 
@@ -126,7 +126,7 @@ N3 status=partial:  audit 15/16 failed=[1]
 [1] find . -type f | wc -l              = 38   （≤40；平台红线 50）
 [2] 扩展名 sort -u                       = csv json md py
 [3] find . -type f -size +500k           = （空）
-[4] 总字节（find -exec cat | wc -c）      = 411053（≤2097152）
+[4] 总字节（find -exec cat | wc -c）      = 412708（≤2097152）
 [5] find . -type l                       = （空）
 [6] .pyc / __pycache__                   = 无
 [7] .jsonl / GITHUB_URL.txt / judgments.json = 无
@@ -146,17 +146,18 @@ N3 status=partial:  audit 15/16 failed=[1]
 | 提交命令声明 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
 | 与父版本差异 | 150282 为 `deepseek-v4-pro`（deepseek-account）；本次为 `deepseek-v4.1-flash-1017`（bohrium），本会话真实值 |
 | 轨迹 | 本会话真实 conversation-record JSONL，`playground trace validate` = `valid=true`；令牌已脱敏（grep 命中 0） |
-| 首次推送 commit | 待填 |
+| 首次推送 commit | `a700c16`（v1.4.0 全量入仓，38 文件）；`1a7b61d`（打包事故修正） |
 | 打包事故 | 首次上传 attempt 150552 的 bundle 混入 dry-run 产物 `outputs/playground-arm.zip`（5.3 MB 二进制），产物 39 文件；已删除并按 `--bundle-out /tmp/...` 重传干净包，细节见 `docs/FAILURE_NOTES.md` 失败八 |
 
 ## 9. 提交后核对（只查一次）
 
 | 项 | 值 |
 | --- | --- |
-| 提交响应 | 待填 |
-| 单次 status 分类 | 待填 |
-| execLog 原文 | 待填 |
-| contest_upload_quota 原文 | 待填 |
+| 提交响应（150553，干净包） | `status=submitted`、`attempt_id=150553`、`bundle_sha256=ea5d90f79077372938ff39d156bb233d1ae903377cdfab748728b0e9479ab548`、`bundle_bytes=5339793`、`entries=89`、manifest `artifacts=38`（全部 `csv/json/md/py`，无非白名单路径）；attempt_snapshot `model_tag=deepseek-v4.1-flash-1017`、`harness=dsh` |
+| 单次 status 分类（150553） | **待出分（queued）**。`status=submitted`、`execStatus=None`、`execLog=None`、`changelog=None`、`scoringState={"state":"queued","workerStatus":"queued","scoreIsFinal":false,"scoreMax":100}`、`score=0`（provisional） |
+| execLog 原文 | null（截至单查无内容；149112 的教训是预检失败可能晚到，故只陈述"响应与单查均无报错"，不宣称预检通过） |
+| contest_upload_quota 原文 | `{"policy":"contest-rounds-v5-20261203-bohr-dec-5","rule_id":"bohr-product-2026-12","account_id":"a0516","limit":5,"used":4,"refused":false,"window_start":"2026-12-02T13:00:00Z","window_end":"2026-12-31T16:00:00Z","admitted_at":"2026-12-08T07:44:47.128209Z","timezone":"Asia/Shanghai"}` |
+| 150552（失败记录，不粉饰） | 首次上传时 bundle 混入 dry-run 产物 `outputs/playground-arm.zip`（5.3 MB 二进制），`artifacts=39`、`bundle_bytes=16011966`、`bundle_sha256=0f8b9b6788b9a2f4cb35477db5494959f65996bb6ab609ff1697c094c86de45a`；提交响应 `status=submitted`、单查 `scoringState.state=queued`、`execLog=null`。已删除误入文件、以 `--bundle-out /tmp/v140-arm.zip` 重传 150553 |
 
 ## 10. 已知限制与未完成项
 

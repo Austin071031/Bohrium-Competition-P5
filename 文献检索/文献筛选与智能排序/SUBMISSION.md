@@ -14,7 +14,7 @@
 | v1.3.0-判读合规 | v1.3.0-判读合规/ | 149112 | 预检失败 | —（未评测） | 包体合规 54→35 过 50 文件上限 + 判读执行率加固；14 内核脚本 SHA-256 冻结，selftest PASS 10/10、回退等价 9/9；随包 `examples/judge/fixtures.jsonl` 属不支持文件类型，被预检拒绝（未进入沙箱评测、不扣次数） |
 | v1.3.1-形态锁定 | v1.3.1-形态锁定/ | 150282 | 已出分 | 62.3333 | 唯一功能改动：`examples/judge/fixtures.jsonl` → `fixtures.json`（顶层数组，判读内容逐字搬移，selftest 只换装载函数）；提交形态固化 S1–S8（35 文件、仅 csv/json/md/py、330 KB、无符号链接、全 UTF-8、无禁带内容）；14 个内核脚本 + schema/templates/minimal/traps 与 v1.3.0 逐字节一致，selftest PASS 10/10、回退等价 9/9 |
 
-| v1.4.0-单命令补全 | v1.4.0-单命令补全/ | 待提交 | 待提交 | — | 一条命令零参数出完整产物（删除 prepare/finalize 与中间 partial，`result.json.tmp`+`os.replace` 原子写，完成即 success + notes）；判读降为可选 `--with-judgments` 且改为**单调补全**（只把 unknown 补成有证据判定，已定判定不得改写）；新增 `scripts/semantic.py`（四语义族+否定守卫+span 校验）与 `scripts/audit_rubric.py`（16 格机器审计）；零判读与 v1.1.0 逐字段等价 9/9，selftest PASS 18/18，审计 16/16，38 文件 |
+| v1.4.0-单命令补全 | v1.4.0-单命令补全/ | 150553 | 待出分（queued） | —（未评测） | 一条命令零参数出完整产物（删除 prepare/finalize 与中间 partial，`result.json.tmp`+`os.replace` 原子写，完成即 success + notes）；判读降为可选 `--with-judgments` 且改为**单调补全**（只把 unknown 补成有证据判定，已定判定不得改写）；新增 `scripts/semantic.py`（四语义族+否定守卫+span 校验）与 `scripts/audit_rubric.py`（16 格机器审计）；零判读与 v1.1.0 逐字段等价 9/9，selftest PASS 18/18，审计 16/16，38 文件 |
 
 ## 榜单
 
@@ -25,7 +25,7 @@
 | 预检失败次数 | 2（attempt 148316：outputs 54 文件 > 50；attempt 149112：随包 `examples/judge/fixtures.jsonl` 属不支持的文件类型。两次均未进入沙箱评测，不扣次数） |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 1（v1.4.0-单命令补全，待提交） |
+| 待出分次数 | 1（attempt 150553，submitted · scoringState=queued；150552 为打包误传的失败记录，已重传） |
 | 最高终分 | 64.6667（attempt 145751；harbor_score 64.666667） |
 | 榜单分 | 64.67 |
 | rank | 20 |
