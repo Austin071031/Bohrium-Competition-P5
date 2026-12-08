@@ -9,8 +9,8 @@
 | 归因父版本 | v1.0.0-探针（attempt 137450，终分 67.6667） |
 | 本地检查前退出码 | 0 |
 | 本地检查后退出码 | 0 |
-| 状态 | 已提交·queued（待出分） |
-| 得分 | 待出分 |
+| 状态 | evaluation_error |
+| 得分 | evaluation_error |
 | 查询命令 | `playground status --attempt-id 150301 --json` |
 | `--model` | `deepseek-v4.1-flash-1017`（取自本会话轨迹 `model/selection`） |
 | `--harness` | `dsh` |
@@ -18,6 +18,33 @@
 | bundle bytes | 1711703 |
 | native trace sha256 | `4cde0f924d4261bba107ee793610265a0d2589f8f871bf626639e0345e8b4e4c` |
 | 提交方式 | `playground submit --outputs dist-outputs --raw-messages trace.jsonl`（未用 `--bundle`，未手工压包） |
+
+
+<!-- platform-verbatim attempt=150301 -->
+status：pending_review
+score：0（外层；不计为 0 分）
+resultsJson.harbor_status：evaluation_error
+resultsJson.harbor_reward：null
+resultsJson.harbor_errors：0
+scoringState.scoreIsFinal：false
+scoringState.state：failed
+non_scored_subtype：（空）
+scoringDetails.summary：（空）
+execStatus：failed
+createdAt：2026-12-08T01:53:55+00:00（2026-12-08 09:53 北京时间）
+updatedAt：2026-12-08T02:39:52+00:00（2026-12-08 10:39 北京时间）
+execLog：
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "5e7613af589039ade3bb38a72fc3d51e6d921f95da2dc1595063b4a4804b33c8", "files": 10}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+<!-- /platform-verbatim attempt=150301 -->
+
+包结构与 v1.3.0 一致且更全：入站 `copied: true`、`files: 10`，`valid_roots` 四条全部有效，`arm_manifest.json`、`traces/trace.jsonl` 均在（见 §六 11 条闸门）。失败点仍是 `Standalone evaluation failed: JudgeUnavailable`，即评测器的 judge 未启动，与包内容无关。本体与 v1.3.0 共用同一引擎；v1.3.0（150002）以同一引擎出分 73.3333，本份未获得评测，最高终分不变。
 
 ## 一、第四次（v1.3.0）相对归因父版多拿了什么（推断，不是平台分项分）
 
@@ -117,7 +144,7 @@
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | 150301 |
-| 状态 | `submitted` / `queued`（已接收，待出分） |
+| 状态 | `evaluation_error`（`harbor_status` = evaluation_error，`JudgeUnavailable`；入站已接收，verifier 未启动） |
 | 提交时间（UTC） | 2026-12-08T01:53:52Z |
 | bundle sha256 | `64dc73dfa6b259590a34087827a35dae5c7f966c0122c9c5bb4436580b08685e` |
 | bundle bytes | 1711703 |
