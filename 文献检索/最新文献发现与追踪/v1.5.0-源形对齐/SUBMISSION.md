@@ -100,3 +100,21 @@
   **150324，68.6667**（2026-12-08 10:10 北京时间提交 / 11:05 出分）；本账号本题无在途
   attempt。
 - 终态：按 §8 的等待阶梯读取，见下方平台标记块。
+
+<!-- platform-verbatim attempt=150550 -->
+**12 分钟，北京时间 2026-12-08 15:50**
+```
+status: submitted
+resultsJson: null
+scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "evaluating", "workerStatus": "evaluating", "zeroEvidence": {}, "zeroReason": null}
+execLog: None
+```
+
+**30 分钟，北京时间 2026-12-08 16:08**
+```
+status: submitted
+resultsJson: null
+scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "evaluating", "workerStatus": "evaluating", "zeroEvidence": {}, "zeroReason": null}
+execLog: None
+```
+<!-- /platform-verbatim attempt=150550 -->
