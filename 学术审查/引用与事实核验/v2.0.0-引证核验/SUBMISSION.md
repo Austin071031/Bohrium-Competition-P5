@@ -4,7 +4,12 @@
 - 赛道：学术审查
 - 版本目录：`学术审查/引用与事实核验/v2.0.0-引证核验`
 - 提交次数：第二次（第一次 `v1.0.0-审证链` 得 0 分）
-- Attempt ID：`150926`（已提交·queued，待出分；bundle sha256 `93b8650508ee53af3947f57f79aa8136dd0913d19788d437f32722f06710bb3a`，271019 字节，34 entries；native_trace sha256 `4c4eff51e191eccd66c64da7b3030be2e694d8fa6355b5238ed2c9e82bfd8c98`，182088 字节）
+- Attempt ID：`150926`
+- 状态：已出分
+- 得分：69.3333
+- 查询命令：`playground status --attempt-id 150926 --json`（2026-12-08 22:47 北京时间）
+- 出分时间：2026-12-08T14:36:14+00:00（北京时间 2026-12-08 22:36:14），提交于 2026-12-08T13:45:32+00:00（21:45:32），约 51 分钟
+- bundle sha256 `93b8650508ee53af3947f57f79aa8136dd0913d19788d437f32722f06710bb3a`，271019 字节，34 entries；native_trace sha256 `4c4eff51e191eccd66c64da7b3030be2e694d8fa6355b5238ed2c9e82bfd8c98`，182088 字节
 - 本次真实 model / harness：`deepseek-v4.1-flash-1017` / `dsh`
 - 方向：prepare → 立场/引用/证据判读 → fail-closed 闸门 → finalize
 
@@ -106,3 +111,18 @@
 | 退化输入 | 纯扫描 PDF `failed`、仅摘要 `partial`、无讨论节 `partial`、无 `output_contract` `partial`，四者均写出 `result.json` |
 
 不写自评分、不写与基础 Agent 的分数差；对照结果由平台在同一批案例上生成。
+
+<!-- platform-verbatim attempt=150926 -->
+平台原文（`playground status --attempt-id 150926 --json`，2026-12-08 22:47 北京时间）：
+
+- status: `scored`
+- outcome: `partial`
+- score: `69.3333`
+- resultsJson.harbor_status: `scored`, harbor_score: `69.333333`, harbor_reward: `0.69333333`
+- resultsJson.scored_by: `playground-worker/harbor-lbg`
+- scoringState: state `final`, scoreIsFinal `true`, scoreMax `100`
+- scoringDetails.summary: `Received and graded in full. Solid — refine for a more complete and rigorous solution.`
+- harness: `dsh`, modelTag: `deepseek-v4.1-flash-1017`
+- execLog: 无（execStatus `completed`）
+- createdAt: `2026-12-08T13:45:32+00:00`；updatedAt: `2026-12-08T14:36:14+00:00`
+<!-- /platform-verbatim -->
