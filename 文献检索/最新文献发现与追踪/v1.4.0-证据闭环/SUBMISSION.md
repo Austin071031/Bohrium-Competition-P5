@@ -10,6 +10,10 @@
 | 复核 | `python3 /skills/weekly-skill/scripts/run.py --verify` |
 | 提交身份 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
 | 领取 GitHub 附加分 | 否（仓库私有，不写 `GITHUB_URL.txt`；该 5 分记 0） |
+| Attempt ID | 150324（2026-12-08T02:10:30+00:00 创建，北京时间 10:10） |
+| 状态 | 已出分（`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`state=final`、`harbor_errors=0`） |
+| 得分 | **68.6667**（`harbor_reward=0.68666667`、`displayScore=68.6667`） |
+| 查询命令 | `playground status --attempt-id 150324 --json` |
 
 ## 0. 题面原文摘录（`GET /api/challenges/challenge-1e85736f` 的 `content`）
 
@@ -123,13 +127,31 @@ createdAt: 2026-12-08T02:10:30+00:00
 updatedAt: 2026-12-08T02:10:29+00:00
 execLog: null
 ```
+
+**终态，2026-12-08 14:57（北京时间）**
+```
+status: scored
+score: 68.6667
+execStatus: completed
+resultsJson: {"harbor_status": "scored", "harbor_score": 68.666667, "harbor_reward": 0.68666667, "harbor_errors": 0, "non_scored_subtype": null, "scored_by": "playground-worker/harbor-lbg"}
+scoringState: {"displayScore": 68.6667, "scoreIsFinal": true, "state": "final", "scoreMax": 100, "overrideInEffect": false}
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog: null
+updatedAt: 2026-12-08T03:05:17+00:00
+```
+
 <!-- /platform-verbatim attempt=150324 -->
 
 ## 6. 状态判读
 
-两次 12 分钟窗口内 `scoringState.state=evaluating`、`resultsJson=null`、`execLog=null`：
+提交后的两次 12 分钟窗口内 `scoringState.state=evaluating`、`resultsJson=null`、`execLog=null`：
 判官已接单并在跑，**没有出现 `JudgeUnavailable`**，也没有命中 §0 的三句预检签名。
 因此 §8.3 的 `--attempt-id` 同包重传**不适用**（它只用于 `harbor_status=evaluation_error`
 且 `execLog` 含 `JudgeUnavailable` 的情形）；同时也不新建第 2 次 attempt——在途评测中并发
 提交只会制造两条未终分记录。本会话提交数 = 1，未改包、未删 attempt、未打 `/score`。
-终态（`scored` 或 `evaluation_error`）由后续同步会话读取。
+
+**终态（2026-12-08 14:57 北京时间单次 `status` 读取）**：`status=scored`、`score=68.6667`、
+`resultsJson.harbor_status=scored`、`harbor_reward=0.68666667`、`harbor_errors=0`、
+`scoringState.state=final`、`scoreIsFinal=true`、`execLog=null`、`execStatus=completed`、
+`updatedAt=2026-12-08T03:05:17+00:00`（北京时间 11:05）。终分 **68.6667**，比评分父本
+v1.0.0-探针的 68 高 **0.6667**，是本题目前最高终分。评语与提交前的在途快照见上方平台标记块。

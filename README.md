@@ -137,6 +137,7 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献检索 | 最新文献发现与追踪 | v1.1.0-水位链路 | 文献检索/最新文献发现与追踪/v1.1.0-水位链路 | 148318 | 把一次性快照差分扩成可执行追踪链路：水位状态、`[start, end)` 窗口引擎、显式版本链、提醒合并抑制、幂等重跑与独立回放（evaluation_error：Harbor verifier JudgeUnavailable，未形成分数） |
 | 文献检索 | 最新文献发现与追踪 | v1.2.0-窗口语义 | 文献检索/最新文献发现与追踪/v1.2.0-窗口语义 | 149193 | 以 v1.1.0 为底稿修六处会在真实案例上判错的设计：增量与投递分离、按来源取发表日期、关系边并链、撤稿通知回链、task.md 窗口、单次原子写四槽产物；7 文件、本地夹具 PASS 52/52 且每组 --verify PASS（evaluation_error：Harbor verifier JudgeUnavailable，未形成分数） |
 | 文献检索 | 最新文献发现与追踪 | v1.3.0-复交加固 | 文献检索/最新文献发现与追踪/v1.3.0-复交加固 | 150085 | 机制冻结（判定逻辑与 v1.2.0 逐字节相同，diff 删除行仅 5 行；只加三处只读落点 `window.coverage`/`novelty_basis`/`boundary.differences`）；形态收敛为 7 文件单命令，重建 16 组夹具 107 条断言全过且剥离新字段后与 v1.2.0 逐键一致（evaluation_error：Harbor verifier JudgeUnavailable，未形成分数） |
+| 文献检索 | 最新文献发现与追踪 | v1.4.0-证据闭环 | 文献检索/最新文献发现与追踪/v1.4.0-证据闭环 | 150324 | 形态冻结为 7 文件单命令（对齐已出分的 137632 形态）+ 15 个评分分项逐项给运行期见证（provenance / continuity / baseline_gaps / date_policy / exceptions）+ `/app/output/evidence/` 六件证据（run_manifest、window_ledger、identity_graph、changes、delivery_log、replay）；机制沿用 v1.3.0（= v1.2.0 + 三处只读字段），回归 PASS 202/202、剥离新增字段后与 v1.3.0 逐键一致（得分 68.6667，已出分） |
 | 文献阅读 | 多文档比较与整合 | v1.0.0-探针 | 文献阅读/多文档比较与整合/v1.0.0-探针 | 137438 | 能跑通的最小探针骨架：跨文档统一字段比较矩阵并预填 result.json，不加方向检查（得分 66，已出分；本题最高终分 67，rank 17） |
 
 | 文献阅读 | Nanopublication | v1.0.0-探针 | 文献阅读/Nanopublication/v1.0.0-探针 | 137442 | 探针骨架：按句拆断言并绑定原文引文，预填 result.json |
