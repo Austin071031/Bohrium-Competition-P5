@@ -1,0 +1,57 @@
+{
+  "case_id": "fixture-F5-conflict",
+  "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+  "example": true,
+  "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+  "retrieval_scope": {
+    "population": "adults with HFrEF",
+    "intervention": "SGLT2 inhibitors",
+    "study_type": "randomized trials"
+  },
+  "inclusion": [
+    "adults",
+    "HFrEF or heart failure with reduced ejection fraction",
+    "SGLT2 inhibitor",
+    "randomized trial"
+  ],
+  "exclusion": [
+    "pediatric or children",
+    "narrative review only"
+  ],
+  "materials": {
+    "candidates": "materials/candidates.json"
+  },
+  "output_contract": {
+    "fields": [
+      "检索结果",
+      "证据记录",
+      "状态说明"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "f5-001",
+      "title": "Pediatric SGLT2 inhibitor cohort in heart failure",
+      "authors": [
+        "Young, P."
+      ],
+      "year": 2022,
+      "doi": "10.0000/fixture.f5.conflict",
+      "venue": "Example Pediatric Journal",
+      "document_type": "cohort study",
+      "abstract": "This pediatric cohort study followed children with heart failure who received SGLT2 inhibitors; it does not study adults or use randomization.",
+      "conflicting_opinions": [
+        {
+          "reviewer": "reviewer_a",
+          "opinion": "include"
+        },
+        {
+          "reviewer": "reviewer_b",
+          "opinion": "exclude",
+          "basis": "E1: pediatric or children"
+        }
+      ],
+      "fixture": "conflicting_opinion"
+    }
+  ]
+}

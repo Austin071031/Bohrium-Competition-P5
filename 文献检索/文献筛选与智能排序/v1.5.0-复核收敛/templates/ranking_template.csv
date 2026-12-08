@@ -1,0 +1,4 @@
+rank,doc_id,tier,score,one_line_reason
+1,doc-01,A_core,95.0,"命中 I1/I3/I4；摘要报告随机对照"
+2,doc-05,B_method,87.4,"干预命中但人群不符，作方法参考"
+3,doc-02,E_pending,55.2,"判据 I2 证据不足（缺摘要）"
