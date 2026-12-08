@@ -13,7 +13,8 @@
 | GitHub 公开链接附加分 | 不领取（包内无 `GITHUB_URL.txt`，仓库保持私有） |
 | Attempt ID | **150176** |
 | 提交时间 | 2026-12-08 01:43（北京时间）；平台 `createdAt` 2026-12-07T17:43:46+00:00 |
-| 平台状态 | `status=submitted`、`scoringState.state=queued`、`workerStatus=queued`、`rawMessagesAvailable=true`（待出分） |
+| 状态 | scored（终分已出：`scoringState.state=final`、`scoreIsFinal=true`、`resultsJson.harbor_status=scored`；`outcome=partial`） |
+| 得分 | **56 / 100**（`harbor_score` 56.0、`harbor_errors` 0） |
 | 查询命令 | `playground status --attempt-id 150176 --json` |
 
 ## 好任务：这道题解决什么真实问题
@@ -125,3 +126,46 @@ echo "EXIT=$?"                          # 恒为 0，包括只能交付 partial 
 - 出分判据：`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`harbor_errors=0`
 - 代码入库 commit：`f752c38`（提交前推送）；出分与终分的回填 commit 见仓库历史
 - 止损口径：本份终分相对父本 v1.1.0（60.6667）涨幅小于 3 或下降，则下一会话不得把 v1.3.0 当作父版本
+
+## 出分回填（2026-12-08）
+
+出分结果（2026-12-08 02:14 北京时间，平台 `updatedAt` 2026-12-07T18:14:36+00:00）：终分 **56**，`harbor_score` 56.0、`harbor_errors` 0、`scored_by` playground-worker/harbor-lbg、`outcome` partial；`execLog` 与 `zeroReason` 均为 null。相对父版本 v1.1.0（60.6667）为 **−4.6667**。按止损口径，本版不作为下一会话的父版本，本题最高终分仍是 v1.1.0 的 60.6667。评语原文见下方 `<!-- platform-verbatim attempt=150176 -->` 标记对之间。
+
+<!-- platform-verbatim attempt=150176 -->
+```json
+{
+  "attempt_id": 150176,
+  "status": "scored",
+  "outcome": "partial",
+  "execStatus": "completed",
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.56,
+    "harbor_score": 56.00000000000001,
+    "harbor_status": "scored",
+    "score_percent": 56,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "displayScore": 56,
+    "scoreMax": 100,
+    "zeroReason": null,
+    "zeroEvidence": {}
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.56,
+    "playground_score": 56,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+    "total_score": 56,
+    "trace_factor": 1
+  }
+}
+```
+<!-- /platform-verbatim -->
