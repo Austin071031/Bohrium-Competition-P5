@@ -10,6 +10,10 @@
 | 复核 | `python3 /skills/weekly-skill/scripts/run.py --verify` |
 | 提交身份 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
 | 领取 GitHub 附加分 | 否（仓库私有，不写 `GITHUB_URL.txt`；该 5 分记 0） |
+| Attempt ID | 150550（2026-12-08T07:38:28+00:00 创建，北京时间 15:38） |
+| 状态 | evaluation_error（`harbor_status=evaluation_error`、`non_scored_subtype=evaluation_error`、`scoringState.state=failed`、`scoreIsFinal=false`，未形成分数） |
+| 得分 | 未形成分数（外层 `score` 为 0 但 `scoreIsFinal=false`，按字段规则不记 0 分） |
+| 查询命令 | `playground status --attempt-id 150550 --json` |
 
 ## 0. 题面原文摘录（`GET /api/challenges/challenge-1e85736f` 的 `content`）
 
@@ -99,7 +103,12 @@
 - 健康检查（提交前只读）：2026-12-08 15:40 北京时间；本题最近一条 `scored` 为
   **150324，68.6667**（2026-12-08 10:10 北京时间提交 / 11:05 出分）；本账号本题无在途
   attempt。
-- 终态：按 §8 的等待阶梯读取，见下方平台标记块。
+- 终态（2026-12-08 16:46 北京时间单次 `status`）：`status=pending_review`、
+  `execStatus=failed`、`score=0`、`resultsJson.harbor_status=evaluation_error`、
+  `non_scored_subtype=evaluation_error`、`harbor_errors=0`、`scoringState.state=failed`、
+  `scoreIsFinal=false`、`execLog` 为 `STANDALONE_INGRESS … "copied": true … "files": 7`
+  后接 `Standalone evaluation failed: JudgeUnavailable`、`return_code=1`、`timed_out=False`。
+  包已通过入站，失败在判官启动；本次未形成分数，本题最高终分仍为 v1.4.0-证据闭环的 68.6667。
 
 <!-- platform-verbatim attempt=150550 -->
 **12 分钟，北京时间 2026-12-08 15:50**
@@ -117,4 +126,24 @@ resultsJson: null
 scoringState: {"actionNeeded": false, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "evaluating", "workerStatus": "evaluating", "zeroEvidence": {}, "zeroReason": null}
 execLog: None
 ```
+
+**终态，北京时间 2026-12-08 16:46（提交后约 68 分钟）**
+```
+status: pending_review
+execStatus: failed
+score: 0
+resultsJson: {"harbor_status": "evaluation_error", "harbor_reward": null, "harbor_score": null, "harbor_errors": 0, "non_scored_subtype": "evaluation_error", "scored_by": "playground-worker/harbor-lbg"}
+scoringState: {"displayScore": null, "scoreIsFinal": false, "state": "failed", "scoreMax": 100, "overrideInEffect": false}
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "357743ab9c75b52194d35834cbbbdfeece0c9b2eeb3dc2dedaf9afff5e387d80", "files": 7}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+updatedAt: 2026-12-08T08:17:55+00:00
+```
+
 <!-- /platform-verbatim attempt=150550 -->
