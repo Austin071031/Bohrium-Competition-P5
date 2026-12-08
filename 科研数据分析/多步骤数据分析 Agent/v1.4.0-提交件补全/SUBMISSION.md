@@ -8,7 +8,7 @@
 | 代码父本 | `v1.1.0-增益补齐`（attempt 140215，终分 60.6667，本题最高） |
 | 不作父本 | `v1.0.0-探针`（139550，56）、`v1.2.0-跨表协议`（149786，58）、`v1.3.0-交付可见`（150176，56） |
 | 新版本目录 | `科研数据分析/多步骤数据分析 Agent/v1.4.0-提交件补全` |
-| Attempt ID | 提交后回填（见文末） |
+| Attempt ID | 150430（已提交，`status=submitted`、`scoringState.state=queued`、`queuePosition=685`；`score: 0` 为排队占位，不是成绩） |
 | GitHub 附加分 | 否（用户 2026-12-08 当面决定）；仓库私有、无 `GITHUB_URL.txt` |
 | 额度 | limit=5、used=4，本次为第 5 次；交完后本题额度用尽 |
 
@@ -85,9 +85,17 @@ P1 未动 `statx.py`、`SKILL.md`、`README.md`、`CHANGELOG.md`、`examples/`�
 
 `playground submit --challenge-id agent-6aefb2fd --bundle build-msda2/final.zip --raw-messages build-msda2/native_trace.jsonl`（本会话只执行一次；未重跑、未打 `/score`）。
 
-- Attempt ID：提交后回填
-- bundle sha256：提交后回填
-- 平台状态字段：提交后回填
+- Attempt ID：**150430**
+- bundle：`build-msda2/final.zip`，sha256 `93e4ba8af982e0d92a89cac920eaa6e70eb30ec175fc726f1668e123462835d4`，1,146,485 字节 / 36 条目 / `outputs/` 11 文件
+- 轨迹：`build-msda2/native_trace.jsonl`（本会话真实导出，`playground trace validate` = `valid: true`，397 可用事件），包内 `native_trace/native_trace.jsonl` 与之逐字节相同
+- 平台原文状态（`playground status --attempt-id 150430 --json`，2026-12-08 13:52 北京时间）：
+  - `status`: `submitted`；`outcome`: `null`；`score`: `0`（排队占位）
+  - `scoringState`: `{"state": "queued", "workerStatus": "queued", "scoreIsFinal": false, "displayScore": null, "provisionalScore": null, "actionNeeded": false, "scoreMax": 100, "zeroReason": null, "zeroEvidence": {}}`
+  - `scoringQueue`: `{"stage": "queued", "queuePosition": 685, "submittedAt": "2026-12-08T05:52:50+00:00", "waitingSeconds": 8, "workerReceivedAt": null}`
+  - `resultsJson`: `null`；`harness`: `dsh`；`modelTag`: `deepseek-v4.1-flash-1017`；`rawMessagesAvailable`: `true`；`traceCount`: 0
+  - `skills`: `[]` —— **提交后 attempt 记录层面的 `skills` 字段仍为空**。包内 `skills/manifest.json`（`playground-skill-evidence/v1`，1 个技能、11 文件逐文件 sha256）与 `submission.json` 的 `skills = {"manifest": "skills/manifest.json", "count": 1, "names": ["multi-step-data-analysis"]}` 均完整；按第六次提示词「若仍为空，如实记录，不重交」执行，未重交。
+  - `version`: `null`；`changelog`: `null`（与历史四次一致）
+- 本会话只执行一次 submit，未重跑、未打 `/score`；本题接收额度 limit=5、used=5，已用尽
 
 <!-- platform-verbatim -->
 （本次提交后平台仍在评测队列，平台原文状态与终分待下一会话按 `playground status --attempt-id <id>` 写回此标记对内。）
