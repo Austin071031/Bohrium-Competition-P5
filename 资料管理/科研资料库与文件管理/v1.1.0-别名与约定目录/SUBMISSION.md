@@ -13,7 +13,7 @@
 | bundle sha256 | eeb3841c572b84559e99aa16f645ffeb844f2c50bd24bcc3fe1ce05392ec2bc8（35 条目 / 181646 字节，清洗后） |
 | native_trace sha256 | ba992a1ea88a793ce08d3c2a663b00cfe1ab66c2bca1ac7dee0d045ccbfd1ee6 |
 | 提交时间 | 2026-12-05T11:59:07Z（北京时间 19:59:07） |
-| 查询命令 | `playground status --attempt-id 145575 --json`（2026-12-07 21:58 北京时间） |
+| 查询命令 | `playground status --attempt-id 145575 --json`（2026-12-08 10:29 北京时间） |
 | 出分时间 | 2026-12-05T12:29:30Z（北京时间 2026-12-05 20:29:30），提交后约 30 分钟 |
 
 ## 覆盖表（行 = 本期 content 原句）

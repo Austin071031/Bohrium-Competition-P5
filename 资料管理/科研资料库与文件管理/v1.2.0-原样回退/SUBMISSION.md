@@ -5,9 +5,10 @@
 | 挑战 ID | challenge-2bfd9194 |
 | 赛道 / 题目 | 资料管理 / 科研资料库与文件管理 |
 | Attempt ID | 150131 |
-| 状态 | 已提交·待出分 |
-| 得分 | 待出分 |
-| 查询命令 | `playground status --attempt-id <ID> --json`（提交后查询一次，不轮询） |
+| 状态 | 已出分 |
+| 得分 | 64.3333 |
+| 查询命令 | `playground status --attempt-id 150131 --json`（2026-12-08 10:29 北京时间） |
+| 出分时间 | 2026-12-07T16:07:11Z（北京时间 2026-12-08 00:07:11），提交后约 51 分钟 |
 | 方向 | 原样回退：68.6667 形态零改动重交 |
 | 父版链 | 149386（v1.1.1-别名与约定目录重包，0）← 145575（v1.1.0-别名与约定目录，0）← 138898（v1.0.0-初版，68.6667） |
 | 源提交 | b84a2045ff0df6b8bb62feae78fc7c929c6e5890（Academic-Document-Management，科研资料库与文件管理/v2.2.0-元数据正确性强化） |
@@ -130,3 +131,53 @@ python3 /skills/weekly-skill/scripts/provenance_pipeline.py --input /input --wor
 本份与 138898 的技能内容逐字节相同。
 回退依据是 145575、149386 两次 0 分，且同内容重包同样 0。
 本份不追求新增能力，只求回到已证明可出分的形态。
+
+<!-- platform-verbatim attempt=150131 -->
+```json
+{
+  "id": 150131,
+  "status": "scored",
+  "score": 64.3333,
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.64333333,
+    "harbor_score": 64.33333300000001,
+    "harbor_status": "scored",
+    "score_percent": 64.333333,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.64333333,
+    "playground_score": 64.333333,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 64.333333,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 64.3333,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "createdAt": "2026-12-07T15:16:02+00:00",
+  "updatedAt": "2026-12-07T16:07:11+00:00"
+}
+```
+<!-- /platform-verbatim -->
+
+## 出分说明
+
+- 判词为正向模板（Solid），`gradable=true`、`trace_factor=1`、`execLog=null`，与 145575、149386 那两次的 not a complete, genuinely-derived solution 不同。
+- 技能内容是 v1.0.0-初版 22 个文件的字节副本，与 138898（68.6667）逐字节相同。同一内容两次出分：68.6667 与 64.3333，相差 4.33 分；138898 那次带一次 Harbor 基础设施故障（trial_errors=1）。
+- 由此可判：0 分跟着 v1.1.0 的内容走，与打包、轨迹长度无关；v2.2.0 字节在本期窗口内仍能拿到 60 分以上，但同一份字节在本期案例集下比第四期（74）低约 10 分。
