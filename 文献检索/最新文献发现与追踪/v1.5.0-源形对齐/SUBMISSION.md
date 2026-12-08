@@ -87,5 +87,16 @@
 - 形态：7 个 UTF-8 文本文件、`outputs/` 根一个 `SKILL.md`、无 `.pyc`/二进制/符号
   链接/包内 `.jsonl`。
 - 提交命令：`playground submit --challenge-id challenge-1e85736f --outputs <7 文件暂存> --raw-messages native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh --bundle-out /tmp/v150.zip`
-- attempt / `bundle_sha256` / 配额 / 终态 / `execLog`：提交后写回（平台原文见下方
-  标记块）。
+- attempt：**150550**（2026-12-08T07:38:28+00:00 创建，北京时间 15:38）
+- 包：`/tmp/v150.zip`，`bundle_sha256=d21949a419b497e910f465b74b87804f0ccc7ed92c671a1811c807be5b329a19`，
+  4,301,238 字节；技能载荷 7 个 UTF-8 文本文件、175,542 字节，`outputs/` 恰好 7 个文件。
+- 轨迹：`native_trace.jsonl`（本次构建会话真实 conversation-record 导出，553 条，
+  `playground trace validate` → `valid=true`，令牌脱敏）。
+- 配额（平台返回，照原样）：`policy=contest-rounds-v5-20261203-bohr-dec-5`、`limit=5`、
+  `used=3`、`refused=false`。
+- 提交身份核对：`attempt.modelTag=deepseek-v4.1-flash-1017`、`attempt.harness=dsh`、
+  `rawMessagesAvailable=true`、`countsTowardQuota=false`。
+- 健康检查（提交前只读）：2026-12-08 15:40 北京时间；本题最近一条 `scored` 为
+  **150324，68.6667**（2026-12-08 10:10 北京时间提交 / 11:05 出分）；本账号本题无在途
+  attempt。
+- 终态：按 §8 的等待阶梯读取，见下方平台标记块。
