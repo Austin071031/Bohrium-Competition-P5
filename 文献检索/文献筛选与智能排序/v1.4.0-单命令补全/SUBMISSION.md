@@ -7,8 +7,8 @@
 | 分数地板父版本 | v1.1.0-判据分层（attempt 145751，**64.6667**，`harbor_status=scored`，`scoreIsFinal=true`） |
 | 方向 | 把调用退回一条命令（回收可用性 +1、稳定性 +1 = +7/3）；判读降为可选且改为单调补全（只补 unknown）；把十六个评分格做成可执行审计 |
 | Attempt ID | **150553**（干净包；150552 为打包误传的失败记录，见 §9） |
-| 状态 | submitted · scoringState=queued（提交响应与单查均无 execLog/预检报错；queued 不是预检结论，终态以平台为准） |
-| 得分 | —（未评测；provisional 0 非终分） |
+| 状态 | 已出分（`status=scored`、`harbor_status=scored`、`scoringState.state=final`、`scoreIsFinal=true`） |
+| 得分 | 61.3333（harbor_score 61.333333；低于最高终分 64.6667，也低于父版本 62.3333） |
 | 查询命令 | `playground status --attempt-id 150553 --json` |
 
 ## 1. 分数账与本次攻击面
@@ -157,7 +157,7 @@ N3 status=partial:  audit 15/16 failed=[1]
 | 单次 status 分类（150553） | **待出分（queued）**。`status=submitted`、`execStatus=None`、`execLog=None`、`changelog=None`、`scoringState={"state":"queued","workerStatus":"queued","scoreIsFinal":false,"scoreMax":100}`、`score=0`（provisional） |
 | execLog 原文 | null（截至单查无内容；149112 的教训是预检失败可能晚到，故只陈述"响应与单查均无报错"，不宣称预检通过） |
 | contest_upload_quota 原文 | `{"policy":"contest-rounds-v5-20261203-bohr-dec-5","rule_id":"bohr-product-2026-12","account_id":"a0516","limit":5,"used":4,"refused":false,"window_start":"2026-12-02T13:00:00Z","window_end":"2026-12-31T16:00:00Z","admitted_at":"2026-12-08T07:44:47.128209Z","timezone":"Asia/Shanghai"}` |
-| 150552（失败记录，不粉饰） | 首次上传时 bundle 混入 dry-run 产物 `outputs/playground-arm.zip`（5.3 MB 二进制），`artifacts=39`、`bundle_bytes=16011966`、`bundle_sha256=0f8b9b6788b9a2f4cb35477db5494959f65996bb6ab609ff1697c094c86de45a`；提交响应 `status=submitted`、单查 `scoringState.state=queued`、`execLog=null`。已删除误入文件、以 `--bundle-out /tmp/v140-arm.zip` 重传 150553 |
+| 150552（失败记录，不粉饰） | 首次上传时 bundle 混入 dry-run 产物 `outputs/playground-arm.zip`（5.3 MB 二进制），`artifacts=39`、`bundle_bytes=16011966`、`bundle_sha256=0f8b9b6788b9a2f4cb35477db5494959f65996bb6ab609ff1697c094c86de45a`；提交响应 `status=submitted`、单查 `scoringState.state=queued`、`execLog=null`。已删除误入文件、以 `--bundle-out /tmp/v140-arm.zip` 重传 150553；**终态复核（2026-12-08 16:34 北京时间）**：`status=pending_review`、`score=0`、`scoringState.state=failed`、`scoreIsFinal=false`、`countsTowardQuota=false`，execLog 命中「未进入沙箱评测 · 格式不匹配（不扣次数）」——`outputs/playground-arm.zip` 属不支持的文件类型（`unsupported Skill resource`）。预检失败、未评分、不扣次数 |
 
 ## 10. 已知限制与未完成项
 
@@ -168,3 +168,16 @@ N3 status=partial:  audit 15/16 failed=[1]
   主动弃权（`criterion_wording_unmapped`），不做猜测。
 - 本机无官方案例材料，验证全部用自建夹具；真实评分只在平台端发生。
 - 不复述令牌；不写「预计得分」。版本级未完成：提交后回填 attempt id 与配额原文。
+
+<!-- platform-verbatim attempt=150553 -->
+评语（原文）：null（平台未附文字评语）
+execLog（原文）：null（无预检失败、无报错）
+scorecard（原文）：{"harbor_replay_executed": 1, "harbor_reward": 0.61333333, "harbor_score": 61.333333, "trace_score": null}
+status / 终态字段：status=scored；resultsJson.harbor_status=scored；scoringState.state=final；scoringState.scoreIsFinal=true；score=61.3333；countsTowardQuota=false；github_reason=null
+<!-- /platform-verbatim attempt=150553 -->
+
+<!-- platform-verbatim attempt=150552 -->
+评语（原文）：null（未进入评测，无评语）
+execLog（原文）：【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/playground-arm.zip 属于不支持的文件类型（unsupported Skill resource: playground-arm.zip）；results/playground-arm.zip 属于不支持的文件类型（unsupported Skill resource: playground-arm.zip）。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。
+status / 终态字段：status=pending_review；score=0；scoringState.state=failed；scoreIsFinal=false；countsTowardQuota=false
+<!-- /platform-verbatim attempt=150552 -->
