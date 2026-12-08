@@ -4,6 +4,11 @@
 - 赛道：学术审查
 - 版本目录：`学术审查/研究方法与统计审查/v2.0.0-统计核对`
 - 上一版：`v1.0.0-复算审查单`（attempt 150497，0 分，未出有效产物）
+- Attempt ID：151092
+- 状态：待出分（`status=submitted`，`scoringState.state=evaluating`，`scoringState.scoreIsFinal=false`）
+- 得分：—
+- 查询命令：`playground status --attempt-id 151092 --json`
+- 查询时间：2026-12-08 23:53（北京时间）
 
 ## 好任务
 
