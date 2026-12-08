@@ -12,7 +12,7 @@
 | 本地检查后退出码 | 0 |
 | 状态 | 已出分 |
 | 得分 | 73.3333 |
-| 查询命令 | `playground status --attempt-id 150002 --json` |
+| 查询命令 | `playground status --attempt-id 150002 --json`（2026-12-08 16:38 北京时间复核，状态与得分未变） |
 | `--model` | `deepseek-v4.1-flash-1017`（取自本会话真实轨迹 `request/context` 与 `assistant/message.source`） |
 | `--harness` | `dsh`（与本账号同环境已出分 attempt 149756 / 149786 一致） |
 | bundle sha256（正式提交返回） | `f2e1dc5d218dacf68900dc3f9de8b6bd231c9452522fa60b7e34af7dae78cc23` |

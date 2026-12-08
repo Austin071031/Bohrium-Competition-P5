@@ -11,7 +11,7 @@
 | 本地检查后退出码 | 0 |
 | 状态 | evaluation_error |
 | 得分 | evaluation_error |
-| 查询命令 | `playground status --attempt-id 149102 --json` |
+| 查询命令 | `playground status --attempt-id 149102 --json`（2026-12-08 16:38 北京时间复核，状态与得分未变） |
 
 <!-- platform-verbatim attempt=149102 -->
 status：pending_review

@@ -11,7 +11,7 @@
 | 本地检查后退出码 | 0 |
 | 状态 | evaluation_error |
 | 得分 | evaluation_error |
-| 查询命令 | `playground status --attempt-id 150301 --json` |
+| 查询命令 | `playground status --attempt-id 150301 --json`（2026-12-08 16:38 北京时间复核，状态与得分未变） |
 | `--model` | `deepseek-v4.1-flash-1017`（取自本会话轨迹 `model/selection`） |
 | `--harness` | `dsh` |
 | bundle sha256 | `64dc73dfa6b259590a34087827a35dae5c7f966c0122c9c5bb4436580b08685e` |

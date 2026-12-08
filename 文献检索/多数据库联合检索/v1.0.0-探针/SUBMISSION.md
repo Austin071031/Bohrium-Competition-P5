@@ -11,7 +11,7 @@
 | 本地夹具检查后退出码 | 0 |
 | 状态 | 已出分 |
 | 得分 | 67.6667 |
-| 查询命令 | `playground status --attempt-id 137450 --json` |
+| 查询命令 | `playground status --attempt-id 137450 --json`（2026-12-08 16:38 北京时间复核，状态与得分未变） |
 
 <!-- platform-verbatim attempt=137450 -->
 评语（scoringDetails.summary）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
