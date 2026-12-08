@@ -4,7 +4,17 @@
 - 赛道：学术审查
 - 版本目录：`学术审查/论文逻辑与论证审查/v1.0.0-论证链`
 - Attempt ID：150538
-- 状态：submitted/queued
+- 状态：已出分（scored / final）
+- 得分：73.33
+- 查询命令：`GET https://play.bohrium.com/api/attempts/150538`（本沙箱无 playground CLI，用同一令牌的 HTTP 等价接口）；查询时间 2026-12-08 17:26（北京时间）
+- 平台字段：status=scored，resultsJson.harbor_status=scored，scoringState.scoreIsFinal=true，scoringState.state=final；execLog 为空（无预检失败/缺包/被取代记录）；outcome=partial
+
+<!-- platform-verbatim attempt=150538 -->
+scoringDetails.summary: "Received and graded in full. Solid — refine for a more complete and rigorous solution."
+score: 73.3333 (displayScore 73.3333, harbor_score 73.333333, trace_factor 1.0)
+execLog: null
+zeroReason: null
+<!-- platform-verbatim-end -->
 - 方向：prepare → 立场/证据/章节判读 → fail-closed 闸门 → finalize
 
 ## 好任务
