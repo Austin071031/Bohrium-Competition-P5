@@ -8,3 +8,7 @@
 
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
+
+## 提交提示词
+
+- 第一次提交：`第一次提交提示词.md`，落地版本目录 `v1.0.0-论证链`。方向是 `prepare → 判读 → check → finalize` 一条论证审查链：prepare 建主张/承诺/锚点分层队列并做截断检测，模型按立场六态与推理链七型逐批判读并写四态结果状态，check 做逐字引文、立场防线、严重度三判据与截断诚实的 fail-closed 闸门，finalize 按 `output_contract` 透传写 `result.json` 与 `review_report.md`。
