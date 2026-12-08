@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schema/result.schema.json",
+  "title": "literature-screen-rank result.json",
+  "type": "object",
+  "required": ["case_id", "status", "status_reason", "output_contract", "summary", "sources", "uncertainty", "change_records", "limits"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"enum": ["success", "partial", "empty", "refused"]},
+    "status_reason": {"type": "string"},
+    "output_contract": {
+      "type": "object",
+      "required": ["检索结果", "证据记录", "状态说明"],
+      "properties": {
+        "检索结果": {"$ref": "#/$defs/retrieval"},
+        "证据记录": {"$ref": "#/$defs/evidence"},
+        "状态说明": {"$ref": "#/$defs/status"}
+      }
+    },
+    "summary": {"type": "object"},
+    "sources": {"type": "array"},
+    "uncertainty": {"type": "array"},
+    "change_records": {"type": "array"},
+    "limits": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "retrieval": {
+      "type": "object",
+      "required": ["research_question", "scope", "criteria", "candidates", "core_set", "ranking_rules", "counts"],
+      "properties": {
+        "research_question": {"type": "object"},
+        "scope": {"type": "object"},
+        "criteria": {"$ref": "#/$defs/criteria_list"},
+        "candidates": {"$ref": "#/$defs/candidates"},
+        "core_set": {"type": "array"},
+        "ranking_rules": {
+          "type": "object",
+          "required": ["k", "k_effective", "formula", "weights", "tie_policy", "cut_splits_tie"],
+          "properties": {
+            "k": {"type": "integer"},
+            "k_effective": {"type": "integer"},
+            "cut_splits_tie": {"type": "boolean"}
+          }
+        },
+        "counts": {
+          "type": "object",
+          "required": ["records_total", "keep", "pending", "exclude", "unique_studies", "clusters"]
+        },
+        "review_queue": {"type": "array"},
+        "review_effort": {"type": "object"}
+      }
+    },
+    "criteria_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "facet", "text", "type", "required", "hard", "any_of", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "facet": {"enum": ["population", "object", "intervention", "comparison", "outcome", "time", "study_type", "context"]},
+          "type": {"enum": ["include", "exclude"]},
+          "required": {"type": "boolean"},
+          "hard": {"type": "boolean"},
+          "any_of": {"type": "array", "items": {"type": "string"}},
+          "source": {"type": "string"},
+          "verbatim": {"type": "boolean"},
+          "derived": {"type": "boolean"}
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "title", "metadata", "decision", "tier", "relevance", "score", "score_parts", "criteria_hits", "reason", "confidence", "flags", "stability", "judgment_source", "evidence_flags"],
+        "properties": {
+          "doc_id": {"type": "string"},
+          "tier": {"enum": ["A_core", "B_method", "C_context", "E_pending", "D_excluded"]},
+          "decision": {"enum": ["keep", "pending", "exclude"]},
+          "rank": {"type": ["integer", "null"]},
+          "score": {"type": "number"},
+          "score_parts": {"type": "object"},
+          "criteria_hits": {"type": "array"},
+          "profile": {"type": "object"},
+          "stability": {"enum": ["stable", "fragile"]},
+          "exclusion_rule": {"type": ["string", "null"]},
+          "judgment_source": {"enum": ["model", "script_fallback"]},
+          "evidence_flags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["codebook_version", "criteria_source", "quote_verification", "judgment_coverage", "duplicate_clusters", "conflicts", "stability_checks", "contrast", "recheck"],
+      "properties": {
+        "quote_verification": {
+          "type": "object",
+          "required": ["checked", "verified", "failed"]
+        },
+        "judgment_coverage": {
+          "type": "object",
+          "required": ["records", "model", "script_fallback", "quotes_checked", "quotes_rejected"]
+        },
+        "duplicate_clusters": {"type": "array"},
+        "conflicts": {"type": "array"},
+        "stability_checks": {"type": "object"},
+        "contrast": {"type": "object"},
+        "recheck": {"type": "object"}
+      }
+    },
+    "status": {
+      "type": "object",
+      "required": ["completed", "not_completed", "empty_input", "missing_metadata", "input_conflicts", "access_limits", "interface_errors", "record_errors", "input_fixtures", "judgment_fallbacks"],
+      "properties": {
+        "empty_input": {"type": "boolean"},
+        "missing_metadata": {"type": "array"},
+        "input_conflicts": {"type": "array"},
+        "access_limits": {"type": "array"},
+        "interface_errors": {"type": "array"},
+        "record_errors": {"type": "array"},
+        "input_fixtures": {"type": "array", "items": {"type": "string"}},
+        "judgment_fallbacks": {"type": "array", "items": {"type": "object"}}
+      }
+    }
+  }
+}
