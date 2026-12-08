@@ -1,0 +1,17 @@
+{
+  "case_id": "EXAMPLE-minimal-001",
+  "output_contract": {
+    "review_report": "findings with locator, verbatim quote, verdict, severity, revision and rule_id",
+    "basis_and_limits": "evidence sources, checked-clean records, uncertainties and limits",
+    "status": "success | partial | failed",
+    "case_id": "the input case identifier"
+  },
+  "review_facets": [
+    "fact",
+    "citation_support",
+    "method",
+    "statistics",
+    "argument",
+    "norms"
+  ]
+}
