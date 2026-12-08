@@ -5,7 +5,7 @@
 | 挑战 ID | challenge-2bfd9194 |
 | 赛道 | 资料管理 |
 | 题目 | 科研资料库与文件管理 |
-| Attempt ID | 待填 |
+| Attempt ID | 150363 |
 | 状态 | 待出分 |
 | 得分 | 待填 |
 | 方向 | 别名兜底 + 契约键补全 + 证据产物 + 基线对照 |
@@ -17,9 +17,12 @@
 | 6 改 2 新 | 逐文件 diff 摘要见下表；SKILL.md frontmatter 与基线逐字节相同 |
 | 12 组夹具 | 两版各跑一遍，12/12 退出码 0/0；10 组六件主产物逐字节一致；f2/f4 为 P1/P2 预期增量（`parity_report.md`） |
 | A–J 闸门 | 演示案例（f1 同构）A–J 全 PASS（下表）；`manifest.csv` 的 utf-8-sig+CRLF 为基线既有行为，按平台证据要求保留 |
-| 最终 zip sha256 | 待填 |
-| 提交时间 | 待填 |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| 最终 zip sha256 | 8031bed42fdddb670911dcff5e1788251cf0d5055a3efffe8a841f3769d6e63f（137823 字节 / 37 条目；单次 `python3 zipfile` 构建，终包自检全过后未再改动） |
+| 平台 bundle_sha256 | 8031bed42fdddb670911dcff5e1788251cf0d5055a3efffe8a841f3769d6e63f（与本地一致） |
+| 窗口配额 | limit=5、used=5、refused=false（本期额度用满） |
+| native_trace | 165 条 conversation-record（role system/user/assistant/tool，时间升序），52608 字节；令牌值脱敏、超长正文截断带标记；包内 `native_trace/native_trace.jsonl` 与其逐字节相同 |
+| 提交时间 | 2026-12-08T03:22:49Z（北京时间 11:22:49） |
+| 查询命令 | `playground status --attempt-id 150363 --json` |
 
 ## 第一步：题面运行契约核对（逐条抄录）
 
