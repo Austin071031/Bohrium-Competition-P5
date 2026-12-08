@@ -7,8 +7,8 @@
 | 分数地板父版本 | v1.1.0-判据分层（attempt 145751，终分 64.6667，`harbor_status=scored`，`scoreIsFinal=true`，`deepseek-v4-flash-0731`/`dsh`） |
 | 方向 | 形态锁定：唯一功能改动是 `examples/judge/fixtures.jsonl` → `fixtures.json`（`.jsonl` 命中平台扩展名闸门）；把「能过预检的包」固化成 S1–S8 八条机器验收并逐条留证 |
 | Attempt ID | 150282 |
-| 状态 | submitted · scoringState=evaluating（提交响应无 execLog/无预检报错；**queued/evaluating 不是预检结论**，终态以平台最终状态为准） |
-| 得分 | —（未评测；provisional 0 非终分） |
+| 状态 | 已出分（`status=scored`、`harbor_status=scored`、`scoringState.state=final`、`scoreIsFinal=true`） |
+| 得分 | 62.3333（harbor_score 62.333333；低于最高终分 64.6667） |
 | 查询命令 | `playground status --attempt-id 150282 --json` |
 
 ## 1. 父版本与两次预检失败（两条死因不同）
@@ -215,6 +215,7 @@ RESULT: EQUIVALENT (9/9)
 | 提交响应 | `status=submitted`、`attempt_id=150282`、`bundle_sha256=d3e3fb7f02535de12a9a10b6c0bc5b6534919982eb734f147b53fb034cda2178`、`bundle_bytes=3590628`、`entries=83`、`native_trace_sha256=63cf5d2e0fdcc1a065edead4d6a5150ac9244d77c6d309ec70e89209ef2674d3`、`job_id=120558`、`worker_tenant=primary`；attempt_snapshot：`model_tag=deepseek-v4.1-flash-1017`、`harness=dsh`、`created_at=2026-12-08T01:33:14` |
 | bundle 形态核对（dry-run 与提交一致） | `expected_outputs=35`（unique 35），全部在 `outputs/` 下，扩展名仅 `csv/json/md/py`，无任何 `.jsonl`；`declared_model=deepseek-v4.1-flash-1017`、`declared_harness=dsh`、`model_source=declared`、`harness_source=declared` |
 | 单次 status 分类（§3.1） | **待出分（evaluating）**。`status=submitted`、`execStatus=None`、`execLog=None`、`changelog=None`、`scoringState={"state":"evaluating","workerStatus":"evaluating","scoreIsFinal":false,"scoreMax":100}`、`score=0`（provisional，非终分） |
+| 终态核对（150282，2026-12-08 14:57 北京时间） | **已出分**。`status=scored`、`harbor_status=scored`、`scoringState.state=final`、`scoreIsFinal=true`、`score=62.3333`、`countsTowardQuota=false`；`scorecard`：`harbor_replay_executed=1`、`harbor_reward=0.62333333`、`harbor_score=62.333333`、`trace_score=null`；`execLog=null`、`github_reason=null`。提交时读到 evaluating 属于评测进行中的中间态 |
 | execLog 原文 | null（截至本次单查无内容；149112 的教训是预检失败可能晚到数小时，故本文不宣称"预检通过"，只宣称"提交响应与单查均无预检报错"） |
 | contest_upload_quota 原文 | `{"policy":"contest-rounds-v5-20261203-bohr-dec-5","rule_id":"bohr-product-2026-12","account_id":"a0516","limit":5,"used":3,"refused":false,"window_start":"2026-12-02T13:00:00Z","window_end":"2026-12-31T16:00:00Z","admitted_at":"2026-12-08T01:33:16.408383Z","timezone":"Asia/Shanghai"}` |
 
@@ -227,4 +228,11 @@ RESULT: EQUIVALENT (9/9)
   全为 `script_fallback`，不冒充模型判读。
 - 本机无法拿到官方案例材料，全部验证用自建夹具；真实模型判读只会在评测端发生。
 - 不联网、不引入第三方依赖、脚本零模型调用。
-- 版本级未完成：已提交 attempt 150282（evaluating，待出分）；attempt id 已写回本节、题目级 SUBMISSION.md 与根 README.md。不轮询、不重交。
+- 版本级结论：attempt 150282 终分 **62.3333**（已出分），低于分数地板 64.6667。形态锁定目标达成（预检首次通过、包首次进入沙箱并完成 3 案例评测），但判读入环未带来质量增益：62.3333 落在 v1.1.0 的 64.6667 以下，说明本版相对 v1.1.0 至少丢了一个小格，或判读路径在评测端未被完整执行（`judgment_source` 覆盖情况需看平台产物）。attempt id 已写回本节、题目级 SUBMISSION.md 与根 README.md。
+
+<!-- platform-verbatim attempt=150282 -->
+评语（原文）：null（平台未附文字评语）
+execLog（原文）：null（无预检失败、无报错）
+scorecard（原文）：{"harbor_replay_executed": 1, "harbor_reward": 0.62333333, "harbor_score": 62.333333, "trace_score": null}
+status / 终态字段：status=scored；resultsJson.harbor_status=scored；scoringState.state=final；scoringState.scoreIsFinal=true；score=62.3333；countsTowardQuota=false；github_reason=null
+<!-- /platform-verbatim attempt=150282 -->
