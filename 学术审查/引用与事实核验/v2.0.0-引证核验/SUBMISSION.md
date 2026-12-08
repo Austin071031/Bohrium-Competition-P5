@@ -4,6 +4,8 @@
 - 赛道：学术审查
 - 版本目录：`学术审查/引用与事实核验/v2.0.0-引证核验`
 - 提交次数：第二次（第一次 `v1.0.0-审证链` 得 0 分）
+- Attempt ID：`150926`（已提交·queued，待出分；bundle sha256 `93b8650508ee53af3947f57f79aa8136dd0913d19788d437f32722f06710bb3a`，271019 字节，34 entries；native_trace sha256 `4c4eff51e191eccd66c64da7b3030be2e694d8fa6355b5238ed2c9e82bfd8c98`，182088 字节）
+- 本次真实 model / harness：`deepseek-v4.1-flash-1017` / `dsh`
 - 方向：prepare → 立场/引用/证据判读 → fail-closed 闸门 → finalize
 
 第一次得 0 分的原因不是打包：本包与兄弟版本 `v1.0.0-论证链`（平台 73.33 分）的包结构一致（21 文件、`arm_version`、入口 `src/reproduce.py`、trace 结构相同），且 Harbor 已执行。0 分出在内容行为：`v1.0.0-审证链` 用“先建 800+ 队列、对快照 sha256 做硬闸门、来源不在输入即判失败”的 fail-closed 设计，在真实 LLM harness 里把模型逼到要么过不了校验、要么交空结果。本版本改成对齐评分细则六类得分点的引证核验链。
