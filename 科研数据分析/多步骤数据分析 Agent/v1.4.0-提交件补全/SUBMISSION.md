@@ -8,7 +8,10 @@
 | 代码父本 | `v1.1.0-增益补齐`（attempt 140215，终分 60.6667，本题最高） |
 | 不作父本 | `v1.0.0-探针`（139550，56）、`v1.2.0-跨表协议`（149786，58）、`v1.3.0-交付可见`（150176，56） |
 | 新版本目录 | `科研数据分析/多步骤数据分析 Agent/v1.4.0-提交件补全` |
-| Attempt ID | 150430（已提交，`status=submitted`、`scoringState.state=queued`、`queuePosition=685`；`score: 0` 为排队占位，不是成绩） |
+| Attempt ID | 150430 |
+| 状态 | scored（终分已出：`scoringState.state=final`、`scoreIsFinal=true`、`resultsJson.harbor_status=scored`；`outcome=partial`） |
+| 得分 | **64.3333 / 100**（`harbor_score` 64.333333、`harbor_errors` 0）；本题五次提交中的最高终分 |
+| 查询命令 | `playground status --attempt-id 150430 --json` |
 | GitHub 附加分 | 否（用户 2026-12-08 当面决定）；仓库私有、无 `GITHUB_URL.txt` |
 | 额度 | limit=5、used=4，本次为第 5 次；交完后本题额度用尽 |
 
@@ -88,7 +91,7 @@ P1 未动 `statx.py`、`SKILL.md`、`README.md`、`CHANGELOG.md`、`examples/`�
 - Attempt ID：**150430**
 - bundle：`build-msda2/final.zip`，sha256 `93e4ba8af982e0d92a89cac920eaa6e70eb30ec175fc726f1668e123462835d4`，1,146,485 字节 / 36 条目 / `outputs/` 11 文件
 - 轨迹：`build-msda2/native_trace.jsonl`（本会话真实导出，`playground trace validate` = `valid: true`，397 可用事件），包内 `native_trace/native_trace.jsonl` 与之逐字节相同
-- 平台原文状态（`playground status --attempt-id 150430 --json`，2026-12-08 13:52 北京时间）：
+- 平台原文状态（`playground status --attempt-id 150430 --json`，2026-12-08 13:52 北京时间**提交时快照**；终分与最终状态见文末「出分回填」）：
   - `status`: `submitted`；`outcome`: `null`；`score`: `0`（排队占位）
   - `scoringState`: `{"state": "queued", "workerStatus": "queued", "scoreIsFinal": false, "displayScore": null, "provisionalScore": null, "actionNeeded": false, "scoreMax": 100, "zeroReason": null, "zeroEvidence": {}}`
   - `scoringQueue`: `{"stage": "queued", "queuePosition": 685, "submittedAt": "2026-12-08T05:52:50+00:00", "waitingSeconds": 8, "workerReceivedAt": null}`
@@ -97,6 +100,62 @@ P1 未动 `statx.py`、`SKILL.md`、`README.md`、`CHANGELOG.md`、`examples/`�
   - `version`: `null`；`changelog`: `null`（与历史四次一致）
 - 本会话只执行一次 submit，未重跑、未打 `/score`；本题接收额度 limit=5、used=5，已用尽
 
-<!-- platform-verbatim -->
-（本次提交后平台仍在评测队列，平台原文状态与终分待下一会话按 `playground status --attempt-id <id>` 写回此标记对内。）
+<!-- platform-verbatim attempt=150430 -->
+```json
+{
+  "attempt_id": 150430,
+  "challenge_id": "agent-6aefb2fd",
+  "status": "scored",
+  "score": 64.3333,
+  "outcome": "partial",
+  "createdAt": "2026-12-08T05:52:50+00:00",
+  "updatedAt": "2026-12-08T06:25:00+00:00",
+  "harness": "dsh",
+  "modelTag": "deepseek-v4.1-flash-1017",
+  "execStatus": "completed",
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
+  "skills": [],
+  "version": null,
+  "changelog": null,
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "displayScore": 64.3333,
+    "provisionalScore": null,
+    "overrideInEffect": false,
+    "actionNeeded": false,
+    "scoreMax": 100,
+    "zeroReason": null,
+    "zeroEvidence": {}
+  },
+  "resultsJson": {
+    "harbor_status": "scored",
+    "harbor_reward": 0.64333333,
+    "harbor_score": 64.33333300000001,
+    "harbor_errors": 0,
+    "score_percent": 64.333333,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.64333333,
+    "playground_score": 64.333333,
+    "source": "harbor_worker",
+    "total_score": 64.333333,
+    "trace_factor": 1,
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution."
+  },
+  "execLog": null
+}
+```
 <!-- /platform-verbatim -->
+
+出分回填（2026-12-08 16:27 北京时间查询；平台 `updatedAt` = 2026-12-08T06:25:00+00:00，即 2026-12-08 14:25 北京时间；`createdAt` = 2026-12-08T05:52:50+00:00，即 13:52 北京时间）：
+
+- 终分 **64.3333**（`harbor_score` 64.333333、`harbor_errors` 0、`outcome=partial`、`execLog` 与 `zeroReason` 均为 null），判据 `status=scored` + `resultsJson.harbor_status=scored` + `scoreIsFinal=true` + `state=final` 全部满足。
+- 相对父本 `v1.1.0-增益补齐`（140215，60.6667）为 **+3.6666**，是本题唯一越过止损门槛（涨幅 ≥3）的一次，取代 60.6667 成为本题最高终分；相对被冻结掉的 v1.2.0（58）为 +6.3333、v1.3.0（56）为 +8.3333。
+- 评语档位从 `v1.2.0`/`v1.3.0` 的「Partial credit — push your agent for a more complete, genuinely-derived solution.」升为「Solid — refine for a more complete and rigorous solution.」，与 60.6667 那次同档。评语原文见上方标记对。
+- 提交后记录层 `skills` 仍为 `[]`（与六次一致）：包内 `skills/manifest.json` 与 `submission.json` 的 `skills` 记录完整，但 attempt 字段未反映，属平台侧记录口径，未重交。
+- 本题额度 limit=5 已用尽（used=5），此为第 5 次提交。
