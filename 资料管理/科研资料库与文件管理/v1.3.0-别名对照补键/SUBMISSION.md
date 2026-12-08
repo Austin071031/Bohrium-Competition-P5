@@ -6,8 +6,8 @@
 | 赛道 | 资料管理 |
 | 题目 | 科研资料库与文件管理 |
 | Attempt ID | 150363 |
-| 状态 | 待出分 |
-| 得分 | 待填 |
+| 状态 | 已出分 |
+| 得分 | 68.3333 |
 | 方向 | 别名兜底 + 契约键补全 + 证据产物 + 基线对照 |
 | 父版本 | 150131（v1.2.0-原样回退，终分 64.3333） |
 | 父版链 | 150131(64.3333) ← 149386(0) ← 145575(0) ← 138898(68.6667) |
@@ -22,6 +22,7 @@
 | 窗口配额 | limit=5、used=5、refused=false（本期额度用满） |
 | native_trace | 165 条 conversation-record（role system/user/assistant/tool，时间升序），52608 字节；令牌值脱敏、超长正文截断带标记；包内 `native_trace/native_trace.jsonl` 与其逐字节相同 |
 | 提交时间 | 2026-12-08T03:22:49Z（北京时间 11:22:49） |
+| 出分时间 | 2026-12-08T04:19:03Z（北京时间 12:19:03），提交后约 56 分钟 |
 | 查询命令 | `playground status --attempt-id 150363 --json` |
 
 ## 第一步：题面运行契约核对（逐条抄录）
@@ -102,3 +103,20 @@
 ## 出分后处置（本会话只记录）
 
 本期 5 次额度已用满，不再提交任何字节。出分后只回填终分/判词/status 并刷新榜单，不改版本内容、不改包、不删除 attempt。
+
+<!-- platform-verbatim attempt=150363 -->
+```text
+status=scored
+score=68.3333
+resultsJson.harbor_status=scored
+resultsJson.harbor_reward=0.68333333
+scoringState.scoreIsFinal=true
+scoringState.state=final
+scoringDetails.gradable=true
+scoringDetails.trace_factor=1
+scoringDetails.source=harbor_worker
+scoringDetails.summary=Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog=null
+createdAt=2026-12-08T03:22:49+00:00
+updatedAt=2026-12-08T04:19:03+00:00
+```
