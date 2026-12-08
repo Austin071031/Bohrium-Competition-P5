@@ -1,0 +1,44 @@
+{
+ "message": {
+  "items": [
+   {
+    "DOI": "10.9001/seen",
+    "title": "Seen Single",
+    "author": [
+     {
+      "family": "Li"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       7
+      ]
+     ]
+    },
+    "container-title": "J"
+   },
+   {
+    "DOI": "10.9001/new",
+    "title": "New Single",
+    "author": [
+     {
+      "family": "Chen"
+     }
+    ],
+    "published-print": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       9
+      ]
+     ]
+    },
+    "container-title": "J"
+   }
+  ]
+ }
+}

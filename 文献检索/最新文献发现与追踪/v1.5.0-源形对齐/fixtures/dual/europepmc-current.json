@@ -1,0 +1,20 @@
+{
+ "resultList": {
+  "result": [
+   {
+    "id": "MED9",
+    "source": "MED",
+    "doi": "10.9002/dual",
+    "title": "Dual Source Paper",
+    "authorString": "Nakamura A",
+    "journalTitle": "J",
+    "firstIndexDate": "2025-01-08",
+    "pubTypeList": {
+     "pubType": [
+      "journal article"
+     ]
+    }
+   }
+  ]
+ }
+}

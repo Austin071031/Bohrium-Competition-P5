@@ -1,0 +1,143 @@
+{
+ "message": {
+  "items": [
+   {
+    "DOI": "10.9003/seen",
+    "title": "Seen Four",
+    "author": [
+     {
+      "family": "Li"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       7
+      ]
+     ]
+    },
+    "container-title": "J"
+   },
+   {
+    "DOI": "10.9003/cross",
+    "title": "Crossref New Work",
+    "author": [
+     {
+      "family": "Chen"
+     }
+    ],
+    "published-print": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       9
+      ]
+     ]
+    },
+    "container-title": "J. Cross",
+    "created": {
+     "date-time": "2024-12-01T00:00:00Z"
+    },
+    "reference": [
+     {
+      "DOI": "10.9003/ref.1",
+      "key": "r1"
+     }
+    ]
+   },
+   {
+    "DOI": "10.9003/edge",
+    "title": "Edge Work",
+    "author": [
+     {
+      "family": "Kaplan"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       8
+      ]
+     ]
+    },
+    "container-title": "JMLR",
+    "relation": {
+     "is-preprint-of": [
+      {
+       "id": "10.48550/arxiv.2401.00001",
+       "id-type": "doi"
+      }
+     ]
+    },
+    "reference": [
+     {
+      "DOI": "10.9003/ref.2",
+      "key": "r2"
+     }
+    ]
+   },
+   {
+    "DOI": "10.9003/edge",
+    "title": "Edge Work",
+    "author": [
+     {
+      "family": "Kaplan"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       8
+      ]
+     ]
+    },
+    "container-title": "JMLR"
+   },
+   {
+    "DOI": "10.9003/titleA",
+    "title": "Title Only Work",
+    "author": [
+     {
+      "family": "Wu"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       9
+      ]
+     ]
+    },
+    "container-title": "J"
+   },
+   {
+    "DOI": "10.9003/titleB",
+    "title": "Title Only Work",
+    "author": [
+     {
+      "family": "Wu"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       9
+      ]
+     ]
+    },
+    "container-title": "J"
+   }
+  ]
+ }
+}

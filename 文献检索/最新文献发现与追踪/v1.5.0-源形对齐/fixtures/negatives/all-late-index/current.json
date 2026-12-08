@@ -1,0 +1,40 @@
+{
+ "items": [
+  {
+   "DOI": "10.9100/l",
+   "title": "Late One",
+   "author": [
+    {
+     "family": "Li"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      12,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "DOI": "10.9100/l2",
+   "title": "Late Two",
+   "author": [
+    {
+     "family": "Wang"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      12,
+      2
+     ]
+    ]
+   }
+  }
+ ]
+}

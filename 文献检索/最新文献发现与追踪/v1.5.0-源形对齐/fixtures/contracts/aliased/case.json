@@ -1,0 +1,27 @@
+{
+ "case_id": "FIX-CON-ALIAS",
+ "output_contract": [
+  "search_results",
+  "evidence",
+  "status_notes"
+ ],
+ "subscription": {
+  "query": "fixture FIX-CON-ALIAS",
+  "sources": [
+   "crossref"
+  ]
+ },
+ "window": {
+  "start": "2025-01-06T00:00:00Z",
+  "end": "2025-01-13T00:00:00Z",
+  "timezone": "UTC"
+ },
+ "materials": {
+  "previous_snapshot": [
+   "snapshot.json"
+  ],
+  "current_import": [
+   "current.json"
+  ]
+ }
+}

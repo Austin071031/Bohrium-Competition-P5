@@ -1,0 +1,34 @@
+{
+ "resultList": {
+  "result": [
+   {
+    "id": "MED1",
+    "source": "MED",
+    "doi": "10.9003/epmc",
+    "title": "EuropePMC New Work",
+    "authorString": "Nakamura A",
+    "journalTitle": "J. EPMC",
+    "firstPublicationDate": "2025-01-08",
+    "firstIndexDate": "2025-01-09",
+    "pubTypeList": {
+     "pubType": [
+      "journal article"
+     ]
+    }
+   },
+   {
+    "id": "PPR2",
+    "source": "PPR",
+    "arxiv": "2401.00001",
+    "title": "Edge Work",
+    "authorString": "Kaplan J",
+    "firstPublicationDate": "2025-01-07",
+    "pubTypeList": {
+     "pubType": [
+      "preprint"
+     ]
+    }
+   }
+  ]
+ }
+}

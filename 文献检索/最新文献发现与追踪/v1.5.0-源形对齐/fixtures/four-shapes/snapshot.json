@@ -1,0 +1,38 @@
+{
+ "items": [
+  {
+   "DOI": "10.9003/seen",
+   "title": "Seen Four",
+   "author": [
+    {
+     "family": "Li"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      1,
+      7
+     ]
+    ]
+   },
+   "container-title": "J"
+  },
+  {
+   "arxiv": "2401.00001",
+   "title": "Edge Work",
+   "author": [
+    {
+     "family": "Kaplan"
+    }
+   ],
+   "published": "2025-01-07",
+   "reference": [
+    {
+     "DOI": "10.9003/ref.2"
+    }
+   ]
+  }
+ ]
+}

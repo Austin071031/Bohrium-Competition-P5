@@ -1,0 +1,23 @@
+{
+ "items": [
+  {
+   "DOI": "10.9001/seen",
+   "title": "Seen Single",
+   "author": [
+    {
+     "family": "Li"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      1,
+      7
+     ]
+    ]
+   },
+   "container-title": "J"
+  }
+ ]
+}

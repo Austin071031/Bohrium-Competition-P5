@@ -1,0 +1,22 @@
+{
+ "items": [
+  {
+   "DOI": "10.9100/n",
+   "title": "No Date One",
+   "author": [
+    {
+     "family": "Li"
+    }
+   ]
+  },
+  {
+   "DOI": "10.9100/n2",
+   "title": "No Date Two",
+   "author": [
+    {
+     "family": "Wang"
+    }
+   ]
+  }
+ ]
+}

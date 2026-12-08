@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "DOI": "10.9003/import",
+   "title": "Imported But Older Work",
+   "author": [
+    {
+     "family": "Park"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2024,
+      12,
+      20
+     ]
+    ]
+   },
+   "import_state": "new_import",
+   "indexed_at": "2025-01-10"
+  }
+ ]
+}

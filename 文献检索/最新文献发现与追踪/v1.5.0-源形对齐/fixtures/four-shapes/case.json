@@ -1,0 +1,33 @@
+{
+ "case_id": "FIX-FOUR",
+ "output_contract": [
+  "检索结果",
+  "证据记录",
+  "状态说明"
+ ],
+ "subscription": {
+  "query": "fixture FIX-FOUR",
+  "sources": [
+   "crossref",
+   "europepmc",
+   "publisher"
+  ]
+ },
+ "window": {
+  "start": "2025-01-06T00:00:00Z",
+  "end": "2025-01-13T00:00:00Z",
+  "timezone": "UTC"
+ },
+ "materials": {
+  "previous_snapshot": [
+   "snapshot.json"
+  ],
+  "current_import": [
+   "crossref-current.json",
+   "europepmc-current.json",
+   "publisher.html",
+   "publisher.xml",
+   "import-state.json"
+  ]
+ }
+}
