@@ -3,8 +3,8 @@
 - 挑战：`challenge-16d4414d`
 - 赛道：学术审查
 - 版本目录：`学术审查/论文逻辑与论证审查/v1.0.0-论证链`
-- Attempt ID：首次提交后回填
-- 状态：待提交
+- Attempt ID：150538
+- 状态：submitted/queued
 - 方向：prepare → 立场/证据/章节判读 → fail-closed 闸门 → finalize
 
 ## 好任务
@@ -72,7 +72,7 @@
 | 文件数 | 21（含本文件） |
 | 扩展名 | 仅 `md`、`json`、`py` |
 | 单文件上限 | 无超过 500KB；最大文件 41905 字节（`scripts/prepare_case.py`） |
-| 合计字节 | 176067 字节（对本目录全部文件求和） |
+| 合计字节 | 176059 字节（对本目录全部文件求和） |
 | 符号链接 | 无 |
 | 编码 | 全部严格 UTF-8，无 NUL |
 | `SKILL.md` | 根目录恰好一份；frontmatter `name: logic-argument-audit`，`description` 含触发条件、第一条命令、输出 |
