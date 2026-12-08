@@ -1,0 +1,6 @@
+id,facet,text,type,required,hard,source
+I1,population,"adults with type 2 diabetes",include,true,false,case.json#inclusion[0]
+I2,intervention,"SGLT2 inhibitor",include,true,false,case.json#inclusion[1]
+I3,study_type,"randomized controlled trial",include,true,false,case.json#inclusion[2]
+E1,population,"children or pediatric",exclude,false,true,case.json#exclusion[0]
+E2,study_type,"narrative review only",exclude,false,true,case.json#exclusion[1]

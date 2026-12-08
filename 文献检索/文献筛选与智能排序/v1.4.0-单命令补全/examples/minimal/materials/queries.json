@@ -1,0 +1,10 @@
+{
+  "note": "EXAMPLE query list only, not an official case input.",
+  "queries": [
+    {
+      "id": "q1",
+      "text": "SGLT2 inhibitor HFrEF randomized trial 2019:2024",
+      "source": "local fixture"
+    }
+  ]
+}

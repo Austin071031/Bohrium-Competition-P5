@@ -1,0 +1,331 @@
+{
+  "label": "EXAMPLE fixtures only — not an official contest case and not a formal answer",
+  "judgments": [
+    {
+      "criteria_hits": [
+        {
+          "id": "I1",
+          "quote": "it was not performed in adults with heart failure",
+          "state": "mismatch"
+        },
+        {
+          "id": "I2",
+          "quote": "not performed in adults with heart failure",
+          "state": "mismatch"
+        },
+        {
+          "id": "I3",
+          "quote": "examined the SGLT2 inhibitor in cardiac cell cultures",
+          "state": "match"
+        },
+        {
+          "id": "I4",
+          "quote": "did not use a randomized design",
+          "state": "mismatch"
+        },
+        {
+          "id": "E1",
+          "quote": null,
+          "state": "unknown"
+        },
+        {
+          "id": "E2",
+          "quote": null,
+          "state": "unknown"
+        },
+        {
+          "id": "I5",
+          "quote": "SGLT2 inhibitor",
+          "state": "match"
+        },
+        {
+          "id": "I6",
+          "quote": "did not include human participants",
+          "state": "mismatch"
+        },
+        {
+          "id": "I7",
+          "quote": "did not use a randomized design",
+          "state": "mismatch"
+        }
+      ],
+      "doc_id": "f1-001",
+      "fixture": "EXAMPLE fixture only - not an official contest case and not a formal answer",
+      "fixture_id": "F9-幻觉引文",
+      "note": "I3 quote is a rewording that does not occur in the abstract; the gate must drop it.",
+      "profile": {
+        "design": {
+          "quote": "This in vitro study",
+          "value": "in_vitro"
+        },
+        "intervention": {
+          "quote": "the SGLT2 inhibitor in cultured cardiac cells",
+          "value": "SGLT2 inhibitor"
+        },
+        "outcome": {
+          "quote": null,
+          "value": "unknown"
+        },
+        "population": {
+          "quote": "cultured cardiac cells",
+          "value": "cultured cardiac cells"
+        },
+        "species": {
+          "quote": "cultured cardiac cells",
+          "value": "cell"
+        },
+        "year": 2022
+      }
+    },
+    {
+      "criteria_hits": [
+        {
+          "id": "I1",
+          "quote": "it was not performed in adults with heart failure",
+          "state": "mismatch"
+        },
+        {
+          "id": "I2",
+          "quote": "not performed in adults with heart failure",
+          "state": "mismatch"
+        },
+        {
+          "id": "I3",
+          "quote": "the SGLT2 inhibitor in cultured cardiac cells",
+          "state": "match"
+        },
+        {
+          "id": "I4",
+          "quote": "did not use a randomized design",
+          "state": "mismatch"
+        },
+        {
+          "id": "E1",
+          "quote": null,
+          "state": "unknown"
+        },
+        {
+          "id": "E2",
+          "quote": null,
+          "state": "unknown"
+        },
+        {
+          "id": "I5",
+          "quote": "SGLT2 inhibitor",
+          "state": "match"
+        },
+        {
+          "id": "I6",
+          "quote": "did not include human participants",
+          "state": "mismatch"
+        },
+        {
+          "id": "I7",
+          "quote": "did not use a randomized design",
+          "state": "mismatch"
+        }
+      ],
+      "doc_id": "f1-001",
+      "fixture": "EXAMPLE fixture only - not an official contest case and not a formal answer",
+      "fixture_id": "F10-模型纠标题陷阱",
+      "note": "Semantic reading of the abstract: cell culture, no human participants, no randomization.",
+      "profile": {
+        "design": {
+          "quote": "This in vitro study",
+          "value": "in_vitro"
+        },
+        "intervention": {
+          "quote": "the SGLT2 inhibitor in cultured cardiac cells",
+          "value": "SGLT2 inhibitor"
+        },
+        "outcome": {
+          "quote": null,
+          "value": "unknown"
+        },
+        "population": {
+          "quote": "cultured cardiac cells",
+          "value": "cultured cardiac cells"
+        },
+        "species": {
+          "quote": "cultured cardiac cells",
+          "value": "cell"
+        },
+        "year": 2022
+      }
+    }
+  ],
+  "completion": [
+    {
+      "fixture_id": "F11-年龄与设计补全",
+      "case": {
+        "case_id": "fixture-F11-completion",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of drugX on clinical outcomes in adults, in randomized trials of human participants?",
+        "retrieval_scope": {
+          "population": "adults",
+          "intervention": "drugX",
+          "study_type": "randomized trial"
+        },
+        "inclusion": [
+          "adults",
+          "randomized trial",
+          "human participants"
+        ],
+        "exclusion": [
+          "animal studies"
+        ],
+        "k": 2,
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "candidates": [
+          {
+            "id": "c-001",
+            "title": "DrugX in a mixed-age cohort",
+            "authors": [
+              "A, A."
+            ],
+            "year": 2021,
+            "doi": "10.0000/fixture.f11.c001",
+            "venue": "Example Journal",
+            "document_type": "trial",
+            "abstract": "Participants were aged 45±12 years and received drugX or placebo. Allocation used block randomisation. Only human participants were enrolled."
+          },
+          {
+            "id": "c-002",
+            "title": "DrugX in a cohort of working-age patients",
+            "authors": [
+              "B, B."
+            ],
+            "year": 2020,
+            "doi": "10.0000/fixture.f11.c002",
+            "venue": "Example Journal",
+            "document_type": "cohort",
+            "abstract": "The cohort included 80 patients aged 30 to 55 years. Treatment was drugX. Human participants only."
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE completion task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "judgments": [
+        {
+          "fixture_id": "F11-judgments-full",
+          "doc_id": "c-001",
+          "profile": {
+            "population": {
+              "value": "adults",
+              "quote": "Participants were aged 45±12 years"
+            },
+            "design": {
+              "value": "rct",
+              "quote": "Allocation used block randomisation"
+            },
+            "intervention": {
+              "value": "drugX",
+              "quote": "received drugX or placebo"
+            },
+            "outcome": {
+              "value": "unknown",
+              "quote": null
+            },
+            "year": 2021,
+            "species": {
+              "value": "human",
+              "quote": "Only human participants were enrolled"
+            }
+          },
+          "criteria_hits": [
+            {
+              "id": "I1",
+              "state": "match",
+              "quote": "Participants were aged 45±12 years"
+            },
+            {
+              "id": "I2",
+              "state": "match",
+              "quote": "Allocation used block randomisation"
+            },
+            {
+              "id": "I3",
+              "state": "match",
+              "quote": "Only human participants were enrolled"
+            }
+          ],
+          "note": "FULL fixture: model fills c-001; semantic family fills c-002."
+        },
+        {
+          "fixture_id": "F11-judgments-full",
+          "doc_id": "c-002",
+          "profile": {
+            "population": {
+              "value": "adults",
+              "quote": "patients aged 30 to 55 years"
+            },
+            "design": {
+              "value": "cohort",
+              "quote": "The cohort included 80 patients"
+            },
+            "intervention": {
+              "value": "drugX",
+              "quote": "Treatment was drugX"
+            },
+            "outcome": {
+              "value": "unknown",
+              "quote": null
+            },
+            "year": 2020,
+            "species": {
+              "value": "human",
+              "quote": "Human participants only"
+            }
+          },
+          "criteria_hits": [
+            {
+              "id": "I1",
+              "state": "match",
+              "quote": "patients aged 30 to 55 years"
+            },
+            {
+              "id": "I2",
+              "state": "unknown",
+              "quote": null
+            },
+            {
+              "id": "I3",
+              "state": "match",
+              "quote": "Human participants only"
+            }
+          ],
+          "note": "FULL fixture: I2 stays unknown (cohort is not a randomized trial)."
+        },
+        {
+          "fixture_id": "F11-bad",
+          "doc_id": "c-001",
+          "profile": {
+            "population": {
+              "value": "adults",
+              "quote": "grown-ups of middle age"
+            }
+          },
+          "criteria_hits": [
+            {
+              "id": "I1",
+              "state": "match",
+              "quote": "grown-ups of middle age"
+            },
+            {
+              "id": "I2",
+              "state": "match",
+              "quote": "subjects were assigned at random"
+            }
+          ],
+          "note": "BAD fixture: both quotes are paraphrases, the gate must reject them."
+        }
+      ]
+    }
+  ]
+}
