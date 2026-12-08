@@ -13,7 +13,9 @@
 | frontmatter name | `latest-literature-tracking`（不变） |
 | 领取 GitHub 附加分 | 否（仓库保持私有，不写 `GITHUB_URL.txt`，不改可见性） |
 | 提交身份 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
-| 状态 | 已提交，待出分（提交后 `scoringState.state=queued`、`workerStatus=null`、`scoreIsFinal=false`；按会话指示不做轮询等待，终态由后续会话单次 `status` 回填） |
+| 状态 | evaluation_error（2026-12-08 `playground status` 终态：`harbor_status=evaluation_error`、`state=failed`、`scoreIsFinal=false`，未形成分数） |
+| 得分 | 未形成分数（外层 `score` 为 0 且 `scoreIsFinal=false`，按字段规则不记 0 分） |
+| 查询命令 | `playground status --attempt-id 150085 --json` |
 
 ## 0. 为什么 149193 没有分数（照抄字段，不下结论）
 
@@ -185,6 +187,42 @@ PASS 107/107
 - 提交时 `scoringState`：`state=queued`、`workerStatus=null`、`scoreIsFinal=false`。
 - 单次 `--bundle` 尝试：被 CLI 拒收，**未建提交、未上传、未消耗额度**（原文见 §1）。
 
+## 8. 终态（2026-12-08 09:36 北京时间查询）
+
+第 1 次提交 150085 与 149193 停在同一步：
+
+| 字段 | 值 |
+| --- | --- |
+| 创建 / 更新 | 2026-12-07T14:06:48+00:00（北京 22:06）/ 2026-12-07T15:38:41+00:00（北京 23:38） |
+| `execLog` 首段 | `STANDALONE_INGRESS … "canonical_path": "/app/submission", "copied": true, "files": 7` |
+| `submission_sha256`（平台口径） | `9802b5bda04715bd6a830b9f4b63928109c8104fcf07c10fa988e397123b7aa1` |
+| 失败行 | `Standalone evaluation failed: JudgeUnavailable` |
+| verifier | `return_code=1`、`timed_out=False` |
+| `resultsJson` | `harbor_status=evaluation_error`、`non_scored_subtype=evaluation_error`、`harbor_reward=null`、`harbor_errors=0` |
+| `scoringState` | `state=failed`、`scoreIsFinal=false`、`displayScore=null` |
+
+入站形态（CLI 默认打包、`outputs/` 7 个文件、`copied: true`）与本版 §1 的设计一致，预检
+未报错；失败仍在判官启动一步，与 148318（`files: 16`）、149193（`files: 7`）同一句。
+本题平台上的 attempt 共 4 条（137632、148318、149193、150085），本版实际只提交了这一次，
+没有同包重提，也没有再改包去撞。本题最高终分仍取 attempt 137632 的 68。
+
 <!-- platform-verbatim attempt=150085 -->
-（提交后单次 `playground status --attempt-id 150085 --json` 的终态与 `execLog` 原文待回填。）
+`playground status --attempt-id 150085 --json`（2026-12-08 09:36 北京时间）：
+
+```
+status: pending_review
+score: 0
+execStatus: failed
+resultsJson: {"final_score": null, "harbor_errors": 0, "harbor_reward": null, "harbor_score": null, "harbor_status": "evaluation_error", "non_scored_subtype": "evaluation_error", "score_is_final": false, "score_percent": null, "scored_by": "playground-worker/harbor-lbg"}
+scoringState: {"scoreIsFinal": false, "state": "failed", "displayScore": null, "overrideInEffect": false}
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "9802b5bda04715bd6a830b9f4b63928109c8104fcf07c10fa988e397123b7aa1", "files": 7}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+```
 <!-- /platform-verbatim attempt=150085 -->
