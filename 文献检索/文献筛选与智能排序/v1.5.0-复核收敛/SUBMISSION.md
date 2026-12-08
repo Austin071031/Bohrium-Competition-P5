@@ -5,10 +5,10 @@
 | 挑战 ID | challenge-2dd1f64c |
 | 基线（唯一） | v1.1.0-判据分层（attempt 145751，**64.6667**，本题最高终分，`harbor_status=scored`，`scoreIsFinal=true`） |
 | 方向 | 只做一个得分增项：复核队列从"不确定的都丢进待定区"改成"只留会改变结论的条目"（效率增益） |
-| Attempt ID | 待提交 |
-| 状态 | 待提交 |
-| 得分 | — |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| Attempt ID | **150616** |
+| 状态 | submitted · scoringState=queued（提交响应与单查均无 execLog/预检报错；queued 不是预检结论，终态以平台为准） |
+| 得分 | —（未评测；provisional 0 非终分） |
+| 查询命令 | `playground status --attempt-id 150616 --json` |
 
 ## 1. 改动落点（§5）
 
@@ -85,7 +85,7 @@ stability_checks / quote_verification` 亦相同。
 [1] 文件数: 51
 [2] 扩展名: csv json md py
 [2b] 非白名单文件: （空）
-[3] >500KB: 0; 总字节: 258791
+[3] >500KB: 0; 总字节: 260013
 [4] 符号链接: 0
 [5] pyc/pycache/jsonl/zip: 0
 [6] GITHUB_URL.txt / 官方案例输出: 0
@@ -125,16 +125,16 @@ DIFF  docs/METHOD.md  docs/CODEBOOK.md  README.md  CHANGELOG.md  SUBMISSION.md
 | 提交命令声明 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
 | 与基线差异 | 145751 为 `deepseek-v4-flash-0731`（bohrium）；本次 `deepseek-v4.1-flash-1017`（bohrium），本会话真实值 |
 | 轨迹 | 本会话真实 conversation-record JSONL，`playground trace validate` = `valid=true`；令牌已脱敏 |
-| 首次推送 commit | 待填 |
+| 首次推送 commit | `6523c5c`（v1.5.0 全量入仓，51 文件） |
 
 ## 8. 提交后核对（只查一次）
 
 | 项 | 值 |
 | --- | --- |
-| 提交响应 | 待填 |
-| 单次 status 分类 | 待填 |
-| execLog 原文 | 待填 |
-| contest_upload_quota 原文 | 待填 |
+| 提交响应 | `status=submitted`、`attempt_id=150616`、`bundle_sha256=4da3767774f641e7ea8dcdb10fd683d58a41570791c289a5b32db590b968c197`、`bundle_bytes=5819216`、manifest `artifacts=51`（全部 `csv/json/md/py`，无非白名单路径）；attempt_snapshot `model_tag=deepseek-v4.1-flash-1017`、`harness=dsh`；`--bundle-out /tmp/v150-arm.zip`（打包产物不落进包目录，上传后包仍 51 文件、0 个 zip） |
+| 单次 status 分类 | **待出分（queued）**。`status=submitted`、`execStatus=None`、`execLog=None`、`changelog=None`、`scoringState={"state":"queued","workerStatus":"queued","scoreIsFinal":false,"scoreMax":100}`、`score=0`（provisional） |
+| execLog 原文 | null（截至单查无内容；不宣称预检通过） |
+| contest_upload_quota 原文 | `{"policy":"contest-rounds-v5-20261203-bohr-dec-5","rule_id":"bohr-product-2026-12","account_id":"a0516","limit":5,"used":5,"refused":false,"window_start":"2026-12-02T13:00:00Z","window_end":"2026-12-31T16:00:00Z","admitted_at":"2026-12-08T09:05:20.177552Z","timezone":"Asia/Shanghai"}` |
 
 ## 9. 能保证什么、不能保证什么
 
@@ -143,4 +143,4 @@ DIFF  docs/METHOD.md  docs/CODEBOOK.md  README.md  CHANGELOG.md  SUBMISSION.md
   `minimal` 回到目标上限内、51 文件形态与 attempt 145751 一致。
 - **不能保证**：效率格一定抬档。若评审认为队列改动不足以改变档位，分数回到
   64.6667 附近。本版不再触碰 15 分格（判断质量），也不引入判读、审计脚本或自评。
-- 版本级未完成：提交后回填 attempt id、quota 原文与 commit。
+- 版本级未完成：无。已提交 attempt 150616（queued，待出分）；quota `used=5/limit=5`，本题提交额度用尽。
