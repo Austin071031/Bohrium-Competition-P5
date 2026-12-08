@@ -1,0 +1,17 @@
+{
+  "case_id": "example-minimal-001",
+  "title": "EXAMPLE - community walking program (illustrative only)",
+  "review_facets": [
+    "研究设计",
+    "变量定义",
+    "统计方法",
+    "样本量与效能",
+    "结果报告"
+  ],
+  "output_contract": {
+    "审查报告": "逐条问题、位置、严重度和修改建议",
+    "依据与边界": "稿件原文、证据、待复核项",
+    "结果状态": "通过、问题、待复核、未检查",
+    "待复核项": "需原始数据或补充材料才能判定的条目"
+  }
+}
