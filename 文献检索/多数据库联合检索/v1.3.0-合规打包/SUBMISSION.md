@@ -10,8 +10,8 @@
 | 包形态底稿 | v1.2.0-归并复交（attempt 149102，同一 `JudgeUnavailable`） |
 | 本地检查前退出码 | 0 |
 | 本地检查后退出码 | 0 |
-| 状态 | 已提交，`scoringState.state=queued`（queuePosition 1336，未轮询） |
-| 得分 | 未出分 |
+| 状态 | 已出分 |
+| 得分 | 73.3333 |
 | 查询命令 | `playground status --attempt-id 150002 --json` |
 | `--model` | `deepseek-v4.1-flash-1017`（取自本会话真实轨迹 `request/context` 与 `assistant/message.source`） |
 | `--harness` | `dsh`（与本账号同环境已出分 attempt 149756 / 149786 一致） |
@@ -20,6 +20,28 @@
 | bundle sha256（dry-run 打印） | `36929f5e7b4856d05d0b953e01b7650c54bfdf21e705b5e154946653f5dabd4a` |
 | bundle bytes（dry-run 打印） | 1177443 |
 | native trace sha256 | `262b600651363a09221175a7cb3910f64e3769ee572ade70caf966097d6fca9a`（286004 字节，CLI 已把 `PLAYGROUND_TOKEN` 替换为 `<asp_TOKEN_REDACTED>`） |
+
+
+<!-- platform-verbatim attempt=150002 -->
+status：scored
+score：73.3333
+resultsJson.harbor_status：scored
+resultsJson.harbor_reward：0.73333333
+resultsJson.harbor_errors：0
+scoringState.scoreIsFinal：true
+scoringState.state：final
+scoringState.displayScore：73.3333
+non_scored_subtype：（空）
+scoringState.zeroReason：（空）
+outcome：partial
+execStatus：completed
+execLog：null
+scoringDetails.summary：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+createdAt：2026-12-07T13:33:15+00:00（2026-12-07 21:33 北京时间）
+updatedAt：2026-12-07T14:28:30+00:00（2026-12-07 22:28 北京时间）
+<!-- /platform-verbatim attempt=150002 -->
+
+包结构修正生效：本份以 CLI `--outputs` 路径交付，包内含 `arm_manifest.json` 与 `traces/trace.jsonl`，未被路由到 standalone 评测，Harbor verifier 正常打分。相对归因父版本 v1.0.0-探针（137450，67.6667）提高 5.6666 分，为本账号本题最高终分。
 
 ## 为什么前两次没出分，本份改了什么
 
