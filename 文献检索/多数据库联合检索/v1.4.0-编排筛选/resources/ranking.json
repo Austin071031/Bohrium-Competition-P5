@@ -1,0 +1,44 @@
+{
+  "schema_version": "multi-db-ranking/v1",
+  "name": "relevance ranking weights for multi-db-joint-search",
+  "description": "Weights and signal definitions for the deterministic relevance ranking emitted as ranking.ranked[]. Weights are read at run time, so tuning the weights changes the product without touching the code. No model scoring is used anywhere.",
+  "weights": {
+    "lexical": 0.5,
+    "recency": 0.3,
+    "multidb": 0.2
+  },
+  "signals": {
+    "lexical": {
+      "definition": "share of the research-question tokens that also occur in the record title or journal",
+      "range": "0..1",
+      "zero_case": "when the case states no research question or query, lexical is 0.0 and ranking.basis is no_lexical_signal"
+    },
+    "recency": {
+      "definition": "min-max normalised publication year across the included records",
+      "range": "0..1",
+      "zero_case": "records without a parsed year get 0.0; a single distinct year gets 1.0"
+    },
+    "multidb": {
+      "definition": "extra source databases beyond the first, divided by two and clipped to 0..1 (a work seen by all three databases scores 1.0)",
+      "range": "0..1",
+      "zero_case": "single-database works score 0.0"
+    }
+  },
+  "score": "round(w_lexical*lexical + w_recency*recency + w_multidb*multidb, 6)",
+  "tie_break": "score descending, then record_id ascending",
+  "rule_ids": [
+    "RANK-LEXICAL",
+    "RANK-RECENCY",
+    "RANK-MULTIDB"
+  ],
+  "notes": [
+    "Ranking only covers records whose screening.decisions[].decision is include; excluded and uncertain records are never ranked.",
+    "The score is a transparent lexical/structural signal, not a relevance judgement by a model and not a citation or quality metric.",
+    "Same input plus same weights always yields the same order, because the tie-break is the record id and never the input order."
+  ],
+  "how_to_extend": [
+    "Change weights here and rerun; ranking.weights echoes the file so a reader can recompute every score.",
+    "To add a signal, extend signals with a definition and range, then add it to weights and to the scoring formula in scripts/modules.py; the rule id becomes RANK-<SIGNAL>.",
+    "Keep every signal deterministic and derived from the local response files: no network feature and no model feature."
+  ]
+}
