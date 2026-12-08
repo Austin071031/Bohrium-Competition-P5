@@ -11,8 +11,8 @@
 | 提交身份 | `--model deepseek-v4.1-flash-1017 --harness dsh` |
 | 领取 GitHub 附加分 | 否（仓库私有，不写 `GITHUB_URL.txt`；该 5 分记 0） |
 | Attempt ID | 150550（2026-12-08T07:38:28+00:00 创建，北京时间 15:38） |
-| 状态 | evaluation_error（`harbor_status=evaluation_error`、`non_scored_subtype=evaluation_error`、`scoringState.state=failed`、`scoreIsFinal=false`，未形成分数） |
-| 得分 | 未形成分数（外层 `score` 为 0 但 `scoreIsFinal=false`，按字段规则不记 0 分） |
+| 状态 | 已出分（`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.state=final`、`scoreIsFinal=true`、`harbor_errors=0`）；**首轮为 `JudgeUnavailable`，平台重跑后出分** |
+| 得分 | **70.3333**（`harbor_reward=0.70333333`、`displayScore=70.3333`） |
 | 查询命令 | `playground status --attempt-id 150550 --json` |
 
 ## 0. 题面原文摘录（`GET /api/challenges/challenge-1e85736f` 的 `content`）
@@ -103,12 +103,18 @@
 - 健康检查（提交前只读）：2026-12-08 15:40 北京时间；本题最近一条 `scored` 为
   **150324，68.6667**（2026-12-08 10:10 北京时间提交 / 11:05 出分）；本账号本题无在途
   attempt。
-- 终态（2026-12-08 16:46 北京时间单次 `status`）：`status=pending_review`、
-  `execStatus=failed`、`score=0`、`resultsJson.harbor_status=evaluation_error`、
-  `non_scored_subtype=evaluation_error`、`harbor_errors=0`、`scoringState.state=failed`、
-  `scoreIsFinal=false`、`execLog` 为 `STANDALONE_INGRESS … "copied": true … "files": 7`
-  后接 `Standalone evaluation failed: JudgeUnavailable`、`return_code=1`、`timed_out=False`。
-  包已通过入站，失败在判官启动；本次未形成分数，本题最高终分仍为 v1.4.0-证据闭环的 68.6667。
+- 首轮（2026-12-08 16:46 北京时间单次 `status`）：`status=pending_review`、`execStatus=failed`、
+  `score=0`、`harbor_status=evaluation_error`、`non_scored_subtype=evaluation_error`、
+  `state=failed`、`scoreIsFinal=false`、`execLog` 为 `STANDALONE_INGRESS … "copied": true …
+  "files": 7` 后接 `Standalone evaluation failed: JudgeUnavailable`、`return_code=1`、
+  `timed_out=False`。包已通过入站，失败在判官启动。
+- **重跑后出分**（2026-12-08 17:00 北京时间单次 `status`）：`status=scored`、`score=70.3333`、
+  `harbor_status=scored`、`harbor_reward=0.70333333`、`harbor_errors=0`、`scoringState.state=final`、
+  `scoreIsFinal=true`、`updatedAt=2026-12-08T08:59:17+00:00`（北京时间 16:59）。
+  同一 attempt 的 `resultsJson` 里仍留着首轮的 `non_scored_subtype="evaluation_error"` 与
+  `score_is_final=false`，是平台侧「失败后再判」留下的混合字段；按四字段规则
+  （`status` / `harbor_status` / `scoreIsFinal` / `state`）判为**已出分 70.3333**。
+  终分高于 v1.4.0 的 68.6667，成为本题新的最高终分。
 
 <!-- platform-verbatim attempt=150550 -->
 **12 分钟，北京时间 2026-12-08 15:50**
@@ -145,5 +151,19 @@ Standalone evaluation failed: JudgeUnavailable
 [harbor] verifier timed_out=False
 updatedAt: 2026-12-08T08:17:55+00:00
 ```
+
+
+**重跑后的终态，北京时间 2026-12-08 17:00**
+```
+status: scored
+score: 70.3333
+execStatus: completed
+outcome: partial
+resultsJson: {"harbor_status": "scored", "harbor_score": 70.333333, "harbor_reward": 0.70333333, "harbor_errors": 0, "non_scored_subtype": "evaluation_error", "score_is_final": false, "scored_by": "playground-worker/harbor-lbg"}
+scoringState: {"displayScore": 70.3333, "scoreIsFinal": true, "state": "final", "scoreMax": 100, "overrideInEffect": false}
+updatedAt: 2026-12-08T08:59:17+00:00
+```
+（`execLog` 仍为上一段的首轮失败原文；`non_scored_subtype` 与 `score_is_final` 是首轮残留字段，与
+`status` / `scoringState` 不一致，以四字段规则判为已出分。）
 
 <!-- /platform-verbatim attempt=150550 -->
