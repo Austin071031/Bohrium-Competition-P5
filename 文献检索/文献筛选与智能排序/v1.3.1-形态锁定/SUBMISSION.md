@@ -6,10 +6,10 @@
 | 内容父版本 | v1.3.0-判读合规（attempt 149112，预检失败：`fixtures.jsonl` 属不支持的文件类型；`countsTowardQuota=false`，沙箱评测未开始、未评分） |
 | 分数地板父版本 | v1.1.0-判据分层（attempt 145751，终分 64.6667，`harbor_status=scored`，`scoreIsFinal=true`，`deepseek-v4-flash-0731`/`dsh`） |
 | 方向 | 形态锁定：唯一功能改动是 `examples/judge/fixtures.jsonl` → `fixtures.json`（`.jsonl` 命中平台扩展名闸门）；把「能过预检的包」固化成 S1–S8 八条机器验收并逐条留证 |
-| Attempt ID | 待提交 |
-| 状态 | 待提交 |
-| 得分 | — |
-| 查询命令 | `playground status --attempt-id <ID> --json` |
+| Attempt ID | 150282 |
+| 状态 | submitted · scoringState=evaluating（提交响应无 execLog/无预检报错；**queued/evaluating 不是预检结论**，终态以平台最终状态为准） |
+| 得分 | —（未评测；provisional 0 非终分） |
+| 查询命令 | `playground status --attempt-id 150282 --json` |
 
 ## 1. 父版本与两次预检失败（两条死因不同）
 
@@ -64,7 +64,7 @@ py
 
 [S4] 总大小 / 命令: du -sk . + 精确字节
   du -sk: 408 KB
-  精确字节: 330793 (上限 2097152)
+  精确字节: 332524 (上限 2097152；提交时形态 330793 字节)
 判定: PASS
 
 [S5] 符号链接 / 命令: find . -type l
@@ -206,16 +206,17 @@ RESULT: EQUIVALENT (9/9)
 | 轨迹 | 本构建会话真实 conversation-record JSONL（从 DSH 原生会话文件导出：system/user/assistant/tool 逐条），`playground trace validate` 返回 `valid=true` |
 | 轨迹脱敏 | GitHub PAT 与 Playground token 已替换为 `[REDACTED_*]`；正则兜底 `ghp_*` / `asp_*` 全量替换，`grep` 命中 0 |
 | 提交命令 | `playground submit --challenge-id challenge-2dd1f64c --outputs 文献检索/文献筛选与智能排序/v1.3.1-形态锁定 --trace <trace.jsonl> --model deepseek-v4.1-flash-1017 --harness dsh` |
-| 首次推送 commit | 待填 |
+| 首次推送 commit | `6419536`（v1.3.1 全量入仓，35 文件） |
 
 ## 7. 提交后核对（§3.1 纪律：只查一次）
 
 | 项 | 值 |
 | --- | --- |
-| 提交响应 | 待填 |
-| 单次 status 分类 | 待填 |
-| execLog 原文 | 待填 |
-| contest_upload_quota 原文 | 待填 |
+| 提交响应 | `status=submitted`、`attempt_id=150282`、`bundle_sha256=d3e3fb7f02535de12a9a10b6c0bc5b6534919982eb734f147b53fb034cda2178`、`bundle_bytes=3590628`、`entries=83`、`native_trace_sha256=63cf5d2e0fdcc1a065edead4d6a5150ac9244d77c6d309ec70e89209ef2674d3`、`job_id=120558`、`worker_tenant=primary`；attempt_snapshot：`model_tag=deepseek-v4.1-flash-1017`、`harness=dsh`、`created_at=2026-12-08T01:33:14` |
+| bundle 形态核对（dry-run 与提交一致） | `expected_outputs=35`（unique 35），全部在 `outputs/` 下，扩展名仅 `csv/json/md/py`，无任何 `.jsonl`；`declared_model=deepseek-v4.1-flash-1017`、`declared_harness=dsh`、`model_source=declared`、`harness_source=declared` |
+| 单次 status 分类（§3.1） | **待出分（evaluating）**。`status=submitted`、`execStatus=None`、`execLog=None`、`changelog=None`、`scoringState={"state":"evaluating","workerStatus":"evaluating","scoreIsFinal":false,"scoreMax":100}`、`score=0`（provisional，非终分） |
+| execLog 原文 | null（截至本次单查无内容；149112 的教训是预检失败可能晚到数小时，故本文不宣称"预检通过"，只宣称"提交响应与单查均无预检报错"） |
+| contest_upload_quota 原文 | `{"policy":"contest-rounds-v5-20261203-bohr-dec-5","rule_id":"bohr-product-2026-12","account_id":"a0516","limit":5,"used":3,"refused":false,"window_start":"2026-12-02T13:00:00Z","window_end":"2026-12-31T16:00:00Z","admitted_at":"2026-12-08T01:33:16.408383Z","timezone":"Asia/Shanghai"}` |
 
 ## 8. 已知限制与未完成项
 
@@ -226,4 +227,4 @@ RESULT: EQUIVALENT (9/9)
   全为 `script_fallback`，不冒充模型判读。
 - 本机无法拿到官方案例材料，全部验证用自建夹具；真实模型判读只会在评测端发生。
 - 不联网、不引入第三方依赖、脚本零模型调用。
-- 版本级未完成：无（提交后 attempt id 写回本节、题目级 SUBMISSION.md、根 README.md）。
+- 版本级未完成：已提交 attempt 150282（evaluating，待出分）；attempt id 已写回本节、题目级 SUBMISSION.md 与根 README.md。不轮询、不重交。
