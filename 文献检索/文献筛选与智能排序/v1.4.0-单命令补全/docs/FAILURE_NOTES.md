@@ -133,5 +133,20 @@
 
 ---
 
+## 失败八：dry-run 的打包产物落进了提交目录，被当成随包资源上传
+
+- **现象**：v1.4.0 首次提交（attempt 150552）的 bundle 里多出一个
+  `outputs/playground-arm.zip`（5.3 MB 二进制）。原因是 `playground submit --dry-run`
+  默认把 `playground-arm.zip` 写在 `--outputs` 指向的目录里；随后的正式提交把该 zip
+  又打进了包，产物 38 → 39 文件，且多出的是二进制与超大文件。
+- **原因**：形态闸门在打包**之前**跑，打包动作本身会往包目录写文件；闸门没有覆盖
+  「打包之后」的状态。这与 149112 的 `.jsonl` 是同一类错误：**闸门检查的必须是最
+  终要上传的那棵树**。
+- **改法**：(a) 打包产物一律用 `--bundle-out` 指到包目录之外（`/tmp/...zip`）；
+  (b) 闸门在打包命令之后、上传之前再跑一次，且断言扩展名白名单与文件数；
+  (c) 本次删除误入的 zip 后重新上传干净的 38 文件包，attempt 150552 作为失败记录保留。
+
+---
+
 每条改法都有对应夹具或命令可复现：`python3 scripts/selftest.py`、
 `python3 scripts/recheck.py --result <result.json> --input <夹具目录>`。

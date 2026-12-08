@@ -6,7 +6,7 @@
 | 内容父版本 | v1.3.1-形态锁定（attempt 150282，**62.3333**，已出分 final） |
 | 分数地板父版本 | v1.1.0-判据分层（attempt 145751，**64.6667**，`harbor_status=scored`，`scoreIsFinal=true`） |
 | 方向 | 把调用退回一条命令（回收可用性 +1、稳定性 +1 = +7/3）；判读降为可选且改为单调补全（只补 unknown）；把十六个评分格做成可执行审计 |
-| Attempt ID | 待提交 |
+| Attempt ID | 见 §9（150552 为打包误传的失败记录；干净重传见 §9 第二行） |
 | 状态 | 待提交 |
 | 得分 | — |
 | 查询命令 | `playground status --attempt-id <ID> --json` |
@@ -126,7 +126,7 @@ N3 status=partial:  audit 15/16 failed=[1]
 [1] find . -type f | wc -l              = 38   （≤40；平台红线 50）
 [2] 扩展名 sort -u                       = csv json md py
 [3] find . -type f -size +500k           = （空）
-[4] 总字节（find -exec cat | wc -c）      = 409680（≤2097152）
+[4] 总字节（find -exec cat | wc -c）      = 411053（≤2097152）
 [5] find . -type l                       = （空）
 [6] .pyc / __pycache__                   = 无
 [7] .jsonl / GITHUB_URL.txt / judgments.json = 无
@@ -147,6 +147,7 @@ N3 status=partial:  audit 15/16 failed=[1]
 | 与父版本差异 | 150282 为 `deepseek-v4-pro`（deepseek-account）；本次为 `deepseek-v4.1-flash-1017`（bohrium），本会话真实值 |
 | 轨迹 | 本会话真实 conversation-record JSONL，`playground trace validate` = `valid=true`；令牌已脱敏（grep 命中 0） |
 | 首次推送 commit | 待填 |
+| 打包事故 | 首次上传 attempt 150552 的 bundle 混入 dry-run 产物 `outputs/playground-arm.zip`（5.3 MB 二进制），产物 39 文件；已删除并按 `--bundle-out /tmp/...` 重传干净包，细节见 `docs/FAILURE_NOTES.md` 失败八 |
 
 ## 9. 提交后核对（只查一次）
 
