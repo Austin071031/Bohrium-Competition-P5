@@ -5,9 +5,9 @@
 - 版本目录：`学术审查/引用与事实核验/v5.0.0-分层归并`
 - 父版：`v4.0.0-区间复核`（attempt `151523`，71 分）
 - 提交次数：第五次（v1 0 分，v2 69.3333，v3 72.3333，v4 71）
-- Attempt ID：`151842`（已提交·待出分；status `submitted`、`scoringState.state=queued`、`scoreIsFinal=false`）
-- 查询命令：`playground status --attempt-id 151842 --json`（2026-12-09 15:25 北京时间）
-- 提交时间：2026-12-09T07:24:51+00:00（北京时间 2026-12-09 15:24:51）；bundle sha256 `8bd1d3fc…`、877,816 字节
+- Attempt ID：`151842`（已出分；status `scored`、outcome `partial`、`scoreIsFinal=true`、`state=final`；得分 **70.3333 / 100**，低于本题最高终分 72.3333）
+- 查询命令：`playground status --attempt-id 151842 --json`（2026-12-09 17:04 北京时间）
+- 出分时间：2026-12-09T08:10:53+00:00（北京时间 2026-12-09 16:10:53），提交于 2026-12-09T07:24:51+00:00（北京时间 2026-12-09 15:24:51），约 46 分钟；bundle sha256 `8bd1d3fc…`、877,816 字节
 - 方向：prepare 先算（复算/缺项/同量冲突/**分层区间复核**/引用上下文）→ 模型只判 → 闸门逐字段对账 → finalize
 
 v4 得 71 分，低于 v3 的 72.3333。复盘发现 v4 的区间复核只按“估计值相同”分桶：真实论文里
@@ -158,13 +158,16 @@ v4 得 71 分，低于 v3 的 72.3333。复盘发现 v4 的区间复核只按“
 <!-- /platform-verbatim -->
 
 <!-- platform-verbatim attempt=151842 -->
-本次 attempt 平台原文（`playground status --attempt-id 151842 --json`，2026-12-09 15:25 北京时间）：
+本次 attempt 平台原文（`playground status --attempt-id 151842 --json`，2026-12-09 17:04 北京时间）：
 
-- status: `submitted`
-- outcome: 无
-- score: 占位 0（非出分）
-- scoringState: state `queued`, scoreIsFinal `false`, scoreMax `100`, workerStatus `queued`
-- execLog: 无（尚未进入沙箱评测）
-- createdAt: `2026-12-09T07:24:51+00:00`；updatedAt: `2026-12-09T07:24:51+00:00`
+- status: `scored`
+- outcome: `partial`
+- score: `70.3333`
+- resultsJson.harbor_status: `scored`, harbor_score: `70.333333`, harbor_reward: `0.70333333`
+- scoringState: state `final`, scoreIsFinal `true`, scoreMax `100`, displayScore `70.3333`
+- scoringDetails.summary: `Received and graded in full. Solid — refine for a more complete and rigorous solution.`
+- harness: `harbor-lbg`, modelTag: `unknown`
+- execLog: 无（execStatus `completed`）
+- createdAt: `2026-12-09T07:24:51+00:00`；updatedAt: `2026-12-09T08:10:53+00:00`
 - contest_upload_quota: limit 5, used 5, refused false
 <!-- /platform-verbatim -->
