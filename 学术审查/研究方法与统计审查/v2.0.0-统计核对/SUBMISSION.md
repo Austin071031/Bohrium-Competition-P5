@@ -5,10 +5,11 @@
 - 版本目录：`学术审查/研究方法与统计审查/v2.0.0-统计核对`
 - 上一版：`v1.0.0-复算审查单`（attempt 150497，0 分，未出有效产物）
 - Attempt ID：151092
-- 状态：待出分（`status=submitted`，`scoringState.state=evaluating`，`scoringState.scoreIsFinal=false`）
-- 得分：—
+- 状态：已出分（`status=scored`，`resultsJson.harbor_status=scored`，`scoringState.scoreIsFinal=true`，`state=final`；`outcome=partial`）
+- 得分：74.6667
+- 出分时间：2026-12-08 23:54（北京时间；平台 `updatedAt=2026-12-08T15:54:42+00:00` 换算）
 - 查询命令：`playground status --attempt-id 151092 --json`
-- 查询时间：2026-12-08 23:53（北京时间）
+- 查询时间：2026-12-09 09:23（北京时间）
 
 ## 好任务
 
@@ -80,3 +81,16 @@
 | A/B 对照（未见过的案例） | 16/16 金标准召回、0 误报、闸门 exit 0、确定性 true |
 
 不写自评分，不写与基础 Agent 的分数差；对照由平台在同一批固定案例上生成。
+
+## 平台原文（attempt 151092）
+
+<!-- platform-verbatim attempt=151092 -->
+status: scored
+execStatus: completed
+outcome: partial
+score: 74.6667
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.74666667
+scoringState: scoreIsFinal=true, state=final, scoreMax=100.0
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+<!-- /platform-verbatim -->
