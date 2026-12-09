@@ -7,7 +7,7 @@
 | Attempt ID | 150429 |
 | 状态 | 已出分 |
 | 得分 | 0 |
-| 查询命令 | `playground status --attempt-id 150429 --json`（2026-12-08 17:13 北京时间） |
+| 查询命令 | `playground status --attempt-id 150429 --json`（2026-12-09 09:04 北京时间） |
 | 出分时间 | 2026-12-08T06:35:46+00:00（北京时间 2026-12-08 14:35:46），提交于 2026-12-08T05:51:42+00:00（13:51:42），约 44 分钟 |
 | 方向 | 一条 prepare→判读→check→finalize 审证链：分层队列、四值判定、逐字引文/快照闸门、契约透传与 audit_report |
 | 父版本 | 无 |
@@ -97,7 +97,7 @@
 
 - `status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`scoringState.state=final` 四项齐，按已出分记一次；`score` 为 0，0 分也计入已出分。
 - 判词为 “The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.”，`gradable=true`、`trace_factor=1`、`harbor_errors=0`、`execLog=null`。属内容判断，不是预检失败、缺包或被取代。
-- 本题目前只有这一次尝试，最高终分即 0；榜单 rank 30（共 30 名），榜单分 0.0 与仓库最高终分一致。
+- 本题目前有三次尝试（150429/150926/151249），最高终分 72.3333（attempt 151249）；本目录 0 分。榜单 rank 14（共 31 名），榜单分 72.33。详见题目级 `SUBMISSION.md` 的「榜单」一节。
 
 <!-- platform-verbatim attempt=150429 -->
 ```json

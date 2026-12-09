@@ -5,7 +5,9 @@
 - 版本目录：`学术审查/引用与事实核验/v3.0.0-算证核验`
 - 父版：`v2.0.0-引证核验`（attempt `150926`，69.3333 分）
 - 提交次数：第三次（第一次 `v1.0.0-审证链` 0 分，第二次 69.3333 分）
-- Attempt ID：`151249`（已提交·evaluating，待出分）
+- Attempt ID：`151249`（已出分；status `scored`、outcome `partial`、`scoreIsFinal=true`、`state=final`；得分 **72.3333 / 100**，本题最高终分）
+- 查询命令：`playground status --attempt-id 151249 --json`（2026-12-09 09:04 北京时间）
+- 出分时间：2026-12-08T17:45:46+00:00（北京时间 2026-12-09 01:45:46），提交于 2026-12-08T17:13:05+00:00（北京时间 2026-12-09 01:13:05），约 32 分钟
 - 方向：prepare 先算（复算/缺项/同量冲突/引用上下文）→ 模型只判 → 闸门逐字段对账 → finalize
 
 第二次得 69.3333 分，平台评语是“Solid — refine for a more complete and rigorous solution”，
@@ -133,6 +135,21 @@
 - harness: `dsh`, modelTag: `deepseek-v4.1-flash-1017`
 - execLog: 无（execStatus `completed`）
 - createdAt: `2026-12-08T13:45:32+00:00`；updatedAt: `2026-12-08T14:36:14+00:00`
+<!-- /platform-verbatim -->
+
+<!-- platform-verbatim attempt=151249 -->
+本 attempt 平台原文（`playground status --attempt-id 151249 --json`，2026-12-09 09:04 北京时间）：
+
+- status: `scored`
+- outcome: `partial`
+- score: `72.3333`
+- resultsJson.harbor_status: `scored`, harbor_score: `72.333333`, harbor_reward: `0.72333333`
+- resultsJson.scored_by: `playground-worker/harbor-lbg`
+- scoringState: state `final`, scoreIsFinal `true`, scoreMax `100`
+- scoringDetails.summary: `Received and graded in full. Solid — refine for a more complete and rigorous solution.`
+- harness: `dsh`, modelTag: `deepseek-v4.1-flash-1017`
+- execLog: 无（execStatus `completed`）
+- createdAt: `2026-12-08T17:13:05+00:00`；updatedAt: `2026-12-08T17:45:46+00:00`
 <!-- /platform-verbatim -->
 
 ## 本地 A/B 表
