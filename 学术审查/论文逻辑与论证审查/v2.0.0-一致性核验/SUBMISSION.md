@@ -5,9 +5,20 @@
 - 版本目录：`学术审查/论文逻辑与论证审查/v2.0.0-一致性核验`
 - 父版：`v1.0.0-论证链`（attempt 150538，73.33 / 100，已出分）
 - Attempt ID：151509
-- 状态：待出分（submitted / queued；`scoreIsFinal=false`，queuePosition≈45，占位 score 0 非终分）
-- 查询命令：`playground status --attempt-id 151509 --json`；查询时间 2026-12-09 10:32（北京时间）
+- 状态：已出分（scored / final）
+- 得分：50.3333 / 100
+- 查询命令：`playground status --attempt-id 151509 --json`；查询时间 2026-12-09 11:54（北京时间）
 - 提交时间：2026-12-09 10:31（北京时间，平台 `created_at` 2026-12-09T02:31:02Z）；bundle sha256 `dfb7664a…`，513364 字节；quota limit=5 used=2 refused=false
+- 平台字段：status=scored，resultsJson.harbor_status=scored，scoringState.scoreIsFinal=true，scoringState.state=final；execLog 为空（无预检失败/缺包/被取代记录）；outcome=partial
+- 结果：低于父版 73.33（-23.0）。本题最高终分仍为 v1.0.0-论证链 的 73.33；本版按事实记录，原样保留
+
+<!-- platform-verbatim attempt=151509 -->
+scoringDetails.summary: "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution."
+score: 50.3333 (displayScore 50.3333, harbor_score 50.333333)
+outcome: partial
+execLog: null
+zeroReason: null
+<!-- platform-verbatim-end -->
 - 方向：prepare（含确定性主张—证据对齐/跨节一致性扫描）→ 立场/证据/章节判读 → fail-closed 闸门 → finalize
 
 ## 好任务
