@@ -1,0 +1,23 @@
+{
+  "case_id": "EXAMPLE-CASE-001",
+  "title": "EXAMPLE — illustrative only, not an official case",
+  "materials": ["paper.md"],
+  "review_facets": [
+    "Check factual claims and numeric consistency across sections",
+    "Check whether each cited source supports the sentence that cites it",
+    "Check citation markers against the reference list: orphans and uncited entries",
+    "Check the publication status of cited sources: retracted, corrected or preprint",
+    "Check whether a citation is used to support a stronger claim than the source states",
+    "Check whether the study design answers the research question",
+    "Check statistical reporting, effect sizes and uncertainty",
+    "Check the argument chain from results to conclusions",
+    "Check norms: ethics, consent, data availability and citation integrity",
+    "Check promise delivery between introduction and results",
+    "Check same-quantity numbers across sections"
+  ],
+  "output_contract": {
+    "review_report": "逐条问题、位置、严重度和修改建议",
+    "basis": "稿件原文、来源状态与待复核项",
+    "status": "通过、问题、待复核和未检查项"
+  }
+}
