@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-复算审查单 | 学术审查/研究方法与统计审查/v1.0.0-复算审查单 | 150497 | 已出分 | 0 | 复算审查单：确定性工作压给模型，64 请求内跑不完，无产出 |
 | v2.0.0-统计核对 | 学术审查/研究方法与统计审查/v2.0.0-统计核对 | 151092 | 已出分 | 74.6667 | 统计核对：S1–S10 与 A1–A15 前移，模型只判读 |
-| v3.0.0-推断对账 | 学术审查/研究方法与统计审查/v3.0.0-推断对账 | 151524 | 待出分 | — | 推断对账：同量跨节冲突、n 对账、C1–C5 推断一致性前移 |
+| v3.0.0-推断对账 | 学术审查/研究方法与统计审查/v3.0.0-推断对账 | 151524 | 已出分 | 82 | 推断对账：同量跨节冲突、n 对账、C1–C5 推断一致性前移 |
 
 父版：`v2.0.0-统计核对`（attempt 151092，74.6667 分，outcome partial）。平台评语：
 「Solid — refine for a more complete and rigorous solution.」
@@ -15,13 +15,16 @@
 
 - Attempt ID：**151524**
 - 提交时间：2026-12-09 10:33（北京时间；平台 `createdAt=2026-12-09T02:33:53+00:00`）
-- 状态：`submitted` / `scoringState.state=queued` / `scoreIsFinal=false`，`countsTowardQuota=false`
+- 状态：已出分（`status=scored`，`resultsJson.harbor_status=scored`，
+  `scoringState.scoreIsFinal=true`，`state=final`；`outcome=partial`）
+- 得分：**82**（父版 74.6667，+7.3333）
+- 出分时间：2026-12-09 11:23（北京时间；平台 `updatedAt=2026-12-09T03:23:39+00:00` 换算）
 - 模型与 harness：`deepseek-v4.1-flash-1017` / `dsh`
 - 轨迹：`traces/151524/raw_messages.jsonl`（本会话导出的 conversation-record JSONL，
   462 条，`playground trace validate` = valid；令牌已脱敏）
 - bundle：sha256 `c54bbd4b29a16ed44f9bc1979f3b588e7218378cac10c074f7ca509aa09831fd`，2459115 字节
 - 查询命令：`playground status --attempt-id 151524 --json`
-- 查询时间：2026-12-09 10:35（北京时间）
+- 查询时间：2026-12-09 11:48（北京时间）
 
 ## 好任务
 
@@ -120,3 +123,16 @@ playground submit --challenge-id challenge-9e7302fd \
 
 轨迹由 `_submit3/export_trace.py` 从本会话 agent-host 会话库按记录顺序导出，
 令牌字段替换为 `[REDACTED]` 后再交给 CLI（CLI 自身也会对轨迹正文做 8000 字符截断）。
+
+## 平台原文（attempt 151524）
+
+<!-- platform-verbatim attempt=151524 -->
+status: scored
+execStatus: completed
+outcome: partial
+score: 82.0
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.82
+scoringState: scoreIsFinal=true, state=final, scoreMax=100.0
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+<!-- /platform-verbatim -->
