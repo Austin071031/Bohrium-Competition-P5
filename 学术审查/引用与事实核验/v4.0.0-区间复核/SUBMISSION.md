@@ -5,9 +5,9 @@
 - 版本目录：`学术审查/引用与事实核验/v4.0.0-区间复核`
 - 父版：`v3.0.0-算证核验`（attempt `151249`，72.3333 分）
 - 提交次数：第四次（v1 0 分，v2 69.3333 分，v3 72.3333 分）
-- Attempt ID：`151523`（已提交·待出分；status `submitted`、`scoringState.state=queued`、`scoreIsFinal=false`）
-- 查询命令：`playground status --attempt-id 151523 --json`（2026-12-09 10:33 北京时间）
-- 提交时间：2026-12-09T02:33:50+00:00（北京时间 2026-12-09 10:33:50）
+- Attempt ID：`151523`（已出分；status `scored`、outcome `partial`、`scoreIsFinal=true`、`state=final`；得分 **71 / 100**，低于本题最高终分 72.3333）
+- 查询命令：`playground status --attempt-id 151523 --json`（2026-12-09 11:39 北京时间）
+- 出分时间：2026-12-09T03:19:59+00:00（北京时间 2026-12-09 11:19:59），提交于 2026-12-09T02:33:50+00:00（北京时间 2026-12-09 10:33:50），约 46 分钟
 - 方向：prepare 先算（复算/缺项/同量冲突/**区间复核**/引用上下文）→ 模型只判 → 闸门逐字段对账 → finalize
 
 v3 得 72.3333 分，出分状态 `partial`。v3 把“模型自己算与搜”改成脚本先算，但**跨节数字**那条只在
@@ -140,13 +140,15 @@ v3 得 72.3333 分，出分状态 `partial`。v3 把“模型自己算与搜”�
 <!-- /platform-verbatim -->
 
 <!-- platform-verbatim attempt=151523 -->
-本次 attempt 平台原文（`playground status --attempt-id 151523 --json`，2026-12-09 10:33 北京时间）：
+本次 attempt 平台原文（`playground status --attempt-id 151523 --json`，2026-12-09 11:39 北京时间）：
 
-- status: `submitted`
-- outcome: 无
-- score: `0`（占位，非出分）
-- scoringState: state `queued`, scoreIsFinal `false`, scoreMax `100`, workerStatus `queued`
-- execLog: 无（尚未进入沙箱评测）
-- createdAt: `2026-12-09T02:33:50+00:00`；updatedAt: `2026-12-09T02:33:50+00:00`
+- status: `scored`
+- outcome: `partial`
+- score: `71`
+- resultsJson.harbor_status: `scored`, harbor_score: `71`
+- scoringState: state `final`, scoreIsFinal `true`, scoreMax `100`, displayScore `71`
+- scoringDetails.summary: `Received and graded in full. Solid — refine for a more complete and rigorous solution.`
+- execLog: 无（execStatus `completed`）
+- createdAt: `2026-12-09T02:33:50+00:00`；updatedAt: `2026-12-09T03:19:59+00:00`
 - contest_upload_quota: policy `contest-rounds-v5-20261203-bohr-dec-5`，limit 5，used 4，refused false
 <!-- /platform-verbatim -->
