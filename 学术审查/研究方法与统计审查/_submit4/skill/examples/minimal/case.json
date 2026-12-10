@@ -1,0 +1,18 @@
+{
+  "case_id": "EXAMPLE-MSA-001",
+  "title": "EXAMPLE — illustrative only, not an official case",
+  "materials": ["paper.md"],
+  "review_facets": [
+    "Check whether the study design answers the research question",
+    "Check variable definitions, cut-points, units and coding",
+    "Check the statistical test against the data structure",
+    "Check sample-size justification and the analysis denominator",
+    "Check effect sizes, confidence intervals, exact p, statistic and df",
+    "Check that abstract, text and table report the same numbers"
+  ],
+  "output_contract": {
+    "review_report": "逐条问题、位置、严重度和修改建议",
+    "basis": "稿件原文、证据与待复核项",
+    "status": "通过、问题、待复核和未检查项"
+  }
+}
