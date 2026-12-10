@@ -6,8 +6,8 @@
 | 基线（唯一） | v1.1.0-判据分层（attempt 145751，**64.6667**，本题最高终分，`harbor_status=scored`，`scoreIsFinal=true`） |
 | 方向 | 只做一个得分增项：复核队列从"不确定的都丢进待定区"改成"只留会改变结论的条目"（效率增益） |
 | Attempt ID | **150616** |
-| 状态 | submitted · scoringState=queued（提交响应与单查均无 execLog/预检报错；queued 不是预检结论，终态以平台为准） |
-| 得分 | —（未评测；provisional 0 非终分） |
+| 状态 | 预检失败（未进入沙箱评测，不扣次数） |
+| 得分 | —（未评测） |
 | 查询命令 | `playground status --attempt-id 150616 --json` |
 
 ## 1. 改动落点（§5）
@@ -132,8 +132,9 @@ DIFF  docs/METHOD.md  docs/CODEBOOK.md  README.md  CHANGELOG.md  SUBMISSION.md
 | 项 | 值 |
 | --- | --- |
 | 提交响应 | `status=submitted`、`attempt_id=150616`、`bundle_sha256=4da3767774f641e7ea8dcdb10fd683d58a41570791c289a5b32db590b968c197`、`bundle_bytes=5819216`、manifest `artifacts=51`（全部 `csv/json/md/py`，无非白名单路径）；attempt_snapshot `model_tag=deepseek-v4.1-flash-1017`、`harness=dsh`；`--bundle-out /tmp/v150-arm.zip`（打包产物不落进包目录，上传后包仍 51 文件、0 个 zip） |
-| 单次 status 分类 | **待出分（queued）**。`status=submitted`、`execStatus=None`、`execLog=None`、`changelog=None`、`scoringState={"state":"queued","workerStatus":"queued","scoreIsFinal":false,"scoreMax":100}`、`score=0`（provisional） |
-| execLog 原文 | null（截至单查无内容；不宣称预检通过） |
+| 单次 status 分类（2026-12-10 09:46 北京时间复核） | **预检失败**。`status=pending_review`、`execStatus=failed`、`scoringState={"state":"failed","scoreIsFinal":false,"scoreMax":100}`、`score=0`（非终分、非 0 分成绩） |
+| execLog 原文 | 【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/ 文件总数 51 超过上限 50；results/ 文件总数 51 超过上限 50。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。 |
+| 提交时预期（已被平台推翻） | 当时单查为 `state=queued`、`execLog=None`，按待出分记录；平台最终判定为预检失败，未进入沙箱 |
 | contest_upload_quota 原文 | `{"policy":"contest-rounds-v5-20261203-bohr-dec-5","rule_id":"bohr-product-2026-12","account_id":"a0516","limit":5,"used":5,"refused":false,"window_start":"2026-12-02T13:00:00Z","window_end":"2026-12-31T16:00:00Z","admitted_at":"2026-12-08T09:05:20.177552Z","timezone":"Asia/Shanghai"}` |
 
 ## 9. 能保证什么、不能保证什么
@@ -143,4 +144,10 @@ DIFF  docs/METHOD.md  docs/CODEBOOK.md  README.md  CHANGELOG.md  SUBMISSION.md
   `minimal` 回到目标上限内、51 文件形态与 attempt 145751 一致。
 - **不能保证**：效率格一定抬档。若评审认为队列改动不足以改变档位，分数回到
   64.6667 附近。本版不再触碰 15 分格（判断质量），也不引入判读、审计脚本或自评。
-- 版本级未完成：无。已提交 attempt 150616（queued，待出分）；quota `used=5/limit=5`，本题提交额度用尽。
+- 版本级未完成：本版未进入沙箱评测。attempt 150616 预检失败：outputs/results 51 文件超过 50 上限，
+  `countsTowardQuota=false`，不扣次数，未评分。本题最高终分仍为 v1.1.0-判据分层 64.6667。
+
+<!-- platform-verbatim attempt=150616 -->
+评语（原文）：（无，未进入沙箱评测）
+execLog：【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/ 文件总数 51 超过上限 50；results/ 文件总数 51 超过上限 50。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。
+<!-- /platform-verbatim attempt=150616 -->

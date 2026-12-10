@@ -16,7 +16,7 @@
 
 | v1.4.0-单命令补全 | v1.4.0-单命令补全/ | 150553 | 已出分 | 61.3333 | 一条命令零参数出完整产物（删除 prepare/finalize 与中间 partial，`result.json.tmp`+`os.replace` 原子写，完成即 success + notes）；判读降为可选 `--with-judgments` 且改为**单调补全**（只把 unknown 补成有证据判定，已定判定不得改写）；新增 `scripts/semantic.py`（四语义族+否定守卫+span 校验）与 `scripts/audit_rubric.py`（16 格机器审计）；零判读与 v1.1.0 逐字段等价 9/9，selftest PASS 18/18，审计 16/16，38 文件 |
 
-| v1.5.0-复核收敛 | v1.5.0-复核收敛/ | 150616 | 待出分（queued） | —（未评测） | 回到 v1.1.0 基线，只改复核队列一处：候选按五个信号收集后做敏感性试算（纳入型 unknown 逐条改 match/mismatch，用 tier/rank 纯函数在副本重算），只留会改变 core 归属/层/排除状态的条目，其余就地裁定并写 resolved_by_rule；队列带 impact/impact_detail 并按后果排序；9 夹具 decision/tier/score/rank/criteria_hits 与 v1.1.0 逐字段相同，flips_queued==flips_total 9/9，队列与工时 7/9 严格下降，minimal under_limit false→true；51 文件 |
+| v1.5.0-复核收敛 | v1.5.0-复核收敛/ | 150616 | 预检失败 | —（未评测） | 回到 v1.1.0 基线，只改复核队列一处：候选按五个信号收集后做敏感性试算（纳入型 unknown 逐条改 match/mismatch，用 tier/rank 纯函数在副本重算），只留会改变 core 归属/层/排除状态的条目，其余就地裁定并写 resolved_by_rule；队列带 impact/impact_detail 并按后果排序；9 夹具 decision/tier/score/rank/criteria_hits 与 v1.1.0 逐字段相同，flips_queued==flips_total 9/9，队列与工时 7/9 严格下降，minimal under_limit false→true；包内 51 文件超过 50 上限被预检拒绝 |
 
 ## 榜单
 
@@ -24,16 +24,15 @@
 | --- | --- |
 | 已出分次数（含 0 分） | 4 |
 | evaluation_error 次数 | 0 |
-| 预检失败次数 | 3（attempt 148316：outputs 54 文件 > 50；attempt 149112：随包 `examples/judge/fixtures.jsonl` 属不支持的文件类型；attempt 150552：随包 `outputs/playground-arm.zip` 属不支持的文件类型。三次均未进入沙箱评测，不扣次数） |
+| 预检失败次数 | 4（attempt 148316：outputs 54 文件 > 50；attempt 149112：随包 `examples/judge/fixtures.jsonl` 属不支持的文件类型；attempt 150552：随包 `outputs/playground-arm.zip` 属不支持的文件类型；attempt 150616：outputs/results 51 文件 > 50。四次均未进入沙箱评测，不扣次数） |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
 | 待出分次数 | 0 |
-| 待出分次数 | 1（attempt 150616，submitted · scoringState=queued） |
 | 最高终分 | 64.6667（attempt 145751；harbor_score 64.666667） |
-| 榜单分 | 64.67 |
-| rank | 20 |
-| 上一名差距 | 0.33（rank 19，Mingjun Xu，65.0，2 次提交） |
-| 下一名差距 | 0.34（rank 21，陈勇润，64.33，7 次提交） |
-| 查询时间（北京时间） | 2026-12-08 16:34 |
+| 榜单分 | 64.67（仓库最高终分 64.6667，两者为同一成绩的显示精度差异） |
+| rank | 25 |
+| 上一名差距 | 0.33（rank 24，郑锐哲，65.0，1 次提交） |
+| 下一名差距 | 0.34（rank 26，陈勇润，64.33，7 次提交） |
+| 查询时间（北京时间） | 2026-12-10 09:46 |
 
-<!-- 说明：已出分记录 137548=60、145751=64.6667、150282=62.3333、150553=61.3333；本题最高终分取最大值 64.6667，不取最新一次。150552 为预检失败记录，已登记在 v1.4.0-单命令补全/SUBMISSION.md。 -->
+<!-- 说明：已出分记录 137548=60、145751=64.6667、150282=62.3333、150553=61.3333；本题最高终分取最大值 64.6667，不取最新一次。预检失败 148316、149112、150552、150616。榜单接口为 GET /api/leaderboard?challenge_id=challenge-2dd1f64c，共 36 行。 -->
