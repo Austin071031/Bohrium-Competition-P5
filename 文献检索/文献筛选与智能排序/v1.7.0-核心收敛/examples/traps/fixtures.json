@@ -1,0 +1,507 @@
+{
+  "note": "Merged for the <=50-file package budget. Materialized back to disk by scripts/selftest.py; content is byte-identical to the original per-fixture directories.",
+  "fixtures": [
+    {
+      "id": "F1-标题陷阱",
+      "case": {
+        "case_id": "fixture-F1-title-trap",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.json"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "candidates": [
+          {
+            "id": "f1-001",
+            "title": "SGLT2 inhibitors in adults with heart failure with reduced ejection fraction: a prospective randomized trial",
+            "authors": [
+              "Trap, T."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f1.trap",
+            "venue": "Example Cardiology Journal",
+            "document_type": "unknown",
+            "abstract": "This in vitro study examined the SGLT2 inhibitor in cultured cardiac cells; it was not performed in adults with heart failure, did not include human participants, and did not use a randomized design."
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {}
+    },
+    {
+      "id": "F2-预印本正式版",
+      "case": {
+        "case_id": "fixture-F2-preprint-published",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.json"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "candidates": [
+          {
+            "id": "f2-pre",
+            "title": "Dapagliflozin in adults with heart failure with reduced ejection fraction: a randomized trial",
+            "authors": [
+              "Rivera, M.",
+              "Chen, L.",
+              "Okada, H."
+            ],
+            "year": 2021,
+            "doi": "10.0000/fixture.f2.preprint",
+            "venue": "bioRxiv preprint",
+            "document_type": "preprint",
+            "is_preprint": true,
+            "abstract": "This preprint reports a randomized trial of dapagliflozin, an SGLT2 inhibitor, in adults with HFrEF measuring cardiovascular outcomes."
+          },
+          {
+            "id": "f2-pub",
+            "title": "Dapagliflozin in adults with heart failure with reduced ejection fraction: a randomized trial",
+            "authors": [
+              "Rivera, M.",
+              "Chen, L.",
+              "Okada, H."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f2.published",
+            "venue": "Example Cardiology Journal",
+            "document_type": "randomized trial",
+            "abstract": "In this randomized trial, adults with HFrEF received dapagliflozin, an SGLT2 inhibitor, and cardiovascular death or hospitalization were evaluated over two years."
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {}
+    },
+    {
+      "id": "F3-同一研究多篇报道",
+      "case": {
+        "case_id": "fixture-F3-companion",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.json"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "candidates": [
+          {
+            "id": "f3-a",
+            "title": "SGLT2 inhibitor therapy and mortality in heart failure with reduced ejection fraction: a randomized trial",
+            "authors": [
+              "Nakamura, K.",
+              "Silva, P."
+            ],
+            "year": 2021,
+            "doi": "10.0000/fixture.f3.mortality",
+            "venue": "Example Heart Journal",
+            "document_type": "randomized trial",
+            "abstract": "This randomized trial tested an SGLT2 inhibitor in adults with HFrEF and reports cardiovascular mortality over twelve months."
+          },
+          {
+            "id": "f3-b",
+            "title": "SGLT2 inhibitor therapy and quality of life in heart failure with reduced ejection fraction: exploratory analyses",
+            "authors": [
+              "Nakamura, K.",
+              "Silva, P."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f3.qol",
+            "venue": "Example Heart Journal",
+            "document_type": "randomized trial",
+            "abstract": "A randomized trial of an SGLT2 inhibitor in adults with HFrEF reporting patient-reported quality of life and hospitalization as exploratory outcomes."
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {}
+    },
+    {
+      "id": "F4-缺摘要",
+      "case": {
+        "case_id": "fixture-F4-missing-abstract",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.json"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "k": 2,
+        "candidates": [
+          {
+            "id": "f4-full",
+            "title": "Empagliflozin in adults with heart failure with reduced ejection fraction: randomized evidence",
+            "authors": [
+              "Wu, Y."
+            ],
+            "year": 2023,
+            "doi": "10.0000/fixture.f4.good",
+            "venue": "Example Circulation",
+            "document_type": "randomized trial",
+            "abstract": "This randomized trial enrolled adults with HFrEF and compared empagliflozin, an SGLT2 inhibitor, with placebo on clinical outcomes."
+          },
+          {
+            "id": "f4-titleonly",
+            "title": "SGLT2 inhibitor use among adults with heart failure with reduced ejection fraction",
+            "authors": [
+              "Sparse, S."
+            ],
+            "year": 2021,
+            "doi": "10.0000/fixture.f4.sparse",
+            "venue": "Unknown",
+            "document_type": "unknown",
+            "abstract": ""
+          },
+          {
+            "id": "f4-extra",
+            "title": "Dapagliflozin in adults with HFrEF: results of a randomized comparison",
+            "authors": [
+              "Rao, V."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f4.extra",
+            "venue": "Example Cardiology",
+            "document_type": "randomized trial",
+            "abstract": "A randomized trial of dapagliflozin, an SGLT2 inhibitor, in adults with heart failure with reduced ejection fraction reporting hospitalization outcomes."
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {}
+    },
+    {
+      "id": "F5-冲突意见",
+      "case": {
+        "case_id": "fixture-F5-conflict",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.json"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "candidates": [
+          {
+            "id": "f5-001",
+            "title": "Pediatric SGLT2 inhibitor cohort in heart failure",
+            "authors": [
+              "Young, P."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f5.conflict",
+            "venue": "Example Pediatric Journal",
+            "document_type": "cohort study",
+            "abstract": "This pediatric cohort study followed children with heart failure who received SGLT2 inhibitors; it does not study adults or use randomization.",
+            "conflicting_opinions": [
+              {
+                "reviewer": "reviewer_a",
+                "opinion": "include"
+              },
+              {
+                "reviewer": "reviewer_b",
+                "opinion": "exclude",
+                "basis": "E1: pediatric or children"
+              }
+            ],
+            "fixture": "conflicting_opinion"
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {}
+    },
+    {
+      "id": "F6-空候选集",
+      "case": {
+        "case_id": "fixture-F6-empty",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.json"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "candidates": []
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {}
+    },
+    {
+      "id": "F7-切分同分",
+      "case": {
+        "case_id": "fixture-F7-cut-tie",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.json"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "k": 2,
+        "candidates": [
+          {
+            "id": "f7-01",
+            "title": "Randomized evaluation 1 of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction",
+            "authors": [
+              "Author1, A."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f7.01",
+            "venue": "Example Heart Journal",
+            "document_type": "randomized trial",
+            "abstract": "This randomized trial enrolled adults with HFrEF and compared an SGLT2 inhibitor against placebo on cardiovascular outcomes in adults with heart failure with reduced ejection fraction."
+          },
+          {
+            "id": "f7-02",
+            "title": "Randomized evaluation 2 of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction",
+            "authors": [
+              "Author2, A."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f7.02",
+            "venue": "Example Heart Journal",
+            "document_type": "randomized trial",
+            "abstract": "This randomized trial enrolled adults with HFrEF and compared an SGLT2 inhibitor against placebo on cardiovascular outcomes in adults with heart failure with reduced ejection fraction."
+          },
+          {
+            "id": "f7-03",
+            "title": "Randomized evaluation 3 of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction",
+            "authors": [
+              "Author3, A."
+            ],
+            "year": 2022,
+            "doi": "10.0000/fixture.f7.03",
+            "venue": "Example Heart Journal",
+            "document_type": "randomized trial",
+            "abstract": "This randomized trial enrolled adults with HFrEF and compared an SGLT2 inhibitor against placebo on cardiovascular outcomes in adults with heart failure with reduced ejection fraction."
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {}
+    },
+    {
+      "id": "F8-损坏记录",
+      "case": {
+        "case_id": "fixture-F8-damaged",
+        "label": "EXAMPLE fixture only — not an official contest case and not a formal answer",
+        "example": true,
+        "research_question": "What is the effect of SGLT2 inhibitors on clinical outcomes in adults with heart failure with reduced ejection fraction in randomized trials published 2019-2024?",
+        "retrieval_scope": {
+          "population": "adults with HFrEF",
+          "intervention": "SGLT2 inhibitors",
+          "study_type": "randomized trials"
+        },
+        "inclusion": [
+          "adults",
+          "HFrEF or heart failure with reduced ejection fraction",
+          "SGLT2 inhibitor",
+          "randomized trial"
+        ],
+        "exclusion": [
+          "pediatric or children",
+          "narrative review only"
+        ],
+        "materials": {
+          "candidates": "materials/candidates.csv",
+          "garbled": "materials/garbled.csv"
+        },
+        "output_contract": {
+          "fields": [
+            "检索结果",
+            "证据记录",
+            "状态说明"
+          ]
+        },
+        "candidates": [
+          {
+            "id": "f8-good",
+            "title": "A valid randomized trial of an SGLT2 inhibitor in adults with HFrEF",
+            "authors": [
+              "Solid, G."
+            ],
+            "year": 2023,
+            "doi": "10.0000/fixture.f8.good",
+            "venue": "Example Journal",
+            "document_type": "randomized trial",
+            "abstract": "A randomized trial of an SGLT2 inhibitor in adults with heart failure with reduced ejection fraction reporting clinical outcomes."
+          },
+          {
+            "authors": [
+              "Broken, B."
+            ],
+            "year": "not-a-year",
+            "venue": "Example Journal",
+            "abstract": ""
+          },
+          {
+            "id": "f8-yearstr",
+            "title": "A second study of SGLT2 inhibitors in adults with HFrEF",
+            "authors": [
+              "Data, D."
+            ],
+            "year": "2021.0",
+            "venue": "Example Journal",
+            "document_type": "cohort study",
+            "abstract": "A cohort study of SGLT2 inhibitors in adults with heart failure with reduced ejection fraction."
+          }
+        ]
+      },
+      "task_md": "# EXAMPLE screening task (not an official case)\n\nScreen every local candidate against the research question in case.json. Do not call live databases. Do not invent papers.\n",
+      "materials": {
+        "garbled.csv": "note,candidate_id\nplaceholder,row\n"
+      }
+    }
+  ]
+}
