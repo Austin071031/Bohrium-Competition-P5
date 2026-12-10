@@ -82,7 +82,15 @@ python3 "$SKILL/scripts/run.py"
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | A/B verdict | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| 待填 | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；盲判材料级召回 技能 15/18 vs 基础 8/18 | 一条命令出六类要点产物；fail-closed 引文/定位闸门 + 来源要点扫描 + 逐来源通读；退级仍落盘 |
+| 153835 | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；盲判材料级召回 技能 15/18 vs 基础 8/18 | 一条命令出六类要点产物；fail-closed 引文/定位闸门 + 来源要点扫描 + 逐来源通读；退级仍落盘 |
 
-<!-- platform-verbatim attempt=待填 -->
+<!-- platform-verbatim attempt=153835 -->
+Submit response (2026-12-10, @paper2arm/playground-cli 0.1.61):
+status=submitted
+attempt_id=153835
+attempt_url=https://play.bohrium.com/#challenge/agent-f8fb8bda
+bundle_sha256=3ffa75d8421303b17a5c602ac82a943be66143e9170a207517b435b03c44f2e9
+native_trace_sha256=2eb454a9e0b74d6d3f66e1e62c50bb16cc33672775ae596ce41303107638d1ee
+contest_upload_quota: policy=contest-rounds-v5-20261203-bohr-dec-5, limit=5, used=1, refused=false, admitted_at=2026-12-10T09:25:19.835640Z
+Scored comment: pending - the platform has not returned a final score yet; this section is filled in by the score-sync pass, not guessed.
 <!-- platform-verbatim-end -->
