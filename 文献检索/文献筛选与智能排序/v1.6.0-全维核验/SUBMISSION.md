@@ -6,8 +6,8 @@
 | 父版本 | v1.1.0-判据分层（attempt 145751，**64.6667**，本题最高终分） |
 | 方向 | 全维度补齐：在父版一条命令出产物的骨架上，修父版判据内核的六处语义错误 + 试验级去重，让 40/25/15/10/10 五段的考察内容都落到可复算字段 |
 | Attempt ID | **153227** |
-| 状态 | 待出分（提交时单查 `scoringState.state=queued`，`scoreIsFinal=false`） |
-| 得分 | — |
+| 状态 | 已出分（`harbor_status=scored`、`scoringState.state=final`、`scoreIsFinal=true`） |
+| 得分 | **65**（harbor_score 65.0，harbor_reward 0.65） |
 | 查询命令 | `playground status --attempt-id 153227 --json` |
 | 本次覆盖维度 | 实际效果 40 + 使用增益 25 + 创新增益 15 + 可靠体验 10 + 生态贡献 10 |
 | selftest | PASS 8/8，退出码 0 |
@@ -59,6 +59,8 @@
 
 `_ab-real/score_ab.py` 退出码 0，`pass=true`，verdict 写入 `_ab-real/out/verdict.json`。
 
+平台终分 65，比父版 v1.1.0 的 64.6667 高 0.33。本地 A/B 通过只说明机制生效，不是平台分的来源。
+
 关键差异：技能臂在 DELIVER（`epmc-36027570`，摘要 `more than 40%`）上给出
 `mismatch + numeric_bound` 引文，而不是像基础臂那样仅凭标题词面把它当成相关；
 并把 EMPEROR-Reduced 的二次分析（`epmc-PPR1373763`）计入同一研究单元，
@@ -66,11 +68,14 @@
 
 <!-- platform-verbatim attempt=153227 -->
 提交时间：2026-12-10 11:15（北京时间，平台 `2026-12-10T03:15:25+00:00`）
-单次 status（2026-12-10 11:16 北京时间，不轮询）：
-`status=submitted`、`score=0`（非终分）、`execStatus=null`、`execLog=null`、
-`scoringState={state: queued, workerStatus: queued, scoreIsFinal: false, scoreMax: 100}`、
-`resultsJson=null`、`countsTowardQuota=false`、`github_reason=null`。
-分类：**待出分**。
-评语（原文）：暂无（队列中）。
-execLog：null。
+单次 status（2026-12-10 14:13 北京时间，不轮询）：
+`status=scored`、`score=65`、`execStatus=completed`、`execLog=null`、`outcome=partial`、
+`resultsJson={harbor_errors: 0, harbor_reward: 0.65, harbor_score: 65.0, harbor_status: scored, scored_by: playground-worker/harbor-lbg, trace_score: null}`、
+`scorecard={harbor_replay_executed: 1, harbor_reward: 0.65, harbor_score: 65.0, trace_score: null}`、
+`scoringState={state: final, scoreIsFinal: true, displayScore: 65, scoreMax: 100}`、
+`countsTowardQuota=false`、`github_reason=null`。
+分类：**已出分**。
+
+评语（原文）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：null
 <!-- /platform-verbatim attempt=153227 -->
