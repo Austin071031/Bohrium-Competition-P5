@@ -5,8 +5,18 @@
 - 版本目录：`学术审查/论文逻辑与论证审查/v3.0.0-同量核验`
 - 父版：`v1.0.0-论证链`（attempt 150538，73.33 / 100）+ 修 `v2.0.0-一致性核验` 的负增益根因
 - Attempt ID：153006
-- 状态：已提交（submitted），待出分
+- 状态：已出分（scored / final，scoreIsFinal=true）
+- 得分：75.00 / 100（harbor_score 75；本题最高终分 75.00）
 - 提交时间：2026-12-10 09:31（北京时间）；bundle sha256 `f534ab45…`，635,779 字节；quota limit=5 used=3 refused=false
+- 查询命令：`playground status --attempt-id 153006 --json`；查询时间 2026-12-10 11:39（北京时间）
+
+<!-- platform-verbatim attempt=153006 -->
+- status：scored；outcome：partial；score：75
+- resultsJson.harbor_status：scored；resultsJson.harbor_score：75；harbor_errors：0
+- scoringState.scoreIsFinal：true；scoringState.state：final
+- scoringDetails.summary：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- execLog：无
+<!-- platform-verbatim-end -->
 - 本文件随仓库提交，**不进运行包**（运行包 21 文件、204,909 字节 = 200.1 KiB；提交用的 bundle 为 635,779 字节，含 trace 与元数据）
 
 ## 为什么不是直接改 v2
