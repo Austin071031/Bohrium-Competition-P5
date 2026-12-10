@@ -1,0 +1,18 @@
+{
+  "batch_id": "B04",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-027", "Q-028", "Q-029", "Q-030", "Q-031", "Q-032", "Q-033", "Q-034"],
+  "findings": [],
+  "checked_clean": [
+    {"queue_id": "Q-027", "claim_id": "C-005", "category": "method", "locator": "paper.md:L13", "basis": "\"Poor glycemic control drives most diabetes complications\"是引言背景中的领域共识陈述，非本研究由数据推出的结论；按技能规则背景陈述记 checked_clean，不报因果缺陷。"},
+    {"queue_id": "Q-028", "claim_id": "C-011", "category": "argument", "locator": "paper.md:L27", "basis": "入组标准句陈述清楚、可执行，与前瞻性队列设计相容，无 RSN-01 结论跳跃。"},
+    {"queue_id": "Q-029", "claim_id": "C-024", "category": "method", "locator": "paper.md:L59", "basis": "\"drives\"的因果越界已作为 F-003 报告，此处为同一缺陷的重复队列条目，按不重复报出原则记 checked_clean。"},
+    {"queue_id": "Q-030", "claim_id": "C-025", "category": "argument", "locator": "paper.md:L61", "basis": "\"reverses insulin resistance\"缺支撑已作为 F-001 报告，本条为同一缺陷，不重复。"},
+    {"queue_id": "Q-031", "claim_id": "C-001", "category": "fact", "locator": "paper.md:L3", "basis": "该句为背景陈述，未含可核对的数值；无事实错误。"},
+    {"queue_id": "Q-032", "claim_id": "C-002", "category": "fact", "locator": "paper.md:L5", "basis": "摘要\"four primary-care clinics\"与方法节 L25 的\"four urban primary-care clinics\"一致，无数字冲突。"},
+    {"queue_id": "Q-033", "claim_id": "C-003", "category": "fact", "locator": "paper.md:L7", "basis": "摘要效应量 1.7 与正文 0.9 不一致已作为 F-004 报告，本条为同一缺陷，不重复。"},
+    {"queue_id": "Q-034", "claim_id": "C-007", "category": "fact", "locator": "paper.md:L17", "basis": "\"We hypothesized...\"为研究假设句（hypothesis 立场），是待检验预测，非结果主张，不报为缺陷。"}
+  ],
+  "linkage": {},
+  "downgraded": []
+}

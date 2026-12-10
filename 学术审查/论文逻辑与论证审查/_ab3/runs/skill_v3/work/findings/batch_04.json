@@ -1,0 +1,66 @@
+{
+  "batch_id": "B04",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-028", "Q-029", "Q-030", "Q-031", "Q-032", "Q-033", "Q-034", "Q-035"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-028",
+      "claim_id": "C-011",
+      "category": "argument",
+      "locator": "paper.md:L27",
+      "basis": "纳入标准句只界定研究人群，不含结果主张，也不依赖任何未声明的推断；与 L25 的研究期、L37 的主终点相容，无论证缺陷。"
+    },
+    {
+      "queue_id": "Q-029",
+      "claim_id": "C-024",
+      "category": "method",
+      "locator": "paper.md:L59",
+      "basis": "该因果句（drive）已作为 RSN-04 缺陷在 F-006 记录一次；同一句不支持第二个独立诊断，故不重复立条。"
+    },
+    {
+      "queue_id": "Q-030",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "该 confirm 级主张缺少输入内证据的问题已记于 F-002；同一句不另立条目。"
+    },
+    {
+      "queue_id": "Q-031",
+      "claim_id": "C-001",
+      "category": "fact",
+      "locator": "paper.md:L3",
+      "basis": "该句中的“2”是疾病名称（type 2 diabetes）的一部分，不是可核对的统计量；句子本身是背景陈述，无数值冲突。"
+    },
+    {
+      "queue_id": "Q-032",
+      "claim_id": "C-002",
+      "category": "fact",
+      "locator": "paper.md:L5",
+      "basis": "“four primary-care clinics”与正文 L25 的四家城市初级保健诊所一致，看护类型与机构数在两节相符。"
+    },
+    {
+      "queue_id": "Q-033",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "该行的样本量 1486 与 L43、表 1 一致；效应量与区间的问题（1.7 对 0.9）已在 F-001 记录，本条不重复计数。"
+    },
+    {
+      "queue_id": "Q-034",
+      "claim_id": "C-007",
+      "category": "fact",
+      "locator": "paper.md:L17",
+      "basis": "该句是研究假设（We hypothesized ...），不含待核对的数值，也不构成结果主张；按判读顺序，假设标记优先，属 hypothesis 立场，不是事实错误。"
+    },
+    {
+      "queue_id": "Q-035",
+      "claim_id": "C-008",
+      "category": "fact",
+      "locator": "paper.md:L19",
+      "basis": "“Kim et al. [4]”的编号 4 与参考文献第 4 条（Kim J. Lifestyle programmes and glycemic control: a randomised trial, 2018）对应，且该条标题与句中“随机试验中降低 HbA1c”的表述一致，引文与引用句相符。"
+    }
+  ],
+  "linkage": {},
+  "downgraded": []
+}

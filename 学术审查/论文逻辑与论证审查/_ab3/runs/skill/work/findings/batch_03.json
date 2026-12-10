@@ -1,0 +1,121 @@
+{
+  "batch_id": "B03",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": [
+    "Q-020",
+    "Q-021",
+    "Q-022",
+    "Q-023",
+    "Q-024",
+    "Q-025",
+    "Q-026",
+    "Q-027"
+  ],
+  "findings": [
+    {
+      "finding_id": "F-011",
+      "queue_id": "Q-022",
+      "issue_type": "reasoning_gap",
+      "category": "argument",
+      "rule_id": "RSN-02",
+      "claim_id": "C-005",
+      "stance": "author_claim",
+      "locator": "paper.md:L13",
+      "quote": "Poor glycemic control drives most diabetes complications in primary care.",
+      "counter_locator": "paper.md:L63",
+      "counter_quote": "Attendance was self-reported and measured only once, so misclassification cannot be excluded.",
+      "counter_stance": "author_claim",
+      "evidence_status": "present_insufficient",
+      "severity": "minor",
+      "severity_basis": "主结论受影响=否：该背景句只铺垫动机，不改本次结论方向；可修正=改一句并补一条文献引用；影响可复现=否，属背景陈述。",
+      "revision": "把“Poor glycemic control drives most diabetes complications in primary care”改为“Poor glycemic control is a major risk factor for diabetes complications in primary care [cite]”，并补充相应文献引用",
+      "basis": "背景句使用因果动词 drives，却未给出任何引文或数据（support=none），也未声明这是外部证据还是本文发现；属把未交代来源的因果背景当作既定前提使用，因而不改变本研究结论方向。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "medium",
+      "recheck": "核对 paper.md:L13 是否带引用标记，并在 L1-L72 搜索该背景结论的数据来源",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-012",
+      "queue_id": "Q-023",
+      "issue_type": "method_design_gap",
+      "category": "method",
+      "rule_id": "MET-02",
+      "claim_id": "C-012",
+      "stance": "control_design",
+      "locator": "paper.md:L29",
+      "quote": "The comparison group received usual care; the counselling group received the structured programme.",
+      "counter_locator": null,
+      "counter_quote": null,
+      "counter_stance": null,
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是：结果(L51-L53)以高低出勤而非“干预 vs 常规”作对比，与摘要“compared with usual care”的对照不符；可修正=补充按干预/常规分组的对比结果；影响可复现=是：对照定义与结果分组不一致使他人的复现口径不明。",
+      "revision": "补充按干预组与常规组分组的 HbA1c 对比结果与分析，或在摘要明确对照为高/低出勤组",
+      "basis": "方法定义常规对照与结构化方案两组（L29），未报告随机分配；结果却只给出高低出勤组的均值(L51)与调整差(L53)，摘要(L7)又表述为 compared with usual care，对照口径在方法与结果间不一致；L27 的纳入标准不涉及对照定义。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "medium",
+      "recheck": "对照 paper.md:L29 的对照定义、L51-L53 的结果分组与 L7 的摘要对照表述",
+      "case_id": "AB3-DM-COHORT-001"
+    }
+  ],
+  "checked_clean": [
+    {
+      "queue_id": "Q-020",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "该条目为 same-quantity 1.2 的跨节扫描；1.7 与 0.9 的效应量矛盾已作为 F-003（NUM-01）判读，同句同规则不重复立条。"
+    },
+    {
+      "queue_id": "Q-021",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "摘要节已判读：效应量矛盾见 F-001/F-003，强度膨胀见 F-004；“proved…reverses insulin resistance”的无支撑见 F-002，无新增独立缺陷。"
+    },
+    {
+      "queue_id": "Q-024",
+      "claim_id": "C-018",
+      "category": "argument",
+      "locator": "paper.md:L43",
+      "basis": "结果节的分析集人数与表1 一致；结果节以“关联”措辞报告（L55），其结论层面的因果/推广问题已由 F-001、F-002、F-006 在讨论与摘要判读，本条不重复。"
+    },
+    {
+      "queue_id": "Q-025",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "讨论节的胰岛素抵抗 confirm 句已由 F-002 判读；“drives”因果句由 F-006 判读，无新增独立缺陷。"
+    },
+    {
+      "queue_id": "Q-026",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "强主张扫描已命中该句，其支撑问题由 F-001（效应量）、F-004（强度）覆盖，此条按“同一缺陷只报一处”处理。"
+    },
+    {
+      "queue_id": "Q-027",
+      "claim_id": "C-005",
+      "category": "method",
+      "locator": "paper.md:L13",
+      "basis": "该背景句的 RSN-04 因果问题已由 F-011 在同句以 reasoning_gap/RSN-02 判读（背景陈述、非本研究结果），此处不重复报同句缺陷。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {
+        "promise_id": "P-01",
+        "state": "partial",
+        "delivered_at": "paper.md:L55"
+      }
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "pass",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

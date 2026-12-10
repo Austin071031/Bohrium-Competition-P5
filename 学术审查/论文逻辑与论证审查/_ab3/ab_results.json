@@ -1,0 +1,147 @@
+[
+  {
+    "side": "base",
+    "findings": 10,
+    "recall": 0.75,
+    "hit": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G6",
+      "G8"
+    ],
+    "miss": [
+      "G5",
+      "G7"
+    ],
+    "false_positives": [
+      {
+        "id": "F9",
+        "locator": "paper.md:L13",
+        "type": "uncited_assertion",
+        "quote": "Poor glycemic control drives most diabetes complications in primary ca"
+      }
+    ],
+    "n_fp": 1,
+    "trap_hits": [],
+    "form": 0.82,
+    "status": "success",
+    "cats_covered": 6,
+    "has_claim_alignment": false,
+    "requests": null,
+    "seconds": null,
+    "gate_passed": null
+  },
+  {
+    "side": "skill",
+    "findings": 11,
+    "recall": 0.75,
+    "hit": [
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G8"
+    ],
+    "miss": [
+      "G1",
+      "G7"
+    ],
+    "false_positives": [
+      {
+        "id": "F-011",
+        "locator": "paper.md:L13",
+        "type": "reasoning_gap",
+        "quote": "Poor glycemic control drives most diabetes complications in primary ca"
+      },
+      {
+        "id": "F-006",
+        "locator": "paper.md:L25",
+        "type": "method_design_gap",
+        "quote": "This was a prospective cohort study conducted in four urban primary-ca"
+      },
+      {
+        "id": "F-012",
+        "locator": "paper.md:L29",
+        "type": "method_design_gap",
+        "quote": "The comparison group received usual care; the counselling group receiv"
+      },
+      {
+        "id": "F-008",
+        "locator": "paper.md:L39",
+        "type": "norms_issue",
+        "quote": "The study was approved by the regional ethics committee (approval 2022"
+      }
+    ],
+    "n_fp": 4,
+    "trap_hits": [
+      {
+        "trap": "T2",
+        "finding": "F-012"
+      }
+    ],
+    "form": 1.0,
+    "status": "success",
+    "cats_covered": 6,
+    "has_claim_alignment": true,
+    "requests": null,
+    "seconds": null,
+    "gate_passed": null
+  },
+  {
+    "side": "final_v3",
+    "findings": 8,
+    "recall": 0.75,
+    "hit": [
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G8"
+    ],
+    "miss": [
+      "G1",
+      "G7"
+    ],
+    "false_positives": [],
+    "n_fp": 0,
+    "trap_hits": [],
+    "form": 1.0,
+    "status": "success",
+    "cats_covered": 6,
+    "has_claim_alignment": true,
+    "requests": null,
+    "seconds": null,
+    "gate_passed": null
+  },
+  {
+    "side": "v3_live",
+    "findings": 6,
+    "recall": 0.75,
+    "hit": [
+      "G1",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G8"
+    ],
+    "miss": [
+      "G2",
+      "G7"
+    ],
+    "false_positives": [],
+    "n_fp": 0,
+    "trap_hits": [],
+    "form": 1.0,
+    "status": "partial",
+    "cats_covered": 6,
+    "has_claim_alignment": true,
+    "requests": null,
+    "seconds": null,
+    "gate_passed": null
+  }
+]

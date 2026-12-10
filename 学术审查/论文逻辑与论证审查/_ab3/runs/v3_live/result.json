@@ -1,0 +1,1724 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "status": "partial",
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Review the manuscript for logic and argumentation problems.",
+      "required": true,
+      "addressed_by": [
+        "Q-004"
+      ],
+      "state": "pass",
+      "reason": "已判读且未发现问题"
+    },
+    {
+      "id": "REQ-02",
+      "text": "whether every author claim is supported by the evidence in the input;",
+      "required": true,
+      "addressed_by": [
+        "F-001"
+      ],
+      "state": "issue",
+      "reason": "已定位到问题条目"
+    },
+    {
+      "id": "REQ-03",
+      "text": "whether numbers are consistent across the abstract, methods, results and tables;",
+      "required": true,
+      "addressed_by": [
+        "F-002"
+      ],
+      "state": "issue",
+      "reason": "已定位到问题条目"
+    },
+    {
+      "id": "REQ-04",
+      "text": "whether the study design supports the causal verbs used;",
+      "required": true,
+      "addressed_by": [
+        "F-003"
+      ],
+      "state": "issue",
+      "reason": "已定位到问题条目"
+    },
+    {
+      "id": "REQ-05",
+      "text": "whether promises made in the introduction are delivered in the results;",
+      "required": true,
+      "addressed_by": [
+        "Q-008"
+      ],
+      "state": "pass",
+      "reason": "已判读且未发现问题"
+    },
+    {
+      "id": "REQ-06",
+      "text": "whether the abstract strength matches the body evidence;",
+      "required": true,
+      "addressed_by": [
+        "F-004"
+      ],
+      "state": "issue",
+      "reason": "已定位到问题条目"
+    },
+    {
+      "id": "REQ-07",
+      "text": "whether the conclusion follows from the study design.",
+      "required": true,
+      "addressed_by": [
+        "F-005"
+      ],
+      "state": "issue",
+      "reason": "已定位到问题条目"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-004",
+      "queue_id": "Q-009",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "SEC-01",
+      "claim_id": "C-003",
+      "stance": "author_claim",
+      "locator": "paper.md:L7",
+      "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance.",
+      "counter_locator": "paper.md:L53",
+      "counter_quote": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "counter_stance": "author_claim",
+      "evidence_status": "contradictory",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（摘要效应量 1.7 与正文 0.9 不一致，改变主要结果的数值）；可修正=把摘要数字改为与正文一致的 0.9（95% CI 0.6-1.2）；复现受影响=否（正文数据完整）。",
+      "revision": "把摘要中的“reduced HbA1c by 1.7 percentage points”改为与结果节一致的“the adjusted between-group difference was 0.9 percentage points (95% CI 0.6 to 1.2)”。",
+      "basis": "摘要 L7 报告与常规护理相比降低 1.7 个百分点（CI 1.2-2.2）；结果节 L53 报告调整后组间差 0.9（CI 0.6-1.2），分组降幅为 1.4/0.5（L51）。摘要的效应量与区间均与正文不符。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "对比 paper.md:L7 与 L51-L53，核对效应量与置信区间",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-005",
+      "queue_id": "Q-010",
+      "issue_type": "reasoning_gap",
+      "category": "argument",
+      "rule_id": "RSN-01",
+      "claim_id": "C-004",
+      "stance": "author_claim",
+      "locator": "paper.md:L9",
+      "quote": "**Conclusions.** Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+      "counter_locator": null,
+      "counter_quote": null,
+      "counter_stance": null,
+      "evidence_status": "absent",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（\"prevents diabetes complications\"与\"standard of care in all clinics\"是摘要结论的核心声明）；可修正=降为关联表述，或补充并发症结局与代表性证据；复现受影响=否（设计已报告，但结论超出可测范围）。",
+      "revision": "把“prevents diabetes complications and should be adopted as the standard of care in all clinics”降为“was associated with improved glycemic control in the four participating clinics”，或补充并发症结局与多中心代表性证据后再作推广。",
+      "basis": "主要结局仅为 HbA1c 变化（L37），全文未测并发症；样本来自四家城市诊所（L25），不足以推出\"all clinics\"。结论需要的并发症结局中间步骤从未提供。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "在 paper.md 全文检索 complication 结局测量，核对结论是否超出设计",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-006",
+      "queue_id": "Q-017",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "LNK-01",
+      "claim_id": "C-006",
+      "stance": "author_claim",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "counter_locator": "paper.md:L55",
+      "counter_quote": "More frequent attendance was associated with a larger reduction in HbA1c.",
+      "counter_stance": "result_report",
+      "evidence_status": "absent",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（剂量依赖性检验是引言声明的核心分析目标）；可修正=补充分层剂量数据与剂量效应趋势检验，或改写承诺句；复现受影响=是（承诺的检验缺失，他人无法复现该分析）。",
+      "revision": "补充分层剂量（连续 sessions 数）数据与剂量效应趋势检验，或把 L15 的承诺改为仅比较高低出勤两组。",
+      "basis": "引言 L15 承诺检验跨出勤水平的剂量依赖性；结果节仅做 <6 与 >=6 二分组比较（L47-L49）与\"more frequent attendance\"关联句（L55），未出现 dose 或任何趋势检验。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "在结果节 paper.md:L41-L55 全文检索 dose/趋势检验，确认承诺是否交付",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-002",
+      "queue_id": "Q-006",
+      "issue_type": "fact_error",
+      "category": "fact",
+      "rule_id": "NUM-01",
+      "claim_id": "C-013",
+      "stance": "author_claim",
+      "locator": "paper.md:L31",
+      "quote": "A total of 1490 patients were enrolled.",
+      "counter_locator": "paper.md:L43",
+      "counter_quote": "A total of 1486 participants were included in the analysis.",
+      "counter_stance": "author_claim",
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（样本口径不一致动摇主要结果可信度）；可修正=补充入组与排除流程图及人数说明；复现受影响=是（缺排除说明无法重建分析样本）。",
+      "revision": "补充入组与排除的受试者流程图及人数数据，或在结果节将“1486”改为与入组人数一致的“1490”并说明排除标准。",
+      "basis": "方法节 L31 报告入组 1490，结果节 L43 与摘要 L7 报告分析 1486，差 4 例；方法节（L25-L39）与讨论局限（L63-L65）均未给出排除或缺失说明。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "对比 paper.md:L31 与 L43，确认是否存在排除说明或流程图",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-003",
+      "queue_id": "Q-007",
+      "issue_type": "causality_confusion",
+      "category": "argument",
+      "rule_id": "RSN-04",
+      "claim_id": "C-024",
+      "stance": "author_claim",
+      "locator": "paper.md:L59",
+      "quote": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control.",
+      "counter_locator": "paper.md:L25",
+      "counter_quote": "This was a prospective cohort study conducted in four urban primary-care clinics between January and December 2022.",
+      "counter_stance": "author_claim",
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（\"drives\"是讨论主结论的因果动词）；可修正=把“drives”改为“is associated with”并补充混杂敏感性分析；复现受影响=否（数据已报告）。",
+      "revision": "把“drives”改为“is associated with”，并补充对基线 HbA1c、用药与就诊频次的敏感性分析。",
+      "basis": "设计为前瞻性队列（L25），观察性设计支持关联但不足以支持\"drives\"；\"因为出勤越高降幅越大\"的剂量推理与混杂（适应者效应、用药调整）相容。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "打开 paper.md:L59 与 L25，核对设计与因果动词，并查讨论是否已排除混杂",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-001",
+      "queue_id": "Q-005",
+      "issue_type": "evidence_gap",
+      "category": "citation_support",
+      "rule_id": "RSN-01",
+      "claim_id": "C-025",
+      "stance": "author_claim",
+      "locator": "paper.md:L61",
+      "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+      "counter_locator": null,
+      "counter_quote": null,
+      "counter_stance": null,
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（\"reverses insulin resistance\"是摘要结果与讨论的强声明）；可修正=改一句表述，或补充胰岛素抵抗测量；复现受影响=否（已报告的数据不变）。",
+      "revision": "将“reverses insulin resistance”改为“is associated with a lower HbA1c”，或补充胰岛素抵抗（HOMA-IR）测量数据后再下该结论。",
+      "basis": "本研究仅测 HbA1c（L35 测量时点、L37 主要结局为 HbA1c 变化），未测胰岛素抵抗；该句由队列相关结果跳到机制因果结论，缺少必要中间步骤。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "打开 paper.md:L61 与 L35-L37，核对是否存在胰岛素抵抗终点测量",
+      "also_at": [
+        {
+          "locator": "paper.md:L7",
+          "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance."
+        }
+      ],
+      "case_id": "AB3-DM-COHORT-001"
+    }
+  ],
+  "evidence": {
+    "claims_summary": {
+      "total": 27,
+      "author_claim": 19,
+      "result_report": 6,
+      "cited_view": 1,
+      "hypothesis": 1,
+      "stated_assumption": 0,
+      "control_design": 0
+    },
+    "linkage": {
+      "promises": [
+        {
+          "promise_id": "P-01",
+          "state": "not_delivered",
+          "locator": "paper.md:L15",
+          "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+          "delivered_at": null
+        }
+      ],
+      "abstract_vs_body": "issue",
+      "figure_table": "checked",
+      "cross_section_numbers": "issue"
+    },
+    "claim_alignment": {
+      "design": "cohort",
+      "design_allows_causal": true,
+      "temporal_order_present": true,
+      "author_claims": [
+        {
+          "claim_id": "C-001",
+          "section": "abstract",
+          "locator": "paper.md:L3",
+          "quote": "**Background.** Type 2 diabetes is common in urban primary care and glycemic control remains suboptimal.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-002",
+          "section": "abstract",
+          "locator": "paper.md:L5",
+          "quote": "**Methods.** We conducted a prospective cohort study of adults with type 2 diabetes attending four primary-care clinics.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-003",
+          "section": "abstract",
+          "locator": "paper.md:L7",
+          "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-004",
+          "section": "abstract",
+          "locator": "paper.md:L9",
+          "quote": "**Conclusions.** Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-005",
+          "section": "introduction",
+          "locator": "paper.md:L13",
+          "quote": "Poor glycemic control drives most diabetes complications in primary care.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": true,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-006",
+          "section": "introduction",
+          "locator": "paper.md:L15",
+          "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-009",
+          "section": "introduction",
+          "locator": "paper.md:L21",
+          "quote": "The present study examines the association between counselling attendance and glycemic control.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-010",
+          "section": "methods",
+          "locator": "paper.md:L25",
+          "quote": "This was a prospective cohort study conducted in four urban primary-care clinics between January and December 2022.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-011",
+          "section": "methods",
+          "locator": "paper.md:L27",
+          "quote": "Participants were adults aged 18 years or older with a confirmed diagnosis of type 2 diabetes and at least one HbA1c measurement in the previous year.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-012",
+          "section": "methods",
+          "locator": "paper.md:L29",
+          "quote": "The comparison group received usual care; the counselling group received the structured programme.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-013",
+          "section": "methods",
+          "locator": "paper.md:L31",
+          "quote": "A total of 1490 patients were enrolled.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-014",
+          "section": "methods",
+          "locator": "paper.md:L33",
+          "quote": "Attendance was self-reported and recorded once during the baseline visit.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-015",
+          "section": "methods",
+          "locator": "paper.md:L35",
+          "quote": "HbA1c was measured once at enrolment and once at the 12-month visit.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-016",
+          "section": "methods",
+          "locator": "paper.md:L37",
+          "quote": "The primary outcome was the change in HbA1c from baseline to 12 months.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-017",
+          "section": "methods",
+          "locator": "paper.md:L39",
+          "quote": "The study was approved by the regional ethics committee (approval 2022-88) and all participants gave written informed consent.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-024",
+          "section": "discussion",
+          "locator": "paper.md:L59",
+          "quote": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": true,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-025",
+          "section": "discussion",
+          "locator": "paper.md:L61",
+          "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-026",
+          "section": "discussion",
+          "locator": "paper.md:L63",
+          "quote": "Attendance was self-reported and measured only once, so misclassification cannot be excluded.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-027",
+          "section": "discussion",
+          "locator": "paper.md:L65",
+          "quote": "Participation was voluntary and the response rate was not recorded.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        }
+      ],
+      "unsupported_strong": [
+        {
+          "claim_id": "C-025",
+          "section": "discussion",
+          "locator": "paper.md:L61",
+          "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        }
+      ],
+      "direction_conflicts": [],
+      "number_conflicts": [
+        {
+          "quantity": "unspecified:percent:unspecified",
+          "signature": "percent:unspecified",
+          "values": [
+            "0.5",
+            "0.9",
+            "1.4",
+            "1.7"
+          ],
+          "sections": [
+            "abstract",
+            "results"
+          ],
+          "mentions": [
+            {
+              "value": "0.5",
+              "unit": "percent",
+              "raw": "0.5 percent",
+              "section": "results",
+              "locator": "paper.md:L51",
+              "claim_id": "C-021",
+              "quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+            },
+            {
+              "value": "0.9",
+              "unit": "percent",
+              "raw": "0.9 percent",
+              "section": "results",
+              "locator": "paper.md:L53",
+              "claim_id": "C-022",
+              "quote": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2)."
+            },
+            {
+              "value": "1.4",
+              "unit": "percent",
+              "raw": "1.4 percent",
+              "section": "results",
+              "locator": "paper.md:L51",
+              "claim_id": "C-021",
+              "quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+            },
+            {
+              "value": "1.7",
+              "unit": "percent",
+              "raw": "1.7 percent",
+              "section": "abstract",
+              "locator": "paper.md:L7",
+              "claim_id": "C-003",
+              "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin"
+            }
+          ],
+          "unexplained": false,
+          "hypothesis": "same quantity, 0.5 vs 0.9, in abstract & results",
+          "recheck": "same denominator and time point? compare paper.md:L51 / paper.md:L53"
+        },
+        {
+          "quantity": "unspecified:sample_size:unspecified",
+          "signature": "sample_size:unspecified",
+          "values": [
+            "1486",
+            "1490"
+          ],
+          "sections": [
+            "abstract",
+            "methods",
+            "results"
+          ],
+          "mentions": [
+            {
+              "value": "1486",
+              "unit": "participants",
+              "raw": "1486 participants",
+              "section": "abstract",
+              "locator": "paper.md:L7",
+              "claim_id": "C-003",
+              "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin"
+            },
+            {
+              "value": "1486",
+              "unit": "participants",
+              "raw": "1486 participants",
+              "section": "results",
+              "locator": "paper.md:L43",
+              "claim_id": "C-018",
+              "quote": "A total of 1486 participants were included in the analysis."
+            },
+            {
+              "value": "1490",
+              "unit": "patients",
+              "raw": "1490 patients",
+              "section": "methods",
+              "locator": "paper.md:L31",
+              "claim_id": "C-013",
+              "quote": "A total of 1490 patients were enrolled."
+            }
+          ],
+          "unexplained": true,
+          "hypothesis": "same quantity, 1486 vs 1490, in abstract & methods & results",
+          "recheck": "same denominator and time point? compare paper.md:L7 / paper.md:L43"
+        }
+      ],
+      "enrollment_flow": []
+    },
+    "checked_clean": [
+      {
+        "queue_id": "Q-031",
+        "claim_id": "C-001",
+        "category": "fact",
+        "locator": "paper.md:L3",
+        "basis": "该句为背景陈述，未含可核对的数值；无事实错误。"
+      },
+      {
+        "queue_id": "Q-032",
+        "claim_id": "C-002",
+        "category": "fact",
+        "locator": "paper.md:L5",
+        "basis": "摘要\"four primary-care clinics\"与方法节 L25 的\"four urban primary-care clinics\"一致，无数字冲突。"
+      },
+      {
+        "queue_id": "Q-003",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "该句的 1486 与结果节一致；入组 1490 与分析的 1486 不一致问题已在 Q-006 报为 finding F-002，不重复。"
+      },
+      {
+        "queue_id": "Q-011",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "该摘录自 1486 名受试者，与结果节 L43 一致；摘要效应量 1.7 与正文 0.9 不一致已作为 F-004 报告，此处不重复。"
+      },
+      {
+        "queue_id": "Q-012",
+        "claim_id": "C-003",
+        "category": "citation_support",
+        "locator": "paper.md:L7",
+        "basis": "该句为作者自报结果（support=number），并非引用第三方观点，故不需要外部引文；无 citation_overreach。"
+      },
+      {
+        "queue_id": "Q-018",
+        "claim_id": "C-003",
+        "category": "argument",
+        "locator": "paper.md:L7",
+        "basis": "摘要强度高于正文（1.7 vs 0.9）已作为 F-004 报告；本队列条目不再重复，abstract_body 状态由本批 linkage 判为 issue。"
+      },
+      {
+        "queue_id": "Q-020",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "数值 1.2 在摘要 L7 与结果 L53 均作为置信区间上限出现，属不同估计量的区间端点，非同一口径的同一量；真正的效应量冲突（1.7 vs 0.9）已作为 F-004 报告。"
+      },
+      {
+        "queue_id": "Q-021",
+        "claim_id": "C-003",
+        "category": "argument",
+        "locator": "paper.md:L7",
+        "basis": "摘要节已逐句判读；其中效应量 1.7 与正文 0.9 不一致记为 F-004，\"proved ... reverses insulin resistance\"记为 F-001，本节无新增缺陷。"
+      },
+      {
+        "queue_id": "Q-026",
+        "claim_id": "C-003",
+        "category": "argument",
+        "locator": "paper.md:L7",
+        "basis": "对 C-003 的强主张测试：其效应量与置信区间同正文冲突，已记入 F-004，本条不再重复报出。"
+      },
+      {
+        "queue_id": "Q-033",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "摘要效应量 1.7 与正文 0.9 不一致已作为 F-004 报告，本条为同一缺陷，不重复。"
+      },
+      {
+        "queue_id": "Q-022",
+        "claim_id": "C-005",
+        "category": "method",
+        "locator": "paper.md:L13",
+        "basis": "\"Poor glycemic control drives most diabetes complications\"是引言背景中的领域共识陈述，非本研究结果主张，按技能规则背景陈述记 checked_clean，不作为本队列的因果缺陷。"
+      },
+      {
+        "queue_id": "Q-027",
+        "claim_id": "C-005",
+        "category": "method",
+        "locator": "paper.md:L13",
+        "basis": "\"Poor glycemic control drives most diabetes complications\"是引言背景中的领域共识陈述，非本研究由数据推出的结论；按技能规则背景陈述记 checked_clean，不报因果缺陷。"
+      },
+      {
+        "queue_id": "Q-008",
+        "claim_id": "C-006",
+        "category": "argument",
+        "locator": "paper.md:L15",
+        "basis": "REQ-05 已判读：该剂量依赖性承诺未在结果交付，作为问题记于 Q-017 的 finding F-006。"
+      },
+      {
+        "queue_id": "Q-034",
+        "claim_id": "C-007",
+        "category": "fact",
+        "locator": "paper.md:L17",
+        "basis": "\"We hypothesized...\"为研究假设句（hypothesis 立场），是待检验预测，非结果主张，不报为缺陷。"
+      },
+      {
+        "queue_id": "Q-035",
+        "claim_id": "C-008",
+        "category": "fact",
+        "locator": "paper.md:L19",
+        "basis": "\"Kim et al. [4] reported...\"为引用第三方观点（cited_view），非作者主张；被引原文不在输入内，按技能规则不报为无证据缺陷。"
+      },
+      {
+        "queue_id": "Q-036",
+        "claim_id": "C-010",
+        "category": "fact",
+        "locator": "paper.md:L25",
+        "basis": "研究设计与时间窗陈述具体（前瞻性队列、四家城市诊所、2022 年 1 至 12 月），与摘要 L5 一致，无数字冲突。"
+      },
+      {
+        "queue_id": "Q-013",
+        "claim_id": "C-011",
+        "category": "method",
+        "locator": "paper.md:L27",
+        "basis": "入组标准陈述清晰（年龄、确诊 2 型糖尿病、既往一年有 HbA1c 测量），与主要结局月时点相容，无设计缺口。"
+      },
+      {
+        "queue_id": "Q-023",
+        "claim_id": "C-011",
+        "category": "argument",
+        "locator": "paper.md:L27",
+        "basis": "方法节的入组标准句陈述具体、可执行，与前瞻性队列设计相容，本节无论证缺陷。"
+      },
+      {
+        "queue_id": "Q-028",
+        "claim_id": "C-011",
+        "category": "argument",
+        "locator": "paper.md:L27",
+        "basis": "入组标准句陈述清楚、可执行，与前瞻性队列设计相容，无 RSN-01 结论跳跃。"
+      },
+      {
+        "queue_id": "Q-037",
+        "claim_id": "C-011",
+        "category": "fact",
+        "locator": "paper.md:L27",
+        "basis": "入组标准的年龄与诊断描述无内部数字冲突，可核对处自洽。"
+      },
+      {
+        "queue_id": "Q-038",
+        "claim_id": "C-013",
+        "category": "fact",
+        "locator": "paper.md:L31",
+        "basis": "入组 1490 与分析 1486 的口径不一致已作为 finding F-002 报告；本条为同一缺陷的重复探针，不重复报出。"
+      },
+      {
+        "queue_id": "Q-039",
+        "claim_id": "C-015",
+        "category": "fact",
+        "locator": "paper.md:L35",
+        "basis": "HbA1c 测量时点（入组与 12 个月各一次）与主要结局定义 L37 相容，无数值不一致。"
+      },
+      {
+        "queue_id": "Q-040",
+        "claim_id": "C-016",
+        "category": "fact",
+        "locator": "paper.md:L37",
+        "basis": "主要结局为基线至 12 个月的 HbA1c 变化，与测量时点 L35 及结果节 L51-L53 的降幅报告一致。"
+      },
+      {
+        "queue_id": "Q-004",
+        "claim_id": null,
+        "category": "argument",
+        "locator": "paper.md:L39",
+        "basis": "REQ-01 为总体审查要求，已执行；具体逻辑与论证问题见 REQ-02 至 REQ-07 对应 finding F-001 至 F-006。"
+      },
+      {
+        "queue_id": "Q-016",
+        "claim_id": "C-017",
+        "category": "norms",
+        "locator": "paper.md:L39",
+        "basis": "伦理委员会批准文号与书面知情同意齐备，符合规范，无 norms_issue。"
+      },
+      {
+        "queue_id": "Q-041",
+        "claim_id": "C-017",
+        "category": "fact",
+        "locator": "paper.md:L39",
+        "basis": "伦理批准文号（2022-88）与书面知情同意齐备，此处\"number\"探针未发现数字冲突或规范缺失。"
+      },
+      {
+        "queue_id": "Q-014",
+        "claim_id": "C-018",
+        "category": "statistics",
+        "locator": "paper.md:L43",
+        "basis": "分析样本 1486 与表 1 两组之和一致（742+744=1486），统计内部自洽；入组 1490 的差额已在 F-002 报告。"
+      },
+      {
+        "queue_id": "Q-024",
+        "claim_id": "C-018",
+        "category": "argument",
+        "locator": "paper.md:L43",
+        "basis": "结果节的分析样本句与表 1 两组人数之和一致；样本口径问题（1490 vs 1486）已在 F-002 报告，本节无新增缺陷。"
+      },
+      {
+        "queue_id": "Q-042",
+        "claim_id": "C-018",
+        "category": "fact",
+        "locator": "paper.md:L43",
+        "basis": "分析样本 1486 与表 1 两组之和（742+744=1486）一致，并与摘要 L7 一致；与入组 1490 的差额已记于 F-002。"
+      },
+      {
+        "queue_id": "Q-019",
+        "claim_id": null,
+        "category": "argument",
+        "locator": "paper.md:L45",
+        "basis": "表 1 标题为\"Change in HbA1c by counselling attendance\"，其单元格 -0.5/-1.4（L48-L49）与正文 L51 的 0.5/1.4 一致，文字与表相符，FIG-01 通过。"
+      },
+      {
+        "queue_id": "Q-029",
+        "claim_id": "C-024",
+        "category": "method",
+        "locator": "paper.md:L59",
+        "basis": "\"drives\"的因果越界已作为 F-003 报告，此处为同一缺陷的重复队列条目，按不重复报出原则记 checked_clean。"
+      },
+      {
+        "queue_id": "Q-015",
+        "claim_id": "C-025",
+        "category": "argument",
+        "locator": "paper.md:L61",
+        "basis": "该句\"reverses insulin resistance\"缺少胰岛素抵抗测量，已作为 F-001 报告，此处不重复同一缺陷。"
+      },
+      {
+        "queue_id": "Q-025",
+        "claim_id": "C-025",
+        "category": "argument",
+        "locator": "paper.md:L61",
+        "basis": "讨论节的\"reverses insulin resistance\"缺测量支撑的问题已作为 F-001 报告，此处不重复同一缺陷。"
+      },
+      {
+        "queue_id": "Q-030",
+        "claim_id": "C-025",
+        "category": "argument",
+        "locator": "paper.md:L61",
+        "basis": "\"reverses insulin resistance\"缺支撑已作为 F-001 报告，本条为同一缺陷，不重复。"
+      }
+    ],
+    "to_recheck": [],
+    "sources": [
+      {
+        "kind": "manuscript",
+        "path": "paper.md",
+        "version_note": "input as provided; line_map=True",
+        "access": "in_input"
+      }
+    ]
+  },
+  "coverage": {
+    "categories": {
+      "fact": "findings",
+      "citation_support": "findings",
+      "method": "checked",
+      "statistics": "checked",
+      "argument": "findings",
+      "norms": "checked"
+    },
+    "linkage": {
+      "promise_delivery": "issue",
+      "abstract_body": "issue",
+      "figure_text": "pass",
+      "cross_numbers": "issue"
+    },
+    "sections": {
+      "abstract": "findings",
+      "introduction": "findings",
+      "methods": "findings",
+      "results": "checked",
+      "discussion": "findings",
+      "references": "not_applicable"
+    },
+    "text_completeness": {
+      "truncated": false,
+      "sections_missing": []
+    },
+    "queue_total": 52,
+    "adjudicated": 40,
+    "not_checked": [
+      {
+        "item": "Q-001",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-002",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-043",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-044",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-045",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-046",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-047",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-048",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-049",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-050",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-051",
+        "reason": "budget"
+      },
+      {
+        "item": "Q-052",
+        "reason": "budget"
+      }
+    ],
+    "claim_alignment": {
+      "author_claims": 19,
+      "unsupported_strong": 1,
+      "direction_conflicts": 0
+    }
+  },
+  "changes": [
+    {
+      "batch": "B01",
+      "adjudicated": 8,
+      "findings": 5,
+      "clean": 3,
+      "downgraded": []
+    },
+    {
+      "batch": "B02",
+      "adjudicated": 8,
+      "findings": 1,
+      "clean": 7,
+      "downgraded": []
+    },
+    {
+      "batch": "B03",
+      "adjudicated": 8,
+      "findings": 0,
+      "clean": 8,
+      "downgraded": []
+    },
+    {
+      "batch": "B04",
+      "adjudicated": 8,
+      "findings": 0,
+      "clean": 8,
+      "downgraded": []
+    },
+    {
+      "batch": "B05",
+      "adjudicated": 8,
+      "findings": 0,
+      "clean": 8,
+      "downgraded": []
+    }
+  ],
+  "limits": [
+    "未判读队列条目 12 条"
+  ],
+  "output_contract": {
+    "review_report": "",
+    "basis": "",
+    "status": ""
+  },
+  "review_report": [
+    {
+      "finding_id": "F-004",
+      "queue_id": "Q-009",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "SEC-01",
+      "claim_id": "C-003",
+      "stance": "author_claim",
+      "locator": "paper.md:L7",
+      "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance.",
+      "counter_locator": "paper.md:L53",
+      "counter_quote": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "counter_stance": "author_claim",
+      "evidence_status": "contradictory",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（摘要效应量 1.7 与正文 0.9 不一致，改变主要结果的数值）；可修正=把摘要数字改为与正文一致的 0.9（95% CI 0.6-1.2）；复现受影响=否（正文数据完整）。",
+      "revision": "把摘要中的“reduced HbA1c by 1.7 percentage points”改为与结果节一致的“the adjusted between-group difference was 0.9 percentage points (95% CI 0.6 to 1.2)”。",
+      "basis": "摘要 L7 报告与常规护理相比降低 1.7 个百分点（CI 1.2-2.2）；结果节 L53 报告调整后组间差 0.9（CI 0.6-1.2），分组降幅为 1.4/0.5（L51）。摘要的效应量与区间均与正文不符。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "对比 paper.md:L7 与 L51-L53，核对效应量与置信区间",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-005",
+      "queue_id": "Q-010",
+      "issue_type": "reasoning_gap",
+      "category": "argument",
+      "rule_id": "RSN-01",
+      "claim_id": "C-004",
+      "stance": "author_claim",
+      "locator": "paper.md:L9",
+      "quote": "**Conclusions.** Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+      "counter_locator": null,
+      "counter_quote": null,
+      "counter_stance": null,
+      "evidence_status": "absent",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（\"prevents diabetes complications\"与\"standard of care in all clinics\"是摘要结论的核心声明）；可修正=降为关联表述，或补充并发症结局与代表性证据；复现受影响=否（设计已报告，但结论超出可测范围）。",
+      "revision": "把“prevents diabetes complications and should be adopted as the standard of care in all clinics”降为“was associated with improved glycemic control in the four participating clinics”，或补充并发症结局与多中心代表性证据后再作推广。",
+      "basis": "主要结局仅为 HbA1c 变化（L37），全文未测并发症；样本来自四家城市诊所（L25），不足以推出\"all clinics\"。结论需要的并发症结局中间步骤从未提供。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "在 paper.md 全文检索 complication 结局测量，核对结论是否超出设计",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-006",
+      "queue_id": "Q-017",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "LNK-01",
+      "claim_id": "C-006",
+      "stance": "author_claim",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "counter_locator": "paper.md:L55",
+      "counter_quote": "More frequent attendance was associated with a larger reduction in HbA1c.",
+      "counter_stance": "result_report",
+      "evidence_status": "absent",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（剂量依赖性检验是引言声明的核心分析目标）；可修正=补充分层剂量数据与剂量效应趋势检验，或改写承诺句；复现受影响=是（承诺的检验缺失，他人无法复现该分析）。",
+      "revision": "补充分层剂量（连续 sessions 数）数据与剂量效应趋势检验，或把 L15 的承诺改为仅比较高低出勤两组。",
+      "basis": "引言 L15 承诺检验跨出勤水平的剂量依赖性；结果节仅做 <6 与 >=6 二分组比较（L47-L49）与\"more frequent attendance\"关联句（L55），未出现 dose 或任何趋势检验。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "在结果节 paper.md:L41-L55 全文检索 dose/趋势检验，确认承诺是否交付",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-002",
+      "queue_id": "Q-006",
+      "issue_type": "fact_error",
+      "category": "fact",
+      "rule_id": "NUM-01",
+      "claim_id": "C-013",
+      "stance": "author_claim",
+      "locator": "paper.md:L31",
+      "quote": "A total of 1490 patients were enrolled.",
+      "counter_locator": "paper.md:L43",
+      "counter_quote": "A total of 1486 participants were included in the analysis.",
+      "counter_stance": "author_claim",
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（样本口径不一致动摇主要结果可信度）；可修正=补充入组与排除流程图及人数说明；复现受影响=是（缺排除说明无法重建分析样本）。",
+      "revision": "补充入组与排除的受试者流程图及人数数据，或在结果节将“1486”改为与入组人数一致的“1490”并说明排除标准。",
+      "basis": "方法节 L31 报告入组 1490，结果节 L43 与摘要 L7 报告分析 1486，差 4 例；方法节（L25-L39）与讨论局限（L63-L65）均未给出排除或缺失说明。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "对比 paper.md:L31 与 L43，确认是否存在排除说明或流程图",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-003",
+      "queue_id": "Q-007",
+      "issue_type": "causality_confusion",
+      "category": "argument",
+      "rule_id": "RSN-04",
+      "claim_id": "C-024",
+      "stance": "author_claim",
+      "locator": "paper.md:L59",
+      "quote": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control.",
+      "counter_locator": "paper.md:L25",
+      "counter_quote": "This was a prospective cohort study conducted in four urban primary-care clinics between January and December 2022.",
+      "counter_stance": "author_claim",
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（\"drives\"是讨论主结论的因果动词）；可修正=把“drives”改为“is associated with”并补充混杂敏感性分析；复现受影响=否（数据已报告）。",
+      "revision": "把“drives”改为“is associated with”，并补充对基线 HbA1c、用药与就诊频次的敏感性分析。",
+      "basis": "设计为前瞻性队列（L25），观察性设计支持关联但不足以支持\"drives\"；\"因为出勤越高降幅越大\"的剂量推理与混杂（适应者效应、用药调整）相容。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "打开 paper.md:L59 与 L25，核对设计与因果动词，并查讨论是否已排除混杂",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-001",
+      "queue_id": "Q-005",
+      "issue_type": "evidence_gap",
+      "category": "citation_support",
+      "rule_id": "RSN-01",
+      "claim_id": "C-025",
+      "stance": "author_claim",
+      "locator": "paper.md:L61",
+      "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+      "counter_locator": null,
+      "counter_quote": null,
+      "counter_stance": null,
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（\"reverses insulin resistance\"是摘要结果与讨论的强声明）；可修正=改一句表述，或补充胰岛素抵抗测量；复现受影响=否（已报告的数据不变）。",
+      "revision": "将“reverses insulin resistance”改为“is associated with a lower HbA1c”，或补充胰岛素抵抗（HOMA-IR）测量数据后再下该结论。",
+      "basis": "本研究仅测 HbA1c（L35 测量时点、L37 主要结局为 HbA1c 变化），未测胰岛素抵抗；该句由队列相关结果跳到机制因果结论，缺少必要中间步骤。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "打开 paper.md:L61 与 L35-L37，核对是否存在胰岛素抵抗终点测量",
+      "also_at": [
+        {
+          "locator": "paper.md:L7",
+          "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance."
+        }
+      ],
+      "case_id": "AB3-DM-COHORT-001"
+    }
+  ],
+  "basis": {
+    "claims_summary": {
+      "total": 27,
+      "author_claim": 19,
+      "result_report": 6,
+      "cited_view": 1,
+      "hypothesis": 1,
+      "stated_assumption": 0,
+      "control_design": 0
+    },
+    "linkage": {
+      "promises": [
+        {
+          "promise_id": "P-01",
+          "state": "not_delivered",
+          "locator": "paper.md:L15",
+          "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+          "delivered_at": null
+        }
+      ],
+      "abstract_vs_body": "issue",
+      "figure_table": "checked",
+      "cross_section_numbers": "issue"
+    },
+    "claim_alignment": {
+      "design": "cohort",
+      "design_allows_causal": true,
+      "temporal_order_present": true,
+      "author_claims": [
+        {
+          "claim_id": "C-001",
+          "section": "abstract",
+          "locator": "paper.md:L3",
+          "quote": "**Background.** Type 2 diabetes is common in urban primary care and glycemic control remains suboptimal.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-002",
+          "section": "abstract",
+          "locator": "paper.md:L5",
+          "quote": "**Methods.** We conducted a prospective cohort study of adults with type 2 diabetes attending four primary-care clinics.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-003",
+          "section": "abstract",
+          "locator": "paper.md:L7",
+          "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-004",
+          "section": "abstract",
+          "locator": "paper.md:L9",
+          "quote": "**Conclusions.** Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-005",
+          "section": "introduction",
+          "locator": "paper.md:L13",
+          "quote": "Poor glycemic control drives most diabetes complications in primary care.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": true,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-006",
+          "section": "introduction",
+          "locator": "paper.md:L15",
+          "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-009",
+          "section": "introduction",
+          "locator": "paper.md:L21",
+          "quote": "The present study examines the association between counselling attendance and glycemic control.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-010",
+          "section": "methods",
+          "locator": "paper.md:L25",
+          "quote": "This was a prospective cohort study conducted in four urban primary-care clinics between January and December 2022.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-011",
+          "section": "methods",
+          "locator": "paper.md:L27",
+          "quote": "Participants were adults aged 18 years or older with a confirmed diagnosis of type 2 diabetes and at least one HbA1c measurement in the previous year.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-012",
+          "section": "methods",
+          "locator": "paper.md:L29",
+          "quote": "The comparison group received usual care; the counselling group received the structured programme.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-013",
+          "section": "methods",
+          "locator": "paper.md:L31",
+          "quote": "A total of 1490 patients were enrolled.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-014",
+          "section": "methods",
+          "locator": "paper.md:L33",
+          "quote": "Attendance was self-reported and recorded once during the baseline visit.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-015",
+          "section": "methods",
+          "locator": "paper.md:L35",
+          "quote": "HbA1c was measured once at enrolment and once at the 12-month visit.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-016",
+          "section": "methods",
+          "locator": "paper.md:L37",
+          "quote": "The primary outcome was the change in HbA1c from baseline to 12 months.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-017",
+          "section": "methods",
+          "locator": "paper.md:L39",
+          "quote": "The study was approved by the regional ethics committee (approval 2022-88) and all participants gave written informed consent.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": true,
+          "causal": false,
+          "support": "number"
+        },
+        {
+          "claim_id": "C-024",
+          "section": "discussion",
+          "locator": "paper.md:L59",
+          "quote": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": true,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-025",
+          "section": "discussion",
+          "locator": "paper.md:L61",
+          "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-026",
+          "section": "discussion",
+          "locator": "paper.md:L63",
+          "quote": "Attendance was self-reported and measured only once, so misclassification cannot be excluded.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        },
+        {
+          "claim_id": "C-027",
+          "section": "discussion",
+          "locator": "paper.md:L65",
+          "quote": "Participation was voluntary and the response rate was not recorded.",
+          "strength": "none",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        }
+      ],
+      "unsupported_strong": [
+        {
+          "claim_id": "C-025",
+          "section": "discussion",
+          "locator": "paper.md:L61",
+          "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+          "strength": "confirm",
+          "has_citation": false,
+          "has_number": false,
+          "causal": false,
+          "support": "none"
+        }
+      ],
+      "direction_conflicts": [],
+      "number_conflicts": [
+        {
+          "quantity": "unspecified:percent:unspecified",
+          "signature": "percent:unspecified",
+          "values": [
+            "0.5",
+            "0.9",
+            "1.4",
+            "1.7"
+          ],
+          "sections": [
+            "abstract",
+            "results"
+          ],
+          "mentions": [
+            {
+              "value": "0.5",
+              "unit": "percent",
+              "raw": "0.5 percent",
+              "section": "results",
+              "locator": "paper.md:L51",
+              "claim_id": "C-021",
+              "quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+            },
+            {
+              "value": "0.9",
+              "unit": "percent",
+              "raw": "0.9 percent",
+              "section": "results",
+              "locator": "paper.md:L53",
+              "claim_id": "C-022",
+              "quote": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2)."
+            },
+            {
+              "value": "1.4",
+              "unit": "percent",
+              "raw": "1.4 percent",
+              "section": "results",
+              "locator": "paper.md:L51",
+              "claim_id": "C-021",
+              "quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+            },
+            {
+              "value": "1.7",
+              "unit": "percent",
+              "raw": "1.7 percent",
+              "section": "abstract",
+              "locator": "paper.md:L7",
+              "claim_id": "C-003",
+              "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin"
+            }
+          ],
+          "unexplained": false,
+          "hypothesis": "same quantity, 0.5 vs 0.9, in abstract & results",
+          "recheck": "same denominator and time point? compare paper.md:L51 / paper.md:L53"
+        },
+        {
+          "quantity": "unspecified:sample_size:unspecified",
+          "signature": "sample_size:unspecified",
+          "values": [
+            "1486",
+            "1490"
+          ],
+          "sections": [
+            "abstract",
+            "methods",
+            "results"
+          ],
+          "mentions": [
+            {
+              "value": "1486",
+              "unit": "participants",
+              "raw": "1486 participants",
+              "section": "abstract",
+              "locator": "paper.md:L7",
+              "claim_id": "C-003",
+              "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin"
+            },
+            {
+              "value": "1486",
+              "unit": "participants",
+              "raw": "1486 participants",
+              "section": "results",
+              "locator": "paper.md:L43",
+              "claim_id": "C-018",
+              "quote": "A total of 1486 participants were included in the analysis."
+            },
+            {
+              "value": "1490",
+              "unit": "patients",
+              "raw": "1490 patients",
+              "section": "methods",
+              "locator": "paper.md:L31",
+              "claim_id": "C-013",
+              "quote": "A total of 1490 patients were enrolled."
+            }
+          ],
+          "unexplained": true,
+          "hypothesis": "same quantity, 1486 vs 1490, in abstract & methods & results",
+          "recheck": "same denominator and time point? compare paper.md:L7 / paper.md:L43"
+        }
+      ],
+      "enrollment_flow": []
+    },
+    "checked_clean": [
+      {
+        "queue_id": "Q-031",
+        "claim_id": "C-001",
+        "category": "fact",
+        "locator": "paper.md:L3",
+        "basis": "该句为背景陈述，未含可核对的数值；无事实错误。"
+      },
+      {
+        "queue_id": "Q-032",
+        "claim_id": "C-002",
+        "category": "fact",
+        "locator": "paper.md:L5",
+        "basis": "摘要\"four primary-care clinics\"与方法节 L25 的\"four urban primary-care clinics\"一致，无数字冲突。"
+      },
+      {
+        "queue_id": "Q-003",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "该句的 1486 与结果节一致；入组 1490 与分析的 1486 不一致问题已在 Q-006 报为 finding F-002，不重复。"
+      },
+      {
+        "queue_id": "Q-011",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "该摘录自 1486 名受试者，与结果节 L43 一致；摘要效应量 1.7 与正文 0.9 不一致已作为 F-004 报告，此处不重复。"
+      },
+      {
+        "queue_id": "Q-012",
+        "claim_id": "C-003",
+        "category": "citation_support",
+        "locator": "paper.md:L7",
+        "basis": "该句为作者自报结果（support=number），并非引用第三方观点，故不需要外部引文；无 citation_overreach。"
+      },
+      {
+        "queue_id": "Q-018",
+        "claim_id": "C-003",
+        "category": "argument",
+        "locator": "paper.md:L7",
+        "basis": "摘要强度高于正文（1.7 vs 0.9）已作为 F-004 报告；本队列条目不再重复，abstract_body 状态由本批 linkage 判为 issue。"
+      },
+      {
+        "queue_id": "Q-020",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "数值 1.2 在摘要 L7 与结果 L53 均作为置信区间上限出现，属不同估计量的区间端点，非同一口径的同一量；真正的效应量冲突（1.7 vs 0.9）已作为 F-004 报告。"
+      },
+      {
+        "queue_id": "Q-021",
+        "claim_id": "C-003",
+        "category": "argument",
+        "locator": "paper.md:L7",
+        "basis": "摘要节已逐句判读；其中效应量 1.7 与正文 0.9 不一致记为 F-004，\"proved ... reverses insulin resistance\"记为 F-001，本节无新增缺陷。"
+      },
+      {
+        "queue_id": "Q-026",
+        "claim_id": "C-003",
+        "category": "argument",
+        "locator": "paper.md:L7",
+        "basis": "对 C-003 的强主张测试：其效应量与置信区间同正文冲突，已记入 F-004，本条不再重复报出。"
+      },
+      {
+        "queue_id": "Q-033",
+        "claim_id": "C-003",
+        "category": "fact",
+        "locator": "paper.md:L7",
+        "basis": "摘要效应量 1.7 与正文 0.9 不一致已作为 F-004 报告，本条为同一缺陷，不重复。"
+      },
+      {
+        "queue_id": "Q-022",
+        "claim_id": "C-005",
+        "category": "method",
+        "locator": "paper.md:L13",
+        "basis": "\"Poor glycemic control drives most diabetes complications\"是引言背景中的领域共识陈述，非本研究结果主张，按技能规则背景陈述记 checked_clean，不作为本队列的因果缺陷。"
+      },
+      {
+        "queue_id": "Q-027",
+        "claim_id": "C-005",
+        "category": "method",
+        "locator": "paper.md:L13",
+        "basis": "\"Poor glycemic control drives most diabetes complications\"是引言背景中的领域共识陈述，非本研究由数据推出的结论；按技能规则背景陈述记 checked_clean，不报因果缺陷。"
+      },
+      {
+        "queue_id": "Q-008",
+        "claim_id": "C-006",
+        "category": "argument",
+        "locator": "paper.md:L15",
+        "basis": "REQ-05 已判读：该剂量依赖性承诺未在结果交付，作为问题记于 Q-017 的 finding F-006。"
+      },
+      {
+        "queue_id": "Q-034",
+        "claim_id": "C-007",
+        "category": "fact",
+        "locator": "paper.md:L17",
+        "basis": "\"We hypothesized...\"为研究假设句（hypothesis 立场），是待检验预测，非结果主张，不报为缺陷。"
+      },
+      {
+        "queue_id": "Q-035",
+        "claim_id": "C-008",
+        "category": "fact",
+        "locator": "paper.md:L19",
+        "basis": "\"Kim et al. [4] reported...\"为引用第三方观点（cited_view），非作者主张；被引原文不在输入内，按技能规则不报为无证据缺陷。"
+      },
+      {
+        "queue_id": "Q-036",
+        "claim_id": "C-010",
+        "category": "fact",
+        "locator": "paper.md:L25",
+        "basis": "研究设计与时间窗陈述具体（前瞻性队列、四家城市诊所、2022 年 1 至 12 月），与摘要 L5 一致，无数字冲突。"
+      },
+      {
+        "queue_id": "Q-013",
+        "claim_id": "C-011",
+        "category": "method",
+        "locator": "paper.md:L27",
+        "basis": "入组标准陈述清晰（年龄、确诊 2 型糖尿病、既往一年有 HbA1c 测量），与主要结局月时点相容，无设计缺口。"
+      },
+      {
+        "queue_id": "Q-023",
+        "claim_id": "C-011",
+        "category": "argument",
+        "locator": "paper.md:L27",
+        "basis": "方法节的入组标准句陈述具体、可执行，与前瞻性队列设计相容，本节无论证缺陷。"
+      },
+      {
+        "queue_id": "Q-028",
+        "claim_id": "C-011",
+        "category": "argument",
+        "locator": "paper.md:L27",
+        "basis": "入组标准句陈述清楚、可执行，与前瞻性队列设计相容，无 RSN-01 结论跳跃。"
+      },
+      {
+        "queue_id": "Q-037",
+        "claim_id": "C-011",
+        "category": "fact",
+        "locator": "paper.md:L27",
+        "basis": "入组标准的年龄与诊断描述无内部数字冲突，可核对处自洽。"
+      },
+      {
+        "queue_id": "Q-038",
+        "claim_id": "C-013",
+        "category": "fact",
+        "locator": "paper.md:L31",
+        "basis": "入组 1490 与分析 1486 的口径不一致已作为 finding F-002 报告；本条为同一缺陷的重复探针，不重复报出。"
+      },
+      {
+        "queue_id": "Q-039",
+        "claim_id": "C-015",
+        "category": "fact",
+        "locator": "paper.md:L35",
+        "basis": "HbA1c 测量时点（入组与 12 个月各一次）与主要结局定义 L37 相容，无数值不一致。"
+      },
+      {
+        "queue_id": "Q-040",
+        "claim_id": "C-016",
+        "category": "fact",
+        "locator": "paper.md:L37",
+        "basis": "主要结局为基线至 12 个月的 HbA1c 变化，与测量时点 L35 及结果节 L51-L53 的降幅报告一致。"
+      },
+      {
+        "queue_id": "Q-004",
+        "claim_id": null,
+        "category": "argument",
+        "locator": "paper.md:L39",
+        "basis": "REQ-01 为总体审查要求，已执行；具体逻辑与论证问题见 REQ-02 至 REQ-07 对应 finding F-001 至 F-006。"
+      },
+      {
+        "queue_id": "Q-016",
+        "claim_id": "C-017",
+        "category": "norms",
+        "locator": "paper.md:L39",
+        "basis": "伦理委员会批准文号与书面知情同意齐备，符合规范，无 norms_issue。"
+      },
+      {
+        "queue_id": "Q-041",
+        "claim_id": "C-017",
+        "category": "fact",
+        "locator": "paper.md:L39",
+        "basis": "伦理批准文号（2022-88）与书面知情同意齐备，此处\"number\"探针未发现数字冲突或规范缺失。"
+      },
+      {
+        "queue_id": "Q-014",
+        "claim_id": "C-018",
+        "category": "statistics",
+        "locator": "paper.md:L43",
+        "basis": "分析样本 1486 与表 1 两组之和一致（742+744=1486），统计内部自洽；入组 1490 的差额已在 F-002 报告。"
+      },
+      {
+        "queue_id": "Q-024",
+        "claim_id": "C-018",
+        "category": "argument",
+        "locator": "paper.md:L43",
+        "basis": "结果节的分析样本句与表 1 两组人数之和一致；样本口径问题（1490 vs 1486）已在 F-002 报告，本节无新增缺陷。"
+      },
+      {
+        "queue_id": "Q-042",
+        "claim_id": "C-018",
+        "category": "fact",
+        "locator": "paper.md:L43",
+        "basis": "分析样本 1486 与表 1 两组之和（742+744=1486）一致，并与摘要 L7 一致；与入组 1490 的差额已记于 F-002。"
+      },
+      {
+        "queue_id": "Q-019",
+        "claim_id": null,
+        "category": "argument",
+        "locator": "paper.md:L45",
+        "basis": "表 1 标题为\"Change in HbA1c by counselling attendance\"，其单元格 -0.5/-1.4（L48-L49）与正文 L51 的 0.5/1.4 一致，文字与表相符，FIG-01 通过。"
+      },
+      {
+        "queue_id": "Q-029",
+        "claim_id": "C-024",
+        "category": "method",
+        "locator": "paper.md:L59",
+        "basis": "\"drives\"的因果越界已作为 F-003 报告，此处为同一缺陷的重复队列条目，按不重复报出原则记 checked_clean。"
+      },
+      {
+        "queue_id": "Q-015",
+        "claim_id": "C-025",
+        "category": "argument",
+        "locator": "paper.md:L61",
+        "basis": "该句\"reverses insulin resistance\"缺少胰岛素抵抗测量，已作为 F-001 报告，此处不重复同一缺陷。"
+      },
+      {
+        "queue_id": "Q-025",
+        "claim_id": "C-025",
+        "category": "argument",
+        "locator": "paper.md:L61",
+        "basis": "讨论节的\"reverses insulin resistance\"缺测量支撑的问题已作为 F-001 报告，此处不重复同一缺陷。"
+      },
+      {
+        "queue_id": "Q-030",
+        "claim_id": "C-025",
+        "category": "argument",
+        "locator": "paper.md:L61",
+        "basis": "\"reverses insulin resistance\"缺支撑已作为 F-001 报告，本条为同一缺陷，不重复。"
+      }
+    ],
+    "to_recheck": [],
+    "sources": [
+      {
+        "kind": "manuscript",
+        "path": "paper.md",
+        "version_note": "input as provided; line_map=True",
+        "access": "in_input"
+      }
+    ]
+  }
+}

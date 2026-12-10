@@ -1,0 +1,66 @@
+{
+  "batch_id": "B03",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-020", "Q-021", "Q-022", "Q-023", "Q-024", "Q-025", "Q-026", "Q-027"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-020",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "1.2 在两处都只是置信区间端点（L7 的 95% CI 1.2–2.2 与 L53 的 0.6–1.2），对应不同的点估计，不是同一量的两个取值，故 1.2 本身不构成跨节冲突；该行的真实数值冲突（1.7 与 0.9）已在 F-001 按 NUM-01 记录。"
+    },
+    {
+      "queue_id": "Q-021",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "摘要段逐句走查：背景句为领域陈述，方法句与正文一致，结果句的数值与强度问题已分别记于 F-001、F-005，结论句的因果与推广问题记于 F-003、F-004；本段没有第四类独立缺陷，不重复立条。"
+    },
+    {
+      "queue_id": "Q-022",
+      "claim_id": "C-005",
+      "category": "method",
+      "locator": "paper.md:L13",
+      "basis": "引言首句是背景动机陈述（血糖控制差导致多数糖尿病并发症），不是本研究产出的结果主张，其依据属领域共识；按判读标尺，背景陈述不作缺陷报告，本研究的因果问题只出现在以自家数据为依据的 L9、L59。"
+    },
+    {
+      "queue_id": "Q-023",
+      "claim_id": "C-011",
+      "category": "argument",
+      "locator": "paper.md:L27",
+      "basis": "该句是纳入标准描述（成人、确诊 2 型糖尿病、一年内有一次 HbA1c），与方法节 L25 的时间窗和 L37 的主终点一致，不存在与自身矛盾的作者主张。"
+    },
+    {
+      "queue_id": "Q-024",
+      "claim_id": "C-018",
+      "category": "argument",
+      "locator": "paper.md:L43",
+      "basis": "结果段首句给出分析集 1486，与表 1 的 742+744 及摘要 L7 的 1486 一致；结果段其余句（L51 分层均值、L53 调整差 0.9、L55 关联表述）内部自洽，没有独立的论证缺陷；1490 与 1486 的分析集交代问题另在 Q-038 记录。"
+    },
+    {
+      "queue_id": "Q-025",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "讨论段末的“confirm ... reverses insulin resistance”已作为无支撑强主张在 F-002 记录；同段的 L59 因果句记于 F-006，L63、L65 是作者自陈的局限（自报、仅一次、应答率未记录），按判读标尺属 checked_clean，不报缺陷。"
+    },
+    {
+      "queue_id": "Q-026",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "对该强主张（confirm 级）的逐条支撑检查已在 F-001（数值无正文对应）与 F-005（强度与比较框架超出正文）完成，属同一主张的两类缺陷，不另立第三条。"
+    },
+    {
+      "queue_id": "Q-027",
+      "claim_id": "C-005",
+      "category": "method",
+      "locator": "paper.md:L13",
+      "basis": "L13 以“drives”陈述血糖控制与并发症的关系，但这是引言背景命题，用于建立研究动机，不以本研究的设计或数据为依据，因此不按 RSN-04（设计不支持因果动词）判缺陷；若需更严谨可在该句补一条文献引用，属可选格式改进。"
+    }
+  ],
+  "linkage": {},
+  "downgraded": []
+}

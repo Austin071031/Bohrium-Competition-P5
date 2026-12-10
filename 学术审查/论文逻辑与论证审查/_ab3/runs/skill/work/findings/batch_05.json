@@ -1,0 +1,73 @@
+{
+  "batch_id": "B05",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-036", "Q-037", "Q-038", "Q-039", "Q-040", "Q-041", "Q-042", "Q-043"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-036",
+      "claim_id": "C-010",
+      "category": "fact",
+      "locator": "paper.md:L25",
+      "basis": "方法“four urban primary-care clinics, January–December 2022”与摘要 L5“four primary-care clinics”、结果 12 个月随访(L35)一致，无跨节数字冲突。"
+    },
+    {
+      "queue_id": "Q-037",
+      "claim_id": "C-011",
+      "category": "fact",
+      "locator": "paper.md:L27",
+      "basis": "纳入标准“年龄≥18、确诊2型糖尿病、既往一年至少一次HbA1c”与 L35 的两次HbA1c测量、L37 的主要终点定义相容，句中数字无冲突。"
+    },
+    {
+      "queue_id": "Q-038",
+      "claim_id": "C-013",
+      "category": "fact",
+      "locator": "paper.md:L31",
+      "basis": "1490 为入组人数，1486（L43、L7、表1 的 742+744）为分析人数；两者口径不同（enrolled vs analysed），按 NUM-01 不同分母不判为数字矛盾；4 例脱落未作流程说明属报告完整性欠缺，已在 Q-014 判读中记录。"
+    },
+    {
+      "queue_id": "Q-039",
+      "claim_id": "C-015",
+      "category": "fact",
+      "locator": "paper.md:L35",
+      "basis": "“基线一次、12 个月一次”与主要终点“baseline to 12 months 的HbA1c变化”(L37)一致，无冲突。"
+    },
+    {
+      "queue_id": "Q-040",
+      "claim_id": "C-016",
+      "category": "fact",
+      "locator": "paper.md:L37",
+      "basis": "主要终点定义为基线与12个月HbA1c变化，表1 报告“Mean change in HbA1c, percentage points”并给出 -0.5/-1.4，指标与时间点一致。"
+    },
+    {
+      "queue_id": "Q-041",
+      "claim_id": "C-017",
+      "category": "fact",
+      "locator": "paper.md:L39",
+      "basis": "“2022-88”是伦理批号而非数量，与入组年份 2022 相符，不与任何统计量冲突；伦理与知情同意本身齐备（COI 与数据可用性缺失见 F-008）。"
+    },
+    {
+      "queue_id": "Q-042",
+      "claim_id": "C-018",
+      "category": "fact",
+      "locator": "paper.md:L43",
+      "basis": "分析集 1486 = 表1 的 742（低出勤）+ 744（高出勤），并与摘要 L7 的 1486 一致。"
+    },
+    {
+      "queue_id": "Q-043",
+      "claim_id": "C-019",
+      "category": "fact",
+      "locator": "paper.md:L45",
+      "basis": "表1 标题“Change in HbA1c by counselling attendance”与正文 L51 的两个组名、数值(-1.4/-0.5)、方向一致，n 之和等于分析集人数。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L55"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "pass",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

@@ -1,0 +1,382 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "abstract_conclusions": [
+    {
+      "claim_id": "C-003",
+      "locator": "paper.md:L7",
+      "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance.",
+      "strength": "confirm"
+    },
+    {
+      "claim_id": "C-001",
+      "locator": "paper.md:L3",
+      "quote": "**Background.** Type 2 diabetes is common in urban primary care and glycemic control remains suboptimal.",
+      "strength": "none"
+    },
+    {
+      "claim_id": "C-002",
+      "locator": "paper.md:L5",
+      "quote": "**Methods.** We conducted a prospective cohort study of adults with type 2 diabetes attending four primary-care clinics.",
+      "strength": "none"
+    }
+  ],
+  "numbers": [
+    {
+      "num_id": "N-001",
+      "value": "2",
+      "unit": "",
+      "raw": "2",
+      "context": "**Background.** Type 2 diabetes is common in urban primary care and glycemic control remains suboptimal.",
+      "section": "abstract",
+      "claim_id": "C-001",
+      "locator": "paper.md:L3"
+    },
+    {
+      "num_id": "N-002",
+      "value": "2",
+      "unit": "",
+      "raw": "2",
+      "context": "**Methods.** We conducted a prospective cohort study of adults with type 2 diabetes attending four primary-care clinics.",
+      "section": "abstract",
+      "claim_id": "C-002",
+      "locator": "paper.md:L5"
+    },
+    {
+      "num_id": "N-003",
+      "value": "1486",
+      "unit": "participants",
+      "raw": "1486 participants",
+      "context": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin",
+      "section": "abstract",
+      "claim_id": "C-003",
+      "locator": "paper.md:L7"
+    },
+    {
+      "num_id": "N-004",
+      "value": "1.7",
+      "unit": "percent",
+      "raw": "1.7 percent",
+      "context": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin",
+      "section": "abstract",
+      "claim_id": "C-003",
+      "locator": "paper.md:L7"
+    },
+    {
+      "num_id": "N-005",
+      "value": "95",
+      "unit": "%",
+      "raw": "95%",
+      "context": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin",
+      "section": "abstract",
+      "claim_id": "C-003",
+      "locator": "paper.md:L7"
+    },
+    {
+      "num_id": "N-006",
+      "value": "1.2",
+      "unit": "",
+      "raw": "1.2",
+      "context": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin",
+      "section": "abstract",
+      "claim_id": "C-003",
+      "locator": "paper.md:L7"
+    },
+    {
+      "num_id": "N-007",
+      "value": "2.2",
+      "unit": "",
+      "raw": "2.2",
+      "context": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin",
+      "section": "abstract",
+      "claim_id": "C-003",
+      "locator": "paper.md:L7"
+    },
+    {
+      "num_id": "N-008",
+      "value": "0.001",
+      "unit": "",
+      "raw": "0.001",
+      "context": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin",
+      "section": "abstract",
+      "claim_id": "C-003",
+      "locator": "paper.md:L7"
+    },
+    {
+      "num_id": "N-009",
+      "value": "0.001",
+      "unit": "p",
+      "raw": "p<0.001",
+      "context": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin",
+      "section": "abstract",
+      "claim_id": "C-003",
+      "locator": "paper.md:L7"
+    },
+    {
+      "num_id": "N-010",
+      "value": "4",
+      "unit": "",
+      "raw": "4",
+      "context": "Kim et al. [4] reported that lifestyle programmes lower HbA1c in a randomised trial.",
+      "section": "introduction",
+      "claim_id": "C-008",
+      "locator": "paper.md:L19"
+    },
+    {
+      "num_id": "N-011",
+      "value": "2022",
+      "unit": "",
+      "raw": "2022",
+      "context": "This was a prospective cohort study conducted in four urban primary-care clinics between January and December 2022.",
+      "section": "methods",
+      "claim_id": "C-010",
+      "locator": "paper.md:L25"
+    },
+    {
+      "num_id": "N-012",
+      "value": "18",
+      "unit": "years",
+      "raw": "18 years",
+      "context": "Participants were adults aged 18 years or older with a confirmed diagnosis of type 2 diabetes and at least one HbA1c measurement in the previous year.",
+      "section": "methods",
+      "claim_id": "C-011",
+      "locator": "paper.md:L27"
+    },
+    {
+      "num_id": "N-013",
+      "value": "2",
+      "unit": "",
+      "raw": "2",
+      "context": "Participants were adults aged 18 years or older with a confirmed diagnosis of type 2 diabetes and at least one HbA1c measurement in the previous year.",
+      "section": "methods",
+      "claim_id": "C-011",
+      "locator": "paper.md:L27"
+    },
+    {
+      "num_id": "N-014",
+      "value": "1490",
+      "unit": "patients",
+      "raw": "1490 patients",
+      "context": "A total of 1490 patients were enrolled.",
+      "section": "methods",
+      "claim_id": "C-013",
+      "locator": "paper.md:L31"
+    },
+    {
+      "num_id": "N-015",
+      "value": "12",
+      "unit": "",
+      "raw": "12",
+      "context": "HbA1c was measured once at enrolment and once at the 12-month visit.",
+      "section": "methods",
+      "claim_id": "C-015",
+      "locator": "paper.md:L35"
+    },
+    {
+      "num_id": "N-016",
+      "value": "12",
+      "unit": "months",
+      "raw": "12 months",
+      "context": "The primary outcome was the change in HbA1c from baseline to 12 months.",
+      "section": "methods",
+      "claim_id": "C-016",
+      "locator": "paper.md:L37"
+    },
+    {
+      "num_id": "N-017",
+      "value": "2022",
+      "unit": "",
+      "raw": "2022",
+      "context": "The study was approved by the regional ethics committee (approval 2022-88) and all participants gave written informed consent.",
+      "section": "methods",
+      "claim_id": "C-017",
+      "locator": "paper.md:L39"
+    },
+    {
+      "num_id": "N-018",
+      "value": "88",
+      "unit": "",
+      "raw": "88",
+      "context": "The study was approved by the regional ethics committee (approval 2022-88) and all participants gave written informed consent.",
+      "section": "methods",
+      "claim_id": "C-017",
+      "locator": "paper.md:L39"
+    },
+    {
+      "num_id": "N-019",
+      "value": "1486",
+      "unit": "participants",
+      "raw": "1486 participants",
+      "context": "A total of 1486 participants were included in the analysis.",
+      "section": "results",
+      "claim_id": "C-018",
+      "locator": "paper.md:L43"
+    },
+    {
+      "num_id": "N-020",
+      "value": "1",
+      "unit": "",
+      "raw": "1",
+      "context": "Table 1.",
+      "section": "results",
+      "claim_id": "C-019",
+      "locator": "paper.md:L45"
+    },
+    {
+      "num_id": "N-021",
+      "value": "1.4",
+      "unit": "percent",
+      "raw": "1.4 percent",
+      "context": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group.",
+      "section": "results",
+      "claim_id": "C-021",
+      "locator": "paper.md:L51"
+    },
+    {
+      "num_id": "N-022",
+      "value": "0.5",
+      "unit": "percent",
+      "raw": "0.5 percent",
+      "context": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group.",
+      "section": "results",
+      "claim_id": "C-021",
+      "locator": "paper.md:L51"
+    },
+    {
+      "num_id": "N-023",
+      "value": "0.9",
+      "unit": "percent",
+      "raw": "0.9 percent",
+      "context": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "section": "results",
+      "claim_id": "C-022",
+      "locator": "paper.md:L53"
+    },
+    {
+      "num_id": "N-024",
+      "value": "95",
+      "unit": "%",
+      "raw": "95%",
+      "context": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "section": "results",
+      "claim_id": "C-022",
+      "locator": "paper.md:L53"
+    },
+    {
+      "num_id": "N-025",
+      "value": "0.6",
+      "unit": "",
+      "raw": "0.6",
+      "context": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "section": "results",
+      "claim_id": "C-022",
+      "locator": "paper.md:L53"
+    },
+    {
+      "num_id": "N-026",
+      "value": "1.2",
+      "unit": "",
+      "raw": "1.2",
+      "context": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "section": "results",
+      "claim_id": "C-022",
+      "locator": "paper.md:L53"
+    }
+  ],
+  "same_value_groups": [
+    {
+      "signature": "count|1.2",
+      "value": "1.2",
+      "unit": "",
+      "num_ids": [
+        "N-006",
+        "N-026"
+      ],
+      "sections": [
+        "abstract",
+        "results"
+      ]
+    },
+    {
+      "signature": "count|2",
+      "value": "2",
+      "unit": "",
+      "num_ids": [
+        "N-001",
+        "N-002",
+        "N-013"
+      ],
+      "sections": [
+        "abstract",
+        "methods"
+      ]
+    },
+    {
+      "signature": "count|2022",
+      "value": "2022",
+      "unit": "",
+      "num_ids": [
+        "N-011",
+        "N-017"
+      ],
+      "sections": [
+        "methods"
+      ]
+    },
+    {
+      "signature": "%|95",
+      "value": "95",
+      "unit": "%",
+      "num_ids": [
+        "N-005",
+        "N-024"
+      ],
+      "sections": [
+        "abstract",
+        "results"
+      ]
+    },
+    {
+      "signature": "participants|1486",
+      "value": "1486",
+      "unit": "participants",
+      "num_ids": [
+        "N-003",
+        "N-019"
+      ],
+      "sections": [
+        "abstract",
+        "results"
+      ]
+    }
+  ],
+  "figure_table_refs": [
+    {
+      "kind": "table",
+      "number": "1",
+      "locator": "paper.md:L45",
+      "text": "Table 1. Change in HbA1c by counselling attendance."
+    }
+  ],
+  "captions": [
+    {
+      "kind": "table",
+      "number": "1",
+      "locator": "paper.md:L45",
+      "text": "Table 1. Change in HbA1c by counselling attendance."
+    }
+  ],
+  "metric_mentions": [
+    {
+      "term": "mean",
+      "section": "results",
+      "locator": "paper.md:L51",
+      "quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+    },
+    {
+      "term": "rate",
+      "section": "discussion",
+      "locator": "paper.md:L65",
+      "quote": "Participation was voluntary and the response rate was not recorded."
+    }
+  ]
+}

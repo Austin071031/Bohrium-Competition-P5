@@ -1,0 +1,73 @@
+{
+  "batch_id": "B04",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-028", "Q-029", "Q-030", "Q-031", "Q-032", "Q-033", "Q-034", "Q-035"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-028",
+      "claim_id": "C-011",
+      "category": "argument",
+      "locator": "paper.md:L27",
+      "basis": "该句是纳入标准陈述（年龄、确诊、既往HbA1c）。扫描把“confirmed diagnosis”误读为 confirm 级断言，实为诊断状态修饰语，不构成无支撑强主张。"
+    },
+    {
+      "queue_id": "Q-029",
+      "claim_id": "C-024",
+      "category": "method",
+      "locator": "paper.md:L59",
+      "basis": "同句（L59）的因果动词 drives 已由 F-005（causality_confusion/RSN-04）判读，队列设计不支持该因果表述；同一句同一缺陷不重复立条。"
+    },
+    {
+      "queue_id": "Q-030",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "同句（L61）的“confirm…reverses insulin resistance”已由 F-002（evidence_gap/RSN-01）判读：全文无胰岛素抵抗指标，该 confirm 级断言无输入内支撑。"
+    },
+    {
+      "queue_id": "Q-031",
+      "claim_id": "C-001",
+      "category": "fact",
+      "locator": "paper.md:L3",
+      "basis": "背景句为定性陈述，句中无具体数值（扫描的 has_number 为空值误判）；也没有与正文其他位置冲突的数字，不构成 FAC-01 缺陷。"
+    },
+    {
+      "queue_id": "Q-032",
+      "claim_id": "C-002",
+      "category": "fact",
+      "locator": "paper.md:L5",
+      "basis": "摘要“four primary-care clinics”与 L25“four urban primary-care clinics”、L43 的分析集一致，无跨节数字冲突。"
+    },
+    {
+      "queue_id": "Q-033",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "该数字扫描命中的 1.7 与结果节 0.9 的效应量矛盾已由 F-003（NUM-01）判读；“95% CI 1.2 to 2.2”中的 95 是置信水平而非同一数量，不另立条目。"
+    },
+    {
+      "queue_id": "Q-034",
+      "claim_id": "C-007",
+      "category": "fact",
+      "locator": "paper.md:L17",
+      "basis": "该句是明确假设（We hypothesized），属 hypothesis 立场；结果节以高低出勤组差异检验了方向（L51、L55），假设与结果的对照不是矛盾，也不构成数字缺陷。"
+    },
+    {
+      "queue_id": "Q-035",
+      "claim_id": "C-008",
+      "category": "fact",
+      "locator": "paper.md:L19",
+      "basis": "该句是 cited_view（Kim et al. [4]），参考文献 4 的题录为“Lifestyle programmes and glycemic control: a randomised trial”，与句中“randomised trial…lower HbA1c”方向一致；被引原文正文不在输入内，故不就其内容下引用支持结论，也不把它当作作者无支撑主张。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L55"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "pass",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

@@ -1,0 +1,108 @@
+{
+  "batch_id": "B02",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-012", "Q-013", "Q-014", "Q-015", "Q-016", "Q-017", "Q-018", "Q-019"],
+  "findings": [
+    {
+      "finding_id": "F-008",
+      "queue_id": "Q-016",
+      "issue_type": "norms_issue",
+      "category": "norms",
+      "rule_id": "NRM-01",
+      "claim_id": "C-017",
+      "stance": "author_claim",
+      "locator": "paper.md:L39",
+      "quote": "The study was approved by the regional ethics committee (approval 2022-88) and all participants gave written informed consent.",
+      "counter_locator": null,
+      "counter_quote": null,
+      "counter_stance": null,
+      "evidence_status": "absent",
+      "severity": "minor",
+      "severity_basis": "主结论受影响=否：伦理与知情同意齐全，仅缺数据可用性与利益冲突声明；可修正=改一句/加一段声明即可；影响可复现=是：无数据可用性声明使他人无法确认数据获取途径。",
+      "revision": "补充数据可用性声明与利益冲突声明（在方法末尾加一段：“Data availability: …; Conflicts of interest: none declared.”）",
+      "basis": "全文共72行，伦理批号(L39)与知情同意已报告；检索 conflict of interest、competing interest、data availability、supplementary 均无命中，两项声明缺失。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "medium",
+      "recheck": "在 paper.md:L1-L72 检索 COI 与 data availability 关键词，确认零命中",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-009",
+      "queue_id": "Q-017",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "LNK-01",
+      "claim_id": "C-006",
+      "stance": "author_claim",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "counter_locator": "paper.md:L51",
+      "counter_quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group.",
+      "counter_stance": "author_claim",
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是：剂量依赖是引言声明的检验目标，结果只给两个出勤档的均值差、无剂量-反应检验，讨论(L59)却以“reductions grew with attendance”为因果前提；可修正=需补充分层剂量数据与趋势检验；影响可复现=是：缺该分析他人无法复现剂量结论。",
+      "revision": "补充分层剂量数据与剂量效应趋势检验（按 session 数分层并报告 trend test 的 β 与 p 值）",
+      "basis": "承诺位于 L15；在方法(L25-L39)、结果(L41-L55)、表1 与讨论(L57-L65)检索 dose、trend、per-session，仅有高低两档均值与一个关联句(L55)，承诺的趋势检验未交付。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "打开 paper.md:L15 与 L51、L53、L55，确认结果节无剂量-反应统计量",
+      "case_id": "AB3-DM-COHORT-001"
+    }
+  ],
+  "checked_clean": [
+    {
+      "queue_id": "Q-012",
+      "claim_id": "C-003",
+      "category": "citation_support",
+      "locator": "paper.md:L7",
+      "basis": "摘要结果句不带引用标记，citation-support 检查不在此句；全文唯一外部引用是 L19 的 cited_view（Kim et al. [4]），其原文不在输入内，按 cited_view 规则不判为无支撑，也不据此报引用缺陷。"
+    },
+    {
+      "queue_id": "Q-013",
+      "claim_id": "C-011",
+      "category": "method",
+      "locator": "paper.md:L27",
+      "basis": "纳入标准（年龄、确诊、既往HbA1c）在本句完整给出；设计层面的分配与混杂问题已由 F-002（RSN-04）与 F-006（MET-01）判读，此条不重复。"
+    },
+    {
+      "queue_id": "Q-014",
+      "claim_id": "C-018",
+      "category": "statistics",
+      "locator": "paper.md:L43",
+      "basis": "1486 为分析集人数，与表1 的 742+744 一致；与 L31 的 1490 属“入组 vs 分析”不同口径，按 NUM-01 不构成同口径矛盾（4 例未说明去向仅为次要报告缺口）。"
+    },
+    {
+      "queue_id": "Q-015",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "该 confirm 级胰岛素抵抗主张已由 F-002（evidence_gap, RSN-01）在同句判读，此处不重复报同一缺陷。"
+    },
+    {
+      "queue_id": "Q-018",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "摘要强度高于正文的 SEC-01 问题已由 F-004 在同句判读，abstract_vs_body 记为 issue，此条交叉引用不另立条目。"
+    },
+    {
+      "queue_id": "Q-019",
+      "claim_id": null,
+      "category": "fact",
+      "locator": "paper.md:L45",
+      "basis": "表1 标题为按出勤分组的HbA1c变化，正文 L51 的 1.4/0.5 与表内 -1.4/-0.5 数值、方向一致，n=742+744 与 L43 的 1486 一致，无文字-表格不符。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L55"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "pass",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

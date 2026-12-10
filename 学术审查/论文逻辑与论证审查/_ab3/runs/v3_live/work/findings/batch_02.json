@@ -1,0 +1,43 @@
+{
+  "batch_id": "B02",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-011", "Q-012", "Q-013", "Q-014", "Q-015", "Q-016", "Q-017", "Q-018"],
+  "findings": [
+    {
+      "finding_id": "F-006",
+      "queue_id": "Q-017",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "LNK-01",
+      "claim_id": "C-006",
+      "stance": "author_claim",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "counter_locator": "paper.md:L55",
+      "counter_quote": "More frequent attendance was associated with a larger reduction in HbA1c.",
+      "counter_stance": "result_report",
+      "evidence_status": "absent",
+      "severity": "major",
+      "severity_basis": "主结论受影响=是（剂量依赖性检验是引言声明的核心分析目标）；可修正=补充分层剂量数据与剂量效应趋势检验，或改写承诺句；复现受影响=是（承诺的检验缺失，他人无法复现该分析）。",
+      "revision": "补充分层剂量（连续 sessions 数）数据与剂量效应趋势检验，或把 L15 的承诺改为仅比较高低出勤两组。",
+      "basis": "引言 L15 承诺检验跨出勤水平的剂量依赖性；结果节仅做 <6 与 >=6 二分组比较（L47-L49）与\"more frequent attendance\"关联句（L55），未出现 dose 或任何趋势检验。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "在结果节 paper.md:L41-L55 全文检索 dose/趋势检验，确认承诺是否交付"
+    }
+  ],
+  "checked_clean": [
+    {"queue_id": "Q-011", "claim_id": "C-003", "category": "fact", "locator": "paper.md:L7", "basis": "该摘录自 1486 名受试者，与结果节 L43 一致；摘要效应量 1.7 与正文 0.9 不一致已作为 F-004 报告，此处不重复。"},
+    {"queue_id": "Q-012", "claim_id": "C-003", "category": "citation_support", "locator": "paper.md:L7", "basis": "该句为作者自报结果（support=number），并非引用第三方观点，故不需要外部引文；无 citation_overreach。"},
+    {"queue_id": "Q-013", "claim_id": "C-011", "category": "method", "locator": "paper.md:L27", "basis": "入组标准陈述清晰（年龄、确诊 2 型糖尿病、既往一年有 HbA1c 测量），与主要结局月时点相容，无设计缺口。"},
+    {"queue_id": "Q-014", "claim_id": "C-018", "category": "statistics", "locator": "paper.md:L43", "basis": "分析样本 1486 与表 1 两组之和一致（742+744=1486），统计内部自洽；入组 1490 的差额已在 F-002 报告。"},
+    {"queue_id": "Q-015", "claim_id": "C-025", "category": "argument", "locator": "paper.md:L61", "basis": "该句\"reverses insulin resistance\"缺少胰岛素抵抗测量，已作为 F-001 报告，此处不重复同一缺陷。"},
+    {"queue_id": "Q-016", "claim_id": "C-017", "category": "norms", "locator": "paper.md:L39", "basis": "伦理委员会批准文号与书面知情同意齐备，符合规范，无 norms_issue。"},
+    {"queue_id": "Q-018", "claim_id": "C-003", "category": "argument", "locator": "paper.md:L7", "basis": "摘要强度高于正文（1.7 vs 0.9）已作为 F-004 报告；本队列条目不再重复，abstract_body 状态由本批 linkage 判为 issue。"}
+  ],
+  "linkage": {
+    "abstract_vs_body": "issue"
+  },
+  "downgraded": []
+}

@@ -1,0 +1,38 @@
+{
+  "batch_id": "B07",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-049", "Q-050", "Q-051", "Q-052"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-049",
+      "claim_id": "C-022",
+      "category": "argument",
+      "locator": "paper.md:L53",
+      "basis": "调整差 0.9（95% CI 0.6–1.2）与 L51 的 1.4−0.5=0.9 在算术上闭合，区间不跨零且与点估计相容；该句只陈述组间差，没有升级为因果或推广，句内无缺陷（其口径未说明是就诊层间还是咨询/常规照护组间，属表述含糊，已在 F-005 的摘要—正文对照中覆盖）。"
+    },
+    {
+      "queue_id": "Q-050",
+      "claim_id": "C-023",
+      "category": "argument",
+      "locator": "paper.md:L55",
+      "basis": "该句用“was associated with”表述就诊频率与 HbA1c 下降的关系，措辞与观察性设计相符，是高强度结论（L59 的 drive、L61 的 confirm）之外正确降级的结果表述，属 checked_clean。"
+    },
+    {
+      "queue_id": "Q-051",
+      "claim_id": "C-026",
+      "category": "argument",
+      "locator": "paper.md:L63",
+      "basis": "该句是作者主动声明的局限（自报暴露、仅测量一次、不能排除错分），属 stated limitation；按判读标尺，已声明的局限是 checked_clean，不能报为缺陷或与结果矛盾。"
+    },
+    {
+      "queue_id": "Q-052",
+      "claim_id": "C-027",
+      "category": "argument",
+      "locator": "paper.md:L65",
+      "basis": "该句同样是作者主动声明的局限（自愿参与、应答率未记录），信息透明且不改变任何结果主张；属 checked_clean，不报为缺陷。"
+    }
+  ],
+  "linkage": {},
+  "downgraded": []
+}

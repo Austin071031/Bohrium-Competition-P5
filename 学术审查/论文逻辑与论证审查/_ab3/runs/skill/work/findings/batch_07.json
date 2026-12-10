@@ -1,0 +1,45 @@
+{
+  "batch_id": "B07",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-049", "Q-050", "Q-051", "Q-052"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-049",
+      "claim_id": "C-022",
+      "category": "argument",
+      "locator": "paper.md:L53",
+      "basis": "组间调整差 0.9（95% CI 0.6–1.2）本身报告规范，无统计内部错误；素材缺 df/分析集分层 n/模型，硬 STA-01 核对不可行，故不就未给出的量报错。其与摘要 1.7 的同口径矛盾已由 F-003 判读。"
+    },
+    {
+      "queue_id": "Q-050",
+      "claim_id": "C-023",
+      "category": "argument",
+      "locator": "paper.md:L55",
+      "basis": "该句以“associated with”关联措辞报告，措辞与队列设计相称，本身无因果越界；未交付的剂量依赖承诺另由 F-007（LNK-01）判读。"
+    },
+    {
+      "queue_id": "Q-051",
+      "claim_id": "C-026",
+      "category": "argument",
+      "locator": "paper.md:L63",
+      "basis": "该句是作者主动披露的限制（自报错分），不是未声明的缺陷；限制句中的因果/统计词不构成 causality_confusion，故不报。"
+    },
+    {
+      "queue_id": "Q-052",
+      "claim_id": "C-027",
+      "category": "argument",
+      "locator": "paper.md:L65",
+      "basis": "该句是作者披露的局限（自愿参与、未记录应答率），属真实限制陈述，非缺陷；不另报。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L55"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "pass",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

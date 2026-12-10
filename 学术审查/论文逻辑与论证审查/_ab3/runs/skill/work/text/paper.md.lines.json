@@ -1,0 +1,441 @@
+{
+  "doc": "paper.md",
+  "line_count": 72,
+  "page_count": 1,
+  "line_map": true,
+  "scanned": false,
+  "lines": [
+    {
+      "line": 1,
+      "page": 1,
+      "para": 1,
+      "text": "# Abstract"
+    },
+    {
+      "line": 2,
+      "page": 1,
+      "para": 1,
+      "text": ""
+    },
+    {
+      "line": 3,
+      "page": 1,
+      "para": 2,
+      "text": "**Background.** Type 2 diabetes is common in urban primary care and glycemic control remains suboptimal."
+    },
+    {
+      "line": 4,
+      "page": 1,
+      "para": 2,
+      "text": ""
+    },
+    {
+      "line": 5,
+      "page": 1,
+      "para": 3,
+      "text": "**Methods.** We conducted a prospective cohort study of adults with type 2 diabetes attending four primary-care clinics."
+    },
+    {
+      "line": 6,
+      "page": 1,
+      "para": 3,
+      "text": ""
+    },
+    {
+      "line": 7,
+      "page": 1,
+      "para": 4,
+      "text": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance."
+    },
+    {
+      "line": 8,
+      "page": 1,
+      "para": 4,
+      "text": ""
+    },
+    {
+      "line": 9,
+      "page": 1,
+      "para": 5,
+      "text": "**Conclusions.** Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics."
+    },
+    {
+      "line": 10,
+      "page": 1,
+      "para": 5,
+      "text": ""
+    },
+    {
+      "line": 11,
+      "page": 1,
+      "para": 6,
+      "text": "# 1. Introduction"
+    },
+    {
+      "line": 12,
+      "page": 1,
+      "para": 6,
+      "text": ""
+    },
+    {
+      "line": 13,
+      "page": 1,
+      "para": 7,
+      "text": "Poor glycemic control drives most diabetes complications in primary care."
+    },
+    {
+      "line": 14,
+      "page": 1,
+      "para": 7,
+      "text": ""
+    },
+    {
+      "line": 15,
+      "page": 1,
+      "para": 8,
+      "text": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels."
+    },
+    {
+      "line": 16,
+      "page": 1,
+      "para": 8,
+      "text": ""
+    },
+    {
+      "line": 17,
+      "page": 1,
+      "para": 9,
+      "text": "We hypothesized that patients attending more counselling sessions would have lower HbA1c."
+    },
+    {
+      "line": 18,
+      "page": 1,
+      "para": 9,
+      "text": ""
+    },
+    {
+      "line": 19,
+      "page": 1,
+      "para": 10,
+      "text": "Kim et al. [4] reported that lifestyle programmes lower HbA1c in a randomised trial."
+    },
+    {
+      "line": 20,
+      "page": 1,
+      "para": 10,
+      "text": ""
+    },
+    {
+      "line": 21,
+      "page": 1,
+      "para": 11,
+      "text": "The present study examines the association between counselling attendance and glycemic control."
+    },
+    {
+      "line": 22,
+      "page": 1,
+      "para": 11,
+      "text": ""
+    },
+    {
+      "line": 23,
+      "page": 1,
+      "para": 12,
+      "text": "# 2. Methods"
+    },
+    {
+      "line": 24,
+      "page": 1,
+      "para": 12,
+      "text": ""
+    },
+    {
+      "line": 25,
+      "page": 1,
+      "para": 13,
+      "text": "This was a prospective cohort study conducted in four urban primary-care clinics between January and December 2022."
+    },
+    {
+      "line": 26,
+      "page": 1,
+      "para": 13,
+      "text": ""
+    },
+    {
+      "line": 27,
+      "page": 1,
+      "para": 14,
+      "text": "Participants were adults aged 18 years or older with a confirmed diagnosis of type 2 diabetes and at least one HbA1c measurement in the previous year."
+    },
+    {
+      "line": 28,
+      "page": 1,
+      "para": 14,
+      "text": ""
+    },
+    {
+      "line": 29,
+      "page": 1,
+      "para": 15,
+      "text": "The comparison group received usual care; the counselling group received the structured programme."
+    },
+    {
+      "line": 30,
+      "page": 1,
+      "para": 15,
+      "text": ""
+    },
+    {
+      "line": 31,
+      "page": 1,
+      "para": 16,
+      "text": "A total of 1490 patients were enrolled."
+    },
+    {
+      "line": 32,
+      "page": 1,
+      "para": 16,
+      "text": ""
+    },
+    {
+      "line": 33,
+      "page": 1,
+      "para": 17,
+      "text": "Attendance was self-reported and recorded once during the baseline visit."
+    },
+    {
+      "line": 34,
+      "page": 1,
+      "para": 17,
+      "text": ""
+    },
+    {
+      "line": 35,
+      "page": 1,
+      "para": 18,
+      "text": "HbA1c was measured once at enrolment and once at the 12-month visit."
+    },
+    {
+      "line": 36,
+      "page": 1,
+      "para": 18,
+      "text": ""
+    },
+    {
+      "line": 37,
+      "page": 1,
+      "para": 19,
+      "text": "The primary outcome was the change in HbA1c from baseline to 12 months."
+    },
+    {
+      "line": 38,
+      "page": 1,
+      "para": 19,
+      "text": ""
+    },
+    {
+      "line": 39,
+      "page": 1,
+      "para": 20,
+      "text": "The study was approved by the regional ethics committee (approval 2022-88) and all participants gave written informed consent."
+    },
+    {
+      "line": 40,
+      "page": 1,
+      "para": 20,
+      "text": ""
+    },
+    {
+      "line": 41,
+      "page": 1,
+      "para": 21,
+      "text": "# 3. Results"
+    },
+    {
+      "line": 42,
+      "page": 1,
+      "para": 21,
+      "text": ""
+    },
+    {
+      "line": 43,
+      "page": 1,
+      "para": 22,
+      "text": "A total of 1486 participants were included in the analysis."
+    },
+    {
+      "line": 44,
+      "page": 1,
+      "para": 22,
+      "text": ""
+    },
+    {
+      "line": 45,
+      "page": 1,
+      "para": 23,
+      "text": "Table 1. Change in HbA1c by counselling attendance."
+    },
+    {
+      "line": 46,
+      "page": 1,
+      "para": 23,
+      "text": ""
+    },
+    {
+      "line": 47,
+      "page": 1,
+      "para": 24,
+      "text": "| Group | n | Mean change in HbA1c, percentage points |"
+    },
+    {
+      "line": 48,
+      "page": 1,
+      "para": 24,
+      "text": "| Low attendance (<6 sessions) | 742 | -0.5 |"
+    },
+    {
+      "line": 49,
+      "page": 1,
+      "para": 24,
+      "text": "| High attendance (>=6 sessions) | 744 | -1.4 |"
+    },
+    {
+      "line": 50,
+      "page": 1,
+      "para": 24,
+      "text": ""
+    },
+    {
+      "line": 51,
+      "page": 1,
+      "para": 25,
+      "text": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+    },
+    {
+      "line": 52,
+      "page": 1,
+      "para": 25,
+      "text": ""
+    },
+    {
+      "line": 53,
+      "page": 1,
+      "para": 26,
+      "text": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2)."
+    },
+    {
+      "line": 54,
+      "page": 1,
+      "para": 26,
+      "text": ""
+    },
+    {
+      "line": 55,
+      "page": 1,
+      "para": 27,
+      "text": "More frequent attendance was associated with a larger reduction in HbA1c."
+    },
+    {
+      "line": 56,
+      "page": 1,
+      "para": 27,
+      "text": ""
+    },
+    {
+      "line": 57,
+      "page": 1,
+      "para": 28,
+      "text": "# 4. Discussion"
+    },
+    {
+      "line": 58,
+      "page": 1,
+      "para": 28,
+      "text": ""
+    },
+    {
+      "line": 59,
+      "page": 1,
+      "para": 29,
+      "text": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control."
+    },
+    {
+      "line": 60,
+      "page": 1,
+      "para": 29,
+      "text": ""
+    },
+    {
+      "line": 61,
+      "page": 1,
+      "para": 30,
+      "text": "These findings confirm that structured counselling reverses insulin resistance."
+    },
+    {
+      "line": 62,
+      "page": 1,
+      "para": 30,
+      "text": ""
+    },
+    {
+      "line": 63,
+      "page": 1,
+      "para": 31,
+      "text": "Attendance was self-reported and measured only once, so misclassification cannot be excluded."
+    },
+    {
+      "line": 64,
+      "page": 1,
+      "para": 31,
+      "text": ""
+    },
+    {
+      "line": 65,
+      "page": 1,
+      "para": 32,
+      "text": "Participation was voluntary and the response rate was not recorded."
+    },
+    {
+      "line": 66,
+      "page": 1,
+      "para": 32,
+      "text": ""
+    },
+    {
+      "line": 67,
+      "page": 1,
+      "para": 33,
+      "text": "# References"
+    },
+    {
+      "line": 68,
+      "page": 1,
+      "para": 33,
+      "text": ""
+    },
+    {
+      "line": 69,
+      "page": 1,
+      "para": 34,
+      "text": "1. Example reference one."
+    },
+    {
+      "line": 70,
+      "page": 1,
+      "para": 34,
+      "text": "2. Example reference two."
+    },
+    {
+      "line": 71,
+      "page": 1,
+      "para": 34,
+      "text": "3. Example reference three."
+    },
+    {
+      "line": 72,
+      "page": 1,
+      "para": 34,
+      "text": "4. Kim J. Lifestyle programmes and glycemic control: a randomised trial. Journal of Examples. 2018;7:120-131."
+    }
+  ]
+}

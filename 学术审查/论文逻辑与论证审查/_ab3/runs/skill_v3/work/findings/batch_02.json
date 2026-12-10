@@ -1,0 +1,66 @@
+{
+  "batch_id": "B02",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-012", "Q-013", "Q-014", "Q-015", "Q-016", "Q-017", "Q-018", "Q-019"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-012",
+      "claim_id": "C-003",
+      "category": "citation_support",
+      "locator": "paper.md:L7",
+      "basis": "摘要结果句是作者对自己的结果陈述，句内没有任何引用标记，也就不存在“引用来源不支持被引句子”的情形；该行的真实问题（数值冲突、强度越级）已分别在 F-001、F-005 记录，此处不重复。"
+    },
+    {
+      "queue_id": "Q-013",
+      "claim_id": "C-011",
+      "category": "method",
+      "locator": "paper.md:L27",
+      "basis": "该句是纳入标准（成人、确诊 2 型糖尿病、一年内有一次 HbA1c），属方法学的受试者定义描述，规定的是队列如何构成，无法与队列自身矛盾；方法学上与 L25、L37 的描述一致，无设计—问题不匹配。"
+    },
+    {
+      "queue_id": "Q-014",
+      "claim_id": "C-018",
+      "category": "statistics",
+      "locator": "paper.md:L43",
+      "basis": "1486 与表 1 的 742+744 以及摘要 L7 的 1486 完全一致，统计口径内部自洽；与方法节 L31 的入组数 1490 相差 4 例属入组集与分析集的口径差异，不是算术不一致。"
+    },
+    {
+      "queue_id": "Q-015",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "L61“These findings confirm ... reverses insulin resistance”的越级问题已在 F-002 记录一次；该行不存在第二个独立的论证缺陷，故按探测不重复立条。"
+    },
+    {
+      "queue_id": "Q-016",
+      "claim_id": "C-017",
+      "category": "norms",
+      "locator": "paper.md:L39",
+      "basis": "该句完整给出伦理批准编号（2022-88）与书面知情同意，伦理与同意的表述正确且齐备；按判读标尺，正确的伦理或同意陈述属 checked_clean，不报问题。"
+    },
+    {
+      "queue_id": "Q-017",
+      "claim_id": "C-006",
+      "category": "argument",
+      "locator": "paper.md:L51",
+      "basis": "引言 paper.md:L15 承诺“检验生活方式咨询的收益是否随就诊水平呈剂量依赖”，结果节以高/低就诊分层的 1.4 与 0.5（L51）、组间调整差 0.9（L53）及方向句（L55）作出回答，承诺已交付（分层粒度较粗属稳健性话题，不构成未交付）。"
+    },
+    {
+      "queue_id": "Q-018",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "摘要—正文强度对照的实体问题已在 F-005（SEC-01）记录一次，并由 F-001 记录其数值冲突；本条不重复计数，链路状态在 linkage 决策中统一记为 issue。"
+    },
+    {
+      "queue_id": "Q-019",
+      "claim_id": null,
+      "category": "argument",
+      "locator": "paper.md:L45",
+      "basis": "表 1 标题为“Change in HbA1c by counselling attendance”，表体为低就诊 742 例 -0.5、高就诊 744 例 -1.4；正文 L51 写高就诊 1.4、低就诊 0.5，组别方向、单位（percentage points）与例数均一致，图表—正文无错配。"
+    }
+  ],
+  "linkage": {},
+  "downgraded": []
+}

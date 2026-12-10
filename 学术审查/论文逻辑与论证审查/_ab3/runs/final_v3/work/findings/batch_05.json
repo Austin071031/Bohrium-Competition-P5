@@ -1,0 +1,73 @@
+{
+  "batch_id": "B05",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-033", "Q-034", "Q-035", "Q-036", "Q-037", "Q-038", "Q-039", "Q-040"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-033",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "L7 的 1486 与结果 L43 一致；1.7 与结果 0.9 的不一致已由 F-001 立条，探针 Q-020 已判 1.2 的端点差异不构成冲突；同句数值缺陷不重复立条。"
+    },
+    {
+      "queue_id": "Q-034",
+      "claim_id": "C-007",
+      "category": "fact",
+      "locator": "paper.md:L17",
+      "basis": "L17 为研究假设陈述（we hypothesized），不含需核对的量；该假设已被结果以出勤层级均值（L51）回答，故无事实缺陷。"
+    },
+    {
+      "queue_id": "Q-035",
+      "claim_id": "C-008",
+      "category": "fact",
+      "locator": "paper.md:L19",
+      "basis": "L19 的引用句为 cited_view：Kim et al. [4] 外部来源未随输入提供，其结论无法在输入内核对，按 failure-modes 第 8 条不作事实发现；本句自身无数字冲突。"
+    },
+    {
+      "queue_id": "Q-036",
+      "claim_id": "C-010",
+      "category": "fact",
+      "locator": "paper.md:L25",
+      "basis": "四家诊所与 2022 年时间窗在全文仅此一处且与摘要 L5 的 four primary-care clinics 一致；无可核对冲突。"
+    },
+    {
+      "queue_id": "Q-037",
+      "claim_id": "C-011",
+      "category": "fact",
+      "locator": "paper.md:L27",
+      "basis": "L27 的“18 years”为入选年龄下限，全文无第二处年龄口径可对比；Type 2 为疾病名，不构成数值冲突。"
+    },
+    {
+      "queue_id": "Q-038",
+      "claim_id": "C-013",
+      "category": "fact",
+      "locator": "paper.md:L31",
+      "basis": "1490 enrolled（L31）与 1486 analysed（L43）是入组与分析两个不同分母，表 1 的 742+744=1486 与之一致；按 NUM-01 不同口径不构成冲突，探针 Q-003 已作同判。"
+    },
+    {
+      "queue_id": "Q-039",
+      "claim_id": "C-015",
+      "category": "fact",
+      "locator": "paper.md:L35",
+      "basis": "“12-month visit” 与 L37 的 “baseline to 12 months” 同指一个时间点，口径一致；无冲突。"
+    },
+    {
+      "queue_id": "Q-040",
+      "claim_id": "C-016",
+      "category": "fact",
+      "locator": "paper.md:L37",
+      "basis": "主结局句的时间窗（baseline 到 12 months）与 L35、L51 一致；无同量冲突。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L51"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "checked",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

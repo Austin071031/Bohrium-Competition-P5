@@ -1,0 +1,108 @@
+{
+  "batch_id": "B02",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-009", "Q-010", "Q-011", "Q-012", "Q-013", "Q-014", "Q-015", "Q-016"],
+  "findings": [
+    {
+      "finding_id": "F-006",
+      "queue_id": "Q-010",
+      "issue_type": "reasoning_gap",
+      "category": "argument",
+      "rule_id": "RSN-05",
+      "claim_id": "C-004",
+      "stance": "author_claim",
+      "locator": "paper.md:L9",
+      "quote": "**Conclusions.** Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+      "counter_locator": null,
+      "counter_quote": null,
+      "counter_stance": null,
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "影响主结论：是——should be adopted as the standard of care in all clinics 是全文的政策主张，普适范围成分决定主张能否成立；可修正性：改一句，把 all clinics 限定为这四家城市初级保健诊所；复现性：是——样本仅来自四家城市诊所、自愿参与、应答率未记录，他人无法据此复现全诊所适用性。",
+      "revision": "把 \"should be adopted as the standard of care in all clinics\" 改为 \"should be considered for wider evaluation in urban primary-care settings similar to the four studied\"。",
+      "basis": "样本来自四家城市初级保健诊所（L25），自愿参与且应答率未记录（L65），为便利样本，无代表性抽样框；L9 却主张 all clinics 的标准治疗。RSN-05：从四家诊所的样本跨到全部诊所，缺少抽样论证。限制段 L63、L65 未把结论限定到所研究的场景。同一句的因果越界（prevents）另立 F-003。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "重读 paper.md:L25、paper.md:L65 后判断 paper.md:L9 的 all clinics 是否有抽样框或范围限定支撑。",
+      "case_id": "AB3-DM-COHORT-001"
+    },
+    {
+      "finding_id": "F-007",
+      "queue_id": "Q-009",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "SEC-01",
+      "claim_id": "C-003",
+      "stance": "author_claim",
+      "locator": "paper.md:L7",
+      "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance.",
+      "counter_locator": "paper.md:L55",
+      "counter_quote": "More frequent attendance was associated with a larger reduction in HbA1c.",
+      "counter_stance": "result_report",
+      "evidence_status": "present_insufficient",
+      "severity": "major",
+      "severity_basis": "影响主结论：是——摘要把结论抬到 confirm 级（proved ... reverses insulin resistance），正文最强支撑只是结果节的关联句与单一调整差值，强度差两级以上，摘要强度决定读者对主结论的强度认知；可修正性：改一句，把 proved 降为 is consistent with，并声明未测机制；复现性：是——正文无胰岛素抵抗的任何测量，读者无法复现该机制结论。",
+      "revision": "把摘要结果句后半改为 \"... was associated with a 0.9 percentage-point larger HbA1c reduction (95% CI 0.6 to 1.2); insulin resistance was not measured\"，即 proved -> is consistent with。",
+      "basis": "摘要 L7 用 confirm 级动词 proved 且断言 reverses insulin resistance；正文对同一命题最强的表述是结果节 L55 的关联句（More frequent attendance was associated with a larger reduction）与 L53 的调整差值 0.9（0.6–1.2）。按 strength ladder，摘要为 confirm（rank 3），正文最强为 indicate/suggest（rank 1–2），差两级以上。设计为观察队列（L25），方法节只测 HbA1c（L35、L37），不支持该 confirm 级机制断言。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "比较 paper.md:L7 与 paper.md:L53–L55：确认正文最强支撑的强度等级与是否有胰岛素抵抗测量。",
+      "case_id": "AB3-DM-COHORT-001"
+    }
+  ],
+  "checked_clean": [
+    {
+      "queue_id": "Q-011",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "事实类探针：L7 的缺陷为数值（1.7 对 0.9，见 F-001）与强度（见 F-007），不存在可独立成条的第二处事实错误，本条判读为已检查。"
+    },
+    {
+      "queue_id": "Q-012",
+      "claim_id": "C-003",
+      "category": "citation_support",
+      "locator": "paper.md:L7",
+      "basis": "L7 未引文献，proved that structured counselling reverses insulin resistance 是无引用支撑的强主张，其缺陷已由 RSN-01 的 F-005 与 SEC-01 的 F-007 记录；citation_support 探针本身无额外缺陷。"
+    },
+    {
+      "queue_id": "Q-013",
+      "claim_id": "C-011",
+      "category": "method",
+      "locator": "paper.md:L27",
+      "basis": "这是入选标准描述；队列设计足以回答其自述的关联性研究问题（L21 明确用 association），方法探针无设计—问题不匹配的缺陷。"
+    },
+    {
+      "queue_id": "Q-014",
+      "claim_id": "C-018",
+      "category": "statistics",
+      "locator": "paper.md:L43",
+      "basis": "“A total of 1486 participants were included in the analysis.” 为样本量陈述，与表 1 的 742+744=1486 一致，无 df/区间内部矛盾，统计探针无缺陷。"
+    },
+    {
+      "queue_id": "Q-015",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "论证类探针指向的 C-025 确有缺陷，已由 F-005（RSN-01）单独立条；同句同规则不重复，本条计为已判读。"
+    },
+    {
+      "queue_id": "Q-016",
+      "claim_id": "C-017",
+      "category": "norms",
+      "locator": "paper.md:L39",
+      "basis": "伦理批准（approval 2022-88）与书面知情同意均已声明，NRM-01 探针无缺失；正确的伦理/同意声明按 SKILL 指引记为 checked_clean，不作发现。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L51"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "checked",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

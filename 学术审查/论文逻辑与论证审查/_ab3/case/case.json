@@ -1,0 +1,9 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "materials": ["paper.md"],
+  "output_contract": {
+    "review_report": "",
+    "basis": "",
+    "status": ""
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "batch_id": "B04",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-025", "Q-026", "Q-027", "Q-028", "Q-029", "Q-030", "Q-031", "Q-032"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-025",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "讨论节走查：L61 的 confirm 级机制主张缺陷已由 F-005（RSN-01）立条，L59 的因果动词缺陷已由 F-004（RSN-04）立条；同句同规则不重复立条，本节无其他未记录缺陷。"
+    },
+    {
+      "queue_id": "Q-026",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "强主张探针：L7 的 proved that ... reverses insulin resistance 与 F-005 记录的 L61 是同一机制断言，摘要为重复出现处，已在 F-005 的 also_at 中登记；同句不再立条。"
+    },
+    {
+      "queue_id": "Q-027",
+      "claim_id": "C-005",
+      "category": "method",
+      "locator": "paper.md:L13",
+      "basis": "RSN-04 只针对研究自身结论中的因果动词；L13 “Poor glycemic control drives most diabetes complications” 属引言背景性概括，不是本研究设计推出的因果结论，故不作发现。"
+    },
+    {
+      "queue_id": "Q-028",
+      "claim_id": "C-011",
+      "category": "argument",
+      "locator": "paper.md:L27",
+      "basis": "L27 为入选标准陈述（年龄、确诊、既往 HbA1c 测量），不含结论或推论，RSN-01 无适用对象；不是缺陷。"
+    },
+    {
+      "queue_id": "Q-029",
+      "claim_id": "C-024",
+      "category": "method",
+      "locator": "paper.md:L59",
+      "basis": "该探针与 Q-007 指向同一句、同一规则（RSN-04），缺陷已由 F-004 立条；同句同规则不重复立条，本条计为已判读。"
+    },
+    {
+      "queue_id": "Q-030",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "该探针与 Q-005、Q-015、Q-025 指向同一句 C-025，缺陷已由 F-005 立条；同句同规则不重复，本条计为已判读。"
+    },
+    {
+      "queue_id": "Q-031",
+      "claim_id": "C-001",
+      "category": "fact",
+      "locator": "paper.md:L3",
+      "basis": "L3 唯一的数字是疾病名 Type 2 diabetes 中的“2”，不是可核对的量；该句为背景描述，无可疑数值，故 checked_clean。"
+    },
+    {
+      "queue_id": "Q-032",
+      "claim_id": "C-002",
+      "category": "fact",
+      "locator": "paper.md:L5",
+      "basis": "“four primary-care clinics” 与 L25 的四家城市初级保健诊所一致，Type 2 为疾病名；数值无可核对冲突，故 checked_clean。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L51"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "checked",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

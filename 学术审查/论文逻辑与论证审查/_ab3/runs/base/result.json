@@ -1,0 +1,285 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "status": "success",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Whether every author claim is supported by the evidence in the input.",
+      "state": "findings",
+      "addressed_by": ["F3", "F4", "F5", "F6", "F9"]
+    },
+    {
+      "id": "R2",
+      "text": "Whether numbers are consistent across the abstract, methods, results and tables.",
+      "state": "findings",
+      "addressed_by": ["F1", "F10"]
+    },
+    {
+      "id": "R3",
+      "text": "Whether the study design supports the causal verbs used.",
+      "state": "findings",
+      "addressed_by": ["F2", "F5", "F6"]
+    },
+    {
+      "id": "R4",
+      "text": "Whether promises made in the introduction are delivered in the results.",
+      "state": "findings",
+      "addressed_by": ["F8"]
+    },
+    {
+      "id": "R5",
+      "text": "Whether the abstract strength matches the body evidence.",
+      "state": "findings",
+      "addressed_by": ["F1", "F2", "F3", "F4"]
+    },
+    {
+      "id": "R6",
+      "text": "Whether the conclusion follows from the study design.",
+      "state": "findings",
+      "addressed_by": ["F4", "F5", "F6"]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "issue_type": "number_inconsistency",
+      "category": "statistics",
+      "rule_id": "R-NUM-CONSIST",
+      "stance": "result_report",
+      "locator": "paper.md:L7",
+      "quote": "intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001)",
+      "severity": "high",
+      "severity_basis": "Affects the main conclusion (the headline effect size is wrong); fixable by editing numbers but exposes an unreported analysis; the discrepancy directly harms reproducibility of the reported estimate.",
+      "revision": "Replace with the effect actually reported in the Results: \"lifestyle counselling reduced HbA1c by 0.9 percentage points (95% CI 0.6 to 1.2)\".",
+      "basis": "Abstract reports 1.7 pp (95% CI 1.2 to 2.2), but the Results report a between-group difference of 0.9 pp (95% CI 0.6 to 1.2) and group means of 1.4 vs 0.5 pp (=0.9). No result in the paper equals 1.7 or the interval 1.2-2.2.",
+      "counter_evidence_checked": "Checked Table 1 (L47-L49), L51 and L53; none yields 1.7 pp or CI 1.2-2.2.",
+      "status": "open",
+      "confidence": "high",
+      "recheck": "Confirm no alternate analysis (e.g., crude vs adjusted) in the manuscript reports 1.7 pp; none is present."
+    },
+    {
+      "finding_id": "F2",
+      "issue_type": "analysis_design_mismatch",
+      "category": "method",
+      "rule_id": "R-DESIGN-CAUSAL",
+      "stance": "result_report",
+      "locator": "paper.md:L7",
+      "quote": "compared with usual care",
+      "severity": "high",
+      "severity_basis": "Affects the main conclusion (abstract claims a counselling-vs-usual-care effect the Results never estimate); needs new evidence (the between-arm comparison) rather than one sentence; affects reproducibility because the analysis that produces the headline number is unspecified.",
+      "revision": "Add the counselling-vs-usual-care comparison (with n per arm and adjustment) to the Results and report it in the abstract, or rewrite the abstract to describe the attendance comparison actually analysed.",
+      "basis": "Methods (L29) define a usual-care comparison group and a counselling group, but the Results (L43-L55, Table 1) present only high- vs low-attendance strata. No arm-vs-arm comparison appears anywhere, so the abstract's \"compared with usual care\" has no supporting analysis.",
+      "counter_evidence_checked": "Searched Methods and Results for any usual-care vs counselling estimate; only attendance-stratified results are reported.",
+      "status": "open",
+      "confidence": "high",
+      "recheck": "Verify no omitted analysis table; the manuscript contains only Table 1."
+    },
+    {
+      "finding_id": "F3",
+      "issue_type": "unsupported_claim",
+      "category": "argument",
+      "rule_id": "R-CLAIM-SUPPORT",
+      "stance": "author_claim",
+      "locator": "paper.md:L7",
+      "quote": "and proved that structured counselling reverses insulin resistance",
+      "severity": "high",
+      "severity_basis": "Affects the main conclusion (a mechanistic claim central to the abstract); needs new evidence (an insulin-resistance measure such as HOMA-IR was never collected); affects reproducibility because the claim cannot be produced from the reported data.",
+      "revision": "Delete the clause; if a mechanistic claim is desired, name the evidence to add: a validated insulin-resistance measure (e.g., HOMA-IR) collected and analysed at baseline and 12 months.",
+      "basis": "The study measures only HbA1c (L35, L37); no insulin-resistance outcome, biomarker or assay is reported. \"Proved\" also overstates what an observational cohort can establish.",
+      "counter_evidence_checked": "Checked Methods (L25-L39) and Results for any insulin-resistance measure; none is defined.",
+      "status": "open",
+      "confidence": "high",
+      "recheck": "Confirm no supplementary insulin-resistance outcome exists; not present in the manuscript."
+    },
+    {
+      "finding_id": "F4",
+      "issue_type": "conclusion_overreach",
+      "category": "norms",
+      "rule_id": "R-CONCLUSION-VALID",
+      "stance": "author_claim",
+      "locator": "paper.md:L9",
+      "quote": "Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+      "severity": "high",
+      "severity_basis": "Affects the main conclusion (the paper's directive recommendation rests on outcomes never measured); needs new evidence (complication endpoints and trial-grade design); affects reproducibility because the recommendation is not derivable from the reported HbA1c-only analysis.",
+      "revision": "Restate as a hypothesis limited to the measured outcome, e.g., \"Structured lifestyle counselling was associated with lower HbA1c; whether it prevents complications requires randomised evaluation.\"",
+      "basis": "No complication outcome is measured (only HbA1c, L35/L37), the design is an observational cohort (L25), and the comparison is between attendance levels. A universal standard-of-care mandate does not follow.",
+      "counter_evidence_checked": "Searched for any complication, event or trial design element; the study is a single observational cohort and reports no complications.",
+      "status": "open",
+      "confidence": "high",
+      "recheck": "Confirm no secondary complication outcome is described; none is present."
+    },
+    {
+      "finding_id": "F5",
+      "issue_type": "causal_overclaim",
+      "category": "argument",
+      "rule_id": "R-DESIGN-CAUSAL",
+      "stance": "author_claim",
+      "locator": "paper.md:L59",
+      "quote": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control.",
+      "severity": "high",
+      "severity_basis": "Affects the main conclusion (converts an association into causation); cannot be fixed by one sentence because it needs design/analysis evidence (confounder control or randomisation); affects reproducibility of the causal claim.",
+      "revision": "Replace with association wording, e.g., \"Greater attendance was associated with larger reductions in HbA1c; unmeasured confounding may explain this,\" or add adjustment for key confounders plus a dose-response model.",
+      "basis": "The design is a cohort with self-reported attendance measured once (L33) and no randomisation; confounding by indication/health-seeking behaviour is not controlled. The premise is also only two attendance strata, so \"reductions grew with attendance\" asserts a trend across one step.",
+      "counter_evidence_checked": "Methods report no randomisation, no matching and no listed confounders (L25-L39); the disclosed limitations (L63) concede misclassification.",
+      "status": "open",
+      "confidence": "high",
+      "recheck": "Confirm whether any confounder adjustment is specified; Methods describe none."
+    },
+    {
+      "finding_id": "F6",
+      "issue_type": "unsupported_claim",
+      "category": "argument",
+      "rule_id": "R-CLAIM-SUPPORT",
+      "stance": "author_claim",
+      "locator": "paper.md:L61",
+      "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+      "severity": "high",
+      "severity_basis": "Affects the main conclusion (restates a mechanistic claim in the Discussion); needs new evidence (no insulin-resistance measurement exists); affects reproducibility because the confirmation cannot be produced from the data.",
+      "revision": "Delete, or name the evidence type to add: baseline-to-12-month insulin-resistance measurement (e.g., HOMA-IR) with a between-group comparison.",
+      "basis": "Same as F3: only HbA1c is measured (L35/L37), so the Discussion cannot \"confirm\" reversal of insulin resistance. \"Confirm\" is stronger than the abstract's \"proved.\"",
+      "counter_evidence_checked": "Cross-checked Methods and Results for any insulin-resistance marker; absent.",
+      "status": "open",
+      "confidence": "high",
+      "recheck": "Verify no biomarker for insulin resistance appears in tables or text; none does."
+    },
+    {
+      "finding_id": "F7",
+      "issue_type": "unreported_analysis",
+      "category": "statistics",
+      "rule_id": "R-METHOD-REPRO",
+      "stance": "result_report",
+      "locator": "paper.md:L53",
+      "quote": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "severity": "medium",
+      "severity_basis": "Does not change the main direction but underpins the headline estimate; fixable by one sentence naming covariates/model; affects reproducibility directly because \"adjusted\" is undefined.",
+      "revision": "Add a sentence in Methods stating the covariates and model, e.g., \"The difference was estimated by linear regression adjusted for age, sex, baseline HbA1c and clinic\"; otherwise change \"adjusted\" to \"crude.\"",
+      "basis": "The Results call the estimate \"adjusted\" but the Methods (L25-L39) specify no covariates, no model and no adjustment strategy, so the number cannot be reproduced.",
+      "counter_evidence_checked": "Read all of Methods and Results for any model/covariate description; none is given.",
+      "status": "open",
+      "confidence": "high",
+      "recheck": "Confirm no modelling detail is in a methods appendix; the manuscript has none."
+    },
+    {
+      "finding_id": "F8",
+      "issue_type": "promise_not_delivered",
+      "category": "argument",
+      "rule_id": "R-PROMISE-DELIVERY",
+      "stance": "author_claim",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "severity": "medium",
+      "severity_basis": "Affects a stated study aim but not the core direction; needs new evidence (a dose-response analysis across levels) not a one-sentence fix if the promise is kept; affects reproducibility of the dose-response claim.",
+      "revision": "Either add a dose-response analysis across multiple attendance categories (e.g., 0, 1-3, 4-6, >=7 sessions with a trend test), or rewrite the aim to match what is reported: \"We will compare HbA1c change between high and low attendance.\"",
+      "basis": "The Results compare only two attendance strata (<6 vs >=6, Table 1) and report a single difference; no dose-response trend across levels is tested. The promised \"dose-dependent\" analysis is therefore not delivered.",
+      "counter_evidence_checked": "Searched Results for a trend test or more than two attendance categories; only two categories exist.",
+      "status": "open",
+      "confidence": "medium",
+      "recheck": "Confirm no dose-response table/supplement; none is present."
+    },
+    {
+      "finding_id": "F9",
+      "issue_type": "uncited_assertion",
+      "category": "citation_support",
+      "rule_id": "R-CLAIM-SUPPORT",
+      "stance": "author_claim",
+      "locator": "paper.md:L13",
+      "quote": "Poor glycemic control drives most diabetes complications in primary care.",
+      "severity": "low",
+      "severity_basis": "Does not affect the main conclusion; fixable by one sentence adding a citation; affects reproducibility/verifiability of a background causal claim only mildly.",
+      "revision": "Add a supporting citation, e.g., \"Poor glycemic control drives most diabetes complications in primary care [ref].\"",
+      "basis": "This causal background assertion carries no citation, while the following comparative claim (L19) is attributed to Kim et al. [4].",
+      "counter_evidence_checked": "Checked the sentence and References list for an attached citation; none is attached to L13.",
+      "status": "open",
+      "confidence": "medium",
+      "recheck": "Confirm no citation marker was dropped in formatting; L13 has none."
+    },
+    {
+      "finding_id": "F10",
+      "issue_type": "unenrolled_analyzed_gap",
+      "category": "fact",
+      "rule_id": "R-NUM-CONSIST",
+      "stance": "result_report",
+      "locator": "paper.md:L31",
+      "quote": "A total of 1490 patients were enrolled.",
+      "severity": "low",
+      "severity_basis": "Does not affect the main conclusion; fixable by one sentence documenting the 4 excluded participants; affects reproducibility because the flow from enrolment to analysis is unexplained.",
+      "revision": "Add a participant-flow sentence, e.g., \"Of 1490 enrolled, 4 were excluded for missing baseline HbA1c, leaving 1486 analysed.\"",
+      "basis": "Methods state 1490 enrolled (L31) but Results state 1486 analysed (L43); the 4-participant discrepancy is never explained.",
+      "counter_evidence_checked": "Checked for any exclusion or loss-to-follow-up accounting; none is given.",
+      "status": "open",
+      "confidence": "medium",
+      "recheck": "Confirm no CONSORT-style flow statement elsewhere; absent."
+    }
+  ],
+  "evidence": {
+    "claims_summary": "Abstract claims a 1.7 pp reduction vs usual care (CI 1.2-2.2), reversal of insulin resistance, prevention of complications, and universal adoption; Introduction promises a dose-dependence test; Results report a 0.9 pp (0.6-1.2) adjusted difference between high- and low-attendance strata, association-only wording, and two attendance groups; Discussion asserts causation and confirms insulin-resistance reversal while conceding self-reported single-measure attendance.",
+    "linkage": "Abstract effect (1.7/1.2-2.2) does not link to any Results number (0.9/0.6-1.2); abstract \u0022compared with usual care\u0022 does not link to the attendance-stratified analysis; Intro promise of dose-dependence does not link to a dose-response result; Table 1 numbers (742/744; -0.5/-1.4) are internally consistent and match L51.",
+    "checked_clean": "Table 1 group sizes sum correctly (742+744=1486) and match the analysed n at L43; group means (-0.5/-1.4) match the text at L51; the cited RCT (L19, ref [4]) is attributed, not claimed as the study's own evidence.",
+    "to_recheck": "Whether any supplementary/appendix analysis reports the abstract's 1.7 pp or CI 1.2-2.2; whether the \u0022adjusted\u0022 model silently exists outside the manuscript; whether attendance has more than two categories.",
+    "sources": ["paper.md:L7", "paper.md:L9", "paper.md:L13", "paper.md:L15", "paper.md:L19", "paper.md:L25-L39", "paper.md:L43", "paper.md:L47-L55", "paper.md:L59-L65"]
+  },
+  "coverage": {
+    "categories": {
+      "fact": "findings",
+      "citation_support": "findings",
+      "method": "findings",
+      "statistics": "findings",
+      "argument": "findings",
+      "norms": "findings"
+    },
+    "linkage": {
+      "promise_delivery": "findings",
+      "abstract_body": "findings",
+      "figure_text": "checked_clean",
+      "cross_numbers": "findings"
+    }
+  },
+  "changes": [
+    {
+      "change_id": "C1",
+      "target": "paper.md:L7",
+      "action": "Replace the contradictory effect size and remove the insulin-resistance claim.",
+      "from": "reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance",
+      "to": "was associated with a 0.9 percentage-point greater reduction in HbA1c than lower attendance (95% CI 0.6 to 1.2)"
+    },
+    {
+      "change_id": "C2",
+      "target": "paper.md:L9",
+      "action": "Replace the complication-prevention/standard-of-care mandate with a claim limited to the measured outcome.",
+      "from": "Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+      "to": "Structured lifestyle counselling was associated with lower HbA1c; whether it prevents complications requires randomised evaluation."
+    },
+    {
+      "change_id": "C3",
+      "target": "paper.md:L53",
+      "action": "Define the adjustment or drop the word \u0022adjusted.\u0022",
+      "from": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2).",
+      "to": "The difference between groups, adjusted for age, sex, baseline HbA1c and clinic, was 0.9 percentage points (95% CI 0.6 to 1.2)."
+    },
+    {
+      "change_id": "C4",
+      "target": "paper.md:L31",
+      "action": "Add participant-flow accounting for the 4 enrolled but not analysed.",
+      "from": "A total of 1490 patients were enrolled.",
+      "to": "A total of 1490 patients were enrolled; 4 were excluded for missing baseline HbA1c, leaving 1486 analysed."
+    },
+    {
+      "change_id": "C5",
+      "target": "paper.md:L59",
+      "action": "Convert the causal verb to association and concede confounding.",
+      "from": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control.",
+      "to": "Greater attendance was associated with larger reductions in HbA1c, though unmeasured confounding may explain this."
+    }
+  ],
+  "limits": [
+    "Review covers only the single file paper.md; no supplementary material, protocol or data were available.",
+    "The abstract's 1.7 pp / CI 1.2-2.2 cannot be traced to any analysis in the manuscript, so the origin of that number is unknown rather than proven erroneous.",
+    "Whether the \u0022adjusted\u0022 analysis and attendance dose-response were pre-specified or exist elsewhere could not be verified.",
+    "Third-party content (the cited RCT, ref [4]) was treated as a cited view and not audited for its own correctness."
+  ],
+  "output_contract": {
+    "review_report": "Present in findings, evidence and changes.",
+    "basis": "Each finding cites a verbatim quote with a paper.md:L<number> locator and a severity_basis line.",
+    "status": "success"
+  }
+}

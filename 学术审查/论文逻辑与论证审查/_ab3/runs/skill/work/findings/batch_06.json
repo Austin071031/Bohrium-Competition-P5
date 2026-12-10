@@ -1,0 +1,73 @@
+{
+  "batch_id": "B06",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-001", "Q-002", "Q-003", "Q-044", "Q-045", "Q-046", "Q-047", "Q-048"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-001",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "该 confirm 级“reverses insulin resistance”已由 F-002（evidence_gap/RSN-01）在 L61 判读：全文无胰岛素抵抗测量，主张无输入内支撑。第二遍不重复立条。"
+    },
+    {
+      "queue_id": "Q-002",
+      "claim_id": "C-021",
+      "category": "fact",
+      "locator": "paper.md:L51",
+      "basis": "扫描把 0.5、1.4、0.9、1.7、95 归为同一“percent”量，实际是四个不同量：0.5/1.4 为两组各自均值，0.9 为组间调整差，95 为置信水平；不同口径不构成 NUM-01 冲突。真正的同口径矛盾（摘要 1.7 vs 结果 0.9）已作为 F-003 判读。"
+    },
+    {
+      "queue_id": "Q-003",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "1486 为分析集、1490 为入组集，分母不同；按 NUM-01 不同分母不判矛盾。摘要(L7)与结果(L43)的 1486 完全一致。"
+    },
+    {
+      "queue_id": "Q-044",
+      "claim_id": "C-004",
+      "category": "argument",
+      "locator": "paper.md:L9",
+      "basis": "摘要结论“预防并发症 + 全部门诊标准治疗”的结论越界已由 F-001（reasoning_gap/RSN-01）在 L9 判读，第二遍不重复立条。"
+    },
+    {
+      "queue_id": "Q-045",
+      "claim_id": "C-009",
+      "category": "method",
+      "locator": "paper.md:L21",
+      "basis": "“examines the association”这一研究目的表述与队列设计相称，本身不是缺陷；它与其后 L59“drives”、L9 推广建议之间的落差属因果升级问题，已由 F-005（RSN-04）与 F-001（RSN-01）判读。"
+    },
+    {
+      "queue_id": "Q-046",
+      "claim_id": "C-012",
+      "category": "argument",
+      "locator": "paper.md:L29",
+      "basis": "本句是 control_design（对照组给常规治疗、干预组给结构化方案），不与非随机分配或结果分组构成“自相矛盾”意义上的 contradiction；其对照是否足以支撑摘要“compared with usual care”已由 F-012（MET-02）判读。"
+    },
+    {
+      "queue_id": "Q-047",
+      "claim_id": "C-014",
+      "category": "argument",
+      "locator": "paper.md:L33",
+      "basis": "“出勤自报、仅记录一次”是方法学限制陈述，且讨论 L63 已明确承认错分无法排除；作者披露的限制不构成未声明的设计缺陷，不另报。"
+    },
+    {
+      "queue_id": "Q-048",
+      "claim_id": "C-020",
+      "category": "argument",
+      "locator": "paper.md:L45",
+      "basis": "表1 标题与正文(L51)的组名、方向、数值一致，n 之和等于分析集 1486，文字-表格无冲突。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L55"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "pass",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

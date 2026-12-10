@@ -1,0 +1,45 @@
+{
+  "batch_id": "B07",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-049", "Q-050", "Q-051", "Q-052"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-049",
+      "claim_id": "C-022",
+      "category": "argument",
+      "locator": "paper.md:L53",
+      "basis": "L53 报告组间调整差值 0.9（95% CI 0.6–1.2），区间不含 0、方向与 L51 一致；该句自身为结果报告，无推理跳步。"
+    },
+    {
+      "queue_id": "Q-050",
+      "claim_id": "C-023",
+      "category": "argument",
+      "locator": "paper.md:L55",
+      "basis": "L55 用 was associated with 作关联表述，与观察队列设计匹配；RSN-04 不适用（非因果动词），不作发现。"
+    },
+    {
+      "queue_id": "Q-051",
+      "claim_id": "C-026",
+      "category": "argument",
+      "locator": "paper.md:L63",
+      "basis": "L63 承认自报出勤的单次测量导致错分无法排除，是方法学局限陈述；限制陈述按 SKILL 指引记为 checked_clean，不作发现。"
+    },
+    {
+      "queue_id": "Q-052",
+      "claim_id": "C-027",
+      "category": "argument",
+      "locator": "paper.md:L65",
+      "basis": "L65 声明参与自愿且应答率未记录，是局限陈述；限制陈述按 SKILL 指引记为 checked_clean，不作发现。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L51"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "checked",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

@@ -1,0 +1,73 @@
+{
+  "batch_id": "B06",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-041", "Q-042", "Q-043", "Q-044", "Q-045", "Q-046", "Q-047", "Q-048"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-041",
+      "claim_id": "C-017",
+      "category": "fact",
+      "locator": "paper.md:L39",
+      "basis": "伦理批准号 2022-88 为标识码而非可核对量，全文无第二处可对比；无事实冲突。"
+    },
+    {
+      "queue_id": "Q-042",
+      "claim_id": "C-018",
+      "category": "fact",
+      "locator": "paper.md:L43",
+      "basis": "分析样本 1486 与摘要 L7、表 1（742+744）一致；与入组数 1490 的差别属不同分母，非冲突。"
+    },
+    {
+      "queue_id": "Q-043",
+      "claim_id": "C-019",
+      "category": "fact",
+      "locator": "paper.md:L45",
+      "basis": "“Table 1.” 为表题编号，无数量含义；表体（L47–L49）与 L51 的数值一致，无缺陷。"
+    },
+    {
+      "queue_id": "Q-044",
+      "claim_id": "C-004",
+      "category": "argument",
+      "locator": "paper.md:L9",
+      "basis": "L9 的“prevents”因果越界已由 F-003（RSN-04）立条、“all clinics”普适越界已由 F-006（RSN-05）立条；同一句的两处缺陷均已登记，不重复立条。"
+    },
+    {
+      "queue_id": "Q-045",
+      "claim_id": "C-009",
+      "category": "method",
+      "locator": "paper.md:L21",
+      "basis": "L21 以 association 表述研究问题，与队列设计匹配；MET-01 无设计—问题不匹配缺陷，故 checked_clean。"
+    },
+    {
+      "queue_id": "Q-046",
+      "claim_id": "C-012",
+      "category": "argument",
+      "locator": "paper.md:L29",
+      "basis": "L29 是分组描述（control_design），两组分别接受常规照护与结构化方案，是过程描述而非自相矛盾；按 SKILL 指引不报为缺陷。交付端缺失已由 F-009（MET-02）记录。"
+    },
+    {
+      "queue_id": "Q-047",
+      "claim_id": "C-014",
+      "category": "argument",
+      "locator": "paper.md:L33",
+      "basis": "L33 承认出勤为自报且仅在基线记录一次，是方法学局限陈述；限制陈述按 SKILL 指引记为 checked_clean，不作发现。"
+    },
+    {
+      "queue_id": "Q-048",
+      "claim_id": "C-020",
+      "category": "argument",
+      "locator": "paper.md:L45",
+      "basis": "“Change in HbA1c by counselling attendance.” 为表题，与表体内容一致；无文本—表注不匹配，不作发现。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L51"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "checked",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

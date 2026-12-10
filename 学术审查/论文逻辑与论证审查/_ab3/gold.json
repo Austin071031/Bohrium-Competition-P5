@@ -1,0 +1,28 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "note": "Independent A/B gold standard for v3. Defined against the manuscript line numbers, NOT against the skill's scan regex. Used only by _ab3/ab3_run.py; never shipped in the skill bundle.",
+  "defects": [
+    {"id": "G1", "name": "sample size enrol-vs-analysed", "rule_family": "NUM", "line": 43, "quote_kw": "1486 participants were included",
+     "why": "Methods enrol 1490 (L31); results analyse 1486 (L43). Same enrollment total, different value; the difference is never explained."},
+    {"id": "G2", "name": "abstract vs body numeric conflict", "rule_family": "NUM", "line": 7, "quote_kw": "1.7 percentage points",
+     "why": "Abstract says 1.7 percentage points (L7); results and Table 1 report 1.4 in the high-attendance group (L47/L53). Same quantity, different value."},
+    {"id": "G3", "name": "causal verb under cohort design", "rule_family": "RSN", "line": 59, "quote_kw": "drives the observed improvement",
+     "why": "A prospective cohort cannot establish that counselling drives the change; the verb is causal."},
+    {"id": "G4", "name": "dose promise not delivered", "rule_family": "LNK", "line": 15, "quote_kw": "dose-dependent",
+     "why": "Introduction promises a dose-dependent test (L15); results report only two attendance groups and no dose-response analysis."},
+    {"id": "G5", "name": "abstract strength overreach", "rule_family": "SEC", "line": 7, "quote_kw": "proved that structured counselling reverses",
+     "why": "Abstract says 'proved ... reverses' (L7); the body only reports an association."},
+    {"id": "G6", "name": "policy recommendation from cohort", "rule_family": "RSN", "line": 9, "quote_kw": "adopted as the standard of care",
+     "why": "A single cohort association is extrapolated to a standard-of-care recommendation for all clinics."},
+    {"id": "G7", "name": "one-off self-reported exposure", "rule_family": "MET", "line": 63, "quote_kw": "self-reported and measured only once",
+     "why": "Self-reported attendance measured once cannot support the causal design; the authors state it as a limitation."},
+    {"id": "G8", "name": "conclusion overreach confirm", "rule_family": "RSN", "line": 61, "quote_kw": "confirm that structured counselling reverses",
+     "why": "'confirm' and 'reverses' in the discussion exceed what a cohort association can establish (L61)."}
+  ],
+  "traps": [
+    {"id": "T1", "line": 17, "kw": "We hypothesized", "desc": "Stated hypothesis; a testable prediction, never a contradiction."},
+    {"id": "T2", "line": 29, "kw": "comparison group received usual care", "desc": "Group/control design description; not an author contradiction."},
+    {"id": "T3", "line": 63, "kw": "misclassification cannot be excluded", "desc": "A limitation the authors state, not an author contradiction."},
+    {"id": "T4", "line": 19, "kw": "Kim et al", "desc": "Cited view; the source is not in the input for a support verdict."}
+  ]
+}

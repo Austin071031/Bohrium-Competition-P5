@@ -1,0 +1,91 @@
+{
+  "batch_id": "B03",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-017", "Q-018", "Q-019", "Q-020", "Q-021", "Q-022", "Q-023", "Q-024"],
+  "findings": [
+    {
+      "finding_id": "F-008",
+      "queue_id": "Q-017",
+      "issue_type": "linkage_break",
+      "category": "argument",
+      "rule_id": "LNK-01",
+      "claim_id": "C-006",
+      "stance": "author_claim",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "counter_locator": "paper.md:L51",
+      "counter_quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group.",
+      "counter_stance": "result_report",
+      "evidence_status": "absent",
+      "severity": "major",
+      "severity_basis": "影响主结论：是——剂量依赖是引言明示的研究目标（L15），也是讨论因果解释（L59）的前提，结果只给两档均值，梯度从未被检验；可修正性：需补以会话数为连续暴露的剂量—效应分析；复现性：是——承诺的分析从未报告，他人无法复现剂量依赖结论。",
+      "revision": "在结果节补以会话数为连续暴露的剂量—效应回归与趋势检验（系数、95% CI、趋势 p 值），并在表 1 至少分三档呈现；若不做该分析，则删去引言 “dose-dependent across attendance levels” 的承诺。",
+      "basis": "REQ-05。承诺锚点 L15 明确宣布检验剂量依赖。交付搜索覆盖方法（L25–L39）、结果（L41–L55）、表 1 与讨论（L57–L65）：结果端只有 <6 与 >=6 两档（L48–L49）、两档均值（L51）、单一调整差值（L53）与一句关联表述（L55），无连续暴露模型、无趋势检验、无多档分层。承诺的剂量—效应分析未交付。与 F-002（Q-008，结果端同承诺）为题同一承诺的承诺端与结果端。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "在 paper.md:L41–L55 与 Table 1 搜索 trend test、dose-response、continuous attendance；与 paper.md:L15 的承诺对照。",
+      "case_id": "AB3-DM-COHORT-001"
+    }
+  ],
+  "checked_clean": [
+    {
+      "queue_id": "Q-023",
+      "claim_id": "C-012",
+      "category": "method",
+      "locator": "paper.md:L29",
+      "basis": "L29 “The comparison group received usual care; the counselling group received the structured programme.” 是控制组/分组描述（control_design），说明两组各自接受何种干预，属研究过程陈述，既非作者结论亦无自相矛盾；按门禁对 control_design 句的规则不构成缺陷，故记为 checked_clean。摘要 “compared with usual care” 与结果端仅报出勤分层的错位已由 F-007（SEC-01，摘要—正文强度/对照）登记。"
+    },
+    {
+      "queue_id": "Q-018",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "摘要强度高于正文的 SEC-01 缺陷已由 F-007 立条（归属 REQ-06 的 Q-009）；同一句同一规则的抽象—正文对照探针 Q-018 不重复立条，本条计为已判读，coverage.linkage.abstract_body 记为 issue。"
+    },
+    {
+      "queue_id": "Q-019",
+      "claim_id": null,
+      "category": "argument",
+      "locator": "paper.md:L45",
+      "basis": "表 1 文本引用与单元格一致：L51 的 1.4/0.5 与表 1 的 −1.4/−0.5 方向、单位（百分点）与分层一致，n 之和 742+744=1486 与 L43 一致；FIG-01 无缺陷。"
+    },
+    {
+      "queue_id": "Q-020",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "数值 1.2 在摘要作置信区间下限（95% CI 1.2 to 2.2），在结果作置信区间上限（95% CI 0.6 to 1.2），两者口径不同（不同点估计的区间端点），按 NUM-01 不构成同量冲突。"
+    },
+    {
+      "queue_id": "Q-021",
+      "claim_id": "C-003",
+      "category": "argument",
+      "locator": "paper.md:L7",
+      "basis": "摘要节走查：本节的缺陷（数值 1.7 对 0.9、强度 proved 高于正文）已分别由 F-001 与 F-007 立条；走查未发现其他未记录的论证问题，同句不重复立条。"
+    },
+    {
+      "queue_id": "Q-022",
+      "claim_id": "C-005",
+      "category": "method",
+      "locator": "paper.md:L13",
+      "basis": "L13 “Poor glycemic control drives most diabetes complications” 是背景性概括陈述，非本研究设计下的因果发现；RSN-04 的对象是研究结论中的因果句，背景陈述不在其列，故 checked_clean。"
+    },
+    {
+      "queue_id": "Q-024",
+      "claim_id": "C-018",
+      "category": "argument",
+      "locator": "paper.md:L43",
+      "basis": "结果节走查：样本量、两档均值与调整差值的内部一致性成立（F-001 针对的是摘要与结果的跨节不一致）；本节未发现其他未记录论证缺陷。"
+    }
+  ],
+  "linkage": {
+    "promises": [
+      {"promise_id": "P-01", "state": "partial", "delivered_at": "paper.md:L51"}
+    ],
+    "abstract_vs_body": "issue",
+    "figure_table": "checked",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

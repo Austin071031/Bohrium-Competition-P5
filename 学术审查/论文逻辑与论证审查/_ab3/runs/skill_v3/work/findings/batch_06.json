@@ -1,0 +1,66 @@
+{
+  "batch_id": "B06",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-001", "Q-002", "Q-003", "Q-044", "Q-045", "Q-046", "Q-047", "Q-048"],
+  "findings": [],
+  "checked_clean": [
+    {
+      "queue_id": "Q-001",
+      "claim_id": "C-025",
+      "category": "argument",
+      "locator": "paper.md:L61",
+      "basis": "该 confirm 级主张缺少输入内证据（全文无胰岛素抵抗指标）已作为主要缺陷记于 F-002，此处不重复立条；同一句的摘要对应表述已含在 F-005 的判别中。"
+    },
+    {
+      "queue_id": "Q-002",
+      "claim_id": "C-021",
+      "category": "fact",
+      "locator": "paper.md:L51",
+      "basis": "1.4 与 0.5 是两个亚组的均值变化，0.9 是其调整后组间差，1.7 是摘要中的另一口径数值；同一句内 1.4、0.5 与表 1 的两格完全一致，故本句自身无内部数值冲突，摘要 1.7 与正文 0.9 的冲突已在 F-001 记录。"
+    },
+    {
+      "queue_id": "Q-003",
+      "claim_id": "C-003",
+      "category": "fact",
+      "locator": "paper.md:L7",
+      "basis": "摘要 1486 与结果节 L43、表 1 的 742+744 一致；方法节 1490 是入组数、1486 是分析数，分母口径不同，其交代缺口已在 F-007 以分析集缺口记录，不按样本量矛盾重复立条。"
+    },
+    {
+      "queue_id": "Q-044",
+      "claim_id": "C-004",
+      "category": "argument",
+      "locator": "paper.md:L9",
+      "basis": "该结论句的两处缺陷已在 F-003（因果动词 prevent 不被设计支持）与 F-004（推广到所有诊所）分别记录，二段式结论没有第三处独立缺陷，故不另立条目。"
+    },
+    {
+      "queue_id": "Q-045",
+      "claim_id": "C-009",
+      "category": "method",
+      "locator": "paper.md:L21",
+      "basis": "该句把研究目标表述为“就诊与血糖控制之间的关联”，用词与观察性数据相符，也与 L55 的关联表述一致；研究目标本身没有升级为因果或治疗建议，无设计—问题错配。"
+    },
+    {
+      "queue_id": "Q-046",
+      "claim_id": "C-012",
+      "category": "argument",
+      "locator": "paper.md:L29",
+      "basis": "该句是分组的分配/处置描述（比较组接受常规照护、咨询组接受结构化方案），按判读顺序属 control_design；它不是与结果相矛盾的作者主张，不能被报为 contradiction。其结果节未给出该两组对照的后果已在 F-005 记录（摘要宣称 usual care 对照而正文未交付）。"
+    },
+    {
+      "queue_id": "Q-047",
+      "claim_id": "C-014",
+      "category": "argument",
+      "locator": "paper.md:L33",
+      "basis": "该句是暴露测量的方法学描述（自报、基线记录一次），并在讨论 L63 被作者明确承认为局限；按判读标尺，方法描述与已声明的局限都是 checked_clean，不报缺陷。"
+    },
+    {
+      "queue_id": "Q-048",
+      "claim_id": "C-020",
+      "category": "argument",
+      "locator": "paper.md:L45",
+      "basis": "表 1 标题“Change in HbA1c by counselling attendance”与表体两行（就诊 <6 次 n=742、≥6 次 n=744，均值变化 -0.5 与 -1.4）以及正文 L51 的组别方向、单位和例数一致，图表标题不构成独立主张，也不与正文冲突。"
+    }
+  ],
+  "linkage": {},
+  "downgraded": []
+}

@@ -1,0 +1,332 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "design": "cohort",
+  "author_claims": [
+    {
+      "claim_id": "C-001",
+      "section": "abstract",
+      "locator": "paper.md:L3",
+      "quote": "**Background.** Type 2 diabetes is common in urban primary care and glycemic control remains suboptimal.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-002",
+      "section": "abstract",
+      "locator": "paper.md:L5",
+      "quote": "**Methods.** We conducted a prospective cohort study of adults with type 2 diabetes attending four primary-care clinics.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-003",
+      "section": "abstract",
+      "locator": "paper.md:L7",
+      "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin resistance.",
+      "strength": "confirm",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-004",
+      "section": "abstract",
+      "locator": "paper.md:L9",
+      "quote": "**Conclusions.** Structured lifestyle counselling prevents diabetes complications and should be adopted as the standard of care in all clinics.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-005",
+      "section": "introduction",
+      "locator": "paper.md:L13",
+      "quote": "Poor glycemic control drives most diabetes complications in primary care.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": true,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-006",
+      "section": "introduction",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-009",
+      "section": "introduction",
+      "locator": "paper.md:L21",
+      "quote": "The present study examines the association between counselling attendance and glycemic control.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-010",
+      "section": "methods",
+      "locator": "paper.md:L25",
+      "quote": "This was a prospective cohort study conducted in four urban primary-care clinics between January and December 2022.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-011",
+      "section": "methods",
+      "locator": "paper.md:L27",
+      "quote": "Participants were adults aged 18 years or older with a confirmed diagnosis of type 2 diabetes and at least one HbA1c measurement in the previous year.",
+      "strength": "confirm",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-012",
+      "section": "methods",
+      "locator": "paper.md:L29",
+      "quote": "The comparison group received usual care; the counselling group received the structured programme.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-013",
+      "section": "methods",
+      "locator": "paper.md:L31",
+      "quote": "A total of 1490 patients were enrolled.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-014",
+      "section": "methods",
+      "locator": "paper.md:L33",
+      "quote": "Attendance was self-reported and recorded once during the baseline visit.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-015",
+      "section": "methods",
+      "locator": "paper.md:L35",
+      "quote": "HbA1c was measured once at enrolment and once at the 12-month visit.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-016",
+      "section": "methods",
+      "locator": "paper.md:L37",
+      "quote": "The primary outcome was the change in HbA1c from baseline to 12 months.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-017",
+      "section": "methods",
+      "locator": "paper.md:L39",
+      "quote": "The study was approved by the regional ethics committee (approval 2022-88) and all participants gave written informed consent.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": true,
+      "causal": false,
+      "support": "number"
+    },
+    {
+      "claim_id": "C-024",
+      "section": "discussion",
+      "locator": "paper.md:L59",
+      "quote": "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": true,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-025",
+      "section": "discussion",
+      "locator": "paper.md:L61",
+      "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+      "strength": "confirm",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-026",
+      "section": "discussion",
+      "locator": "paper.md:L63",
+      "quote": "Attendance was self-reported and measured only once, so misclassification cannot be excluded.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    },
+    {
+      "claim_id": "C-027",
+      "section": "discussion",
+      "locator": "paper.md:L65",
+      "quote": "Participation was voluntary and the response rate was not recorded.",
+      "strength": "none",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    }
+  ],
+  "unsupported_strong": [
+    {
+      "claim_id": "C-025",
+      "section": "discussion",
+      "locator": "paper.md:L61",
+      "quote": "These findings confirm that structured counselling reverses insulin resistance.",
+      "strength": "confirm",
+      "has_citation": false,
+      "has_number": false,
+      "causal": false,
+      "support": "none"
+    }
+  ],
+  "direction_conflicts": [],
+  "number_conflicts": [
+    {
+      "quantity": "unspecified:percent:unspecified",
+      "signature": "percent:unspecified",
+      "values": [
+        "0.5",
+        "0.9",
+        "1.4",
+        "1.7"
+      ],
+      "sections": [
+        "abstract",
+        "results"
+      ],
+      "mentions": [
+        {
+          "value": "0.5",
+          "unit": "percent",
+          "raw": "0.5 percent",
+          "section": "results",
+          "locator": "paper.md:L51",
+          "claim_id": "C-021",
+          "quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+        },
+        {
+          "value": "0.9",
+          "unit": "percent",
+          "raw": "0.9 percent",
+          "section": "results",
+          "locator": "paper.md:L53",
+          "claim_id": "C-022",
+          "quote": "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2)."
+        },
+        {
+          "value": "1.4",
+          "unit": "percent",
+          "raw": "1.4 percent",
+          "section": "results",
+          "locator": "paper.md:L51",
+          "claim_id": "C-021",
+          "quote": "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+        },
+        {
+          "value": "1.7",
+          "unit": "percent",
+          "raw": "1.7 percent",
+          "section": "abstract",
+          "locator": "paper.md:L7",
+          "claim_id": "C-003",
+          "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin"
+        }
+      ],
+      "hypothesis": "same quantity, 0.5 vs 0.9, in abstract & results",
+      "recheck": "same denominator and time point? compare paper.md:L51 / paper.md:L53"
+    },
+    {
+      "quantity": "unspecified:sample_size:unspecified",
+      "signature": "sample_size:unspecified",
+      "values": [
+        "1486",
+        "1490"
+      ],
+      "sections": [
+        "abstract",
+        "methods",
+        "results"
+      ],
+      "mentions": [
+        {
+          "value": "1486",
+          "unit": "participants",
+          "raw": "1486 participants",
+          "section": "abstract",
+          "locator": "paper.md:L7",
+          "claim_id": "C-003",
+          "quote": "**Results.** Among 1486 participants, intensive lifestyle counselling reduced HbA1c by 1.7 percentage points compared with usual care (95% CI 1.2 to 2.2; p < 0.001) and proved that structured counselling reverses insulin"
+        },
+        {
+          "value": "1486",
+          "unit": "participants",
+          "raw": "1486 participants",
+          "section": "results",
+          "locator": "paper.md:L43",
+          "claim_id": "C-018",
+          "quote": "A total of 1486 participants were included in the analysis."
+        },
+        {
+          "value": "1490",
+          "unit": "patients",
+          "raw": "1490 patients",
+          "section": "methods",
+          "locator": "paper.md:L31",
+          "claim_id": "C-013",
+          "quote": "A total of 1490 patients were enrolled."
+        }
+      ],
+      "hypothesis": "same quantity, 1486 vs 1490, in abstract & methods & results",
+      "recheck": "same denominator and time point? compare paper.md:L7 / paper.md:L43"
+    }
+  ],
+  "enrollment_flow": [],
+  "temporal_order_present": true,
+  "design_allows_causal": true
+}

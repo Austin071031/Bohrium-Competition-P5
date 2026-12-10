@@ -1,0 +1,18 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "promises": [
+    {
+      "promise_id": "P-01",
+      "claim_id": "C-006",
+      "section": "introduction",
+      "locator": "paper.md:L15",
+      "quote": "We will test whether the benefit of lifestyle counselling is dose-dependent across attendance levels.",
+      "state": "not_delivered",
+      "delivered_at": null,
+      "promised_terms": [
+        "dose"
+      ],
+      "delivery_basis": "promised terms dose do not appear in the results"
+    }
+  ]
+}

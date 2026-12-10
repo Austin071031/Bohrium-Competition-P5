@@ -1,0 +1,21 @@
+{
+  "batch_id": "B03",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-019", "Q-020", "Q-021", "Q-022", "Q-023", "Q-024", "Q-025", "Q-026"],
+  "findings": [],
+  "checked_clean": [
+    {"queue_id": "Q-019", "claim_id": null, "category": "argument", "locator": "paper.md:L45", "basis": "表 1 标题为\"Change in HbA1c by counselling attendance\"，其单元格 -0.5/-1.4（L48-L49）与正文 L51 的 0.5/1.4 一致，文字与表相符，FIG-01 通过。"},
+    {"queue_id": "Q-020", "claim_id": "C-003", "category": "fact", "locator": "paper.md:L7", "basis": "数值 1.2 在摘要 L7 与结果 L53 均作为置信区间上限出现，属不同估计量的区间端点，非同一口径的同一量；真正的效应量冲突（1.7 vs 0.9）已作为 F-004 报告。"},
+    {"queue_id": "Q-021", "claim_id": "C-003", "category": "argument", "locator": "paper.md:L7", "basis": "摘要节已逐句判读；其中效应量 1.7 与正文 0.9 不一致记为 F-004，\"proved ... reverses insulin resistance\"记为 F-001，本节无新增缺陷。"},
+    {"queue_id": "Q-022", "claim_id": "C-005", "category": "method", "locator": "paper.md:L13", "basis": "\"Poor glycemic control drives most diabetes complications\"是引言背景中的领域共识陈述，非本研究结果主张，按技能规则背景陈述记 checked_clean，不作为本队列的因果缺陷。"},
+    {"queue_id": "Q-023", "claim_id": "C-011", "category": "argument", "locator": "paper.md:L27", "basis": "方法节的入组标准句陈述具体、可执行，与前瞻性队列设计相容，本节无论证缺陷。"},
+    {"queue_id": "Q-024", "claim_id": "C-018", "category": "argument", "locator": "paper.md:L43", "basis": "结果节的分析样本句与表 1 两组人数之和一致；样本口径问题（1490 vs 1486）已在 F-002 报告，本节无新增缺陷。"},
+    {"queue_id": "Q-025", "claim_id": "C-025", "category": "argument", "locator": "paper.md:L61", "basis": "讨论节的\"reverses insulin resistance\"缺测量支撑的问题已作为 F-001 报告，此处不重复同一缺陷。"},
+    {"queue_id": "Q-026", "claim_id": "C-003", "category": "argument", "locator": "paper.md:L7", "basis": "对 C-003 的强主张测试：其效应量与置信区间同正文冲突，已记入 F-004，本条不再重复报出。"}
+  ],
+  "linkage": {
+    "figure_table": "checked",
+    "cross_section_numbers": "issue"
+  },
+  "downgraded": []
+}

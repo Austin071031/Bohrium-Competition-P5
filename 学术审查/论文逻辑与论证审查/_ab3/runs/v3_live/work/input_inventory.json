@@ -1,0 +1,65 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "input_dir": "_ab3/case",
+  "task_present": true,
+  "docs": [
+    {
+      "name": "paper.md",
+      "relative_path": "paper.md",
+      "text_path": "text/paper.md.txt",
+      "lines_path": "text/paper.md.lines.json",
+      "chars": 3019,
+      "pages": 1,
+      "chars_per_page": 3019.0,
+      "scanned": false,
+      "line_map": true,
+      "notes": [],
+      "is_primary": true
+    }
+  ],
+  "primary_doc": "paper.md",
+  "tools": {
+    "pdftotext": true,
+    "pypdf": false,
+    "ocr_allowed": false
+  },
+  "degraded": [],
+  "output_contract": {
+    "review_report": "",
+    "basis": "",
+    "status": ""
+  },
+  "counts": {
+    "docs": 1,
+    "chars": 3019,
+    "claims": 27,
+    "promises": 1,
+    "requirements": 7,
+    "queue": 52,
+    "tier1": 40,
+    "tables": 1,
+    "unsupported_strong": 1,
+    "direction_conflicts": 0,
+    "number_conflicts": 2
+  },
+  "text_completeness": {
+    "doc": "paper.md",
+    "sections_present": [
+      "abstract",
+      "introduction",
+      "methods",
+      "results",
+      "discussion",
+      "references"
+    ],
+    "sections_missing": [],
+    "end_marker": true,
+    "truncated": false,
+    "truncated_reason": "",
+    "last_line": "4. Kim J. Lifestyle programmes and glycemic control: a randomised trial. Journal of Examples. 2018;7:120-131."
+  },
+  "section_confidence": "high",
+  "generated_at": "not_recorded",
+  "design": "cohort",
+  "design_allows_causal": true
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "AB3-DM-COHORT-001",
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Review the manuscript for logic and argumentation problems.",
+      "required": true,
+      "category": "argument",
+      "rule_id": "RSN-01"
+    },
+    {
+      "id": "REQ-02",
+      "text": "whether every author claim is supported by the evidence in the input;",
+      "required": true,
+      "category": "citation_support",
+      "rule_id": "CIT-01"
+    },
+    {
+      "id": "REQ-03",
+      "text": "whether numbers are consistent across the abstract, methods, results and tables;",
+      "required": true,
+      "category": "fact",
+      "rule_id": "FAC-01"
+    },
+    {
+      "id": "REQ-04",
+      "text": "whether the study design supports the causal verbs used;",
+      "required": true,
+      "category": "citation_support",
+      "rule_id": "CIT-01"
+    },
+    {
+      "id": "REQ-05",
+      "text": "whether promises made in the introduction are delivered in the results;",
+      "required": true,
+      "category": "argument",
+      "rule_id": "RSN-01"
+    },
+    {
+      "id": "REQ-06",
+      "text": "whether the abstract strength matches the body evidence;",
+      "required": true,
+      "category": "argument",
+      "rule_id": "RSN-01"
+    },
+    {
+      "id": "REQ-07",
+      "text": "whether the conclusion follows from the study design.",
+      "required": true,
+      "category": "method",
+      "rule_id": "MET-01"
+    }
+  ]
+}

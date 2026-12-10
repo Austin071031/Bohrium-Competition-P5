@@ -1,0 +1,18 @@
+{
+  "batch_id": "B05",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-035", "Q-036", "Q-037", "Q-038", "Q-039", "Q-040", "Q-041", "Q-042"],
+  "findings": [],
+  "checked_clean": [
+    {"queue_id": "Q-035", "claim_id": "C-008", "category": "fact", "locator": "paper.md:L19", "basis": "\"Kim et al. [4] reported...\"为引用第三方观点（cited_view），非作者主张；被引原文不在输入内，按技能规则不报为无证据缺陷。"},
+    {"queue_id": "Q-036", "claim_id": "C-010", "category": "fact", "locator": "paper.md:L25", "basis": "研究设计与时间窗陈述具体（前瞻性队列、四家城市诊所、2022 年 1 至 12 月），与摘要 L5 一致，无数字冲突。"},
+    {"queue_id": "Q-037", "claim_id": "C-011", "category": "fact", "locator": "paper.md:L27", "basis": "入组标准的年龄与诊断描述无内部数字冲突，可核对处自洽。"},
+    {"queue_id": "Q-038", "claim_id": "C-013", "category": "fact", "locator": "paper.md:L31", "basis": "入组 1490 与分析 1486 的口径不一致已作为 finding F-002 报告；本条为同一缺陷的重复探针，不重复报出。"},
+    {"queue_id": "Q-039", "claim_id": "C-015", "category": "fact", "locator": "paper.md:L35", "basis": "HbA1c 测量时点（入组与 12 个月各一次）与主要结局定义 L37 相容，无数值不一致。"},
+    {"queue_id": "Q-040", "claim_id": "C-016", "category": "fact", "locator": "paper.md:L37", "basis": "主要结局为基线至 12 个月的 HbA1c 变化，与测量时点 L35 及结果节 L51-L53 的降幅报告一致。"},
+    {"queue_id": "Q-041", "claim_id": "C-017", "category": "fact", "locator": "paper.md:L39", "basis": "伦理批准文号（2022-88）与书面知情同意齐备，此处\"number\"探针未发现数字冲突或规范缺失。"},
+    {"queue_id": "Q-042", "claim_id": "C-018", "category": "fact", "locator": "paper.md:L43", "basis": "分析样本 1486 与表 1 两组之和（742+744=1486）一致，并与摘要 L7 一致；与入组 1490 的差额已记于 F-002。"}
+  ],
+  "linkage": {},
+  "downgraded": []
+}

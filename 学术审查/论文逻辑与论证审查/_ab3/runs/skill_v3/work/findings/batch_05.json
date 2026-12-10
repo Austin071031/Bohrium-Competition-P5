@@ -1,0 +1,84 @@
+{
+  "batch_id": "B05",
+  "case_id": "AB3-DM-COHORT-001",
+  "queue_ids": ["Q-036", "Q-037", "Q-038", "Q-039", "Q-040", "Q-041", "Q-042", "Q-043"],
+  "findings": [
+    {
+      "finding_id": "F-007",
+      "queue_id": "Q-038",
+      "issue_type": "evidence_gap",
+      "category": "method",
+      "rule_id": "FAC-01",
+      "claim_id": "C-013",
+      "stance": "author_claim",
+      "locator": "paper.md:L31",
+      "quote": "A total of 1490 patients were enrolled.",
+      "counter_locator": "paper.md:L43",
+      "counter_quote": "A total of 1486 participants were included in the analysis.",
+      "counter_stance": null,
+      "evidence_status": "present_insufficient",
+      "severity": "minor",
+      "severity_basis": "主结论受影响=否：4 例的差额不改变效应方向或显著性，只影响分析集口径；可修正=改一句，补一句排除例数与原因即可闭合；影响复现=是，缺排除说明时他人无法重建分析集，故不降为 suggestion。",
+      "revision": "在结果节首句后补一句“Of the 1490 enrolled patients, four were excluded because of [reason], leaving 1486 in the analysis”，或补充受试者流程图（enrolment–analysis）。",
+      "basis": "方法节报入组 1490（paper.md:L31），结果节报分析 1486（paper.md:L43），表 1 的 742+744 也等于 1486，说明差额来自入组到分析之间的 4 例，但全文没有任何排除例数、排除原因或流程图。两者分母口径不同（enrolled vs analysed），因此不按 NUM-01 判为数值冲突，而作为分析集交代缺口记录。",
+      "counter_evidence_checked": true,
+      "status": "confirmed",
+      "confidence": "high",
+      "recheck": "打开 paper.md:L31 与 paper.md:L43、表 1（L47-L49），核对 1490、1486、742+744 的闭合关系与是否给出排除说明。",
+      "case_id": "AB3-DM-COHORT-001"
+    }
+  ],
+  "checked_clean": [
+    {
+      "queue_id": "Q-036",
+      "claim_id": "C-010",
+      "category": "fact",
+      "locator": "paper.md:L25",
+      "basis": "四家城市初级保健诊所（与摘要 L5 的 four primary-care clinics 一致）与研究期 2022 年 1–12 月（与 L39 的伦理批号 2022-88 的年份相容）自洽，无内部冲突。"
+    },
+    {
+      "queue_id": "Q-037",
+      "claim_id": "C-011",
+      "category": "fact",
+      "locator": "paper.md:L27",
+      "basis": "句中的 18 years 是纳入年龄下限、type 2 是疾病名，均无跨节可比数值；“一年内至少一次 HbA1c”与 L35 的入组测量相容，无事实冲突。"
+    },
+    {
+      "queue_id": "Q-039",
+      "claim_id": "C-015",
+      "category": "fact",
+      "locator": "paper.md:L35",
+      "basis": "12-month visit 与 L37 的主终点时间窗（baseline to 12 months）一致，测量次数与终点定义相符。"
+    },
+    {
+      "queue_id": "Q-040",
+      "claim_id": "C-016",
+      "category": "fact",
+      "locator": "paper.md:L37",
+      "basis": "主终点为 HbA1c 从基线到 12 个月的变化，与 L35 的两次测量、L51 报告的均值变化、L53 的组间调整差在口径上一致。"
+    },
+    {
+      "queue_id": "Q-041",
+      "claim_id": "C-017",
+      "category": "fact",
+      "locator": "paper.md:L39",
+      "basis": "伦理批号 2022-88 与 2022 年的研究期（L25）相容，批准与书面同意表述完整，无数值或事实冲突。"
+    },
+    {
+      "queue_id": "Q-042",
+      "claim_id": "C-018",
+      "category": "fact",
+      "locator": "paper.md:L43",
+      "basis": "1486 与摘要 L7、表 1 的 742+744 一致，是同一口径的重复报告，不构成事实错误。"
+    },
+    {
+      "queue_id": "Q-043",
+      "claim_id": "C-019",
+      "category": "fact",
+      "locator": "paper.md:L45",
+      "basis": "表 1 编号在正文首次出现（结果为首次引用，之前无 Table 2 或表 1 的先行引用），编号顺序正确，表内 742+744=1486 与正文分析集一致。"
+    }
+  ],
+  "linkage": {},
+  "downgraded": []
+}

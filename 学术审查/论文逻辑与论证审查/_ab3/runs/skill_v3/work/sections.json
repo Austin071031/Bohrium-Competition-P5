@@ -1,0 +1,168 @@
+{
+  "sections": {
+    "abstract": {
+      "start_line": 1,
+      "end_line": 11,
+      "heading": "# Abstract",
+      "confidence": "high"
+    },
+    "introduction": {
+      "start_line": 11,
+      "end_line": 23,
+      "heading": "# 1. Introduction",
+      "confidence": "high"
+    },
+    "methods": {
+      "start_line": 23,
+      "end_line": 41,
+      "heading": "# 2. Methods",
+      "confidence": "high"
+    },
+    "results": {
+      "start_line": 41,
+      "end_line": 57,
+      "heading": "# 3. Results",
+      "confidence": "high"
+    },
+    "discussion": {
+      "start_line": 57,
+      "end_line": 67,
+      "heading": "# 4. Discussion",
+      "confidence": "high"
+    },
+    "references": {
+      "start_line": 67,
+      "end_line": 72,
+      "heading": "# References",
+      "confidence": "high"
+    }
+  },
+  "tables": [
+    {
+      "table_id": "Table 1",
+      "caption": "Change in HbA1c by counselling attendance.",
+      "line": 45,
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            "Group",
+            "n",
+            "Mean change in HbA1c, percentage points"
+          ],
+          "line": 47
+        },
+        {
+          "row": 2,
+          "cells": [
+            "Low attendance (<6 sessions)",
+            "742",
+            "-0.5"
+          ],
+          "line": 48
+        },
+        {
+          "row": 3,
+          "cells": [
+            "High attendance (>=6 sessions)",
+            "744",
+            "-1.4"
+          ],
+          "line": 49
+        },
+        {
+          "row": 4,
+          "cells": [
+            "The mean HbA1c reduction was 1.4 percentage points in the high-attendance group and 0.5 percentage points in the low-attendance group."
+          ],
+          "line": 51
+        },
+        {
+          "row": 5,
+          "cells": [
+            "The adjusted difference between groups was 0.9 percentage points (95% CI 0.6 to 1.2)."
+          ],
+          "line": 53
+        },
+        {
+          "row": 6,
+          "cells": [
+            "More frequent attendance was associated with a larger reduction in HbA1c."
+          ],
+          "line": 55
+        },
+        {
+          "row": 7,
+          "cells": [
+            "# 4. Discussion"
+          ],
+          "line": 57
+        },
+        {
+          "row": 8,
+          "cells": [
+            "Because reductions grew with attendance, lifestyle counselling drives the observed improvement in glycemic control."
+          ],
+          "line": 59
+        },
+        {
+          "row": 9,
+          "cells": [
+            "These findings confirm that structured counselling reverses insulin resistance."
+          ],
+          "line": 61
+        },
+        {
+          "row": 10,
+          "cells": [
+            "Attendance was self-reported and measured only once, so misclassification cannot be excluded."
+          ],
+          "line": 63
+        },
+        {
+          "row": 11,
+          "cells": [
+            "Participation was voluntary and the response rate was not recorded."
+          ],
+          "line": 65
+        },
+        {
+          "row": 12,
+          "cells": [
+            "# References"
+          ],
+          "line": 67
+        },
+        {
+          "row": 13,
+          "cells": [
+            "1. Example reference one."
+          ],
+          "line": 69
+        },
+        {
+          "row": 14,
+          "cells": [
+            "2. Example reference two."
+          ],
+          "line": 70
+        },
+        {
+          "row": 15,
+          "cells": [
+            "3. Example reference three."
+          ],
+          "line": 71
+        },
+        {
+          "row": 16,
+          "cells": [
+            "4. Kim J. Lifestyle programmes and glycemic control: a randomised trial. Journal of Examples. 2018;7:120-131."
+          ],
+          "line": 72
+        }
+      ]
+    }
+  ],
+  "section_confidence": "high"
+}
