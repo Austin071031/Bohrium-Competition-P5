@@ -1,0 +1,8 @@
+EXAMPLE FIXTURE - synthetic note for interface demonstration, not a real paper.
+
+The transformer architecture achieves state-of-the-art accuracy on the long-horizon benchmark and outperforms the linear baseline by 12.5 percent.
+However, a simple linear model outperforms the transformer in the same benchmark and the transformer fails on long horizons.
+The benchmark contains 321 records collected between 2019 and 2023.
+This limitation restricts generalization to unseen domains, so future work remains open.
+Evaluation uses MSE and MAE on a held-out split of the benchmark.
+The reported gain is not significant after correcting for multiple comparisons.
