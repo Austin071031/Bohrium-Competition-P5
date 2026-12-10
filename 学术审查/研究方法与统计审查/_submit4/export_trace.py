@@ -12,6 +12,7 @@ import json
 import re
 import shutil
 import sqlite3
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -20,10 +21,11 @@ SESSIONS = Path.home() / ".grok/agent-host-daemon/sessions"
 OUT = Path(__file__).resolve().parent / "trace.jsonl"
 MAX_CHARS = 6000  # mirror the CLI's own per-record body cap
 
-SECRETS = [
-    "[REDACTED]",
-    "[REDACTED]",
-]
+# Real token values are NOT stored here (they were previously hard-coded and
+# have been removed). When the environment provides them they are redacted
+# literally; the generic patterns below redact any token shape regardless.
+SECRETS = [v for v in (os.environ.get("PLAYGROUND_TOKEN"),
+                       os.environ.get("GITHUB_TOKEN")) if v]
 
 
 def redact(text: str) -> str:
