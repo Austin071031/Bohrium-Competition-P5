@@ -126,7 +126,7 @@ python3 "$SKILL/scripts/run.py" \
 }
 ```
 
-以本机实测为准；示例输出不是平台正式案例结果。
+以本机实测为准；示例输出不是平台正式案例结果。完整节选见 `examples/minimal/expected_output.md`（标注为示例）。
 
 ## 适用范围与限制
 

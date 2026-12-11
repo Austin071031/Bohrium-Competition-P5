@@ -36,6 +36,7 @@
 - **被拒条目也写明排除理由**：`rejected_evidence[].exclusion_reason` = 闸门拒绝原因；证据矩阵内的 `exclusion_reason` 对已接纳行为 `null`（正确语义：它只在被排除时才有值）。
 - **三类失败互斥**：`run_failure` 只在主产物未写出时非空。证据集为空是「材料/无法判断」的结果，不再记成运行失败（管线本身已成功并写出产物），改记入 `undetermined`。默认路径与 Harbor 约定逐字一致：`/input`、`/app/work`、`/app/output`（可用 `--input/--work/--output` 或环境变量覆盖）。
 - **文档校正**：`SKILL.md` 对自测夹具的描述改为与代码一致的「六组夹具 + 一次确定性复跑」。
+- **独立示例输出**：新增 `examples/minimal/expected_output.md`，用一次真实运行的真实节选说明接口形状，首行即写明「示例，不是正式案例结果」，不冒充正式结果。
 - **依赖表述修正**：核心管线仅标准库；PDF 首选外部 `pdftotext`，缺失时回退可选 `pypdf`——README 不再写「仅标准库」而回避 pypdf。
 
 ### 自测与包体
