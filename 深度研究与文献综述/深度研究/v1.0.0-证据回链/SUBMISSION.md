@@ -80,17 +80,30 @@ python3 "$SKILL/scripts/run.py"
 
 ## 版本与提交记录
 
+查询命令：`playground status --attempt-id 153835 --json`
+
 | Attempt ID | 状态 | 得分 | 覆盖维度 | A/B verdict | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| 153835 | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；盲判材料级召回 技能 15/18 vs 基础 8/18 | 一条命令出六类要点产物；fail-closed 引文/定位闸门 + 来源要点扫描 + 逐来源通读；退级仍落盘 |
+| 153835 | evaluation_error | evaluation_error | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；盲判材料级召回 技能 15/18 vs 基础 8/18 | 一条命令出六类要点产物；fail-closed 引文/定位闸门 + 来源要点扫描 + 逐来源通读；退级仍落盘 |
 
 <!-- platform-verbatim attempt=153835 -->
-Submit response (2026-12-10, @paper2arm/playground-cli 0.1.61):
-status=submitted
-attempt_id=153835
-attempt_url=https://play.bohrium.com/#challenge/agent-f8fb8bda
-bundle_sha256=3ffa75d8421303b17a5c602ac82a943be66143e9170a207517b435b03c44f2e9
-native_trace_sha256=2eb454a9e0b74d6d3f66e1e62c50bb16cc33672775ae596ce41303107638d1ee
-contest_upload_quota: policy=contest-rounds-v5-20261203-bohr-dec-5, limit=5, used=1, refused=false, admitted_at=2026-12-10T09:25:19.835640Z
-Scored comment: pending - the platform has not returned a final score yet; this section is filled in by the score-sync pass, not guessed.
+查询命令: playground status --attempt-id 153835 --json
+查询时间: 2026-12-11 09:28:26（北京时间）
+status=pending_review
+score=0
+scoringState={"actionNeeded": null, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "failed", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
+resultsJson={"final_score": null, "harbor_errors": 0, "harbor_reward": null, "harbor_score": null, "harbor_status": "evaluation_error", "non_scored_subtype": "evaluation_error", "score_is_final": false, "score_percent": null, "scored_by": "playground-worker/harbor-lbg"}
+countsTowardQuota=False
+createdAt=2026-12-10T09:25:18+00:00 -> 北京时间 2026-12-10 17:25:18
+updatedAt=2026-12-10T11:06:33+00:00 -> 北京时间 2026-12-10 19:06:33
+分类依据: resultsJson.harbor_status=evaluation_error, resultsJson.non_scored_subtype=evaluation_error, scoringState.scoreIsFinal=False -> evaluation_error（外层 score=0 但 scoreIsFinal=false，不记为 0 分）
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "386063fd7b97b69b528b08b5c0a5aea47797e50458a36a361406a2e0ddc4be3b", "files": 20}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
 <!-- platform-verbatim-end -->

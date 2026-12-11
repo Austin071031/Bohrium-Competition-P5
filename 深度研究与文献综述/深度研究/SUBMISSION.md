@@ -8,3 +8,21 @@
 
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
+| v1.0.0-证据回链 | 深度研究与文献综述/深度研究/v1.0.0-证据回链 | 153835 | evaluation_error | evaluation_error | 一条命令出六类要点产物；fail-closed 引文/定位闸门 + 来源要点扫描 + 逐来源通读；退级仍落盘 |
+
+## 榜单
+
+- 已出分次数（含 0 分）：0
+- evaluation_error 次数：1
+- 预检失败次数：0
+- 缺包次数：0
+- 被取代次数：0
+- 待出分次数：0
+- 最高终分：无（本题尚无已出分记录）
+- 榜单分：未上榜
+- rank：未上榜
+- 上一名差距：无
+- 下一名差距：无
+- 查询时间：2026-12-11 09:28:26（北京时间）
+- 榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=agent-f8fb8bda`（33 行，未找到 userId `a0516` / 显示名 `A0516`）
+- 说明：attempt 153835 为平台侧 `JudgeUnavailable` 评测异常（`countsTowardQuota=false`，未扣次数），未形成分数，故不在本题单题榜上；仓库最高分按规则照常更新（当前无已出分记录）。
