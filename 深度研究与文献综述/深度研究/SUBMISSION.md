@@ -9,21 +9,21 @@
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-证据回链 | 深度研究与文献综述/深度研究/v1.0.0-证据回链 | 153835 | evaluation_error | evaluation_error | 一条命令出六类要点产物；fail-closed 引文/定位闸门 + 来源要点扫描 + 逐来源通读；退级仍落盘 |
-| v1.1.0-调用兜底 | 深度研究与文献综述/深度研究/v1.1.0-调用兜底 | 154733 | 待出分 | 待出分 | 只改调用兜底：`/skills/weekly-skill` → `/app/submission` → 脚本自身目录，找不到即退出 2；机制与产物字段冻结 |
+| v1.1.0-调用兜底 | 深度研究与文献综述/深度研究/v1.1.0-调用兜底 | 154733 | evaluation_error | evaluation_error | 只改调用兜底：`/skills/weekly-skill` → `/app/submission` → 脚本自身目录，找不到即退出 2；机制与产物字段冻结 |
 
 ## 榜单
 
 - 已出分次数（含 0 分）：0
-- evaluation_error 次数：1
+- evaluation_error 次数：2
 - 预检失败次数：0
 - 缺包次数：0
 - 被取代次数：0
-- 待出分次数：1（attempt 154733 排队中，`scoringQueue.stage=awaiting_receipt`）
+- 待出分次数：0
 - 最高终分：无（本题尚无已出分记录）
 - 榜单分：未上榜
 - rank：未上榜
 - 上一名差距：无
 - 下一名差距：无
-- 查询时间：2026-12-11 09:28:26（北京时间）
-- 榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=agent-f8fb8bda`（33 行，未找到 userId `a0516` / 显示名 `A0516`）
-- 说明：attempt 153835 为平台侧 `JudgeUnavailable` 评测异常（`countsTowardQuota=false`，未扣次数），未形成分数，故不在本题单题榜上；仓库最高分按规则照常更新（当前无已出分记录）。
+- 查询时间：2026-12-11 10:30:59（北京时间）
+- 榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=agent-f8fb8bda`（33 行，均为本题 `challengeId`；未找到 userId `a0516` / 显示名 `A0516`）
+- 说明：两条 attempt 走同一路径失败，包本身均已入站（`copied: true`、`files: 20`、`harbor_errors: 0`），判分在 `Standalone evaluation failed: JudgeUnavailable` 处中止，均未形成分数；两份包的 `submission_sha256` 不同（153835=`386063fd…`，154733=`ade5079a…`）却给出同一失败签名。按既有处置规则停止，不再提交第三次，待人工确认该 challenge 的判分配置。

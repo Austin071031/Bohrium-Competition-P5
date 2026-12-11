@@ -84,18 +84,26 @@ python3 "$SKILL/scripts/run.py"
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | A/B verdict | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| 154733 | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`（机制冻结，沿用父版同一份 verdict）；盲判材料级召回 技能 15/18 vs 基础 8/18 | 只改调用兜底：`/skills/weekly-skill` → `/app/submission` → 脚本自身目录，三者都没有则显式退出 2；机制与产物字段冻结 |
+| 154733 | evaluation_error | evaluation_error | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`（机制冻结，沿用父版同一份 verdict）；盲判材料级召回 技能 15/18 vs 基础 8/18 | 只改调用兜底：`/skills/weekly-skill` → `/app/submission` → 脚本自身目录，三者都没有则显式退出 2；机制与产物字段冻结 |
 
 <!-- platform-verbatim attempt=154733 -->
-提交命令: playground submit --challenge-id agent-f8fb8bda --bundle playground-arm-v1.1.0.zip --raw-messages native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness "DeepSeek Harness"
-提交时间: 2026-12-11 09:38:26（北京时间）
-status=submitted
-scoringState.state=queued scoreIsFinal=False
-scoringQueue: stage=awaiting_receipt queuePosition=None workerReceivedAt=None
-score=0（未终分，排队中的 0 不算成绩）
-bundle_sha256=80a660f0db4c5edeeab26e4ef63d1b63f214863311a4443ec9107c63ab11e833
-bundle_bytes=1165162 bundle_entries=53
-native_trace_sha256=503bdf7ce5cee9ceefc65c7bc95f8e190c27c64bf35d4139b71646d4338bb7ee
-contest_upload_quota: limit=5 used=1 refused=False admitted_at=2026-12-11T01:38:00.874559Z
-待出分：判分尚未返回，本段由成绩同步会话回填，不猜测分数。
+查询命令: playground status --attempt-id 154733 --json
+查询时间: 2026-12-11 10:30:59（北京时间）
+status=pending_review
+score=0
+scoringState={"actionNeeded": null, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "failed", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}
+resultsJson={"final_score": null, "harbor_errors": 0, "harbor_reward": null, "harbor_score": null, "harbor_status": "evaluation_error", "non_scored_subtype": "evaluation_error", "score_is_final": false, "score_percent": null, "scored_by": "playground-worker/harbor-lbg"}
+countsTowardQuota=False
+createdAt=2026-12-11T01:38:00+00:00 -> 北京时间 2026-12-11 09:38:00
+updatedAt=2026-12-11T02:13:44+00:00 -> 北京时间 2026-12-11 10:13:44
+分类依据: harbor_status=evaluation_error, non_scored_subtype=evaluation_error, scoreIsFinal=False -> evaluation_error（外层 score=0 但 scoreIsFinal=false，不记为 0 分）
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "ade5079aa3dd92073c57d010717b254ae2f1612d35ec35a9d28e2daa028e20ca", "files": 20}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
 <!-- platform-verbatim-end -->
