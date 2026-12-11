@@ -1,0 +1,43 @@
+{
+  "_instructions": "Copy this file to /app/work/judgments/<sub_question_id>.json (one per candidate bundle). 'quote' must be copied character-for-character from the source or from the candidate text; a paraphrase is rejected by the gate.",
+  "sub_question_id": "SQ1",
+  "evidence": [
+    {
+      "source_id": "S01",
+      "page": 1,
+      "line": 12,
+      "quote": "<verbatim text, no paraphrase, no ellipsis inside a sentence>",
+      "claim": "<one sentence this quote supports or challenges>",
+      "stance": "supports",
+      "confidence": "high",
+      "scope": "<where this holds and where it does not>"
+    }
+  ],
+  "conclusions": [
+    {
+      "statement": "<conclusion for this sub-question>",
+      "sub_question_id": "SQ1",
+      "evidence_ids": ["A0001"],
+      "confidence": "medium",
+      "scope": "<applicability>",
+      "caveats": ["<what would weaken it>"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "<what is in dispute>",
+      "sub_question_id": "SQ1",
+      "side_a": ["A0001"],
+      "side_b": ["A0002"],
+      "strength_note": "<which side has the stronger evidence, and why>",
+      "scope_note": "<which settings explain the disagreement>"
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "<unresolved question>",
+      "basis": "<the retrieval gap or material limit it rests on>",
+      "kind": "evidence_gap"
+    }
+  ]
+}
