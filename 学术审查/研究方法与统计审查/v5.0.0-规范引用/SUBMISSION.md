@@ -8,7 +8,7 @@
 | v2.0.0-统计核对 | 学术审查/研究方法与统计审查/v2.0.0-统计核对 | 151092 | 已出分 | 74.6667 | S1–S10 与 A1–A15 前移，模型只判读 |
 | v3.0.0-推断对账 | 学术审查/研究方法与统计审查/v3.0.0-推断对账 | 151524 | 已出分 | **82** | 同量跨节冲突、n 对账、C1–C5 推断一致性前移 |
 | v4.0.0-引证论证 | 学术审查/研究方法与统计审查/v4.0.0-引证论证 | 152956 | 已出分 | 73.3333 | 批量候选注入，被判负增益（-8.67） |
-| v5.0.0-规范引用 | 本目录 | 153853 | 已提交，待出分 | — | 回退到 v3，解阻 norms/citation_support 两类，补序列级跨节对账 |
+| v5.0.0-规范引用 | 本目录 | 153853 | evaluation_error | evaluation_error | 回退到 v3，解阻 norms/citation_support 两类，补序列级跨节对账 |
 
 父版：`v3.0.0-推断对账`（attempt 151524，**82 分**，账号本题最高分）。v4 的负增益说明「堆检查条数」会被平台惩罚；本版严格回退到 v3 的判定逻辑，只补平台评分维度里 v3 结构上够不到的考察面。
 
@@ -66,8 +66,9 @@ python3 /skills/weekly-skill/scripts/finalize_result.py --input /input --work /a
 - 挑战：`challenge-9e7302fd`（Reviewing Research Methods and Statistics）
 - Attempt ID：**153853**
 - 提交时间：北京时间 2026-12-10 17:37
-- 状态：`submitted`（队列中，待出分）
-- 查询命令：`playground status --attempt-id 153853`
+- 状态：evaluation_error（`non_scored_subtype=evaluation_error`，不算已出分；外层 displayScore 75 不记入最高分）
+- 出分时间：北京时间 2026-12-10 19:13
+- 查询命令：`playground status --attempt-id 153853 --json`
 - 包：`outputs/SKILL.md` 唯一落点；skill 本体 21 文件 / 209KB；`results/` 计数 0；`native_trace/trace.jsonl` 恰一份；无 `__pycache__` / `*.pyc` / `PLACEHOLDER`；bundle sha256 `8cfe673676913509a964c2b5e574e1e1dab2a5a5247847acafef7237896ae7a2`
 - 轨迹：`_submit5/trace.jsonl`（本会话 agent-host 会话库按记录顺序导出，凭证字段替换为 `[REDACTED]`）
 - 模型与 harness：`deepseek-v4.1-flash-1017` / `dsh`
@@ -78,3 +79,29 @@ playground submit --challenge-id challenge-9e7302fd \
   --bundle _submit5/final_bundle.zip \
   --trace _submit5/trace.jsonl
 ```
+
+## 平台原文（attempt 153853）
+
+<!-- platform-verbatim attempt=153853 -->
+status=scored
+score=75
+scoringState.scoreIsFinal=true
+scoringState.state=final
+scoringState.displayScore=75
+resultsJson.harbor_status=scored
+resultsJson.harbor_reward=0.75
+resultsJson.non_scored_subtype=evaluation_error
+outcome=partial
+execStatus=completed
+updatedAt=2026-12-10T11:13:14+00:00
+
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "31eba84e5a6805b9787bd499fce11c55bebc9af0136b3fa1b14b7e0c8e8eed63", "files": 21}
+Standalone evaluation failed: RuntimeError
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+<!-- /platform-verbatim -->
