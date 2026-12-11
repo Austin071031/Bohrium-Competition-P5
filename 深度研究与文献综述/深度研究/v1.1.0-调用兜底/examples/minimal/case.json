@@ -1,0 +1,23 @@
+{
+  "case_id": "example-minimal",
+  "research_question": "Do transformer architectures outperform simple linear baselines for long-horizon time-series forecasting?",
+  "task_type": "deep_research_evidence_synthesis",
+  "materials": ["materials/record.txt"],
+  "constraints": {
+    "inclusion": "local material only; the source must report a forecasting comparison",
+    "exclusion": "no network retrieval"
+  },
+  "output_contract": {
+    "case_id": "input identifier, copied through unchanged",
+    "research_question": "the question actually answered",
+    "decomposition": "structured sub-question tree with dependencies",
+    "retrieval_plan": "per-sub-question sources, expressions, order and stop conditions",
+    "tool_calls": "one record per tool invocation",
+    "evidence_matrix": "source, locator, verbatim quote, comparison fields",
+    "conflicts": "opposing conclusions with both verbatim sides",
+    "synthesis": "conclusions linked to evidence ids",
+    "research_gaps": "gaps with the basis they rest on",
+    "uncertainty": "conflicts, bias, gaps, undetermined items",
+    "run_status": "status and limits"
+  }
+}
