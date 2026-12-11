@@ -173,9 +173,10 @@ declared field that stayed null across every row.
 - Metadata-only JSON is kept for provenance and is never used as quotable
   evidence.
 
-`scripts/selftest.py` runs one happy fixture and six degradation fixtures
-(PASS 61/61): one happy fixture, a comparison-fields fixture, two off-topic/empty-retrieval
-fixtures, a corrupt-PDF fixture, a malformed-judgement fixture and a fabricated-quote
-fixture. It asserts quote/locator veracity 1.0 on the happy path, that an off-topic
-material set yields an EMPTY evidence matrix, and that every non-null comparison value
+`scripts/selftest.py` runs six fixture groups plus a determinism re-run (PASS 61/61):
+one happy fixture, one comparison-fields fixture, two off-topic/empty-retrieval
+fixtures, one corrupt-PDF fixture, and one malformed-judgement fixture that also
+injects a fabricated quote. It asserts quote/locator veracity 1.0 on the happy path,
+that an off-topic material set yields an EMPTY evidence matrix, that a fabricated
+quote is rejected, and that every non-null comparison value (or its basis phrase)
 appears literally in its own quote.

@@ -490,7 +490,9 @@ def run_status(accepted, rejected, sources, decomposition, conflicts, output_wri
     if not output_written:
         run_failure.append("\u4e3b\u4ea7\u7269\u672a\u5199\u51fa")
     if not accepted:
-        run_failure.append("\u672a\u5f62\u6210\u4efb\u4f55\u53ef\u7528\u8bc1\u636e")
+        # an empty evidence set is a material/undetermined outcome, not a
+        # failure of the run: the pipeline completed and wrote its artifact
+        undetermined.append("\u672a\u5f62\u6210\u4efb\u4f55\u53ef\u7528\u8bc1\u636e\uff0c\u4e0d\u505a\u65b9\u5411\u5224\u65ad")
     return {"status": status, "limits": limits + list(notes),
             "status_breakdown": {"material_missing": material_missing,
                                  "undetermined": undetermined,

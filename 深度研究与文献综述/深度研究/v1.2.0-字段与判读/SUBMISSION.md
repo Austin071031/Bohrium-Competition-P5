@@ -88,7 +88,7 @@ python3 "$SKILL/scripts/run.py"
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | A/B verdict | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| 待填 | 未提交 | — | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；题面考察内容 recall 1.00 vs 0.10、盲判材料级召回 9/18 vs 8/18 | 比较字段与判读收敛：透传 + 保守派生 + Agent 值校验、词边界立场判定、删离题兜底、汇总判断与三类失败分述 |
+| 待填 | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；题面考察内容 recall 1.00 vs 0.10、盲判材料级召回 9/18 vs 8/18 | 比较字段与判读收敛：透传 + 保守派生 + Agent 值校验、词边界立场判定、删离题兜底、汇总判断与三类失败分述 |
 
 <!-- platform-verbatim attempt=待填 -->
 待出分。
