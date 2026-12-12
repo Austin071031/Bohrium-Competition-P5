@@ -1,0 +1,29 @@
+{
+ "case_id": "example-arrow-correction-001",
+ "title": "MAPK cascade (corrected)",
+ "target_layout": "vertical",
+ "figures": [{"figure_id": "example", "path": "materials/broken_flow.svg"}],
+ "nodes": [
+  {"id": "egf", "label": "EGF", "type": "input"},
+  {"id": "ras", "label": "RAS", "type": "gene"},
+  {"id": "raf", "label": "RAF", "type": "protein"},
+  {"id": "mek", "label": "MEK", "type": "protein"},
+  {"id": "erk", "label": "ERK", "type": "protein"},
+  {"id": "prolif", "label": "Proliferation", "type": "output"}
+ ],
+ "relations": [
+  {"from": "egf", "to": "ras", "direction": "forward", "meaning": "activates"},
+  {"from": "ras", "to": "raf", "direction": "forward", "meaning": "activates"},
+  {"from": "raf", "to": "mek", "direction": "forward", "meaning": "activates"},
+  {"from": "mek", "to": "erk", "direction": "reverse", "meaning": "inhibits"},
+  {"from": "erk", "to": "prolif", "direction": "forward", "meaning": "activates"}
+ ],
+ "canvas": {"width": 520, "height": 720},
+ "output_contract": {
+  "case_id": "example-arrow-correction-001",
+  "figure": "figure.svg",
+  "modification_notes": "modification_notes.json",
+  "relations_report": "relations_report.json",
+  "notes": ""
+ }
+}
