@@ -45,7 +45,7 @@ rather than by a single assumed shape:
 | Material | Parsed as |
 | --- | --- |
 | KGML / pathway XML | entries → objects with role and source geometry, relations → edges |
-| SVG | shapes paired to their nearest text label, lines → edges |
+| SVG | shapes paired to their nearest text label, line endpoints snapped to nearest object → edges |
 | node-link JSON | `nodes`/`edges` (also `objects`/`links`, `entities`/`relations`) |
 | CSV / TSV | one row per object, a label column, optional type and parent columns |
 | text / DOT-ish | `A -> B [label]` lines |
@@ -107,7 +107,7 @@ Figure lists are accepted under `figures`, `figure_list`, `figs`, `panels` or
 - A missing raster backend is reported as `png_preview_unavailable` with the
   reason, and the SVG stays the deliverable. It is never faked.
 - A contract field with no measured value stays `null` with a stated reason in
-  `uncertainty`; a placeholder is never left behind.
+  `uncertainty`; no stand-in value is ever left behind.
 - `status` is `success` only when every consistency check passed, otherwise
   `partial`, with the failing check names in `exceptions`.
 
@@ -118,8 +118,11 @@ Figure lists are accepted under `figures`, `figure_list`, `figs`, `panels` or
   box shows the leading symbol, as KEGG's own map does. The complete source
   string always stays on `data-label` and `<title>`, so nothing is dropped from
   the data, only from the printed box.
-- SVG input is parsed approximately (label paired to nearest shape); line
-  segments are only counted, not reconnected into a topology.
+- SVG input is parsed approximately (label paired to nearest shape); each line
+  segment's endpoints are snapped to the nearest object centre, so drawn
+  connectors survive instead of being dropped. A line that cannot be matched is
+  counted in `unresolved_lines`, which fails `content.source_edges_accounted`
+  rather than silently passing.
 - Parallel edges between the same pair of objects collapse into one visual line.
 - Very dense series (hundreds of objects) stay inside the canvas but small labels
   become hard to read; the report states the overlap counts so the limit is

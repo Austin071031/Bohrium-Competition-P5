@@ -30,7 +30,7 @@ import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
-PIPELINE = "1.1.0"
+PIPELINE = "1.1.1"
 DEFAULT_INPUT = Path("/input")
 DEFAULT_OUTPUT = Path("/app/output")
 DEFAULT_WORK = Path("/app/work")
@@ -148,8 +148,8 @@ def parse_kgml(path: Path) -> list[dict]:
             g = ent.find("graphics")
             label = (g.get("name") if g is not None and g.get("name") else "") or ent.get("name") or eid
             if label.strip().lower() in ("undefined", "null", "none", ""):
-                # A KEGG group entry prints no name of its own. Drawing a
-                # placeholder would be inventing a label, so the box stays a
+                # A KEGG group entry prints no name of its own. Drawing any
+                # stand-in text would be inventing a label, so the box stays a
                 # container with no text; data-label carries the empty source.
                 label = ""
             # KEGG truncates long label lists with "..."; keep the visible text.
@@ -272,6 +272,7 @@ def parse_svg(path: Path) -> list[dict]:
         if t not in {n["label"] for n in sc["nodes"]}:
             sc["nodes"].append(node(f"t{len(sc['nodes'])+1}", t, "object", tx, ty, None, None, "text"))
     # lines/paths carrying a marker become edges (approximate, reported as such)
+    sc["source_edges"] = len(re.findall(r"<line\b", raw, re.I))
     for mt in re.finditer(r"<(line|path)\b([^>]*?)(?:/>|>(.*?)</\1>)", raw, re.S | re.I):
         tag, a, body = mt.group(1), mt.group(2) or "", mt.group(3) or ""
         d = attrs(a)
@@ -287,8 +288,45 @@ def parse_svg(path: Path) -> list[dict]:
     if not sc["nodes"]:
         return []
     sc["notes"].append("svg input parsed approximately: labels paired to nearest shape")
-    sc["edges"] = [e for e in sc["edges"] if not e["source"].startswith("@")]
+    # A source SVG line has no ids, but it does have endpoints. Dropping them
+    # would silently delete a relation the figure shows (and then pass 0 == 0),
+    # so each endpoint is snapped to the nearest object instead.
+    kept = []
+    for e in sc["edges"]:
+        if not (e["source"].startswith("@") and e["target"].startswith("@")):
+            kept.append(e)
+            continue
+        src = _nearest_node(sc["nodes"], e["source"])
+        dst = _nearest_node(sc["nodes"], e["target"])
+        if src and dst and src["id"] != dst["id"]:
+            kept.append({**e, "source": src["id"], "target": dst["id"],
+                         "extra": {**e.get("extra", {}), "endpoints_snapped": True}})
+        else:
+            sc["unresolved_lines"] = sc.get("unresolved_lines", 0) + 1
+    sc["edges"] = kept
     return [sc]
+
+
+def _nearest_node(nodes: list[dict], token: str) -> dict | None:
+    """Snap an '@x,y' endpoint to the closest object that has real geometry.
+
+    SVG shapes are parsed with the top-left corner in x/y, so the centre has to
+    be derived; comparing against the corner made both endpoints of a short
+    arrow land on the same box."""
+    try:
+        tx, ty = (float(v) for v in token.lstrip("@").split(","))
+    except ValueError:
+        return None
+    best, best_d = None, float("inf")
+    for n in nodes:
+        if n.get("x") is None or n.get("y") is None:
+            continue
+        cx = n["x"] + (n.get("w") or 0) / 2
+        cy = n["y"] + (n.get("h") or 0) / 2
+        d = math.hypot(cx - tx, cy - ty)
+        if d < best_d:
+            best, best_d = n, d
+    return best
 
 
 # ---- JSON node-link -------------------------------------------------------- #
@@ -1236,6 +1274,10 @@ def verify(scenes: list[dict], produced: list[dict], tokens: dict) -> dict:
             "edges_expected": exp_edges,
             "edges_present": got["edges"],
             "edge_count_match": exp_edges == got["edges"],
+            "edges_in_source": sc.get("source_edges"),
+            "unresolved_source_lines": sc.get("unresolved_lines", 0),
+            "source_edges_kept": (sc.get("unresolved_lines", 0) == 0
+                                  if sc.get("source_edges") is not None else None),
             "layout": sc.get("layout"),
             "svg": prod["svg"],
         })
@@ -1256,6 +1298,13 @@ def verify(scenes: list[dict], produced: list[dict], tokens: dict) -> dict:
     add("content.edge_count_preserved",
         all(f["edge_count_match"] for f in per_figure),
         {f["figure_id"]: [f["edges_expected"], f["edges_present"]] for f in per_figure},
+        "content_preserved")
+    # Comparing the scene to its own render passes when the parser dropped the
+    # relation before either saw it; this one goes back to the source material.
+    add("content.source_edges_accounted",
+        all(f["source_edges_kept"] is not False for f in per_figure),
+        {f["figure_id"]: {"in_source": f["edges_in_source"],
+                          "unresolved": f["unresolved_source_lines"]} for f in per_figure},
         "content_preserved")
     add("content.roles_preserved",
         all(not f["role_changed"] for f in per_figure),
@@ -1377,8 +1426,6 @@ def build_asset_map(scenes: list[dict], case: dict, tokens: dict) -> dict:
             if hit and not rec["asset"]:
                 rec["asset"] = hit["asset_id"]
             instances += 1
-    unmatched_assets = [a["asset_id"] for a in assets
-                        if a["asset_id"] not in {r["asset"] for r in objects.values()}]
     # every declared asset must be accounted for, used or explicitly unused
     roles_present = {rec["role"] for rec in objects.values()}
     asset_usage = []
@@ -1393,15 +1440,20 @@ def build_asset_map(scenes: list[dict], case: dict, tokens: dict) -> dict:
             "the case declares this asset but no object in the materials carries it; left "
             "unused rather than assigning it to an unrelated object",
         })
+    # Count what asset_usage actually says. Counting by label match alone made the
+    # summary claim 4 unused while the table showed 3 used_by_role: the file
+    # contradicted itself.
+    unused = [u["asset_id"] for u in asset_usage if u["status"] == "declared_not_used"]
     return {
         "mapping_version": "1.0",
         "style_id": tokens["style_id"],
         "asset_library": assets,
         "objects": objects,
         "counts": {"objects": len(objects), "instances": instances,
-                   "assets_declared": len(assets), "assets_unused": len(unmatched_assets)},
+                   "assets_declared": len(assets), "assets_unused": len(unused),
+                   "assets_used": len(assets) - len(unused)},
         "asset_usage": asset_usage,
-        "unused_assets": unmatched_assets,
+        "unused_assets": unused,
         "rule": ("one object label maps to one role, one shape and one palette entry across every "
                  "figure; a new figure reuses this table instead of re-deriving style"),
     }
