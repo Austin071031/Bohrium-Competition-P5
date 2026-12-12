@@ -11,6 +11,7 @@
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
 | v1.1.0 | `v1.1.0-案例规格优先/` | 158087 | 待出分 | — | 单一令牌源驱动全系列；角色定形定色；产出回读核验；案例声明值整体替换默认值（画布/线宽/字号/字体）；`extend` 复用已有令牌 |
+| v1.1.1 | `v1.1.0-案例规格优先/`（同目录内 PIPELINE=1.1.1） | 158112 | 待出分 | — | 同上，另修三处「自检把内容丢失判成通过」：SVG 连线端点吸附而非丢弃、`asset_map.counts` 以 `asset_usage` 为准、评估容差不再放过整类丢失 |
 
 ## 验证（本会话，真实两臂）
 
@@ -18,11 +19,11 @@
 
 | 案例 | 加载 Skill | 基线 agent |
 | --- | --- | --- |
-| 三通路统一（136/120/106 节点） | 30/30 | 17/33 |
+| 三通路统一（136/120/106 节点） | 35/35 | 17/34 |
 | 双流程 node-link | 23/23 | 16/22 |
-| 已有 SVG 统一 | 20/20 | 17/20 |
+| 已有 SVG 统一 | 20/20 | 16/20 |
 
-差距集中在对象与素材（10/10 vs 3/10）和内容保真（7/7 vs 1/7）：基线标签逐字命中率只有 8.5%~11.5%，声明素材未逐项交代，无 PNG 预览。
+差距集中在对象与素材和内容保真：基线标签逐字命中率只有 8.5%~11.5%，声明素材未逐项交代，无 PNG 预览；基线在已有 SVG 案例里还丢掉了任务要求保留的两条箭头（`0 vs 2`）。
 
 ## 本版修掉的缺陷（都是「自检全过但违背案例硬规格」）
 
@@ -35,10 +36,28 @@
 
 已改为声明值整体替换默认值、散文线索只补空位，并新增第 16 项自检 `delivery.canvas_matches_case`。教训：一致性检查不等于符合性检查。
 
+## v1.1.1 修掉的缺陷（自检把「内容已丢失」判成通过）
+
+独立验证 agent 逐字比对素材后发现三处，均已改实现并各配一条回归检查：
+
+- 输入 SVG 的两条连线被当作匿名坐标在解析末尾整批丢弃；自检用「场景边数 0」比「产出边数 0」得 `0 == 0` 判过，两条箭头实际消失而运行仍报 `success`。改为端点按几何中心吸附最近对象，接不上计入 `unresolved_lines` 并由新增的 `content.source_edges_accounted` 回头对**素材**计数。
+- `asset_map.json` 的 `counts.assets_unused` 只按标签匹配（4），与同文件 `asset_usage` 里 3 条 `used_by_role` 矛盾。改为以 `asset_usage` 状态统计，并补 `assets_used`。
+- 独立评估脚本自身也犯了同类错：关系数用 `abs(diff) <= max(2, 5%)`，放过 `0 vs 2`。改为要求保留 ≥95%，基线 caseC 由虚高的 85% 回落到 80%，本 Skill 仍 100%。
+
+注入这两个旧缺陷重跑，对应检查分别报 `0 vs 2` 与 `counts says 4, usage implies 1`，确认回归检查真的会响。
+
 <!-- platform-verbatim attempt=158087 -->
 提交时间（北京时间）：2026-12-12 21:48
 提交时状态：`status: submitted`，`scoringState.state: queued`，`scoringState.scoreIsFinal: false`。未出分；排队接口的 `score: 0.0` 是占位，不是成绩。
 包：`--outputs build/outputs_v110`（11 个纯文本文件、113.5 KB），bundle_sha256 `94da0ec7711b2a9fa23c53513ffb6fbcdb9a20b7430bdc5f4c96e0c2095b25ac`，bundle_bytes 1334719。
 配额：`contest-rounds-v5-20261203-bohr-dec-5`，limit 5，used 1，refused false。
 <!-- /platform-verbatim attempt=158087 -->
+
+<!-- platform-verbatim attempt=158112 -->
+提交时间（北京时间）：2026-12-12 22:04
+提交时状态：`status: submitted`，`scoringState.state: queued`，`scoringState.scoreIsFinal: false`。未出分；排队接口的 `score` 为 null 是占位，不是成绩。
+包：`--outputs build/outputs_v111`（2 个纯文本文件、85.5 KB），bundle_sha256 `4c8ee6c50c93d4d8c12010db1afd88962cfd38a1547078ef4b7327710a53db05`，bundle_bytes 1269773。
+配额：`contest-rounds-v5-20261203-bohr-dec-5`，limit 5，used 2，refused false。
+代码：commit `5477fd6`，已推送 `origin/main`。
+<!-- /platform-verbatim attempt=158112 -->
 
