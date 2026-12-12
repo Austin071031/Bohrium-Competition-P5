@@ -8,7 +8,7 @@
 - 状态：已出分（scored / final，scoreIsFinal=true）
 - 得分：75.00 / 100（harbor_score 75；本题最高终分 75.00）
 - 提交时间：2026-12-10 09:31（北京时间）；bundle sha256 `f534ab45…`，635,779 字节；quota limit=5 used=3 refused=false
-- 查询命令：`playground status --attempt-id 153006 --json`；查询时间 2026-12-10 11:39（北京时间）
+- 查询命令：`playground status --attempt-id 153006 --json`；查询时间 2026-12-12 18:19（北京时间）
 
 <!-- platform-verbatim attempt=153006 -->
 - status：scored；outcome：partial；score：75

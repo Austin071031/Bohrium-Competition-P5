@@ -31,10 +31,10 @@
 - 待出分次数：0
 - 最高终分：75.00（v3.0.0-同量核验，attempt 153006）
 - 榜单分：75.0
-- rank：28（共 35 行）
-- 上一名差距：0.33（rank 27，justwingdong，attempts 1，score 75.33）
-- 下一名差距：0（rank 29，陈勇润，attempts 9，score 75.0）
-- 查询时间：2026-12-10 11:39（北京时间）
+- rank：29（共 38 行）
+- 上一名差距：0.33（rank 28，justwingdong，attempts 1，score 75.33）
+- 下一名差距：0（rank 30，陈勇润，attempts 9，score 75.0）
+- 查询时间：2026-12-12 18:19（北京时间）
 
 ## 提交提示词
 

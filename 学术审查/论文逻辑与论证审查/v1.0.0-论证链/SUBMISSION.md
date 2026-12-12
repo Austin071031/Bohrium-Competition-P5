@@ -6,7 +6,7 @@
 - Attempt ID：150538
 - 状态：已出分（scored / final）
 - 得分：73.33
-- 查询命令：`playground status --attempt-id 150538 --json`；查询时间 2026-12-09 09:30（北京时间）
+- 查询命令：`playground status --attempt-id 150538 --json`；查询时间 2026-12-12 18:19（北京时间）
 - 平台字段：status=scored，resultsJson.harbor_status=scored，scoringState.scoreIsFinal=true，scoringState.state=final；execLog 为空（无预检失败/缺包/被取代记录）；outcome=partial
 
 <!-- platform-verbatim attempt=150538 -->
