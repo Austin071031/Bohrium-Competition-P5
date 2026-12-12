@@ -388,9 +388,11 @@ def set_attrs_in_open(raw_open: str, updates: dict, removals=()) -> str:
         body = re.sub(r"\s+%s\s*=\s*(\"[^\"]*\"|'[^']*')" % re.escape(k), "", body)
     for k, v in updates.items():
         pat = re.compile(r"(\s+%s\s*=\s*)(\"[^\"]*\"|'[^']*')" % re.escape(k))
-        val = '"%s"' % escape(v)
-        if pat.search(body):
-            body = pat.sub(lambda m: m.group(1) + val, body, count=1)
+        m = pat.search(body)
+        q = m.group(2)[0] if m else '"'          # keep the quote style already used
+        val = '%s%s%s' % (q, escape(v).replace(q, "&quot;" if q == '"' else "&apos;"), q)
+        if m:
+            body = pat.sub(lambda _m: _m.group(1) + val, body, count=1)
         else:
             body = body.rstrip() + " " + k + "=" + val
     return raw_open[:body_start] + body + raw_open[body_end:]
@@ -721,7 +723,7 @@ def comparison_svg(base_text: str, out_text: str, title: str) -> str:
              '<svg xmlns="http://www.w3.org/2000/svg" '
              'xmlns:xlink="http://www.w3.org/1999/xlink" width="%g" height="%g" '
              'viewBox="0 0 %g %g">' % (total_w, total_h, total_w, total_h),
-             '<rect width="100%%" height="100%%" fill="#FFFFFF"/>',
+             '<rect width="100%" height="100%" fill="#FFFFFF"/>',
              '<text x="%g" y="26" font-family="DejaVu Sans" font-size="16" '
              'text-anchor="middle">BEFORE</text>' % (gap + bw / 2),
              '<text x="%g" y="26" font-family="DejaVu Sans" font-size="16" '
@@ -912,7 +914,10 @@ def main() -> int:
         cmp_name = "comparison.svg"
     cmp_ok = False
     if base_text and out_text and not args.no_compare:
-        rid = rounds[0] if len(rounds) == 1 else norm_round(pending[0], case, 0)["round"]
+        rid = norm_round(rounds[0], case, 0)["round"] if len(rounds) == 1 else \
+            norm_round(pending[0], case, 0)["round"]
+        if not isinstance(rid, (int, float, str)):
+            rid = len(ledger["versions"])
         cv = comparison_svg(base_text, out_text, "round %s -> %s" % (rid, version))
         if cv:
             (outdir / cmp_name).write_text(cv, encoding="utf-8")
