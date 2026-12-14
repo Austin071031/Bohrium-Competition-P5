@@ -1,5 +1,15 @@
 # 论文逻辑与论证审查：v4.0.0-泛化对照
 
+## 提交记录
+
+- Attempt：**160754**（本账号本题第 4 次，quota limit=5 used=4 refused=false）
+- 提交时间：2026-12-14 09:14（北京时间，平台 `created_at` 2026-12-14T01:14:29Z）
+- 状态：`submitted` / `scoringState.state=evaluating`，`scoreIsFinal=false`（`score: 0` 是排队占位，非终分）
+- 包：`outputs/SKILL.md` 一条 + 24 个运行文件，bundle 657,051 字节，sha256 `c0cce5f33d61cefee0c1c48caa22b3711f3241694d76fb7e9581051765cb8ce4`
+- 轨迹：真实技能臂子代理会话，`native_trace` 23/23 事件可用
+- 提交命令：`playground submit --challenge-id challenge-16d4414d --outputs v4.0.0-泛化对照 --trace <skill-subagent>.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`
+- 父版：v3.0.0-同量核验（attempt 153006，75.00）
+
 ## 好任务
 
 论文行文顺畅不等于论证成立。最难查的不是错别字和格式，而是主张与证据之间的断裂：
