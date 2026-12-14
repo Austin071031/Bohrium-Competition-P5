@@ -21,5 +21,31 @@
 一句话方向：能跑通的最小探针骨架：规范化空白并预填完整讨论与 result.json，不加方向检查。
 
 - 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-03 00:56
-- 状态：待出分（已入队，排队中的 0 不是成绩）
+- 状态：evaluation_error（未出分；`harbor_status` 与 `non_scored_subtype` 均为 `evaluation_error`，`scoringState.state` 为 `failed`，`scoreIsFinal` 为 false；外层 `score: 0` 不算成绩）
 - 查询命令：`playground status --attempt-id 138129 --json`
+- 查询时间（北京时间）：2026-12-14 22:56
+
+<!-- platform-verbatim attempt=138129 -->
+```json
+{
+  "status": "pending_review",
+  "execStatus": "failed",
+  "score": 0,
+  "resultsJson": {
+    "harbor_status": "evaluation_error",
+    "non_scored_subtype": "evaluation_error",
+    "score_is_final": false,
+    "harbor_reward": null,
+    "harbor_score": null
+  },
+  "scoringState": {
+    "state": "failed",
+    "scoreIsFinal": false,
+    "scoreMax": 100,
+    "zeroReason": null
+  },
+  "updatedAt": "2026-12-02T17:44:05+00:00",
+  "execLog": "[Harbor Verifier Failure]\n[verifier test-stdout]\nSTANDALONE_INGRESS {\"kind\": \"standalone_submission_ingress\", \"candidate_roots\": [\"[internal-path]\", \"[internal-path]\", \"/app/outputs\", \"/workspace/outputs\"], \"valid_roots\": [\"[internal-path]\", \"/app/outputs\", \"/workspace/outputs\"], \"canonical_path\": \"/app/submission\", \"copied\": true, \"credential_values_omitted\": [redacted]], \"source_path\": \"[internal-path]\", \"submission_sha256\": \"4a07a26b2b91d75934d4badb70428ea27919a944089711b1db8b1fc2994eb6a9\", \"files\": 9}\nDW_EVALUATION_PENDING {\"R\": 94.375, \"V\": 13.333333333333334, \"V_raw\": 13.333333333333334, \"S\": null, \"T\": null, \"stable\": {\"C01\": 0, \"C02\": 0, \"C03\": 1}, \"deltas\": [8.333333333333334, 0.0, -5.625], \"status\": \"pending_S\"}\n\n[verifier test-stderr]\n[harbor] verifier return_code=1\n[harbor] verifier timed_out=False"
+}
+```
+<!-- /platform-verbatim -->
