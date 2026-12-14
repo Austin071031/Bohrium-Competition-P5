@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<!DOCTYPE pathway SYSTEM "https://www.kegg.jp/kegg/xml/KGML_v0.7.2_.dtd">
+<!-- EXAMPLE: real KEGG hsa04010 subgraph, self-check fixture only -->
+<pathway name="path:hsa04010" org="hsa" number="04010"
+         title="MAPK signaling pathway"
+         image="https://www.kegg.jp/kegg/pathway/hsa/hsa04010.png"
+         link="https://www.kegg.jp/kegg-bin/show_pathway?hsa04010">
+<entry id="52" name="hsa:2768 hsa:55970" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:2768+hsa:55970">
+        <graphics name="GNA12, HG1M1, NNX3, RMP, gep..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="262" y="364" width="46" height="17"/>
+    </entry>
+<entry id="48" name="hsa:5922" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:5922">
+        <graphics name="RASA2, GAP1M" fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="357" y="364" width="46" height="17"/>
+    </entry>
+<entry id="47" name="hsa:9693" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:9693">
+        <graphics name="RAPGEF2, CNrasGEF, NRAPGEP, PDZ-GEF1, PDZGEF1, RA-GEF, RA-GEF-1, RAGEF, Rap-GEP, nRap GEP" fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="447" y="229" width="46" height="17"/>
+    </entry>
+<entry id="49" name="hsa:22800 hsa:22808 hsa:3265 hsa:3845 hsa:4893 hsa:6237" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:22800+hsa:22808+hsa:3265+hsa:3845+hsa:4893+hsa:6237">
+        <graphics name="RRAS2, NS12, TC21..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="408" y="311" width="46" height="17"/>
+    </entry>
+<entry id="20" name="hsa:5923 hsa:5924" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:5923+hsa:5924">
+        <graphics name="RASGRF1, CDC25, CDC25L, GNRP, GRF1, GRF55, H-GRF55, PP13187, ras-GRF1..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="392" y="236" width="46" height="17"/>
+    </entry>
+<entry id="50" name="hsa:10125 hsa:10235 hsa:115727 hsa:25780" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:10125+hsa:10235+hsa:115727+hsa:25780">
+        <graphics name="RASGRP1, CALDAG-GEFI, CALDAG-GEFII, IMD64, RASGRP..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="392" y="257" width="46" height="17"/>
+    </entry>
+<entry id="45" name="hsa:5906 hsa:5908" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:5906+hsa:5908">
+        <graphics name="RAP1A, C21KG, G-22K, KREV-1, KREV1, RAP1, SMGP21..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="528" y="219" width="46" height="17"/>
+    </entry>
+<entry id="41" name="hsa:673" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:673">
+        <graphics name="BRAF, B-RAF1, B-raf, BRAF-1, BRAF1, NS7, RAFB1" fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="581" y="312" width="46" height="17"/>
+    </entry>
+<entry id="111" name="hsa:7124" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:7124">
+        <graphics name="TNF, DIF, IMD127, TNF-alpha, TNFA, TNFSF2, TNLG1F" fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="137" y="644" width="46" height="17"/>
+    </entry>
+<entry id="108" name="hsa:7132" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:7132">
+        <graphics name="TNFRSF1A, CD120a, FPF, TBP1, TNF-R, TNF-R-I, TNF-R55, TNFAR, TNFR1, TNFR55, TNFR60, p55, p55-R, p60" fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="220" y="644" width="46" height="17"/>
+    </entry>
+<entry id="110" name="hsa:3552 hsa:3553" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:3552+hsa:3553">
+        <graphics name="IL1A, IL-1 alpha, IL-1A, IL1, IL1-ALPHA, IL1F1..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="137" y="677" width="46" height="17"/>
+    </entry>
+<entry id="107" name="hsa:3554 hsa:3556" type="gene"
+        link="https://www.kegg.jp/dbget-bin/www_bget?hsa:3554+hsa:3556">
+        <graphics name="IL1R1, CD121A, CRMO3, D2S1473, IL-1R-alpha, IL-1RT1, IL1R, IL1RA, P80..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="220" y="677" width="46" height="17"/>
+    </entry>
+<relation entry1="52" entry2="48" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="47" entry2="49" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="20" entry2="49" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="50" entry2="49" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="45" entry2="41" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="111" entry2="108" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="110" entry2="107" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="49" entry2="41" type="PPrel">
+        <subtype name="activation" value="--&gt;"/>
+    </relation>
+<relation entry1="48" entry2="49" type="PPrel">
+        <subtype name="inhibition" value="--|"/>
+    </relation>
+</pathway>

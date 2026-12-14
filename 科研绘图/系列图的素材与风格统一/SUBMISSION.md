@@ -12,6 +12,7 @@
 | --- | --- | --- | --- | --- | --- |
 | v1.1.0 | `v1.1.0-案例规格优先/` | 158087 | 已出分（scored / final） | 65 | 单一令牌源驱动全系列；角色定形定色；产出回读核验；案例声明值整体替换默认值（画布/线宽/字号/字体）；`extend` 复用已有令牌 |
 | v1.1.1 | `v1.1.0-案例规格优先/`（同目录内 PIPELINE=1.1.1） | 158112 | 已出分（scored / final） | 72 | 同上，另修三处「自检把内容丢失判成通过」：SVG 连线端点吸附而非丢弃、`asset_map.counts` 以 `asset_usage` 为准、评估容差不再放过整类丢失 |
+| v1.2.0 | `v1.2.0-素材与复用修复/` | 161836 | 待出分（submitted / queued） | — | 以 v1.1.1（72）为父版，修四处真实缺陷：复用路径不得改写已确认画布、声明素材绑定到对象并画到图上、PNG 与 SVG 同源、契约 `figures` 形状修正 |
 
 ## 提交总表
 
@@ -19,8 +20,9 @@
 | --- | --- | --- | --- |
 | 158087 | v1.1.0 | 已出分（scored / final） | 65 |
 | 158112 | v1.1.1 | 已出分（scored / final） | 72 |
+| 161836 | v1.2.0 | 待出分（submitted / queued） | — |
 
-版本列为任务级版本表的既有绑定（`## 版本`）。按约定，唯一的对应关系是版本目录 `SUBMISSION.md` 表内的 Attempt ID，而 `v1.1.0-案例规格优先/` 的 `SUBMISSION.md` 表内没有写 Attempt ID，故两个 attempt 未写入该版本目录，单独登记在 `提交登记说明.md` 待人工确认。最高终分 72，取自 attempt 158112。
+`v1.1.0` 与 `v1.1.1` 的版本列为任务级版本表的既有绑定（`## 版本`）。按约定，唯一的对应关系是版本目录 `SUBMISSION.md` 表内的 Attempt ID，而 `v1.1.0-案例规格优先/` 的 `SUBMISSION.md` 表内没有写 Attempt ID，故这两个 attempt 未写入该版本目录，单独登记在 `提交登记说明.md` 待人工确认。`v1.2.0` 的 attempt 161836 已写在 `v1.2.0-素材与复用修复/SUBMISSION.md` 表内。最高终分仍为 72，取自 attempt 158112。
 
 ## 榜单
 
@@ -29,15 +31,15 @@
 - 预检失败次数：0
 - 缺包次数：0
 - 被取代次数：0
-- 待出分次数：0
+- 待出分次数：1（v1.2.0，attempt 161836，排队位置 355）
 - 最高终分：72（v1.1.1，attempt 158112）
 - 榜单分：72.0
-- rank：47（共 56 行）
-- 上一名差距：0.25（rank 46，hyx，attempts 4，score 72.25）
-- 下一名差距：1.5（rank 48，Know my name，attempts 5，score 70.5）
-- 查询时间：2026-12-14 14:07（北京时间）
+- rank：51（共 59 行）
+- 上一名差距：0.25（rank 50，hyx，attempts 4，score 72.25）
+- 下一名差距：1.25（rank 52，曹胜权，attempts 2，score 70.75）
+- 查询时间：2026-12-14 16:44（北京时间）
 
-接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-c6011c12`（单题榜，共 56 行）。账号 `a0516`（A0516）出现在该题单题榜内，rank 47，score 72.0，attempts 2，与本题最高终分 72 一致。榜单接口未返回 `github_reason: not_found`，GitHub 附加分不涉及本次写回；仓库保持私有，未领这 5 分，也不据此重交。
+接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-c6011c12`（单题榜，共 59 行）。账号 `a0516`（A0516）出现在该题单题榜内，rank 51，score 72.0，attempts 2，与本题最高终分 72 一致；attempt 161836 仍在排队、未进入评分，故榜单分未变（榜单的 attempts 计数也暂不计入）。榜单接口未返回 `github_reason: not_found`，GitHub 附加分不涉及本次写回；仓库保持私有，未领这 5 分，也不据此重交。
 
 ## 验证（本会话，真实两臂）
 
@@ -75,6 +77,24 @@
 注入这两个旧缺陷重跑，对应检查分别报 `0 vs 2` 与 `counts says 4, usage implies 1`，确认回归检查真的会响。
 
 **更正：上面第三条里「基线 caseC 由 85% 回落到 80%」是错的。** 基线 caseC 的箭头用 matplotlib `Q` 曲线画成 `<path>`，不是 `<line>`；评测脚本后来补了 path 连线识别与 CSS `style` 里的字体读取，真实分数是 19/20（95%），唯一失分是没出 PNG。基线并没有丢那两条箭头。这条错误结论已在本文件上方的对照表中改正。
+
+## v1.2.0 修掉的缺陷（父版在复用与素材两维上的真实缺口）
+
+以 v1.1.1（72 分）为父版，逐条比对题面四个评分维度，用真实 sub-agent 加载本 Skill、跑真实数据后直接回读产物，发现四处实现缺陷：
+
+1. **复用路径改写已确认画布**（维度②＋题面复用诉求）。`--mode extend` 下输入 `style.json` 的画布是 1000×700，产出却是 1304×913，`token_source` 还报 `reused:`。复用分支现在把已有 canvas 认作已声明，稠密放大在复用模式下跳过。
+2. **声明素材没落到对象与图**（维度①，题目首维）。`asset_map` 里所有声明素材的 `objects` 全空，只用名字匹配打了 `used_by_role` 标签，图标从不画进图。现在按角色绑定到对象、作为角标画在图上并写 `data-asset`；新增第 17 项自检 `content.assets_drawn_on_objects` 回读产出 SVG。
+3. **PNG 与 SVG 不同源**（维度②）。PNG 缺图例与边标签，且把 serif 塞进 sans-serif 列表。现在 PNG 从同一令牌画图例、边标签和素材角标，字体族按令牌落地。
+4. **契约 `figures` 形状多套一层**（维度④）。`output_contract` 里 `figures: ["svg","png"]` 被映射成 `[[...路径...]]`。字符串清单现在只映射一次。
+
+**复验（真实产物直接回读）**：17/17 自检通过、`status: success`；extend 场景产出仍为 1000×700；产出 SVG 12 处 `data-asset="icon_gene"`；PNG 图例区非白像素 1873（此前 0）；`result.json` 契约 `figures` 为扁平路径数组。
+
+<!-- platform-verbatim attempt=161836 -->
+提交时间（北京时间）：2026-12-14 16:43
+提交时状态：`status: submitted`，`scoringState.state: queued`，`scoringState.scoreIsFinal: false`。未出分；排队位置 355，`countsTowardQuota: false`。
+包：`--outputs build/outputs-v120`（12 个纯文本文件、149,431 字节），bundle_sha256 `c30c845cdcc8f4ee64b51ee30a5398b14de48f4f1ed196ec1d14717c2b45fa1d`，bundle_bytes 929181，native_trace_sha256 `bdadb779ae6b878d485b30bd47111236440f3410e9c7a87beafbefcf674ada3a`。
+配额：`contest-rounds-v5-20261203-bohr-dec-5`，limit 5，used 3，refused false。
+<!-- /platform-verbatim attempt=161836 -->
 
 <!-- platform-verbatim attempt=158087 -->
 提交时间（北京时间）：2026-12-12 21:48
