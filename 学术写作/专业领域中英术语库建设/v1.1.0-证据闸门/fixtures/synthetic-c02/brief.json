@@ -1,0 +1,9 @@
+{
+  "brief_id": "SYNTH-C02",
+  "domain": "多孔材料的气体吸附与孔结构表征",
+  "subfield": "气体吸附与孔结构表征",
+  "quantity_target": 6,
+  "concept_themes": ["孔径分布", "比表面积", "孔容", "吸附", "脱附", "回滞环"],
+  "reading_condition": "offline; local source cards only",
+  "note": "SYNTHETIC. Written to exercise the gates, not to record real literature."
+}

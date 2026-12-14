@@ -1,0 +1,48 @@
+{
+  "library_version": "1.0.0",
+  "note": "SYNTHETIC old table (7 rows). Host-authored simulation with the defects a real maintenance pass would meet.",
+  "terms": [
+    {
+      "id": "M-001", "zh": "比表面积", "en": "specific surface area",
+      "subfield": "孔结构表征", "definition": "单位质量固体的可及表面积",
+      "usage_boundary": "由吸附等温线低压段估算", "aliases": [],
+      "evidence_ids": ["E-001"], "inclusion_status": "collected"
+    },
+    {
+      "id": "M-002", "zh": "孔容", "en": "pore volume",
+      "subfield": "孔结构表征", "definition": "单位质量固体的孔体积",
+      "usage_boundary": "相对压力接近饱和时换算", "aliases": [],
+      "evidence_ids": ["E-002"], "inclusion_status": "collected"
+    },
+    {
+      "id": "M-003", "zh": "孔径分布", "en": "pore size distribution",
+      "subfield": "孔结构表征", "definition": "孔体积随孔径的分布",
+      "usage_boundary": "由脱附支计算", "aliases": [],
+      "evidence_ids": ["E-003"], "inclusion_status": "collected"
+    },
+    {
+      "id": "M-004", "zh": "吸附", "en": "adsorption",
+      "subfield": "气体吸附", "definition": "气体分子在固体表面富集",
+      "usage_boundary": "不等同于吸收", "aliases": [],
+      "evidence_ids": ["E-004"], "inclusion_status": "collected"
+    },
+    {
+      "id": "M-005", "zh": "孔容", "en": "specific surface area",
+      "subfield": "孔结构表征", "definition": "",
+      "usage_boundary": "", "aliases": [],
+      "evidence_ids": ["E-005"], "inclusion_status": "collected"
+    },
+    {
+      "id": "M-006", "zh": "微孔", "en": "micropore",
+      "subfield": "孔结构表征", "definition": "孔宽小于 2 nm 的孔",
+      "usage_boundary": "", "aliases": [],
+      "evidence_ids": [], "inclusion_status": "collected"
+    },
+    {
+      "id": "M-007", "zh": "孔容积", "en": "pore volume",
+      "subfield": "孔结构表征", "definition": "与 M-002 同义的另一写法",
+      "usage_boundary": "", "aliases": [],
+      "evidence_ids": ["E-002"], "inclusion_status": "collected"
+    }
+  ]
+}

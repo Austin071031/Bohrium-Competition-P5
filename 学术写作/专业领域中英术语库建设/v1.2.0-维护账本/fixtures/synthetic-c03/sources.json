@@ -1,0 +1,20 @@
+{
+  "note": "SYNTHETIC source index. Two entries (S02 and S02b) are the same paper.",
+  "sources": [
+    {"id": "S01", "literature_id": "SYNTH-DOI-01", "path": "sources/S01.md",
+     "title": "SYNTHETIC card: physisorption basics", "read_scope": "whole card",
+     "status": "read", "kind": "source_card"},
+    {"id": "S02", "literature_id": "SYNTH-DOI-02", "path": "sources/S02.md",
+     "title": "SYNTHETIC card: adsorption and hysteresis", "read_scope": "whole card",
+     "status": "read", "kind": "source_card"},
+    {"id": "S02b", "literature_id": "SYNTH-DOI-02", "path": "sources/S02-supplement.md",
+     "title": "SYNTHETIC second entry for the same paper as S02", "read_scope": "whole card",
+     "status": "read", "kind": "source_card"},
+    {"id": "S03", "literature_id": "SYNTH-DOI-03", "path": "sources/S03.md",
+     "title": "SYNTHETIC card: legacy notes with a wrong pairing", "read_scope": "whole card",
+     "status": "read", "kind": "source_card"},
+    {"id": "S04", "literature_id": "SYNTH-DOI-04", "path": "sources/S04.md",
+     "title": "SYNTHETIC card whose full text was never obtained", "read_scope": "",
+     "status": "access_failed", "kind": "source_card"}
+  ]
+}

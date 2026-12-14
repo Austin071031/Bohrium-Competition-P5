@@ -1,0 +1,22 @@
+{
+  "case_id": "SYNTH-C02",
+  "task_type": "build",
+  "domain": "多孔材料的气体吸附与孔结构表征",
+  "subfield": "气体吸附与孔结构表征",
+  "quantity_target": 6,
+  "concept_themes": ["孔径分布", "比表面积", "孔容", "吸附", "脱附", "回滞环"],
+  "output_contract": {
+    "terms_file": "terms.json",
+    "pending_file": "pending.json",
+    "sources_file": "sources.json",
+    "evidence_file": "evidence.json",
+    "changes_file": "changes.json",
+    "run_log_file": "run-log.json",
+    "summary_file": "summary.md",
+    "require_locator": true,
+    "require_quote": true
+  },
+  "notes": [
+    "SYNTHETIC fixture written for local checks. It is not an official case and its wording is not quoted from any real paper."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "SYNTH-C03",
+  "task_type": "maintain",
+  "library_version": "1.0.0",
+  "domain": "多孔材料的气体吸附与孔结构表征",
+  "output_contract": {
+    "terms_file": "terms.json",
+    "pending_file": "pending.json",
+    "sources_file": "sources.json",
+    "evidence_file": "evidence.json",
+    "changes_file": "changes.json",
+    "run_log_file": "run-log.json",
+    "summary_file": "summary.md",
+    "preserve_stable_ids": true,
+    "record_merge_destination": true
+  },
+  "notes": [
+    "SYNTHETIC fixture for local checks. The old table is host-authored simulation, not a real prior submission, and no line is quoted from a real paper."
+  ]
+}

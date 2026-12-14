@@ -1,0 +1,20 @@
+{
+  "note": "SYNTHETIC evidence records. Quotes are invented for fixture testing.",
+  "evidence": [
+    {"id": "E-001", "source_id": "S01", "literature_id": "SYNTH-DOI-01",
+     "quote": "比表面积（specific surface area）由吸附等温线的低压段估算。",
+     "locator": "sources/S01.md:9", "read_scope": "whole card"},
+    {"id": "E-002", "source_id": "S01", "literature_id": "SYNTH-DOI-01",
+     "quote": "孔容（pore volume）取相对压力接近饱和时的吸附量换算。",
+     "locator": "sources/S01.md:10", "read_scope": "whole card"},
+    {"id": "E-003", "source_id": "S01", "literature_id": "SYNTH-DOI-01",
+     "quote": "孔径分布（pore size distribution）由等温线的脱附支计算。",
+     "locator": "sources/S01.md:11", "read_scope": "whole card"},
+    {"id": "E-004", "source_id": "S02", "literature_id": "SYNTH-DOI-02",
+     "quote": "吸附（adsorption）指气体分子在固体表面的富集过程。",
+     "locator": "sources/S02.md:10", "read_scope": "whole card"},
+    {"id": "E-005", "source_id": "S03", "literature_id": "SYNTH-DOI-03",
+     "quote": "孔容（specific surface area）是旧笔记里的错误对应。",
+     "locator": "sources/S03.md:7", "read_scope": "whole card"}
+  ]
+}
