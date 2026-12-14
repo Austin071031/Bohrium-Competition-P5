@@ -69,3 +69,19 @@ README.md / CHANGELOG.md    用法与版本变更
 - 没有 TeX 引擎时只能静态判定，无法确认编译真通过；此时 `status` 为 `partial`，不伪造 PDF。
 - 不判断引用在语义上是否支撑论断，只保证可解析、条目完整。
 - GitHub 公开链接附加分未领，仓库保持私有。
+
+## 提交登记
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 待提交 |
+| 状态 | 包已就绪，等待本会话真实轨迹落盘后提交 |
+| 包目录 | `dist-outputs/`（20 个文本文件，121,589 字节） |
+| dry-run bundle sha256 | `1411ff593547bab4f0e5bd092d0117813368e6565963f053e03d556e0ad99fb7` |
+| dry-run bundle bytes | 318,496 |
+| 提交命令 | `playground submit --challenge-id product-arena-07-865de7e4 --outputs dist-outputs --trace <本会话轨迹> --bundle-out <zip>` |
+| 阻塞点 | 平台要求本会话真实轨迹（`--trace` / `--raw-messages`）。本会话消息未落盘到 `agent-transcripts/*.jsonl`（仍停在上一任务），不伪造轨迹，故待下一会话重取。 |
+| 已接受次数 | 本题已出分 6 条；本次为第 2 次正式提交尝试（父版本 v1.0.0-探针 attempt 138017） |
+
+本地检查：`selftest.py` 全部断言通过；同输入两次运行 `result.json` 逐字节相同；A/B 对照见 `ab/ab-report.txt`。
+
