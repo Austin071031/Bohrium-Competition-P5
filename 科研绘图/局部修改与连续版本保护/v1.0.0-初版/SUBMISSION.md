@@ -69,3 +69,23 @@
 **另有一条是判分器的问题，不是 Skill 的**：第一版独立判分脚本按字段名判 D3/D4，把基线 agent 自建的账本（`sha256` 而非 `output_sha256`）与 `outputs.figure.file` 嵌套结构误判为失败，一度得出"4/4 vs 2/4""4/4 vs 1/4"。改为按证据判定后，真实结果是 case-01 平手、case-02 3/4 vs 4/4。这条已体现在上面的结果表里。
 
 **仍会失败或有限制**：位图底图只做掩膜内像素修改与素材贴入，不做矢量化、不恢复文字；形状替换只能从 rect/circle/ellipse/diamond/triangle/hexagon/rounded 里选，任意自定义 path 不在范围内；旋转过的目标按包围盒换算，不保留旋转；文本标签重名时如实报歧义而不猜。
+
+## 平台结果（attempt 158307）
+
+- 查询命令：`playground status --attempt-id 158307 --json`
+- 状态：`status: scored`，`resultsJson.harbor_status: scored`，`scoringState.scoreIsFinal: true`，`scoringState.state: final`（已出分）
+- 得分：**97 / 100**（`harbor_reward: 0.97`，`harbor_errors: 0`，`outcome: partial`）
+- 提交时间：北京时间 2026-12-12 23:58（`createdAt 2026-12-12T15:58:13+00:00`）
+- 出分时间：北京时间 2026-12-13 01:25（`updatedAt 2026-12-12T17:25:29+00:00`）
+- 查询时间：2026-12-14 14:48（北京时间）
+
+<!-- platform-verbatim attempt=158307 -->
+- status：scored
+- score：97
+- resultsJson.harbor_status：scored；resultsJson.harbor_reward：0.97；resultsJson.harbor_score：97；harbor_errors：0
+- scoringState.scoreIsFinal：true；scoringState.state：final；scoringState.scoreMax：100
+- scoringDetails.summary：Received and graded in full. Strong submission.
+- scoringDetails.source：harbor_worker；scoringDetails.total_score：97；trace_factor：1
+- outcome：partial；modelTag：deepseek-v4.1-flash-1017；harness：dsh；execStatus：completed
+- execLog：无
+<!-- /platform-verbatim attempt=158307 -->
