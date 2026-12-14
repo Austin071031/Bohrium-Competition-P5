@@ -1,0 +1,814 @@
+{
+  "case_id": "product-arena-07-865de7e4-ab",
+  "status": "partial",
+  "status_reason": "Static analysis found 11 blocking issue(s) with file:line root cause; no TeX engine was available to confirm them.",
+  "target_artifact": {
+    "kind": "latex_project_tree",
+    "main_tex": "artifacts\\main.tex",
+    "supporting_files": [
+      "jrm.bst",
+      "jrm.cls",
+      "refs.bib"
+    ],
+    "editable": true,
+    "preserves_relative_layout": true,
+    "pdf_preview": null,
+    "compile": {
+      "attempted": false,
+      "engine": null,
+      "exit_code": null,
+      "pdf": false,
+      "note": "no TeX engine (latexmk/pdflatex/xelatex/lualatex/tectonic) on PATH; static analysis only"
+    },
+    "evidence": "scripts/run.py:716"
+  },
+  "fact_source_map": [
+    {
+      "kind": "asset",
+      "value": "sections/introduction",
+      "locator": "main.tex:11",
+      "sentence": "\\input{sections/introduction}"
+    },
+    {
+      "kind": "asset",
+      "value": "sections/methods",
+      "locator": "main.tex:12",
+      "sentence": "\\input{sections/methods}"
+    },
+    {
+      "kind": "asset",
+      "value": "sections/results",
+      "locator": "main.tex:13",
+      "sentence": "\\input{sections/results}"
+    },
+    {
+      "kind": "asset",
+      "value": "sections/discussion",
+      "locator": "main.tex:14",
+      "sentence": "\\input{sections/discussion}"
+    },
+    {
+      "kind": "label",
+      "value": "sec:discussion",
+      "locator": "sections\\discussion.tex:2",
+      "sentence": "\\label{sec:discussion}"
+    },
+    {
+      "kind": "citep",
+      "value": "delmas2008",
+      "locator": "sections\\discussion.tex:6",
+      "sentence": "spacing \\citep{delmas2008}. The spread between cells (standard deviation 1.4\\%)"
+    },
+    {
+      "kind": "citet",
+      "value": "yabuuchi2014",
+      "locator": "sections\\discussion.tex:8",
+      "sentence": "\\citet{yabuuchi2014}; we therefore read the observed capacity as an association"
+    },
+    {
+      "kind": "ref",
+      "value": "eq:slope",
+      "locator": "sections\\discussion.tex:10",
+      "sentence": "as given in Eq.~\\ref{eq:slope}."
+    },
+    {
+      "kind": "label",
+      "value": "sec:introduction",
+      "locator": "sections\\introduction.tex:2",
+      "sentence": "\\label{sec:introduction}"
+    },
+    {
+      "kind": "citep",
+      "value": "delmas2008",
+      "locator": "sections\\introduction.tex:6",
+      "sentence": "\\citep{delmas2008}. Prior work reports that partial substitution of cobalt"
+    },
+    {
+      "kind": "citep",
+      "value": "yabuuchi2014, komaba2013",
+      "locator": "sections\\introduction.tex:8",
+      "sentence": "limits cycle life \\citep{yabuuchi2014, komaba2013}. The mechanism is debated,"
+    },
+    {
+      "kind": "citep",
+      "value": "ghost2024",
+      "locator": "sections\\introduction.tex:10",
+      "sentence": "electrolytes and cut-off voltages \\citep{ghost2024}."
+    },
+    {
+      "kind": "label",
+      "value": "sec:methods",
+      "locator": "sections\\methods.tex:2",
+      "sentence": "\\label{sec:methods}"
+    },
+    {
+      "kind": "ref",
+      "value": "eq:retention",
+      "locator": "sections\\methods.tex:11",
+      "sentence": "Eq.~\\ref{eq:retention}. All values are reported as the mean of three cells."
+    },
+    {
+      "kind": "label",
+      "value": "tab:firstcycle",
+      "locator": "sections\\methods.tex:17",
+      "sentence": "\\label{tab:firstcycle}"
+    },
+    {
+      "kind": "label",
+      "value": "sec:results",
+      "locator": "sections\\results.tex:2",
+      "sentence": "\\label{sec:results}"
+    },
+    {
+      "kind": "ref",
+      "value": "tab:firstcycle",
+      "locator": "sections\\results.tex:5",
+      "sentence": "126.9~\\si{mAh\\per g} (Table~\\ref{tab:firstcycle}). Over 100 cycles the retention"
+    },
+    {
+      "kind": "citep",
+      "value": "yabuuchi2014",
+      "locator": "sections\\results.tex:8",
+      "sentence": "87.2--88.6\\% agrees with values reported for layered oxides \\citep{yabuuchi2014}."
+    },
+    {
+      "kind": "ref",
+      "value": "fig:rate",
+      "locator": "sections\\results.tex:9",
+      "sentence": "The rate capability is shown in Figure~\\ref{fig:rate}; cell C2 retained 74.5\\% of"
+    },
+    {
+      "kind": "citet",
+      "value": "komaba2013",
+      "locator": "sections\\results.tex:11",
+      "sentence": "reported by \\citet{komaba2013}, though the study used a different electrolyte."
+    },
+    {
+      "kind": "label",
+      "value": "eq:retention",
+      "locator": "sections\\results.tex:14",
+      "sentence": "\\label{eq:retention}"
+    },
+    {
+      "kind": "label",
+      "value": "fig:rate",
+      "locator": "sections\\results.tex:23",
+      "sentence": "\\label{fig:rate}"
+    }
+  ],
+  "version_boundary": {
+    "diffs": [
+      {
+        "file": "main.tex",
+        "fix": "E-NOEND",
+        "detail": "appended \\end{document}"
+      }
+    ],
+    "human_confirmation": [
+      {
+        "item": "E-PKG-MISSING at sections\\discussion.tex:6",
+        "detail": "\\citep needs \\usepackage{natbib}, not loaded in the project or its template",
+        "fix": "load the listed package in the preamble (mind load order)"
+      },
+      {
+        "item": "E-PKG-MISSING at sections\\discussion.tex:8",
+        "detail": "\\citet needs \\usepackage{natbib}, not loaded in the project or its template",
+        "fix": "load the listed package in the preamble (mind load order)"
+      },
+      {
+        "item": "E-REF-UNDEF at sections\\discussion.tex:10",
+        "detail": "\\ref{eq:slope} has no \\label",
+        "fix": "add the \\label or correct the reference key"
+      },
+      {
+        "item": "E-PKG-MISSING at sections\\introduction.tex:6",
+        "detail": "\\citep needs \\usepackage{natbib}, not loaded in the project or its template",
+        "fix": "load the listed package in the preamble (mind load order)"
+      },
+      {
+        "item": "E-CITE-UNDEF at sections\\introduction.tex:10",
+        "detail": "\\cite{ghost2024} has no bibliography entry",
+        "fix": "add the entry to the .bib file or correct the key"
+      },
+      {
+        "item": "E-PKG-MISSING at sections\\methods.tex:9",
+        "detail": "\\ce needs \\usepackage{mhchem}, not loaded in the project or its template",
+        "fix": "load the listed package in the preamble (mind load order)"
+      },
+      {
+        "item": "E-TAB-COL at sections\\methods.tex:22",
+        "detail": "row has 4 cells but the column spec defines 3",
+        "fix": "add or remove & so every row matches the column specification"
+      },
+      {
+        "item": "E-TAB-COL at sections\\methods.tex:24",
+        "detail": "row has 2 cells but the column spec defines 3",
+        "fix": "add or remove & so every row matches the column specification"
+      },
+      {
+        "item": "E-PKG-MISSING at sections\\results.tex:8",
+        "detail": "\\citep needs \\usepackage{natbib}, not loaded in the project or its template",
+        "fix": "load the listed package in the preamble (mind load order)"
+      },
+      {
+        "item": "E-PKG-MISSING at sections\\results.tex:11",
+        "detail": "\\citet needs \\usepackage{natbib}, not loaded in the project or its template",
+        "fix": "load the listed package in the preamble (mind load order)"
+      }
+    ],
+    "material_gaps": [],
+    "exceptions": [
+      "E-NOEND",
+      "E-PKG-MISSING",
+      "E-PKG-MISSING",
+      "E-REF-UNDEF",
+      "E-PKG-MISSING",
+      "E-CITE-UNDEF",
+      "E-PKG-MISSING",
+      "E-TAB-COL",
+      "E-TAB-COL",
+      "E-PKG-MISSING",
+      "E-PKG-MISSING"
+    ],
+    "evidence": "scripts/run.py:724"
+  },
+  "evidence": [
+    {
+      "item": "main_tex",
+      "ref": "artifacts\\main.tex"
+    },
+    {
+      "item": "compile_log",
+      "ref": "not_run"
+    },
+    {
+      "item": "reproducibility",
+      "ref": "reproducibility_manifest"
+    }
+  ],
+  "limits": [
+    "No TeX engine on PATH; the compile step is unverified and no PDF was produced.",
+    "11 blocking issue(s) remain; see error_taxonomy for the root cause of each."
+  ],
+  "output_contract": {
+    "required": [
+      "target_artifact",
+      "fact_source_map",
+      "version_boundary",
+      "evidence",
+      "limits"
+    ],
+    "status_values": [
+      "success",
+      "partial",
+      "undetermined",
+      "refused"
+    ]
+  },
+  "outcome": "partial",
+  "sources": [
+    {
+      "path": "main.tex",
+      "role": "tex"
+    },
+    {
+      "path": "sections\\discussion.tex",
+      "role": "tex"
+    },
+    {
+      "path": "sections\\introduction.tex",
+      "role": "tex"
+    },
+    {
+      "path": "sections\\methods.tex",
+      "role": "tex"
+    },
+    {
+      "path": "sections\\results.tex",
+      "role": "tex"
+    },
+    {
+      "path": "refs.bib",
+      "role": "bibliography"
+    },
+    {
+      "path": "jrm.cls",
+      "role": "class_or_style"
+    },
+    {
+      "path": "figures\\rate_capability.pdf",
+      "role": "asset"
+    },
+    {
+      "path": "jrm.bst",
+      "role": "class_or_style"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "E-PKG-MISSING at sections\\discussion.tex:6",
+      "action": "load the listed package in the preamble (mind load order)"
+    },
+    {
+      "item": "E-PKG-MISSING at sections\\discussion.tex:8",
+      "action": "load the listed package in the preamble (mind load order)"
+    },
+    {
+      "item": "E-REF-UNDEF at sections\\discussion.tex:10",
+      "action": "add the \\label or correct the reference key"
+    },
+    {
+      "item": "E-PKG-MISSING at sections\\introduction.tex:6",
+      "action": "load the listed package in the preamble (mind load order)"
+    },
+    {
+      "item": "E-CITE-UNDEF at sections\\introduction.tex:10",
+      "action": "add the entry to the .bib file or correct the key"
+    },
+    {
+      "item": "E-PKG-MISSING at sections\\methods.tex:9",
+      "action": "load the listed package in the preamble (mind load order)"
+    },
+    {
+      "item": "E-TAB-COL at sections\\methods.tex:22",
+      "action": "add or remove & so every row matches the column specification"
+    },
+    {
+      "item": "E-TAB-COL at sections\\methods.tex:24",
+      "action": "add or remove & so every row matches the column specification"
+    },
+    {
+      "item": "E-PKG-MISSING at sections\\results.tex:8",
+      "action": "load the listed package in the preamble (mind load order)"
+    },
+    {
+      "item": "E-PKG-MISSING at sections\\results.tex:11",
+      "action": "load the listed package in the preamble (mind load order)"
+    }
+  ],
+  "change_records": [
+    {
+      "step": "classify",
+      "main_tex": "artifacts\\main.tex",
+      "tex_files": [
+        "main.tex",
+        "sections\\discussion.tex",
+        "sections\\introduction.tex",
+        "sections\\methods.tex",
+        "sections\\results.tex"
+      ],
+      "unresolved": [],
+      "evidence": "scripts/run.py:758"
+    },
+    {
+      "step": "static_audit",
+      "counts": {
+        "errors": 11,
+        "warnings": 5
+      },
+      "evidence": "scripts/run.py:760"
+    },
+    {
+      "step": "bounded_heal",
+      "changes": [
+        {
+          "fix": "E-NOEND",
+          "file": "main.tex",
+          "detail": "appended \\end{document}",
+          "evidence": "scripts/run.py:427"
+        }
+      ],
+      "evidence": "scripts/run.py:761"
+    },
+    {
+      "step": "compile",
+      "engine": null,
+      "pdf": false,
+      "rounds": 0,
+      "evidence": "scripts/run.py:763"
+    },
+    {
+      "step": "verify",
+      "errors": [],
+      "evidence": "scripts/run.py:776"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "E-NOEND",
+      "severity": "error",
+      "title": "missing \\end{document}",
+      "suggested_fix": "append \\end{document} at end of file",
+      "safe_autofix": true,
+      "file": "main.tex",
+      "line": 17,
+      "message": "main file has no \\end{document}"
+    },
+    {
+      "code": "W-CITE-UNUSED",
+      "severity": "warning",
+      "title": "bibliography entry never cited",
+      "suggested_fix": "cite the entry or remove it",
+      "safe_autofix": false,
+      "file": "refs.bib",
+      "line": 31,
+      "message": "bibliography entry 'uncited2021' is never cited",
+      "key": "uncited2021"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 2,
+      "message": "\\label{sec:discussion} is never referenced",
+      "key": "sec:discussion"
+    },
+    {
+      "code": "E-PKG-MISSING",
+      "severity": "error",
+      "title": "command used without its package",
+      "suggested_fix": "load the listed package in the preamble (mind load order)",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 6,
+      "message": "\\citep needs \\usepackage{natbib}, not loaded in the project or its template",
+      "key": "citep",
+      "package": "natbib"
+    },
+    {
+      "code": "E-PKG-MISSING",
+      "severity": "error",
+      "title": "command used without its package",
+      "suggested_fix": "load the listed package in the preamble (mind load order)",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 8,
+      "message": "\\citet needs \\usepackage{natbib}, not loaded in the project or its template",
+      "key": "citet",
+      "package": "natbib"
+    },
+    {
+      "code": "E-REF-UNDEF",
+      "severity": "error",
+      "title": "\\ref/\\eqref key has no \\label",
+      "suggested_fix": "add the \\label or correct the reference key",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 10,
+      "message": "\\ref{eq:slope} has no \\label",
+      "key": "eq:slope"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\introduction.tex",
+      "line": 2,
+      "message": "\\label{sec:introduction} is never referenced",
+      "key": "sec:introduction"
+    },
+    {
+      "code": "E-PKG-MISSING",
+      "severity": "error",
+      "title": "command used without its package",
+      "suggested_fix": "load the listed package in the preamble (mind load order)",
+      "safe_autofix": false,
+      "file": "sections\\introduction.tex",
+      "line": 6,
+      "message": "\\citep needs \\usepackage{natbib}, not loaded in the project or its template",
+      "key": "citep",
+      "package": "natbib"
+    },
+    {
+      "code": "E-CITE-UNDEF",
+      "severity": "error",
+      "title": "\\cite key has no bibliography entry",
+      "suggested_fix": "add the entry to the .bib file or correct the key",
+      "safe_autofix": false,
+      "file": "sections\\introduction.tex",
+      "line": 10,
+      "message": "\\cite{ghost2024} has no bibliography entry",
+      "key": "ghost2024"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 2,
+      "message": "\\label{sec:methods} is never referenced",
+      "key": "sec:methods"
+    },
+    {
+      "code": "E-PKG-MISSING",
+      "severity": "error",
+      "title": "command used without its package",
+      "suggested_fix": "load the listed package in the preamble (mind load order)",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 9,
+      "message": "\\ce needs \\usepackage{mhchem}, not loaded in the project or its template",
+      "key": "ce",
+      "package": "mhchem"
+    },
+    {
+      "code": "E-TAB-COL",
+      "severity": "error",
+      "title": "table row cell count does not match the column spec",
+      "suggested_fix": "add or remove & so every row matches the column specification",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 22,
+      "message": "row has 4 cells but the column spec defines 3",
+      "expected": 3,
+      "found": 4
+    },
+    {
+      "code": "E-TAB-COL",
+      "severity": "error",
+      "title": "table row cell count does not match the column spec",
+      "suggested_fix": "add or remove & so every row matches the column specification",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 24,
+      "message": "row has 2 cells but the column spec defines 3",
+      "expected": 3,
+      "found": 2
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\results.tex",
+      "line": 2,
+      "message": "\\label{sec:results} is never referenced",
+      "key": "sec:results"
+    },
+    {
+      "code": "E-PKG-MISSING",
+      "severity": "error",
+      "title": "command used without its package",
+      "suggested_fix": "load the listed package in the preamble (mind load order)",
+      "safe_autofix": false,
+      "file": "sections\\results.tex",
+      "line": 8,
+      "message": "\\citep needs \\usepackage{natbib}, not loaded in the project or its template",
+      "key": "citep",
+      "package": "natbib"
+    },
+    {
+      "code": "E-PKG-MISSING",
+      "severity": "error",
+      "title": "command used without its package",
+      "suggested_fix": "load the listed package in the preamble (mind load order)",
+      "safe_autofix": false,
+      "file": "sections\\results.tex",
+      "line": 11,
+      "message": "\\citet needs \\usepackage{natbib}, not loaded in the project or its template",
+      "key": "citet",
+      "package": "natbib"
+    }
+  ],
+  "error_taxonomy": {
+    "by_code": [
+      {
+        "code": "E-PKG-MISSING",
+        "severity": "error",
+        "title": "command used without its package",
+        "count": 6,
+        "locations": [
+          "sections\\discussion.tex:6",
+          "sections\\discussion.tex:8",
+          "sections\\introduction.tex:6",
+          "sections\\methods.tex:9",
+          "sections\\results.tex:8",
+          "sections\\results.tex:11"
+        ]
+      },
+      {
+        "code": "W-LABEL-UNUSED",
+        "severity": "warning",
+        "title": "\\label never referenced",
+        "count": 4,
+        "locations": [
+          "sections\\discussion.tex:2",
+          "sections\\introduction.tex:2",
+          "sections\\methods.tex:2",
+          "sections\\results.tex:2"
+        ]
+      },
+      {
+        "code": "E-TAB-COL",
+        "severity": "error",
+        "title": "table row cell count does not match the column spec",
+        "count": 2,
+        "locations": [
+          "sections\\methods.tex:22",
+          "sections\\methods.tex:24"
+        ]
+      },
+      {
+        "code": "E-CITE-UNDEF",
+        "severity": "error",
+        "title": "\\cite key has no bibliography entry",
+        "count": 1,
+        "locations": [
+          "sections\\introduction.tex:10"
+        ]
+      },
+      {
+        "code": "E-NOEND",
+        "severity": "error",
+        "title": "missing \\end{document}",
+        "count": 1,
+        "locations": [
+          "main.tex:17"
+        ]
+      },
+      {
+        "code": "E-REF-UNDEF",
+        "severity": "error",
+        "title": "\\ref/\\eqref key has no \\label",
+        "count": 1,
+        "locations": [
+          "sections\\discussion.tex:10"
+        ]
+      },
+      {
+        "code": "W-CITE-UNUSED",
+        "severity": "warning",
+        "title": "bibliography entry never cited",
+        "count": 1,
+        "locations": [
+          "refs.bib:31"
+        ]
+      }
+    ],
+    "total": 16
+  },
+  "cross_references": {
+    "labels": {
+      "sec:discussion": {
+        "file": "sections\\discussion.tex",
+        "line": 2
+      },
+      "sec:introduction": {
+        "file": "sections\\introduction.tex",
+        "line": 2
+      },
+      "sec:methods": {
+        "file": "sections\\methods.tex",
+        "line": 2
+      },
+      "tab:firstcycle": {
+        "file": "sections\\methods.tex",
+        "line": 17
+      },
+      "sec:results": {
+        "file": "sections\\results.tex",
+        "line": 2
+      },
+      "eq:retention": {
+        "file": "sections\\results.tex",
+        "line": 14
+      },
+      "fig:rate": {
+        "file": "sections\\results.tex",
+        "line": 23
+      }
+    },
+    "labels_unreferenced": [
+      "sec:discussion",
+      "sec:introduction",
+      "sec:methods",
+      "sec:results"
+    ],
+    "refs_unresolved": [
+      "eq:slope"
+    ],
+    "citations": [
+      "delmas2008",
+      "ghost2024",
+      "komaba2013",
+      "yabuuchi2014"
+    ],
+    "citations_unresolved": [
+      "ghost2024"
+    ],
+    "bib_entries": {
+      "delmas2008": {
+        "file": "refs.bib",
+        "line": 1,
+        "missing_fields": []
+      },
+      "yabuuchi2014": {
+        "file": "refs.bib",
+        "line": 11,
+        "missing_fields": []
+      },
+      "komaba2013": {
+        "file": "refs.bib",
+        "line": 22,
+        "missing_fields": []
+      },
+      "uncited2021": {
+        "file": "refs.bib",
+        "line": 31,
+        "missing_fields": []
+      }
+    },
+    "bib_entries_never_cited": [
+      "uncited2021"
+    ],
+    "evidence": "scripts/run.py:835",
+    "resolved_ref_ratio": "3/4",
+    "resolved_cite_ratio": "3/4"
+  },
+  "compile": {
+    "attempted": false,
+    "engine": null,
+    "rounds": [],
+    "exit_code": null,
+    "pdf": false,
+    "log_path": null,
+    "note": "no TeX engine (latexmk/pdflatex/xelatex/lualatex/tectonic) on PATH; static analysis only"
+  },
+  "reproducibility_manifest": {
+    "inputs": [
+      {
+        "name": "figures\\rate_capability.pdf",
+        "sha256": "802e11e45d246e09d62f298b0a2b32d1e2a36c2796561dc59f9f415d3f1094f7",
+        "bytes": 193
+      },
+      {
+        "name": "jrm.bst",
+        "sha256": "3db09a98707f75a70505bc5722e842ffe4e1a44e44032c03fd2fa712d5e6f2b6",
+        "bytes": 870
+      },
+      {
+        "name": "jrm.cls",
+        "sha256": "981ce831c1bf563154a24c091f28fadcb901244563cffda1ac4a3329d5a37feb",
+        "bytes": 336
+      },
+      {
+        "name": "main.tex",
+        "sha256": "1a775f94dfdedca670570a0f99fa0315bf8fbd3fd8a47561c730f32bf4e72736",
+        "bytes": 361
+      },
+      {
+        "name": "refs.bib",
+        "sha256": "63922f54f99403105974f74785ab063b488a1ab8cabd1116e26494e456f28fc5",
+        "bytes": 946
+      },
+      {
+        "name": "sections\\discussion.tex",
+        "sha256": "3931f9c3500f0de5c2a4c0f5664ff4d9625b566a07542b0f5133cbd3df227515",
+        "bytes": 695
+      },
+      {
+        "name": "sections\\introduction.tex",
+        "sha256": "7e2d6093fbc4ab6c3e4b8a121c1d16f5873c4dc3932e021b93064b1dd378dfa5",
+        "bytes": 569
+      },
+      {
+        "name": "sections\\methods.tex",
+        "sha256": "7e05143036267cf28353a950c01d5736b48ba51ea4fba7facfc4d30fbf2a1e9a",
+        "bytes": 1037
+      },
+      {
+        "name": "sections\\results.tex",
+        "sha256": "afcf24e45dcaac33e18b28f83ba23dc2f4f36cad5d415e474539a3f2da81735b",
+        "bytes": 1032
+      }
+    ],
+    "engine": null,
+    "engine_path": null,
+    "template": [
+      {
+        "file": "jrm.cls",
+        "name": "jrm",
+        "version_info": "2026/01/10 v2.3 Journal of Reproducible Materials"
+      }
+    ],
+    "python": "3.12.10",
+    "deterministic": true,
+    "evidence": "scripts/run.py:558"
+  },
+  "heal_changes": [
+    {
+      "fix": "E-NOEND",
+      "file": "main.tex",
+      "detail": "appended \\end{document}",
+      "evidence": "scripts/run.py:427"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "latex-fixture-001",
+  "task_type": "compile_and_repair",
+  "materials": {
+    "main": "main.tex",
+    "sections_dir": "sections",
+    "bibliography": "refs.bib"
+  },
+  "output_contract": {
+    "required": ["target_artifact", "fact_source_map", "version_boundary", "evidence", "limits"]
+  }
+}

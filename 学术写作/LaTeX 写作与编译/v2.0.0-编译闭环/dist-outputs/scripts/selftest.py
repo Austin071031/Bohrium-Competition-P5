@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Self-check for the LaTeX compile-diagnostics skill.
+
+Builds a throwaway fixture in a temp dir, runs scripts/run.py against it, and
+asserts the deterministic behaviours the skill promises. No official case and no
+TeX engine required. Exit 0 = all assertions pass.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RUN = HERE / "run.py"
+
+MAIN = r"""\documentclass{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\begin{document}
+\input{sec}
+\bibliography{refs}
+"""
+SEC = r"""\section{Results}
+\label{sec:res}
+Cells gave 128.4, 131.0 and 126.9 mAh g$^{-1}$ (Table~\ref{tab:x}).
+A stray reference \ref{eq:absent} and a ghost citation \cite{ghost} appear here.
+\begin{tabular}{lcc}
+a & 1 & 2 \\
+b & 3 \\
+\end{tabular}
+\begin{itemize}
+\item never closed
+"""
+BIB = r"""@article{known,
+  author = {Doe, J.},
+  title = {A Known Work},
+  journal = {J. Test},
+  year = {2020}
+}
+@misc{orphan,
+  author = {Nobody, N.},
+  title = {Never Cited},
+  year = {2019}
+}
+"""
+
+
+def build_fixture(root: Path) -> Path:
+    inp = root / "input"
+    inp.mkdir(parents=True, exist_ok=True)
+    (inp / "main.tex").write_text(MAIN, encoding="utf-8")
+    (inp / "sec.tex").write_text(SEC, encoding="utf-8")
+    (inp / "refs.bib").write_text(BIB, encoding="utf-8")
+    (inp / "case.json").write_text(json.dumps({
+        "case_id": "selftest-001",
+        "materials": {"main": "main.tex", "sections_dir": "sec.tex", "bibliography": "refs.bib"},
+        "output_contract": {"required": ["target_artifact", "fact_source_map", "version_boundary"]},
+    }), encoding="utf-8")
+    (inp / "task.md").write_text("Compile and repair. Required sections: Methods, Results.",
+                                 encoding="utf-8")
+    return inp
+
+
+def run_fixture(inp: Path, root: Path) -> dict:
+    out = root / "out"
+    work = root / "work"
+    proc = subprocess.run([sys.executable, str(RUN), "--input", str(inp),
+                           "--work", str(work), "--output", str(out)],
+                          capture_output=True, text=False, timeout=120)
+    assert proc.returncode == 0, "run.py exited %s: %s" % (
+        proc.returncode, (proc.stderr or b"").decode("utf-8", "replace")[-800:])
+    result = json.loads((out / "result.json").read_text(encoding="utf-8"))
+    return {"result": result, "out": out, "work": work}
+
+
+def codes(result: dict) -> set[str]:
+    return {d["code"] for d in result["diagnostics"]}
+
+
+def check() -> int:
+    failures: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        inp = build_fixture(root)
+        run = run_fixture(inp, root)
+        result = run["result"]
+
+        def expect(name: str, cond: bool) -> None:
+            if not cond:
+                failures.append(name)
+
+        expect("status is a valid value", result["status"] in {"success", "partial", "undetermined", "refused"})
+        expect("case_id preserved", result["case_id"] == "selftest-001")
+        expect("main_tex points at artifacts", (result["target_artifact"]["main_tex"] or "").startswith("artifacts"))
+        expect("relative layout preserved", (run["out"] / "artifacts" / "sec.tex").is_file())
+        expect("bibliography copied", (run["out"] / "artifacts" / "refs.bib").is_file())
+        got = codes(result)
+        expect("E-TAB-COL detected", "E-TAB-COL" in got)
+        expect("E-REF-UNDEF detected", "E-REF-UNDEF" in got)
+        expect("E-CITE-UNDEF detected", "E-CITE-UNDEF" in got)
+        expect("E-UNCLOSED-ENV detected", "E-UNCLOSED-ENV" in got)
+        expect("W-CITE-UNUSED detected", "W-CITE-UNUSED" in got)
+        expect("no false E-PKG-MISSING", "E-PKG-MISSING" not in got)
+        expect("every diagnostic has file", all(d.get("file") for d in result["diagnostics"]))
+        expect("every error has a suggested fix", all(d.get("suggested_fix") for d in result["diagnostics"]
+                                                      if d["severity"] == "error"))
+        expect("taxonomy counts sum to total",
+               sum(b["count"] for b in result["error_taxonomy"]["by_code"]) == len(result["diagnostics"]))
+        xrefs = result["cross_references"]
+        expect("refs_unresolved lists eq:absent", "eq:absent" in xrefs["refs_unresolved"])
+        expect("citations_unresolved lists ghost", "ghost" in xrefs["citations_unresolved"])
+        expect("orphan bib entry flagged", "orphan" in xrefs["bib_entries_never_cited"])
+        expect("manifest hashes every input", len(result["reproducibility_manifest"]["inputs"]) >= 3)
+        expect("engine absence recorded honestly",
+               result["compile"]["engine"] is not None or "no tex engine" in result["compile"]["note"].lower())
+        expect("change_records present", len(result["change_records"]) >= 4)
+
+        # determinism: a second run writes byte-identical result.json
+        first = (run["out"] / "result.json").read_text(encoding="utf-8")
+        run2 = run_fixture(inp, root)
+        second = (run2["out"] / "result.json").read_text(encoding="utf-8")
+        expect("deterministic result.json", first == second)
+
+    if failures:
+        print("SELFTEST FAILED (%d):" % len(failures))
+        for f in failures:
+            print("  - " + f)
+        return 1
+    print("SELFTEST PASSED: all assertions hold")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(check())

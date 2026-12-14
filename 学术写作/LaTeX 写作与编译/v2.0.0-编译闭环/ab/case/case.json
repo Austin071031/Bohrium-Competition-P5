@@ -1,0 +1,16 @@
+{
+  "case_id": "product-arena-07-865de7e4-ab",
+  "task_type": "compile_and_repair",
+  "journal": "Journal of Reproducible Materials",
+  "materials": {
+    "main": "main.tex",
+    "sections_dir": "sections",
+    "bibliography": "refs.bib",
+    "template_class": "jrm.cls",
+    "figures_dir": "figures"
+  },
+  "output_contract": {
+    "required": ["target_artifact", "fact_source_map", "version_boundary", "evidence", "limits"],
+    "status_values": ["success", "partial", "undetermined", "refused"]
+  }
+}

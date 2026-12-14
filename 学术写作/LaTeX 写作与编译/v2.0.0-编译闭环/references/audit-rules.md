@@ -1,0 +1,70 @@
+# Audit rules
+
+Reference for `scripts/run.py` and `scripts/latexlib.py`: what each error code
+means, where the root cause is, what the skill may auto-repair, and how status
+is decided.
+
+## Error codes
+
+| Code | Severity | Root cause | Auto-fixable |
+| --- | --- | --- | --- |
+| `E-NOCLASS` | error | main file has no `\documentclass` | no |
+| `E-NOEND` | error | main file has no `\end{document}` | yes — append it |
+| `E-DOC-ENV` | error | `\documentclass` present but `\begin{document}` missing | no |
+| `E-CLASS-MISSING` | error | `\documentclass{X}` needs `X.cls`, absent from the tree | no |
+| `E-BST-MISSING` | error | `\bibliographystyle{X}` needs `X.bst`, absent | no |
+| `E-BIB-MISSING` | error | `\bibliography{X}` needs `X.bib`, absent | no |
+| `E-UNCLOSED-ENV` | error | `\begin{X}` never closed | no |
+| `E-ORPHAN-END` | error | `\end{X}` with no `\begin` | no |
+| `E-ENV-MISMATCH` | error | `\begin{A}` closed by `\end{B}` | no |
+| `E-BRACE` | error | brace depth never returns to zero, or `}` goes negative | no |
+| `E-MATH-OPEN` | error | `$` / `\[` / `\(` opened, never closed | no |
+| `E-UNDEF-CMD` | error | undefined control sequence (from the engine log) | no |
+| `E-PKG-MISSING` | error | command needs a package loaded nowhere in the project or its class | no |
+| `E-CITE-UNDEF` | error | `\cite{X}` with no `.bib` entry `X` | no |
+| `E-REF-UNDEF` | error | `\ref{X}` with no `\label{X}` | no |
+| `E-LABEL-DUP` | error | the same `\label` key twice | no |
+| `E-GRAPHIC-MISSING` | error | `\includegraphics{X}` file absent (after `\graphicspath`) | no |
+| `E-TAB-COL` | error | a table row's cell count differs from the column spec | no |
+| `W-LABEL-UNUSED` | warning | `\label` never referenced | no |
+| `W-CITE-UNUSED` | warning | bibliography entry never cited | no |
+| `W-BIBFIELD` | warning | bibliography entry missing author/title/year | no |
+| `W-DUP-PKG` | warning | package loaded more than once | no |
+| `W-OVERFULL` / `W-UNDERFULL` | warning | overfull/underfull box from the engine log | no |
+| `W-ENC` | warning | UTF-8 BOM or non-UTF8 bytes | yes — strip BOM, decode UTF-8 |
+| `W-LONGLINE` | warning | line longer than 500 characters | no |
+
+## What may be auto-repaired
+
+Only edits that cannot change document meaning:
+
+- append `\end{document}` when the main file lacks it (`E-NOEND`);
+- strip a leading UTF-8 BOM (`W-ENC`).
+
+Everything else is **reported, never rewritten**: no packages are added, no
+formulas or tables are changed, no citation or reference key is guessed at. Each
+finding that needs judgement is listed in `version_boundary.human_confirmation`
+and repeated in `uncertainty` (with a suggested fix), so a human can act on it.
+
+## Status decision
+
+| Condition | status |
+| --- | --- |
+| a real engine produced a PDF and no blocking error remains | `success` |
+| no LaTeX source was found at all | `refused` |
+| blocking errors remain (engine present or not) | `partial` |
+| no engine available, no blocking error found | `partial` (build unverified) |
+
+`success` is deliberately withheld when the compile step could not run: without a
+PDF there is no proof the document builds, so the honest value is `partial` with
+`status_reason` naming what is unverified.
+
+## Failure handling
+
+| Failure | Where it lands | Behaviour |
+| --- | --- | --- |
+| No TeX engine on `PATH` | `compile.note`, `limits` | static analysis still runs; no PDF is claimed |
+| Engine exits non-zero | `compile.rounds[].exit_code`, parsed `diagnostics` | log kept and mapped to the same codes |
+| Material path missing | `uncertainty`, `version_boundary.material_gaps` | reported, not invented |
+| Unreadable / non-UTF8 file | `W-ENC`, UTF-8/latin-1 fallback | parsing continues |
+| Contract field undetermined | marked `draft` with the observed fact | never blank, never guessed |

@@ -1,0 +1,104 @@
+{
+  "case_id": "product-arena-07-865de7e4-ab",
+  "diagnostics": [
+    {
+      "id": "D1",
+      "severity": "blocking",
+      "kind": "missing_environment_close",
+      "file": "main.tex",
+      "line": 17,
+      "root_cause": "\\begin{document} is never closed: after \\bibliography{refs} (line 17) there is no \\end{document}. TeX reaches end of input inside the document group and aborts ('Emergency stop' / '\\end occurred inside a group at level 1'), so no page is shipped out.",
+      "fix": "Append \\end{document} after \\bibliography{refs}."
+    },
+    {
+      "id": "D2",
+      "severity": "blocking",
+      "kind": "table_row_column_mismatch",
+      "file": "sections/methods.tex",
+      "line": 22,
+      "root_cause": "tabular preamble {lcc} declares 3 columns, but the C1 row 'C1 & 128.4 & 87.2 & extra \\\\' has a 4th '&' cell. The extra alignment tab triggers 'Extra alignment tab has been changed to \\cr' and a \\bottomrule/\\noalign cascade.",
+      "fix": "Remove the stray 4th cell so the row matches 3 columns."
+    },
+    {
+      "id": "D3",
+      "severity": "major",
+      "kind": "table_row_short",
+      "file": "sections/methods.tex",
+      "line": 24,
+      "root_cause": "The C3 row 'C3 & 126.9 \\\\' fills only 2 of the 3 {lcc} columns; the 'Initial efficiency' cell is empty. Structurally incomplete table; the value is absent from the source.",
+      "fix": "Insert the C3 efficiency value, or an explicit placeholder; not fabricated because unknown."
+    },
+    {
+      "id": "D4",
+      "severity": "blocking",
+      "kind": "undefined_command_natbib",
+      "file": "main.tex",
+      "line": 16,
+      "root_cause": "The manuscript uses \\citep{...} (introduction.tex:6,8,10; discussion.tex:6) and \\citet{...} (results.tex:11; discussion.tex:8), but no package defines them: jrm.cls (jrm.cls:3-8) loads only booktabs, graphicx, amsmath, siunitx and xcolor, and main.tex loads nothing else. \\citep/\\citet are natbib commands, so every one is 'Undefined control sequence'.",
+      "fix": "Add \\usepackage[numbers]{natbib} in main.tex (done) or load natbib from the class."
+    },
+    {
+      "id": "D5",
+      "severity": "blocking",
+      "kind": "undefined_command_mhchem",
+      "file": "sections/methods.tex",
+      "line": 9,
+      "root_cause": "\\ce{Na/Na+} is an mhchem command, but mhchem is not among the packages loaded by jrm.cls (jrm.cls:3-8) nor by main.tex, so \\ce is 'Undefined control sequence'.",
+      "fix": "Add \\usepackage[version=4]{mhchem} in main.tex (done)."
+    },
+    {
+      "id": "D6",
+      "severity": "major",
+      "kind": "undefined_citation",
+      "file": "sections/introduction.tex",
+      "line": 10,
+      "root_cause": "\\citep{ghost2024} cites key 'ghost2024', but refs.bib defines only delmas2008, yabuuchi2014, komaba2013 and uncited2021. BibTeX cannot resolve the key: 'I didn't find a database entry for \"ghost2024\"' and LaTeX prints a bold [?].",
+      "fix": "Add a real gh2024 record or drop the citation; the supporting source is unknown so the citation was removed rather than fabricated."
+    },
+    {
+      "id": "D7",
+      "severity": "major",
+      "kind": "undefined_reference",
+      "file": "sections/discussion.tex",
+      "line": 10,
+      "root_cause": "\\ref{eq:slope} targets label 'eq:slope', which is never defined. The only equation label is 'eq:retention' (results.tex:14), so this resolves to '??' with 'Reference `eq:slope' on page ... undefined'.",
+      "fix": "Retarget to \\ref{eq:retention}."
+    },
+    {
+      "id": "D8",
+      "severity": "major",
+      "kind": "uncited_bibliography_entry",
+      "file": "refs.bib",
+      "line": 31,
+      "root_cause": "The @misc entry 'uncited2021' is never cited by any \\cite/\\citep/\\citet in the tree, so it is dead data that never enters the reference list.",
+      "fix": "Remove the entry (done) unless a citation was intended."
+    },
+    {
+      "id": "D9",
+      "severity": "major",
+      "kind": "incomplete_bib_record",
+      "file": "refs.bib",
+      "line": 22,
+      "root_cause": "Requirement 2 demands every cited entry carry author/title/year/journal/DOI. The cited entry komaba2013 has author/title/journal/volume/pages/year but no 'doi' field, and its author list is truncated ('Komaba, S. and others').",
+      "fix": "DOI cannot be verified offline; left absent with an explicit comment rather than fabricating one."
+    },
+    {
+      "id": "D10",
+      "severity": "blocking",
+      "kind": "no_tex_engine",
+      "file": "(environment)",
+      "line": 0,
+      "root_cause": "No TeX distribution is installed on the host (pdflatex/xelatex/lualatex/latexmk/bibtex/tectonic all missing from PATH; no texlive/miktex install present), so the tree cannot be compiled and no compile log or PDF exists.",
+      "fix": "Install a TeX distribution to actually build."
+    },
+    {
+      "id": "D11",
+      "severity": "minor",
+      "kind": "possible_bst_function_gap",
+      "file": "jrm.bst",
+      "line": 37,
+      "root_cause": "The minimal jrm.bst 'article' function calls format.title, output.nonnull and output.check, which are helper functions normally defined in a full .bst (e.g. plain.bst) and are not built into BibTeX. This illustrative .bst defines neither, so BibTeX would likely fail at execution time. Marked minor/uncertain because it cannot be confirmed without running bibtex.",
+      "fix": "Left untouched (journal-owned style file); flagged for the maintainer."
+    }
+  ]
+}

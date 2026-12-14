@@ -1,0 +1,35 @@
+{
+  "inputs": [
+    {
+      "name": "main.tex",
+      "sha256": "18ef02d531faa69fba304fd7bf473553077bf3888855f7c0ef2a67427ccb90b1",
+      "bytes": 462
+    },
+    {
+      "name": "refs.bib",
+      "sha256": "0d8a43794cc9fba3ed9700fbe841122366b964516c655a13a144a806b79623e9",
+      "bytes": 878
+    },
+    {
+      "name": "sections\\discussion.tex",
+      "sha256": "175275cdfafaa54970c1488fa2ed7bcb4a8f544b64b5517f01677ce4e6ddab7e",
+      "bytes": 899
+    },
+    {
+      "name": "sections\\methods.tex",
+      "sha256": "9e40268e2ae8a2512d21c071ab693349a7b7c7de61f6c2091b83c6ed9a6904d0",
+      "bytes": 904
+    },
+    {
+      "name": "sections\\results.tex",
+      "sha256": "4765257ba9db07b6b26cc295ea3e4f6dd0be5bff36f6a63e1c355ad6dbb56843",
+      "bytes": 976
+    }
+  ],
+  "engine": null,
+  "engine_path": null,
+  "template": [],
+  "python": "3.12.10",
+  "deterministic": true,
+  "evidence": "scripts/run.py:558"
+}

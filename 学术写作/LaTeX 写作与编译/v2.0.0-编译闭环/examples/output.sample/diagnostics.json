@@ -1,0 +1,135 @@
+[
+  {
+    "code": "E-NOEND",
+    "severity": "error",
+    "title": "missing \\end{document}",
+    "suggested_fix": "append \\end{document} at end of file",
+    "safe_autofix": true,
+    "file": "main.tex",
+    "line": 21,
+    "message": "main file has no \\end{document}"
+  },
+  {
+    "code": "W-CITE-UNUSED",
+    "severity": "warning",
+    "title": "bibliography entry never cited",
+    "suggested_fix": "cite the entry or remove it",
+    "safe_autofix": false,
+    "file": "refs.bib",
+    "line": 28,
+    "message": "bibliography entry 'orphan2019' is never cited",
+    "key": "orphan2019"
+  },
+  {
+    "code": "W-LABEL-UNUSED",
+    "severity": "warning",
+    "title": "\\label never referenced",
+    "suggested_fix": "remove the label or add a \\ref",
+    "safe_autofix": false,
+    "file": "sections\\discussion.tex",
+    "line": 2,
+    "message": "\\label{sec:discussion} is never referenced",
+    "key": "sec:discussion"
+  },
+  {
+    "code": "E-CITE-UNDEF",
+    "severity": "error",
+    "title": "\\cite key has no bibliography entry",
+    "suggested_fix": "add the entry to the .bib file or correct the key",
+    "safe_autofix": false,
+    "file": "sections\\discussion.tex",
+    "line": 6,
+    "message": "\\cite{ghost2024} has no bibliography entry",
+    "key": "ghost2024"
+  },
+  {
+    "code": "E-REF-UNDEF",
+    "severity": "error",
+    "title": "\\ref/\\eqref key has no \\label",
+    "suggested_fix": "add the \\label or correct the reference key",
+    "safe_autofix": false,
+    "file": "sections\\discussion.tex",
+    "line": 10,
+    "message": "\\ref{eq:slope} has no \\label",
+    "key": "eq:slope"
+  },
+  {
+    "code": "W-LABEL-UNUSED",
+    "severity": "warning",
+    "title": "\\label never referenced",
+    "suggested_fix": "remove the label or add a \\ref",
+    "safe_autofix": false,
+    "file": "sections\\discussion.tex",
+    "line": 13,
+    "message": "\\label{eq:retention} is never referenced",
+    "key": "eq:retention"
+  },
+  {
+    "code": "E-UNCLOSED-ENV",
+    "severity": "error",
+    "title": "environment opened but never closed",
+    "suggested_fix": "add the matching \\end{...} before \\end{document}",
+    "safe_autofix": false,
+    "file": "sections\\discussion.tex",
+    "line": 20,
+    "message": "environment 'itemize' opened here is never closed"
+  },
+  {
+    "code": "W-LABEL-UNUSED",
+    "severity": "warning",
+    "title": "\\label never referenced",
+    "suggested_fix": "remove the label or add a \\ref",
+    "safe_autofix": false,
+    "file": "sections\\methods.tex",
+    "line": 2,
+    "message": "\\label{sec:methods} is never referenced",
+    "key": "sec:methods"
+  },
+  {
+    "code": "E-TAB-COL",
+    "severity": "error",
+    "title": "table row cell count does not match the column spec",
+    "suggested_fix": "add or remove & so every row matches the column specification",
+    "safe_autofix": false,
+    "file": "sections\\methods.tex",
+    "line": 18,
+    "message": "row has 3 cells but the column spec defines 4",
+    "expected": 4,
+    "found": 3
+  },
+  {
+    "code": "E-TAB-COL",
+    "severity": "error",
+    "title": "table row cell count does not match the column spec",
+    "suggested_fix": "add or remove & so every row matches the column specification",
+    "safe_autofix": false,
+    "file": "sections\\methods.tex",
+    "line": 20,
+    "message": "row has 3 cells but the column spec defines 4",
+    "expected": 4,
+    "found": 3
+  },
+  {
+    "code": "E-TAB-COL",
+    "severity": "error",
+    "title": "table row cell count does not match the column spec",
+    "suggested_fix": "add or remove & so every row matches the column specification",
+    "safe_autofix": false,
+    "file": "sections\\methods.tex",
+    "line": 22,
+    "message": "row has 3 cells but the column spec defines 4",
+    "expected": 4,
+    "found": 3
+  },
+  {
+    "code": "W-LABEL-UNUSED",
+    "severity": "warning",
+    "title": "\\label never referenced",
+    "suggested_fix": "remove the label or add a \\ref",
+    "safe_autofix": false,
+    "file": "sections\\results.tex",
+    "line": 2,
+    "message": "\\label{sec:results} is never referenced",
+    "key": "sec:results"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "labels": {
+    "sec:discussion": {
+      "file": "sections\\discussion.tex",
+      "line": 2
+    },
+    "sec:introduction": {
+      "file": "sections\\introduction.tex",
+      "line": 2
+    },
+    "sec:methods": {
+      "file": "sections\\methods.tex",
+      "line": 2
+    },
+    "tab:firstcycle": {
+      "file": "sections\\methods.tex",
+      "line": 17
+    },
+    "sec:results": {
+      "file": "sections\\results.tex",
+      "line": 2
+    },
+    "eq:retention": {
+      "file": "sections\\results.tex",
+      "line": 14
+    },
+    "fig:rate": {
+      "file": "sections\\results.tex",
+      "line": 23
+    }
+  },
+  "labels_unreferenced": [
+    "sec:discussion",
+    "sec:introduction",
+    "sec:methods",
+    "sec:results"
+  ],
+  "refs_unresolved": [
+    "eq:slope"
+  ],
+  "citations": [
+    "delmas2008",
+    "ghost2024",
+    "komaba2013",
+    "yabuuchi2014"
+  ],
+  "citations_unresolved": [
+    "ghost2024"
+  ],
+  "bib_entries": {
+    "delmas2008": {
+      "file": "refs.bib",
+      "line": 1,
+      "missing_fields": []
+    },
+    "yabuuchi2014": {
+      "file": "refs.bib",
+      "line": 11,
+      "missing_fields": []
+    },
+    "komaba2013": {
+      "file": "refs.bib",
+      "line": 22,
+      "missing_fields": []
+    },
+    "uncited2021": {
+      "file": "refs.bib",
+      "line": 31,
+      "missing_fields": []
+    }
+  },
+  "bib_entries_never_cited": [
+    "uncited2021"
+  ],
+  "evidence": "scripts/run.py:835",
+  "resolved_ref_ratio": "3/4",
+  "resolved_cite_ratio": "3/4"
+}

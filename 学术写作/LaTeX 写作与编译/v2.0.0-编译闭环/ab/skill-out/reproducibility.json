@@ -1,0 +1,61 @@
+{
+  "inputs": [
+    {
+      "name": "figures\\rate_capability.pdf",
+      "sha256": "802e11e45d246e09d62f298b0a2b32d1e2a36c2796561dc59f9f415d3f1094f7",
+      "bytes": 193
+    },
+    {
+      "name": "jrm.bst",
+      "sha256": "3db09a98707f75a70505bc5722e842ffe4e1a44e44032c03fd2fa712d5e6f2b6",
+      "bytes": 870
+    },
+    {
+      "name": "jrm.cls",
+      "sha256": "981ce831c1bf563154a24c091f28fadcb901244563cffda1ac4a3329d5a37feb",
+      "bytes": 336
+    },
+    {
+      "name": "main.tex",
+      "sha256": "1a775f94dfdedca670570a0f99fa0315bf8fbd3fd8a47561c730f32bf4e72736",
+      "bytes": 361
+    },
+    {
+      "name": "refs.bib",
+      "sha256": "63922f54f99403105974f74785ab063b488a1ab8cabd1116e26494e456f28fc5",
+      "bytes": 946
+    },
+    {
+      "name": "sections\\discussion.tex",
+      "sha256": "3931f9c3500f0de5c2a4c0f5664ff4d9625b566a07542b0f5133cbd3df227515",
+      "bytes": 695
+    },
+    {
+      "name": "sections\\introduction.tex",
+      "sha256": "7e2d6093fbc4ab6c3e4b8a121c1d16f5873c4dc3932e021b93064b1dd378dfa5",
+      "bytes": 569
+    },
+    {
+      "name": "sections\\methods.tex",
+      "sha256": "7e05143036267cf28353a950c01d5736b48ba51ea4fba7facfc4d30fbf2a1e9a",
+      "bytes": 1037
+    },
+    {
+      "name": "sections\\results.tex",
+      "sha256": "afcf24e45dcaac33e18b28f83ba23dc2f4f36cad5d415e474539a3f2da81735b",
+      "bytes": 1032
+    }
+  ],
+  "engine": null,
+  "engine_path": null,
+  "template": [
+    {
+      "file": "jrm.cls",
+      "name": "jrm",
+      "version_info": "2026/01/10 v2.3 Journal of Reproducible Materials"
+    }
+  ],
+  "python": "3.12.10",
+  "deterministic": true,
+  "evidence": "scripts/run.py:558"
+}

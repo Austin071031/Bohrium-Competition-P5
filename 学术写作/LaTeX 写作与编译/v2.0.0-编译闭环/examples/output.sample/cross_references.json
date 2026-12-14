@@ -1,0 +1,74 @@
+{
+  "labels": {
+    "sec:discussion": {
+      "file": "sections\\discussion.tex",
+      "line": 2
+    },
+    "eq:retention": {
+      "file": "sections\\discussion.tex",
+      "line": 13
+    },
+    "sec:methods": {
+      "file": "sections\\methods.tex",
+      "line": 2
+    },
+    "tab:firstcycle": {
+      "file": "sections\\methods.tex",
+      "line": 15
+    },
+    "sec:results": {
+      "file": "sections\\results.tex",
+      "line": 2
+    },
+    "fig:rate": {
+      "file": "sections\\results.tex",
+      "line": 21
+    }
+  },
+  "labels_unreferenced": [
+    "sec:discussion",
+    "eq:retention",
+    "sec:methods",
+    "sec:results"
+  ],
+  "refs_unresolved": [
+    "eq:slope"
+  ],
+  "citations": [
+    "aras2020",
+    "doe2021",
+    "ghost2024",
+    "stevens2000"
+  ],
+  "citations_unresolved": [
+    "ghost2024"
+  ],
+  "bib_entries": {
+    "stevens2000": {
+      "file": "refs.bib",
+      "line": 1,
+      "missing_fields": []
+    },
+    "aras2020": {
+      "file": "refs.bib",
+      "line": 12,
+      "missing_fields": []
+    },
+    "doe2021": {
+      "file": "refs.bib",
+      "line": 20,
+      "missing_fields": []
+    },
+    "orphan2019": {
+      "file": "refs.bib",
+      "line": 28,
+      "missing_fields": []
+    }
+  },
+  "bib_entries_never_cited": [
+    "orphan2019"
+  ],
+  "evidence": "scripts/run.py:835",
+  "resolved_ref_ratio": "2/3",
+  "resolved_cite_ratio": "3/4"
+}

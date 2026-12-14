@@ -1,0 +1,635 @@
+{
+  "case_id": "latex-fixture-001",
+  "status": "partial",
+  "status_reason": "Static analysis found 7 blocking issue(s) with file:line root cause; no TeX engine was available to confirm them.",
+  "target_artifact": {
+    "kind": "latex_project_tree",
+    "main_tex": "artifacts\\main.tex",
+    "supporting_files": [
+      "refs.bib"
+    ],
+    "editable": true,
+    "preserves_relative_layout": true,
+    "pdf_preview": null,
+    "compile": {
+      "attempted": false,
+      "engine": null,
+      "exit_code": null,
+      "pdf": false,
+      "note": "no TeX engine (latexmk/pdflatex/xelatex/lualatex/tectonic) on PATH; static analysis only"
+    },
+    "evidence": "scripts/run.py:716"
+  },
+  "fact_source_map": [
+    {
+      "kind": "asset",
+      "value": "sections/methods",
+      "locator": "main.tex:16",
+      "sentence": "\\input{sections/methods}"
+    },
+    {
+      "kind": "asset",
+      "value": "sections/results",
+      "locator": "main.tex:17",
+      "sentence": "\\input{sections/results}"
+    },
+    {
+      "kind": "asset",
+      "value": "sections/discussion",
+      "locator": "main.tex:18",
+      "sentence": "\\input{sections/discussion}"
+    },
+    {
+      "kind": "label",
+      "value": "sec:discussion",
+      "locator": "sections\\discussion.tex:2",
+      "sentence": "\\label{sec:discussion}"
+    },
+    {
+      "kind": "citep",
+      "value": "stevens2000, ghost2024",
+      "locator": "sections\\discussion.tex:6",
+      "sentence": "\\citep{stevens2000, ghost2024}. The spread between cells (standard deviation"
+    },
+    {
+      "kind": "citet",
+      "value": "doe2021",
+      "locator": "sections\\discussion.tex:8",
+      "sentence": "\\citet{doe2021}. We therefore read the observed capacity as an association with"
+    },
+    {
+      "kind": "ref",
+      "value": "eq:slope",
+      "locator": "sections\\discussion.tex:10",
+      "sentence": "Equation~\\ref{eq:slope} states how the reported retention is defined."
+    },
+    {
+      "kind": "label",
+      "value": "eq:retention",
+      "locator": "sections\\discussion.tex:13",
+      "sentence": "\\label{eq:retention}"
+    },
+    {
+      "kind": "label",
+      "value": "sec:methods",
+      "locator": "sections\\methods.tex:2",
+      "sentence": "\\label{sec:methods}"
+    },
+    {
+      "kind": "citet",
+      "value": "aras2020",
+      "locator": "sections\\methods.tex:10",
+      "sentence": "cells, following the reporting convention of \\citet{aras2020}."
+    },
+    {
+      "kind": "label",
+      "value": "tab:firstcycle",
+      "locator": "sections\\methods.tex:15",
+      "sentence": "\\label{tab:firstcycle}"
+    },
+    {
+      "kind": "label",
+      "value": "sec:results",
+      "locator": "sections\\results.tex:2",
+      "sentence": "\\label{sec:results}"
+    },
+    {
+      "kind": "ref",
+      "value": "tab:firstcycle",
+      "locator": "sections\\results.tex:5",
+      "sentence": "126.9~mAh~g$^{-1}$ (Table~\\ref{tab:firstcycle}). After 100 cycles at 0.1~C the"
+    },
+    {
+      "kind": "citep",
+      "value": "stevens2000, doe2021",
+      "locator": "sections\\results.tex:9",
+      "sentence": "\\citep{stevens2000, doe2021}. The rate capability is shown in"
+    },
+    {
+      "kind": "ref",
+      "value": "fig:rate",
+      "locator": "sections\\results.tex:10",
+      "sentence": "Figure~\\ref{fig:rate}, where the C2 cell retains 74.5\\% of its capacity at"
+    },
+    {
+      "kind": "citet",
+      "value": "aras2020",
+      "locator": "sections\\results.tex:11",
+      "sentence": "2~C. These values agree with the trend reported by \\citet{aras2020}."
+    },
+    {
+      "kind": "label",
+      "value": "fig:rate",
+      "locator": "sections\\results.tex:21",
+      "sentence": "\\label{fig:rate}"
+    }
+  ],
+  "version_boundary": {
+    "diffs": [
+      {
+        "file": "main.tex",
+        "fix": "E-NOEND",
+        "detail": "appended \\end{document}"
+      }
+    ],
+    "human_confirmation": [
+      {
+        "item": "E-CITE-UNDEF at sections\\discussion.tex:6",
+        "detail": "\\cite{ghost2024} has no bibliography entry",
+        "fix": "add the entry to the .bib file or correct the key"
+      },
+      {
+        "item": "E-REF-UNDEF at sections\\discussion.tex:10",
+        "detail": "\\ref{eq:slope} has no \\label",
+        "fix": "add the \\label or correct the reference key"
+      },
+      {
+        "item": "E-UNCLOSED-ENV at sections\\discussion.tex:20",
+        "detail": "environment 'itemize' opened here is never closed",
+        "fix": "add the matching \\end{...} before \\end{document}"
+      },
+      {
+        "item": "E-TAB-COL at sections\\methods.tex:18",
+        "detail": "row has 3 cells but the column spec defines 4",
+        "fix": "add or remove & so every row matches the column specification"
+      },
+      {
+        "item": "E-TAB-COL at sections\\methods.tex:20",
+        "detail": "row has 3 cells but the column spec defines 4",
+        "fix": "add or remove & so every row matches the column specification"
+      },
+      {
+        "item": "E-TAB-COL at sections\\methods.tex:22",
+        "detail": "row has 3 cells but the column spec defines 4",
+        "fix": "add or remove & so every row matches the column specification"
+      }
+    ],
+    "material_gaps": [],
+    "exceptions": [
+      "E-NOEND",
+      "E-CITE-UNDEF",
+      "E-REF-UNDEF",
+      "E-UNCLOSED-ENV",
+      "E-TAB-COL",
+      "E-TAB-COL",
+      "E-TAB-COL"
+    ],
+    "evidence": "scripts/run.py:724"
+  },
+  "evidence": [
+    {
+      "item": "main_tex",
+      "ref": "artifacts\\main.tex"
+    },
+    {
+      "item": "compile_log",
+      "ref": "not_run"
+    },
+    {
+      "item": "reproducibility",
+      "ref": "reproducibility_manifest"
+    }
+  ],
+  "limits": [
+    "No TeX engine on PATH; the compile step is unverified and no PDF was produced.",
+    "7 blocking issue(s) remain; see error_taxonomy for the root cause of each."
+  ],
+  "output_contract": {
+    "required": [
+      "target_artifact",
+      "fact_source_map",
+      "version_boundary",
+      "evidence",
+      "limits"
+    ]
+  },
+  "outcome": "partial",
+  "sources": [
+    {
+      "path": "main.tex",
+      "role": "tex"
+    },
+    {
+      "path": "sections\\discussion.tex",
+      "role": "tex"
+    },
+    {
+      "path": "sections\\methods.tex",
+      "role": "tex"
+    },
+    {
+      "path": "sections\\results.tex",
+      "role": "tex"
+    },
+    {
+      "path": "refs.bib",
+      "role": "bibliography"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "E-CITE-UNDEF at sections\\discussion.tex:6",
+      "action": "add the entry to the .bib file or correct the key"
+    },
+    {
+      "item": "E-REF-UNDEF at sections\\discussion.tex:10",
+      "action": "add the \\label or correct the reference key"
+    },
+    {
+      "item": "E-UNCLOSED-ENV at sections\\discussion.tex:20",
+      "action": "add the matching \\end{...} before \\end{document}"
+    },
+    {
+      "item": "E-TAB-COL at sections\\methods.tex:18",
+      "action": "add or remove & so every row matches the column specification"
+    },
+    {
+      "item": "E-TAB-COL at sections\\methods.tex:20",
+      "action": "add or remove & so every row matches the column specification"
+    },
+    {
+      "item": "E-TAB-COL at sections\\methods.tex:22",
+      "action": "add or remove & so every row matches the column specification"
+    }
+  ],
+  "change_records": [
+    {
+      "step": "classify",
+      "main_tex": "artifacts\\main.tex",
+      "tex_files": [
+        "main.tex",
+        "sections\\discussion.tex",
+        "sections\\methods.tex",
+        "sections\\results.tex"
+      ],
+      "unresolved": [],
+      "evidence": "scripts/run.py:758"
+    },
+    {
+      "step": "static_audit",
+      "counts": {
+        "errors": 7,
+        "warnings": 5
+      },
+      "evidence": "scripts/run.py:760"
+    },
+    {
+      "step": "bounded_heal",
+      "changes": [
+        {
+          "fix": "E-NOEND",
+          "file": "main.tex",
+          "detail": "appended \\end{document}",
+          "evidence": "scripts/run.py:427"
+        }
+      ],
+      "evidence": "scripts/run.py:761"
+    },
+    {
+      "step": "compile",
+      "engine": null,
+      "pdf": false,
+      "rounds": 0,
+      "evidence": "scripts/run.py:763"
+    },
+    {
+      "step": "verify",
+      "errors": [],
+      "evidence": "scripts/run.py:776"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "E-NOEND",
+      "severity": "error",
+      "title": "missing \\end{document}",
+      "suggested_fix": "append \\end{document} at end of file",
+      "safe_autofix": true,
+      "file": "main.tex",
+      "line": 21,
+      "message": "main file has no \\end{document}"
+    },
+    {
+      "code": "W-CITE-UNUSED",
+      "severity": "warning",
+      "title": "bibliography entry never cited",
+      "suggested_fix": "cite the entry or remove it",
+      "safe_autofix": false,
+      "file": "refs.bib",
+      "line": 28,
+      "message": "bibliography entry 'orphan2019' is never cited",
+      "key": "orphan2019"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 2,
+      "message": "\\label{sec:discussion} is never referenced",
+      "key": "sec:discussion"
+    },
+    {
+      "code": "E-CITE-UNDEF",
+      "severity": "error",
+      "title": "\\cite key has no bibliography entry",
+      "suggested_fix": "add the entry to the .bib file or correct the key",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 6,
+      "message": "\\cite{ghost2024} has no bibliography entry",
+      "key": "ghost2024"
+    },
+    {
+      "code": "E-REF-UNDEF",
+      "severity": "error",
+      "title": "\\ref/\\eqref key has no \\label",
+      "suggested_fix": "add the \\label or correct the reference key",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 10,
+      "message": "\\ref{eq:slope} has no \\label",
+      "key": "eq:slope"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 13,
+      "message": "\\label{eq:retention} is never referenced",
+      "key": "eq:retention"
+    },
+    {
+      "code": "E-UNCLOSED-ENV",
+      "severity": "error",
+      "title": "environment opened but never closed",
+      "suggested_fix": "add the matching \\end{...} before \\end{document}",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 20,
+      "message": "environment 'itemize' opened here is never closed"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 2,
+      "message": "\\label{sec:methods} is never referenced",
+      "key": "sec:methods"
+    },
+    {
+      "code": "E-TAB-COL",
+      "severity": "error",
+      "title": "table row cell count does not match the column spec",
+      "suggested_fix": "add or remove & so every row matches the column specification",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 18,
+      "message": "row has 3 cells but the column spec defines 4",
+      "expected": 4,
+      "found": 3
+    },
+    {
+      "code": "E-TAB-COL",
+      "severity": "error",
+      "title": "table row cell count does not match the column spec",
+      "suggested_fix": "add or remove & so every row matches the column specification",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 20,
+      "message": "row has 3 cells but the column spec defines 4",
+      "expected": 4,
+      "found": 3
+    },
+    {
+      "code": "E-TAB-COL",
+      "severity": "error",
+      "title": "table row cell count does not match the column spec",
+      "suggested_fix": "add or remove & so every row matches the column specification",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 22,
+      "message": "row has 3 cells but the column spec defines 4",
+      "expected": 4,
+      "found": 3
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\results.tex",
+      "line": 2,
+      "message": "\\label{sec:results} is never referenced",
+      "key": "sec:results"
+    }
+  ],
+  "error_taxonomy": {
+    "by_code": [
+      {
+        "code": "W-LABEL-UNUSED",
+        "severity": "warning",
+        "title": "\\label never referenced",
+        "count": 4,
+        "locations": [
+          "sections\\discussion.tex:2",
+          "sections\\discussion.tex:13",
+          "sections\\methods.tex:2",
+          "sections\\results.tex:2"
+        ]
+      },
+      {
+        "code": "E-TAB-COL",
+        "severity": "error",
+        "title": "table row cell count does not match the column spec",
+        "count": 3,
+        "locations": [
+          "sections\\methods.tex:18",
+          "sections\\methods.tex:20",
+          "sections\\methods.tex:22"
+        ]
+      },
+      {
+        "code": "E-CITE-UNDEF",
+        "severity": "error",
+        "title": "\\cite key has no bibliography entry",
+        "count": 1,
+        "locations": [
+          "sections\\discussion.tex:6"
+        ]
+      },
+      {
+        "code": "E-NOEND",
+        "severity": "error",
+        "title": "missing \\end{document}",
+        "count": 1,
+        "locations": [
+          "main.tex:21"
+        ]
+      },
+      {
+        "code": "E-REF-UNDEF",
+        "severity": "error",
+        "title": "\\ref/\\eqref key has no \\label",
+        "count": 1,
+        "locations": [
+          "sections\\discussion.tex:10"
+        ]
+      },
+      {
+        "code": "E-UNCLOSED-ENV",
+        "severity": "error",
+        "title": "environment opened but never closed",
+        "count": 1,
+        "locations": [
+          "sections\\discussion.tex:20"
+        ]
+      },
+      {
+        "code": "W-CITE-UNUSED",
+        "severity": "warning",
+        "title": "bibliography entry never cited",
+        "count": 1,
+        "locations": [
+          "refs.bib:28"
+        ]
+      }
+    ],
+    "total": 12
+  },
+  "cross_references": {
+    "labels": {
+      "sec:discussion": {
+        "file": "sections\\discussion.tex",
+        "line": 2
+      },
+      "eq:retention": {
+        "file": "sections\\discussion.tex",
+        "line": 13
+      },
+      "sec:methods": {
+        "file": "sections\\methods.tex",
+        "line": 2
+      },
+      "tab:firstcycle": {
+        "file": "sections\\methods.tex",
+        "line": 15
+      },
+      "sec:results": {
+        "file": "sections\\results.tex",
+        "line": 2
+      },
+      "fig:rate": {
+        "file": "sections\\results.tex",
+        "line": 21
+      }
+    },
+    "labels_unreferenced": [
+      "sec:discussion",
+      "eq:retention",
+      "sec:methods",
+      "sec:results"
+    ],
+    "refs_unresolved": [
+      "eq:slope"
+    ],
+    "citations": [
+      "aras2020",
+      "doe2021",
+      "ghost2024",
+      "stevens2000"
+    ],
+    "citations_unresolved": [
+      "ghost2024"
+    ],
+    "bib_entries": {
+      "stevens2000": {
+        "file": "refs.bib",
+        "line": 1,
+        "missing_fields": []
+      },
+      "aras2020": {
+        "file": "refs.bib",
+        "line": 12,
+        "missing_fields": []
+      },
+      "doe2021": {
+        "file": "refs.bib",
+        "line": 20,
+        "missing_fields": []
+      },
+      "orphan2019": {
+        "file": "refs.bib",
+        "line": 28,
+        "missing_fields": []
+      }
+    },
+    "bib_entries_never_cited": [
+      "orphan2019"
+    ],
+    "evidence": "scripts/run.py:835",
+    "resolved_ref_ratio": "2/3",
+    "resolved_cite_ratio": "3/4"
+  },
+  "compile": {
+    "attempted": false,
+    "engine": null,
+    "rounds": [],
+    "exit_code": null,
+    "pdf": false,
+    "log_path": null,
+    "note": "no TeX engine (latexmk/pdflatex/xelatex/lualatex/tectonic) on PATH; static analysis only"
+  },
+  "reproducibility_manifest": {
+    "inputs": [
+      {
+        "name": "main.tex",
+        "sha256": "18ef02d531faa69fba304fd7bf473553077bf3888855f7c0ef2a67427ccb90b1",
+        "bytes": 462
+      },
+      {
+        "name": "refs.bib",
+        "sha256": "0d8a43794cc9fba3ed9700fbe841122366b964516c655a13a144a806b79623e9",
+        "bytes": 878
+      },
+      {
+        "name": "sections\\discussion.tex",
+        "sha256": "175275cdfafaa54970c1488fa2ed7bcb4a8f544b64b5517f01677ce4e6ddab7e",
+        "bytes": 899
+      },
+      {
+        "name": "sections\\methods.tex",
+        "sha256": "9e40268e2ae8a2512d21c071ab693349a7b7c7de61f6c2091b83c6ed9a6904d0",
+        "bytes": 904
+      },
+      {
+        "name": "sections\\results.tex",
+        "sha256": "4765257ba9db07b6b26cc295ea3e4f6dd0be5bff36f6a63e1c355ad6dbb56843",
+        "bytes": 976
+      }
+    ],
+    "engine": null,
+    "engine_path": null,
+    "template": [],
+    "python": "3.12.10",
+    "deterministic": true,
+    "evidence": "scripts/run.py:558"
+  },
+  "heal_changes": [
+    {
+      "fix": "E-NOEND",
+      "file": "main.tex",
+      "detail": "appended \\end{document}",
+      "evidence": "scripts/run.py:427"
+    }
+  ]
+}

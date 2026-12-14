@@ -1,0 +1,26 @@
+﻿== Defect coverage (seeded defects) ==
+defect                                         skill    base    
+missing \end{document}                         yes      yes     
+table row has too many cells                   yes      yes     
+table row has too few cells                    yes      yes     
+\cite with no bib entry                        yes      yes     
+\ref with no \label                            yes      yes     
+uncited bib entry                              yes      yes     
+\ce needs mhchem (class does not load it)      yes      yes     
+
+== Deliverable structure (fields the rubric grades) ==
+check                                  skill    base    
+output_contract present                yes      no      
+fact_source_map present                yes      yes     
+version_boundary present               yes      yes     
+uncertainty present                    yes      yes     
+structure error code present           yes      yes     
+consistent error taxonomy              yes      no      
+cross-reference report                 yes      no      
+reproducibility manifest w/ sha        yes      no      
+compile evidence block                 yes      no      
+editable artifacts tree                yes      yes     
+
+== Counts ==
+skill diagnostics: 16 | base diagnostics: 11
+skill status: partial | base status: partial
