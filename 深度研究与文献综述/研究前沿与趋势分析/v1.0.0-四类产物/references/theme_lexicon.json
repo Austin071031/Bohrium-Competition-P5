@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "note": "Theme lexicon for research-trend analysis. Every entry is a term list, not a truth claim: the pipeline only reports a theme for a year when a source actually contains one of these terms in a passage it can quote. Add terms for a new domain; do not add a theme without giving `core`, `subs` and `cues`.",
+  "themes": [
+    {
+      "id": "T01",
+      "name": "transformer_attention",
+      "label": "Transformer / self-attention architecture",
+      "core": ["transformer"],
+      "subs": [
+        {"name": "self_attention", "terms": ["self-attention", "self attention", "attention mechanism"]},
+        {"name": "sparse_attention", "terms": ["sparse attention", "prob-sparse", "probabilistic sparse"]},
+        {"name": "auto_correlation", "terms": ["auto-correlation", "autocorrelation", "auto correlation"]}
+      ],
+      "cues": ["attention", "encoder-decoder", "query", "key", "value"]
+    },
+    {
+      "id": "T02",
+      "name": "linear_mlp",
+      "label": "Linear / MLP non-attention baselines",
+      "core": ["linear"],
+      "subs": [
+        {"name": "mlp", "terms": ["mlp", "multi-layer perceptron", "multilayer perceptron"]},
+        {"name": "linear_layer", "terms": ["linear layer", "single linear", "one-layer linear", "linear model"]}
+      ],
+      "cues": ["non-transformer", "simple", "embarrassingly", "baseline"]
+    },
+    {
+      "id": "T03",
+      "name": "series_decomposition",
+      "label": "Series decomposition (trend/seasonal split)",
+      "core": ["decomposition"],
+      "subs": [
+        {"name": "moving_average", "terms": ["moving average", "moving-average"]},
+        {"name": "trend_remainder", "terms": ["trend-cyclical", "trend and seasonal", "seasonal part", "trend part"]},
+        {"name": "explicit_decomposition", "terms": ["explicit decomposition", "prior decomposition", "preprocess"]}
+      ],
+      "cues": ["seasonal", "trend", "residual"]
+    },
+    {
+      "id": "T04",
+      "name": "frequency_domain",
+      "label": "Frequency-domain modelling (Fourier / FFT)",
+      "core": ["fourier"],
+      "subs": [
+        {"name": "fft", "terms": ["fft", "fast fourier transform"]},
+        {"name": "frequency_enhanced", "terms": ["frequency enhanced", "frequency domain", "frequency components"]}
+      ],
+      "cues": ["spectral", "frequency", "low frequency", "high frequency"]
+    },
+    {
+      "id": "T05",
+      "name": "patching",
+      "label": "Subseries / patch tokenisation",
+      "core": ["patch"],
+      "subs": [
+        {"name": "patching", "terms": ["patching", "patch token", "patches", "patch level",
+                                       "patch-level", "patch time", "patch-based"]},
+        {"name": "subseries", "terms": ["subseries", "sub-series", "subseries-level", "subseries level"]}
+      ],
+      "cues": ["token", "segment", "word", "aggregating time steps"]
+    },
+    {
+      "id": "T06",
+      "name": "frequency_smoothing",
+      "label": "Frequency smoothing / EMA decomposition",
+      "core": ["ema"],
+      "subs": [
+        {"name": "frequency_smoothing", "terms": ["frequency smoothing", "frequency upsample", "frequency downsample"]},
+        {"name": "exponential_moving_average", "terms": ["exponential moving average", "exponential smoothing"]}
+      ],
+      "cues": ["smoothing", "seasonal", "trend"]
+    },
+    {
+      "id": "T07",
+      "name": "hierarchical_interpolation",
+      "label": "Multi-rate / hierarchical interpolation",
+      "core": ["interpolation"],
+      "subs": [
+        {"name": "hierarchical", "terms": ["hierarchical interpolation", "hierarchical"]},
+        {"name": "multi_rate", "terms": ["multi-rate", "multirate", "multi rate", "sampling rate"]}
+      ],
+      "cues": ["interpolation", "downsampl", "upsampl", "basis"]
+    },
+    {
+      "id": "T08",
+      "name": "long_horizon",
+      "label": "Long-horizon / long-sequence forecasting task framing",
+      "core": ["long-term forecasting"],
+      "subs": [
+        {"name": "long_sequence", "terms": ["long sequence", "long-sequence", "long sequence time-series"]},
+        {"name": "horizon", "terms": ["long-horizon", "long horizon", "prediction length", "forecast horizon"]}
+      ],
+      "cues": ["long-term", "horizon", "rolling", "multi-step"]
+    }
+  ],
+  "drift_pairs": [
+    {
+      "id": "DR1",
+      "term": "decomposition",
+      "meaning_a": "decomposition as a model-internal block that splits the series inside the network",
+      "meaning_b": "decomposition as a pre-processing / prior step applied before the model sees the series",
+      "a_cues": ["decomposition block", "decomposition layer", "inner decomposition", "inner block",
+                 "series decomposition block", "deep decomposition architecture",
+                 "embedding the series decomposition", "harnesses the decomposition"],
+      "b_cues": ["prior decomposition", "explicit decomposition", "before feeding", "pre-processing",
+                 "preprocessing", "pre-process", "preprocess"]
+    },
+    {
+      "id": "DR2",
+      "term": "attention",
+      "meaning_a": "attention computed over individual time points",
+      "meaning_b": "attention computed over patch / subseries tokens",
+      "a_cues": ["point-wise", "pointwise", "each time step", "time points", "time point",
+                 "sparse attention", "step-level"],
+      "b_cues": ["patch", "subseries", "token", "patch level", "subseries-level"]
+    }
+  ],
+  "stage_rules": {
+    "note": "Stages are year buckets from the declared year basis. A stage with no source is reported as an evidence-coverage gap, never as a research gap.",
+    "min_sources_for_turning_point": 2
+  }
+}

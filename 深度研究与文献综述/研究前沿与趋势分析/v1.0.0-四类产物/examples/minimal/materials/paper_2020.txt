@@ -1,0 +1,8 @@
+Published as a conference paper at ICLR 2020
+Abstract
+We propose a transformer that applies self-attention over each time step for
+long-term forecasting, and our decomposition block splits trend and seasonal
+parts inside the network.
+Long-horizon forecasting remains challenging because expressiveness grows
+without bound, and a deeper investigation of this should be carried out in future
+work.

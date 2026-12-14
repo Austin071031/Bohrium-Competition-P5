@@ -1,0 +1,17 @@
+{
+  "case_id": "example-minimal",
+  "research_question": "How did the example literature change over the two years shown?",
+  "time_range": "2020-2021",
+  "materials": ["materials/paper_2020.txt", "materials/paper_2021.txt"],
+  "output_contract": {
+    "case_id": "input identifier",
+    "time_trend": "per-year counts with the declared year basis",
+    "theme_evolution": "theme terms per year",
+    "representative_works": "per-stage representatives with the selection rule",
+    "research_gaps": "gaps with retrieval range and exclusion",
+    "evidence_matrix": "source, locator, verbatim quote",
+    "uncertainty": "conflicts, bias, gaps, undetermined items",
+    "run_status": "status and limits"
+  },
+  "comparison_fields": ["year", "theme"]
+}
