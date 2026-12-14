@@ -9,13 +9,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID |  |
+| Attempt ID | 162981 |
 | 挑战 ID | challenge-4ca18f1d |
 | 方向 | 下游版本演进：上一版每一行都要有且只有一个处置 |
 | 父版本 | v1.0.0-探针 |
 | 本地检查（py_compile）退出码 | 0 |
 | 本地检查（合成夹具端到端）退出码 | 0 |
 | 本地自检（tools/selftest.py） | 32/32 通过，退出码 0 |
+| 提交时间（北京时间） | 2026-12-15 00:35 |
+| 提交时状态 | 已入队（`state: queued`，`scoreIsFinal: false`，外层 `score: 0` 是排队占位） |
+| 包 | 19 个 outputs 文件、63575 字节；bundle 409804 字节，sha256 `8b6fab141fb6816c185d38d4d7c6d95481682b2a2c00f6466da33294396b524d` |
+| 查询命令 | `playground status --attempt-id 162981 --json` |
 
 ## 与另一方向的分工
 

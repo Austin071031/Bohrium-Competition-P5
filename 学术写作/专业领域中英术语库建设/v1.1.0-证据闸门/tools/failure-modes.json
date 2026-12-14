@@ -1,0 +1,46 @@
+[
+  {
+    "name": "paraphrased_quote_accepted_as_verbatim",
+    "status": "observed_and_handled",
+    "signal": "a candidate row carries a quote that is a paraphrase, a memory, or carried over from another case",
+    "mitigation": "G2 re-reads the named source file and compares the flattened quote as a literal substring; a paraphrase fails and lands in pending.json with gate quote_verified",
+    "evidence_artifact": "outputs/tools/selftest.py",
+    "evidence_note": "selftest case 'drift' plants a paraphrase and asserts rejection"
+  },
+  {
+    "name": "locator_points_at_the_wrong_line",
+    "status": "observed_and_handled",
+    "signal": "a file:line locator is well-formed but the quoted sentence is not on that line, typically after the material file was edited",
+    "mitigation": "G3 checks the quote against the line the locator names, not just the locator format",
+    "evidence_artifact": "outputs/tools/selftest.py",
+    "evidence_note": "selftest case 'shifted' plants sources/S02.md:2 for a sentence on line 9"
+  },
+  {
+    "name": "unobtained_full_text_licenses_a_term",
+    "status": "observed_and_handled",
+    "signal": "sources.json declares access_failed but the card file still exists on disk, so a readable-file check would let it through",
+    "mitigation": "a declared access_failed / missing / unread status outranks a readable file; the row is held with gate scope_recorded",
+    "evidence_artifact": "outputs/scripts/run.py"
+  },
+  {
+    "name": "direction_reversed_pair",
+    "status": "observed_and_handled",
+    "signal": "adsorption paired with desorption, or 孔容 paired with specific surface area",
+    "mitigation": "G5 mechanical conflict table rejects the pair; the table is deliberately small so it never guesses at semantics it cannot judge",
+    "evidence_artifact": "outputs/references/gating-rules.md"
+  },
+  {
+    "name": "same_paper_counted_as_two_works",
+    "status": "observed_and_handled",
+    "signal": "a paper arrives as both a main card and a supplementary entry",
+    "mitigation": "sources.json groups entries by literature_id and lists the extra ids under same_paper_entries; only one work is counted",
+    "evidence_artifact": "outputs/tools/selftest.py"
+  },
+  {
+    "name": "quantity_target_padded_by_invention",
+    "status": "guarded_by_design",
+    "signal": "fewer verified pairs than the target, tempting a filler row",
+    "mitigation": "the target is recorded in result.json quantity_gap and named in summary.md; no code path adds a row without a passing gate",
+    "evidence_artifact": "outputs/scripts/run.py"
+  }
+]

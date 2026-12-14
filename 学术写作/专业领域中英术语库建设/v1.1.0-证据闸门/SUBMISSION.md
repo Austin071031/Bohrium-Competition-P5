@@ -9,13 +9,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID |  |
+| Attempt ID | 162980 |
 | 挑战 ID | challenge-4ca18f1d |
 | 方向 | 上游证据真实性：五道闸门决定收录，抽取只产候选 |
 | 父版本 | v1.0.0-探针 |
 | 本地检查（py_compile）退出码 | 0 |
 | 本地检查（合成夹具端到端）退出码 | 0 |
 | 本地自检（tools/selftest.py） | 30/30 通过，退出码 0 |
+| 提交时间（北京时间） | 2026-12-15 00:34 |
+| 提交时状态 | 已入队（`state: queued`，`scoreIsFinal: false`，外层 `score: 0` 是排队占位） |
+| 包 | 17 个 outputs 文件、60086 字节；bundle 409313 字节，sha256 `9f28fd641c6ae8a98fc04079e28c57759fea40e5f8e249c94ad5578cd5041ce2` |
+| 查询命令 | `playground status --attempt-id 162980 --json` |
 
 ## 与另一方向的分工
 

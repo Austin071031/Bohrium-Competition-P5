@@ -1,0 +1,48 @@
+[
+  {
+    "name": "row_silently_dropped_between_versions",
+    "status": "observed_and_handled",
+    "signal": "a row of the incoming table appears in neither the new terms table nor the pending table",
+    "mitigation": "every incoming row must receive one of retain / merge / revise / hold; changes.json reports rows_in and rows_accounted, result.json reports ledger_balanced",
+    "evidence_artifact": "outputs/tools/selftest.py",
+    "evidence_note": "selftest asserts rows_in == rows_accounted == 7 and that all 7 rows have a disposition"
+  },
+  {
+    "name": "merge_without_a_recorded_destination",
+    "status": "observed_and_handled",
+    "signal": "two duplicate forms collapse into one with no note of where the folded row went",
+    "mitigation": "merge records term_id (the survivor), merged_from (the folded id), the folded alias, and the justification; the old id stays resolvable",
+    "evidence_artifact": "outputs/tools/selftest.py",
+    "evidence_note": "M-007 merges into M-002 and 孔容积 becomes an alias"
+  },
+  {
+    "name": "revision_renumbers_a_stable_id",
+    "status": "observed_and_handled",
+    "signal": "editing a row's fields produces a new id, breaking earlier citations",
+    "mitigation": "revisions keep the id; only merges retire one, and only into a recorded survivor",
+    "evidence_artifact": "outputs/scripts/run.py"
+  },
+  {
+    "name": "request_answered_with_invention",
+    "status": "observed_and_handled",
+    "signal": "a change request asks for a term the materials never support",
+    "mitigation": "the request is recorded as refused with a specific reason and a pending requested_addition row is left behind",
+    "evidence_artifact": "outputs/tools/selftest.py",
+    "evidence_note": "R05 asks for 回滞环 and is refused"
+  },
+  {
+    "name": "conflicting_pair_carried_forward_silently",
+    "status": "observed_and_handled",
+    "signal": "the incoming table pairs 孔容 with specific surface area and nothing calls it out",
+    "mitigation": "a small mechanical conflict table moves the row to hold with the conflict as the reason, rather than deleting it or keeping it quietly",
+    "evidence_artifact": "outputs/references/ledger-rules.md"
+  },
+  {
+    "name": "empty_or_unreadable_table_reported_as_success",
+    "status": "observed_and_handled",
+    "signal": "the incoming library is missing or has zero rows, and a summary still claims completion",
+    "mitigation": "all eight contract files are still written, but status is partial and the reason is named",
+    "evidence_artifact": "outputs/tools/selftest.py",
+    "evidence_note": "selftest case 'empty' asserts status == partial"
+  }
+]
