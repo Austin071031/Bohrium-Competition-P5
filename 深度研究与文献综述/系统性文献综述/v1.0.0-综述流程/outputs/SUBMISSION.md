@@ -82,4 +82,8 @@ python3 "$SKILL/scripts/run.py"
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | 一句话方向 |
 | --- | --- | --- | --- | --- |
-| 待填 | 待出分 | 待出分 | 五维全部 | v1.0.0 综述流程：一条命令出检索式/两轮筛选/质量评价/证据回链/冲突/空白/不确定性 |
+| 162002 | submitted/queued | 待出分 | 五维全部 | v1.0.0 综述流程：一条命令出检索式/两轮筛选/质量评价/证据回链/冲突/空白/不确定性 |
+
+提交时间：北京时间 2026-12-14 17:49；通道 `--bundle`；bundle sha256 `2e5b194188aed6e13349b3b7e9a99243358d6c566039feb92916736ae1928d94`（36 文件）；返回 `status=submitted`、`state=queued`、`score=0` 为排队占位、`countsTowardQuota=false`、额度已用 1/5。
+
+**本地 A/B verdict 摘要**（脚本退出码 **0**，`pass=true`，完整见包外 `_ab-real-slr/out/verdict.json`）：题面五维考察内容行为召回 1.000 vs 基础 0.231、字段覆盖 1.000 vs 0.460、precision 1.000、quote/locator veracity 1.000、材料级发现召回 0.833 持平；六条门限全 true。
