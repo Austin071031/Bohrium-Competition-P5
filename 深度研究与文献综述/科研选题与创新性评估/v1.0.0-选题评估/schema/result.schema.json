@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research-topic-novelty-assessment result.json",
+  "type": "object",
+  "required": ["case_id", "decomposition", "retrieval_plan", "tool_calls",
+               "evidence_matrix", "conflicts", "synthesis", "research_gaps",
+               "uncertainty", "run_status", "quality_metrics", "topic_assessment"],
+  "properties": {
+    "case_id": {"type": ["string", "null"]},
+    "research_question": {"type": ["string", "null"]},
+    "decomposition": {
+      "type": "object",
+      "required": ["sub_questions"],
+      "properties": {
+        "sub_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "aspect", "question", "depends_on"],
+            "properties": {
+              "id": {"type": "string"},
+              "aspect": {"type": "string"},
+              "question": {"type": "string"},
+              "depends_on": {"type": "array", "items": {"type": "string"}},
+              "parallelizable": {"type": "boolean"},
+              "search_terms": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "dependency_edges": {"type": "array"}
+      }
+    },
+    "retrieval_plan": {
+      "type": "object",
+      "properties": {
+        "steps": {"type": "array"},
+        "sources_readable": {"type": "array"},
+        "sources_unreadable": {"type": "array"},
+        "deduplicated_pairs": {"type": "integer"},
+        "executed_pairs": {"type": "integer"}
+      }
+    },
+    "tool_calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seq", "tool", "status"],
+        "properties": {
+          "seq": {"type": "integer"},
+          "tool": {"type": "string"},
+          "params": {"type": "object"},
+          "status": {"enum": ["ok", "partial", "empty", "failed", "skipped"]},
+          "error_class": {"type": ["string", "null"]},
+          "retries": {"type": "integer"}
+        }
+      }
+    },
+    "evidence_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "source_id", "locator", "quote"],
+        "properties": {
+          "evidence_id": {"type": "string"},
+          "sub_question_id": {"type": ["string", "null"]},
+          "source_id": {"type": "string"},
+          "locator": {
+            "type": "object",
+            "required": ["source_id", "quote"],
+            "properties": {
+              "page": {"type": ["integer", "null"]},
+              "line": {"type": ["integer", "null"]},
+              "source_id": {"type": "string"},
+              "quote": {"type": "string"}
+            }
+          },
+          "quote": {"type": "string", "minLength": 12},
+          "claim": {"type": ["string", "null"]},
+          "stance": {"enum": ["supports", "challenges", "qualifies", "quantitative", "neutral"]},
+          "kind": {"enum": ["prose", "caption", "table", "reference"]},
+          "quote_veracity": {"const": true},
+          "locator_veracity": {"const": true}
+        }
+      }
+    },
+    "conflicts": {"type": "array"},
+    "synthesis": {"type": "array"},
+    "research_gaps": {"type": "array"},
+    "uncertainty": {"type": "object"},
+    "run_status": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["success", "partial", "failed"]},
+        "limits": {"type": "array", "items": {"type": "string"}},
+        "outcome_note": {"type": "string"}
+      }
+    },
+    "quality_metrics": {
+      "type": "object",
+      "properties": {
+        "quote_veracity": {"type": "number", "minimum": 0, "maximum": 1},
+        "locator_veracity": {"type": "number", "minimum": 0, "maximum": 1},
+        "back_link_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "source_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "sub_question_coverage": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "six_point_coverage": {"type": "object"},
+    "contract_map": {"type": "object"},
+    "topic_assessment": {
+      "type": "object",
+      "required": ["problem_definition", "prior_work", "novelty", "feasibility"],
+      "properties": {
+        "problem_definition": {
+          "type": "object",
+          "properties": {
+            "problem_statement": {"type": ["string", "null"]},
+            "object": {"type": ["string", "null"]},
+            "key_variables": {"type": "array", "items": {"type": "string"}},
+            "comparison_baseline": {"type": ["string", "null"]},
+            "expected_conclusion": {"type": ["string", "null"]},
+            "falsification_condition": {"type": ["string", "null"]},
+            "statements": {"type": "array"},
+            "status": {"enum": ["reported", "no_evidence"]}
+          }
+        },
+        "prior_work": {
+          "type": "object",
+          "properties": {
+            "comparison_matrix": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source_id": {"type": ["string", "null"]},
+                  "evidence_id": {"type": ["string", "null"]},
+                  "task": {"type": ["string", "null"]},
+                  "method": {"type": ["string", "null"]},
+                  "metric": {"type": ["string", "null"]},
+                  "value": {"type": ["string", "null"]},
+                  "relation": {"enum": ["prior_work_reference", "reported_comparison", "context"]},
+                  "quote": {"type": "string"}
+                }
+              }
+            },
+            "status": {"enum": ["reported", "no_evidence"]}
+          }
+        },
+        "novelty": {
+          "type": "object",
+          "properties": {
+            "increment_ledger": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "innovation_type": {"enum": ["method", "data", "scenario", "conclusion", "unclassified"]},
+                  "covered_by_prior_work": {"type": "boolean"},
+                  "coverage_basis": {"type": "string"},
+                  "evidence_ids": {"type": "array", "items": {"type": "string"}}
+                }
+              }
+            },
+            "status": {"enum": ["reported", "no_evidence"]}
+          }
+        },
+        "feasibility": {
+          "type": "object",
+          "properties": {
+            "premises": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "premise": {"type": "string"},
+                  "basis": {"enum": ["material_stated", "assumption_unverified"]},
+                  "supported": {"type": "boolean"},
+                  "evidence_ids": {"type": "array", "items": {"type": "string"}}
+                }
+              }
+            },
+            "risk_statements": {"type": "array"},
+            "conditional_conclusion": {
+              "type": "object",
+              "properties": {
+                "verdict": {"enum": ["feasible", "conditional", "undetermined"]},
+                "statement": {"type": "string"}
+              }
+            },
+            "status": {"enum": ["reported", "no_evidence"]}
+          }
+        },
+        "deliverables_required": {"type": "array", "items": {"type": "string"}},
+        "all_present": {"type": "boolean"}
+      }
+    }
+  }
+}

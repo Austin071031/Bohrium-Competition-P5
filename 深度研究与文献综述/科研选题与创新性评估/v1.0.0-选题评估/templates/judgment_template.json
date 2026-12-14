@@ -1,0 +1,93 @@
+{
+  "_instructions": "Copy this file to /app/work/judgments/<sub_question_id>.json (one per candidate bundle). 'quote' must be copied character-for-character from the source or from the candidate text; a paraphrase is rejected by the gate. The four topic blocks are optional: anything you leave out is auto-assembled from gated evidence, and an item you supply always wins.",
+  "sub_question_id": "SQ1",
+  "evidence": [
+    {
+      "source_id": "S01",
+      "page": 1,
+      "line": 12,
+      "quote": "<verbatim text, no paraphrase, no ellipsis inside a sentence>",
+      "claim": "<one sentence this quote supports or challenges>",
+      "stance": "supports",
+      "confidence": "high",
+      "scope": "<where this holds and where it does not>"
+    }
+  ],
+  "conclusions": [
+    {
+      "statement": "<conclusion for this sub-question>",
+      "sub_question_id": "SQ1",
+      "evidence_ids": ["A0001"],
+      "confidence": "medium",
+      "scope": "<applicability>",
+      "caveats": ["<what would weaken it>"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "<what is in dispute>",
+      "sub_question_id": "SQ1",
+      "side_a": ["A0001"],
+      "side_b": ["A0002"],
+      "strength_note": "<which side has the stronger evidence, and why>",
+      "scope_note": "<which settings explain the disagreement>"
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "<unresolved question>",
+      "basis": "<the retrieval gap or material limit it rests on>",
+      "kind": "evidence_gap"
+    }
+  ],
+  "problem_definition": {
+    "_note": "Optional. Restate the proposal as a testable problem: object, key variables, comparison baseline, expected conclusion, falsification condition. Every item needs a quote or must be marked as an assumption.",
+    "problem_statement": "<one sentence: what is being tested, against what baseline>",
+    "object": "<research object / task boundary>",
+    "key_variables": ["<variable the claim turns on>"],
+    "comparison_baseline": "<the baseline the proposal must beat or match>",
+    "expected_conclusion": "<what result would confirm the proposal>",
+    "falsification_condition": "<what result would refute it>",
+    "statements": [
+      {"statement": "<what the material says>", "quote": "<verbatim>", "source_id": "S01",
+       "page": 1, "line": 12, "evidence_ids": ["E0001"]}
+    ]
+  },
+  "prior_work": {
+    "_note": "Optional. Compare against the nearest work on task / method / data / evaluation / conclusion, and state why a comparison is not direct when it is not.",
+    "comparison_matrix": [
+      {"source_id": "S02", "task": "<task>", "method": "<method>", "data": "<dataset>",
+       "evaluation": "<metric / protocol>", "conclusion": "<what it found>",
+       "directly_comparable": false, "not_comparable_reason": "<why not>"}
+    ],
+    "statements": [
+      {"statement": "<what the closest work already does>", "quote": "<verbatim>",
+       "source_id": "S02", "page": 3, "line": 8, "evidence_ids": ["E0007"]}
+    ]
+  },
+  "novelty": {
+    "_note": "Optional. Classify each claimed increment as method / data / scenario transfer / conclusion correction and say whether prior work already covers it.",
+    "increment_ledger": [
+      {"increment": "<claimed increment>", "innovation_type": "method|data|scenario|conclusion",
+       "covered_by_prior_work": false, "coverage_basis": "<which prior work, or why none>",
+       "evidence_ids": ["E0011"]}
+    ]
+  },
+  "feasibility": {
+    "_note": "Optional. Every premise must carry a quote or be labelled an unverified assumption. Never promote an assumption to a fact.",
+    "premises": [
+      {"premise": "<data availability / compute / time window / personnel>",
+       "quote": "<verbatim material statement, or null>", "source_id": "S01", "page": 1,
+       "line": 20, "evidence_ids": ["E0015"], "supported": true}
+    ],
+    "risk_statements": [
+      {"statement": "<failure risk>", "quote": "<verbatim>", "source_id": "S03",
+       "page": 5, "line": 2, "evidence_ids": ["E0019"]}
+    ],
+    "conditional_conclusion": {
+      "statement": "<feasible / conditional / not feasible, and under which premises>",
+      "verdict": "feasible|conditional|undetermined",
+      "evidence_ids": ["E0015"]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+EXAMPLE FIXTURE - synthetic note for interface demonstration, not a real paper.
+
+We propose to add frequency-enhancement blocks to channel-mixing forecast models to improve long-horizon accuracy.
+Our objective is to test whether the added blocks reduce MSE against a channel-mixing baseline at horizon 336.
+The key variable is the frequency block count, and our expected conclusion is a lower MSE, while a higher MSE would falsify the proposal.
+Prior work already proposes channel mixing on the same ETT benchmark, and that earlier work reports a 12.5% MSE reduction over the linear baseline.
+However, that prior work does not test frequency-enhancement blocks, so unlike prior work we differ in the method and not in the dataset.
+The dataset is the public ETT benchmark with 321 records, so data availability is not a blocker.
+Compute requires one GPU for about 40 hours, which restricts the experiment budget but remains available.
+A limitation of the frequency block is its sensitivity to horizon length, which is a failure risk on unseen domains.
+Evaluation uses MSE and MAE on a held-out split of the benchmark.
+The reported gain in the prior work is not significant after correcting for multiple comparisons.
