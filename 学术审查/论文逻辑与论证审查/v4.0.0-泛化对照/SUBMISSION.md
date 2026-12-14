@@ -4,11 +4,20 @@
 
 - Attempt：**160754**（本账号本题第 4 次，quota limit=5 used=4 refused=false）
 - 提交时间：2026-12-14 09:14（北京时间，平台 `created_at` 2026-12-14T01:14:29Z）
-- 状态：`submitted` / `scoringState.state=evaluating`，`scoreIsFinal=false`（`score: 0` 是排队占位，非终分）
+- 状态：`scored` / `scoringState.state=final`，`scoreIsFinal=true`；**得分 66.3333 / 100**（低于父版 v3 的 75.00，负增益）
+- 查询命令：`playground status --attempt-id 160754 --json`；查询时间 2026-12-14 10:40（北京时间）
 - 包：`outputs/SKILL.md` 一条 + 24 个运行文件，bundle 657,051 字节，sha256 `c0cce5f33d61cefee0c1c48caa22b3711f3241694d76fb7e9581051765cb8ce4`
 - 轨迹：真实技能臂子代理会话，`native_trace` 23/23 事件可用
 - 提交命令：`playground submit --challenge-id challenge-16d4414d --outputs v4.0.0-泛化对照 --trace <skill-subagent>.jsonl --model deepseek-v4.1-flash-1017 --harness dsh`
-- 父版：v3.0.0-同量核验（attempt 153006，75.00）
+- 父版：v3.0.0-同量核验（attempt 153006，75.00）；本版 66.3333，低于父版 8.67
+
+<!-- platform-verbatim attempt=160754 -->
+- status：scored；score：66.3333
+- resultsJson.harbor_status：scored；resultsJson.harbor_score：66.333333；harbor_errors：0
+- scoringState.scoreIsFinal：true；scoringState.state：final
+- scoringDetails.summary：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- execLog：无
+<!-- platform-verbatim-end -->
 
 ## 好任务
 
