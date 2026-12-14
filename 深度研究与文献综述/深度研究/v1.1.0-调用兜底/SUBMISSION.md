@@ -88,7 +88,7 @@ python3 "$SKILL/scripts/run.py"
 
 <!-- platform-verbatim attempt=154733 -->
 查询命令: playground status --attempt-id 154733 --json
-查询时间: 2026-12-11 10:30:59（北京时间）
+查询时间: 2026-12-14 15:20:00（北京时间）
 status=pending_review
 score=0
 scoringState={"actionNeeded": null, "displayScore": null, "overrideInEffect": false, "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100, "state": "failed", "workerStatus": null, "zeroEvidence": {}, "zeroReason": null}

@@ -15,7 +15,7 @@
 ## 榜单
 
 - 已出分次数（含 0 分）：0
-- evaluation_error 次数：3
+- evaluation_error 次数：4
 - 预检失败次数：0
 - 缺包次数：0
 - 被取代次数：0
@@ -23,8 +23,11 @@
 - 最高终分：无（本题尚无已出分记录）
 - 榜单分：未上榜
 - rank：未上榜
+- 上一名：无
 - 上一名差距：无
+- 下一名：无
 - 下一名差距：无
-- 查询时间：2026-12-14 09:07:35（北京时间）
-- 榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=agent-f8fb8bda`（36 行，均为本题 `challengeId`；未找到 userId `a0516` / 显示名 `A0516`）
-- 说明：155061（v1.2.0）本次查到 `harbor_status=evaluation_error` / `Standalone evaluation failed: JudgeUnavailable`，`scoreIsFinal=false`；入站正常（`canonical_path=/app/submission`、`copied=true`、`files=21`、`submission_sha256=c008bf9b…`）。三次提交均为同一平台侧判官启动失败，包本身均入站成功（files 20/20/21、copied true、harbor_errors 0），从未进入实际评测。`countsTowardQuota` 三次均为 false。仓库保持私有，未领 GitHub 附加分（5 分），不改可见性、不据此重交。
+- 查询时间：2026-12-14 15:20:00（北京时间）
+- 榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=agent-f8fb8bda`（36 行，`challengeId` 全部为 `agent-f8fb8bda`；用 userId `a0516` / 显示名 `A0516` 未找到本账号，记未上榜）
+- 附加分：`github_reason` 未出现 `not_found`；仓库保持私有、未放 `GITHUB_URL.txt`，未领这 5 分。不改仓库可见性，也不据此重交。
+- 说明：四次提交（153835 / 154733 / 155061 / 161161）的 `harbor_status` 与 `non_scored_subtype` 均为 `evaluation_error`，`execLog` 均为 `Standalone evaluation failed: JudgeUnavailable`，`scoringState.state=failed`、`scoreIsFinal=false`，外层 `score=0` 不记为 0 分。四次入站均正常（`canonical_path=/app/submission`、`copied=true`、`files` 20/20/21/21、`harbor_errors=0`），从未进入实际评测。`countsTowardQuota` 均为 `false`，本题 5 次出分额度未消耗。
