@@ -15,7 +15,7 @@
 | 包入口 | `/app/submission/SKILL.md` |
 | 单命令 | `python3 /skills/weekly-skill/scripts/run.py` |
 | 两段式 | `run.py prepare` → 改写 `/app/work/rewrites.json` → `run.py finalize` |
-| 自检 | `python3 scripts/selftest.py`（17 条断言，全过） |
+| 自检 | `python3 scripts/selftest.py`（21 条断言，全过） |
 | 文件数 | 12 个文本文件，无 `.docx`/`.pdf`/`.png` 等非法类型 |
 
 ---
@@ -44,7 +44,7 @@
 | --- | --- |
 | `SKILL.md` | 入口：触发条件、两段式流程、R1–R4 改写规则、闸门清单、状态口径、限制 |
 | `scripts/run.py` | 全部机制：抽段、诊断、闸门、契约预填、产物落盘 |
-| `scripts/selftest.py` | 17 条断言，证明闸门既不漏拦也不误拦 |
+| `scripts/selftest.py` | 21 条断言，证明闸门既不漏拦也不误拦 |
 | `README.md` | 中文使用说明：安装、调用、输入输出、闸门、限制 |
 | `CHANGELOG.md` | 版本变更 |
 | `SUBMISSION.md` | 本文件（M01 组成部分） |
@@ -102,6 +102,9 @@
 - **闸门是词法代理**：忠实但换用全新词汇的改写可能被回退（保守方向误拦）。本次 B 组三案例共 0 次回退，但这不能证明在所有题材上都不会误拦。
 - **只有三案例，且是自建复现材料**：C01/C02/C03 按题面结构自建，不是官方隐藏案例。官方固定案例的降维表现未验证。
 - **签名与范围限制同 SKILL.md 所述**：只读 OOXML 文本层；确定性回退不做句内重排。
+- **冻结产物与复跑的一处差异**：b/results/B_c02.result.json 是提交前冻结版本，其中 E04 因 generality kept but conditions dropped: ['显著'] 被闸门回退；提交后同流程复跑该段可一次通过。冻结版四道门仍全过，故未改产物，仅在此记录差异。
+- **已知最弱一行**：C03 E01 去掉了套话框架，但方向闸门把 increasing 视作方向 token，成稿仍保留 "has drawn increasing research attention"。保留的代价小于回退，但它是本组交付里最像原味 AI 舀句的一句。
+- **文档勘误**：提交包内 README / CHANGELOG / 本文件的断言数写作 17，实跑 scripts/selftest.py 为 21 条（10 拦 + 3 放 + 4 确定性改写 + 4 post_clean/label）。已在本轮更正，不影响已提交包的功能代码。
 
 
 ---

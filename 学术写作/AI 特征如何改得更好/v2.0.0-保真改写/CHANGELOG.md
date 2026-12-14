@@ -13,7 +13,7 @@
 - **段落级结构识别**：区分编号目标与只读段落；只读段落进 `locked_paragraphs`，可被引用但永不编辑。
 - **Markdown 输入**：除 `.docx` 外支持 `.md`/`.txt`，`[[...]]` 标出高亮片段，便于本地与公开开发案例复现。
 - **`replacements.md`**：按序输出的可替换正文。
-- **`scripts/selftest.py`**：17 条断言（10 违约必拦、3 忠实必放、4 确定性改写必须通顺）。
+- **`scripts/selftest.py`**：21 条断言（10 违约必拦、3 忠实必放、4 确定性改写必须通顺）。
 - **确定性回退的语法护栏**：`_malformed()` 拒绝悬空连接词、顿号残句、CJK 占比骤降、`a and` 类断缝；两遍制（先允许删句，失败再退到只删标点段）。
 
 ### 变更
@@ -31,3 +31,9 @@
 ### 继承
 
 - 父版 `v1.0.0-探针` 的 `case_id` / `result` / `evidence` / `status` / `uncertainties` 外层字段与 `output_contract` 预填约定。
+
+## 提交后勘误（attempt 162705 之后）
+
+- 文档中的断言数由 17 更正为 21（实跑 scripts/selftest.py 输出 21 条 PASS）。仅文档更正，scripts/ 未改。
+- 补记 b/results/B_c02.result.json 冻结版 E04 曾被闸门回退（显著 条件丢失）的差异。
+- 补记 C03 E01 方向闸门对 increasing 的处理是最弱一行。
