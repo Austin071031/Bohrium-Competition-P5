@@ -88,8 +88,15 @@ python3 "$SKILL/scripts/run.py"
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | A/B verdict | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| 待填 | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；题面考察内容 recall 1.00 vs 0.10、盲判材料级召回 9/18 vs 8/18 | 比较字段与判读收敛：透传 + 保守派生 + Agent 值校验、词边界立场判定、删离题兜底、汇总判断与三类失败分述 |
+| 155061 | evaluation_error | evaluation_error | 实际效果 40 / 使用增益 25 / 可靠体验 10 | `_ab-real/out/verdict.json`：`pass=true`，`score_ab.py` 退出码 0；题面考察内容 recall 1.00 vs 0.10、盲判材料级召回 9/18 vs 8/18 | 比较字段与判读收敛：透传 + 保守派生 + Agent 值校验、词边界立场判定、删离题兜底、汇总判断与三类失败分述 |
 
 <!-- platform-verbatim attempt=155061 -->
-提交已受理：status=`submitted`，`scoringState.state=queued`，`score=0` 且 `scoreIsFinal=false`（排队中的 0，不计为已出分），`countsTowardQuota=false`，`createdAt=2026-12-11T07:44:14+00:00`（北京时间 2026-12-11 15:44:14）。查询 `playground status --attempt-id 155061 --json` 时 `execStatus` 仍为空、`execLog` 尚未产生。
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": true, "credential_values_omitted": [redacted]], "source_path": "[internal-path]", "submission_sha256": "c008bf9b5b5763c8c6ab77ea4b28e9e66e9df1e36fc465a937e9dd58b107554f", "files": 21}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
 <!-- platform-verbatim-end -->
