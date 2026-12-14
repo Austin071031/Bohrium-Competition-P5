@@ -3,7 +3,7 @@
 - 赛道：深度研究与文献综述
 - 挑战 ID：`challenge-041f89c5`
 - 题目链接：https://play.bohrium.com/challenge/challenge-041f89c5
-- GitHub 作品链接：https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/深度研究与文献综述/科研选题与创新性评估/v1.0.0-选题评估
+- GitHub 作品链接：https://github.com/Austin071031/Bohrium-Competition-P5/tree/cursor/research-topic-novelty-5db4/深度研究与文献综述/科研选题与创新性评估/v1.0.0-选题评估（仓库为私有；`main` 为保护分支，作品落在特性分支 `cursor/research-topic-novelty-5db4`，合入后走 `main` 路径）
 
 ## 题目要点（只取自 `GET /api/challenges/{id}` 的 content）
 
@@ -16,7 +16,7 @@
 
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| v1.0.0-选题评估 | `v1.0.0-选题评估/` | <!-- ATTEMPT --> | 待出分 | 待出分 | 四项选题交付：可检验问题定义 + 任务/方法/数据/评价/结论比较矩阵 + 创新点增量台账（逐条覆盖判定）+ 带条件可行性判断（前提有来源或标假设）；十方面恒全量拆解；fail-closed 闸门；selftest PASS 61/61 |
+| v1.0.0-选题评估 | `v1.0.0-选题评估/` | 161976 | 已入队（`worker_status: queued`，`job_id` 132129）；返回的 `score: 0` 是排队占位 | 待出分 | 四项选题交付：可检验问题定义 + 任务/方法/数据/评价/结论比较矩阵 + 创新点增量台账（逐条覆盖判定）+ 带条件可行性判断（前提有来源或标假设）；十方面恒全量拆解；fail-closed 闸门；selftest PASS 61/61 |
 
 ## A/B 验证摘要（本地真实材料，不进提交包）
 

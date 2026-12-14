@@ -105,4 +105,15 @@ python3 "$SKILL/scripts/run.py"
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | 一句话方向 |
 | --- | --- | --- | --- | --- |
-| <!-- ATTEMPT --> | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 创新增益 15 / 可靠体验 10 / 生态贡献 10 | v1.0.0 四项选题交付：可检验问题定义 + 任务/方法/数据/评价/结论比较矩阵 + 创新点增量台账（逐条覆盖判定）+ 带条件可行性判断（前提有来源或标假设）；十方面恒全量拆解；fail-closed 闸门；selftest PASS 61/61 |
+| 161976 | 已入队（`worker_status: queued`，`job_id` 132129） | 待出分（返回的 `score: 0` 是排队占位） | 实际效果 40 / 使用增益 25 / 创新增益 15 / 可靠体验 10 / 生态贡献 10 | v1.0.0 四项选题交付：可检验问题定义 + 任务/方法/数据/评价/结论比较矩阵 + 创新点增量台账（逐条覆盖判定）+ 带条件可行性判断（前提有来源或标假设）；十方面恒全量拆解；fail-closed 闸门；selftest PASS 61/61 |
+
+### 提交记录（北京时间 2026-12-14 17:39）
+
+- 命令：`playground submit --challenge-id challenge-041f89c5 --bundle playground-arm-v1.0.0.zip --raw-messages native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness "DeepSeek Harness"`
+- attempt_id：`161976`；attempt_url：https://play.bohrium.com/#challenge/challenge-041f89c5
+- 包：`bundle_sha256 d29b43ae700fe4f721df92b6e91821b39daf33998d2ee448e113831f9f461b59`，`bytes 1355045`，`entries 35`
+- 轨迹：`native_trace_sha256 26967e08f2b30ce70a7359574bec2205a420a0855ae97fecf3e845541c35513b`，`bytes 1200153`，380 个可用事件
+- 额度：`contest_upload_quota used=1 / limit=5`（本账号本题第一次提交）
+- 提交后返回状态：`status: submitted`，`worker_status: queued`。`score: 0` 是排队占位，不是终分
+- 平台评语：尚未返回；出分后原样归档到本表下方，不作为下一版改动清单
+- 提交分支：`cursor/research-topic-novelty-5db4`（`main` 为保护分支，按仓库约定走特性分支）
