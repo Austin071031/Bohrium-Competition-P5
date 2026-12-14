@@ -1,0 +1,20 @@
+{
+  "case_id": "SYN-c01-basic",
+  "genre": "discussion",
+  "style": {
+    "language": "zh",
+    "genre": "discussion",
+    "word_range": {"min": 120, "max": 520}
+  },
+  "outline": [
+    {"id": "O01", "source_status": "研究事实", "text": "处理组反应时间中位数低于对照组（1.8 s 对 2.4 s）"},
+    {"id": "O02", "source_status": "设计边界", "text": "样本来自单一中心的成人受试者，结论仅适用于该人群"},
+    {"id": "O03", "source_status": "阴性结果", "text": "两组的准确率差异未达到统计显著"},
+    {"id": "O04", "source_status": "待核实", "text": "会不会还有别的未测量因素影响了反应时间"},
+    {"id": "O05", "source_status": "建议", "text": "在多中心重复该实验并加入眼动测量"}
+  ],
+  "materials": [
+    "materials/research_record.md",
+    "materials/outline.md"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "SYN-c02-advanced",
+  "genre": "discussion",
+  "style": {
+    "language": "en",
+    "genre": "discussion",
+    "word_range": {"min": 90, "max": 400}
+  },
+  "outline": [
+    {"id": "O01", "source_status": "established", "text": "the treated group reached a lower median reaction time (1.8 s vs 2.4 s)"},
+    {"id": "O02", "source_status": "design_boundary", "text": "the sample covered adult participants at a single centre only"},
+    {"id": "O03", "source_status": "negative_result", "text": "the accuracy difference did not reach significance"},
+    {"id": "O04", "source_status": "unverified", "text": "whether some unmeasured factor also shaped the reaction time"},
+    {"id": "O05", "source_status": "future", "text": "repeating the experiment across several centres with eye-tracking"}
+  ],
+  "materials": [
+    "materials/research_record.md",
+    "materials/outline.md"
+  ]
+}
