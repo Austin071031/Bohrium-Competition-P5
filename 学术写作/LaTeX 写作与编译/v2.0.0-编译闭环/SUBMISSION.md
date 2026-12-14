@@ -87,5 +87,7 @@ README.md / CHANGELOG.md    用法与版本变更
 
 本地检查：`selftest.py` 全部断言通过；`ab/compare.py` 判定 Skill 臂在全部 17 个评分维度不输基础臂（0 项落后）；A/B 对照见 `ab/ab-report.txt`。
 
+回写状态：本次提交已在本地 commit `48f6aa2`。推送 `origin/main` 时本机到 `github.com:443` 连接超时（`Failed to connect ... port 443`），两次重试均失败，故远程尚未更新；待网络恢复后重推该 commit 即可，无需重提。远端地址 `https://github.com/Austin071031/Bohrium-Competition-P5.git`。
+
 Skill 相对基础臂的增量：`fact_verification`（数字来源分类 citation/material/internal/unattributed）、被引条目 DOI/venue 强制字段、`post_heal_audit`（修复/残留分别计数）、`diagnostics_post_heal`。基础臂同条件 A/B 的 result.json 无以上任一字段。
 
