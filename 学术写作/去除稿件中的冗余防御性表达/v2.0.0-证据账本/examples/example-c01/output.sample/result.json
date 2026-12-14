@@ -1,0 +1,53 @@
+{
+  "case_id": "EXAMPLE-c01",
+  "result": {
+    "text": "# Discussion\n\nThe prototype detector reached 91% precision on the held-out set of 240 slides. Calibration slides were not randomized across operators. Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9). A stated limitation is single-site capture over eight weeks. Future work could test whether drift correction changes recall.\n"
+  },
+  "evidence": [
+    {
+      "change": "removed set_up_then_deny",
+      "removed_text": "Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability.",
+      "locator": "source_discussion.txt:2",
+      "basis": "over-broad claim set up and then denied",
+      "script": "run.py:490"
+    },
+    {
+      "change": "removed unfounded_doubt",
+      "removed_text": "Unmeasured scanner drift, which this study did not record, might still overturn the precision result, so readers should remain cautious about the primary finding.",
+      "locator": "source_discussion.txt:5",
+      "basis": "doubt cast on a reported finding, not supported by the materials",
+      "script": "run.py:490"
+    }
+  ],
+  "status": "完成",
+  "status_reason": "Ledger complete; every removal traces to a material line.",
+  "outcome": "success",
+  "uncertainties": [],
+  "delivery_errors": [],
+  "removed_count": 2,
+  "kept_count": 5,
+  "output_contract": {
+    "case_id": "EXAMPLE-c01",
+    "result": {
+      "text": "# Discussion\n\nThe prototype detector reached 91% precision on the held-out set of 240 slides. Calibration slides were not randomized across operators. Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9). A stated limitation is single-site capture over eight weeks. Future work could test whether drift correction changes recall.\n"
+    },
+    "evidence": [
+      {
+        "change": "removed set_up_then_deny",
+        "removed_text": "Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability.",
+        "locator": "source_discussion.txt:2",
+        "basis": "over-broad claim set up and then denied",
+        "script": "run.py:490"
+      },
+      {
+        "change": "removed unfounded_doubt",
+        "removed_text": "Unmeasured scanner drift, which this study did not record, might still overturn the precision result, so readers should remain cautious about the primary finding.",
+        "locator": "source_discussion.txt:5",
+        "basis": "doubt cast on a reported finding, not supported by the materials",
+        "script": "run.py:490"
+      }
+    ],
+    "status": "完成",
+    "uncertainties": []
+  }
+}

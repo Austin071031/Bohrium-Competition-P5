@@ -1,0 +1,3 @@
+# Discussion
+
+The prototype detector reached 91% precision on the held-out set of 240 slides. Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability. Calibration slides were not randomized across operators. Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9). Unmeasured scanner drift, which this study did not record, might still overturn the precision result, so readers should remain cautious about the primary finding. A stated limitation is single-site capture over eight weeks. Future work could test whether drift correction changes recall.

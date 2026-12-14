@@ -1,0 +1,74 @@
+{
+  "case_id": "EXAMPLE-c01",
+  "manuscript": "materials\\manuscript.md",
+  "research_records": [
+    "materials\\research_record.md"
+  ],
+  "editorial_requirements": [
+    "materials\\editorial_requirements.md"
+  ],
+  "task_present": false,
+  "sentences": [
+    {
+      "index": 1,
+      "sentence": "# Discussion\n\nThe prototype detector reached 91% precision on the held-out set of 240 slides.",
+      "locator": "source_discussion.txt:1",
+      "disposition": "unclassified",
+      "action": "keep",
+      "basis": "no material basis either way; kept conservatively"
+    },
+    {
+      "index": 2,
+      "sentence": "Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability.",
+      "locator": "source_discussion.txt:2",
+      "disposition": "set_up_then_deny",
+      "action": "remove",
+      "basis": "over-broad claim set up and then denied"
+    },
+    {
+      "index": 3,
+      "sentence": "Calibration slides were not randomized across operators.",
+      "locator": "source_discussion.txt:3",
+      "disposition": "fact",
+      "action": "keep",
+      "basis": "sentence present in the study materials"
+    },
+    {
+      "index": 4,
+      "sentence": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9).",
+      "locator": "source_discussion.txt:4",
+      "disposition": "fact",
+      "action": "keep",
+      "basis": "sentence present in the study materials"
+    },
+    {
+      "index": 5,
+      "sentence": "Unmeasured scanner drift, which this study did not record, might still overturn the precision result, so readers should remain cautious about the primary finding.",
+      "locator": "source_discussion.txt:5",
+      "disposition": "unfounded_doubt",
+      "action": "remove",
+      "basis": "doubt cast on a reported finding, not supported by the materials"
+    },
+    {
+      "index": 6,
+      "sentence": "A stated limitation is single-site capture over eight weeks.",
+      "locator": "source_discussion.txt:6",
+      "disposition": "necessary_limit",
+      "action": "keep",
+      "basis": "reported design limit"
+    },
+    {
+      "index": 7,
+      "sentence": "Future work could test whether drift correction changes recall.",
+      "locator": "source_discussion.txt:7",
+      "disposition": "recommendation",
+      "action": "keep",
+      "basis": "author-stated next step"
+    }
+  ],
+  "removed": [
+    2,
+    5
+  ],
+  "notes": []
+}

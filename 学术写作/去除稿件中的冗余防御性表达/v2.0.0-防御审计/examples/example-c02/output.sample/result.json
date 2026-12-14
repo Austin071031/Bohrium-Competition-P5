@@ -1,0 +1,57 @@
+{
+  "case_id": "EXAMPLE-c02",
+  "result": {
+    "text": "# Discussion\n\nThe catalyst reached 87% conversion over six cycles. Feedstock batches were not randomized. Selectivity did not improve over the reference catalyst (Δ = -0.6 percentage points, 95% CI -3.0 to +1.8). A stated limitation is single-reactor testing over six cycles. Follow-up work could test whether a larger reactor changes selectivity.\n"
+  },
+  "evidence": [
+    {
+      "change": "removed set-up-then-deny overclaim",
+      "invariant": "D2",
+      "removed_text": "It may plausibly hold for every feedstock and every reactor scale; we cannot however claim such universal validity.",
+      "locator": "source_discussion.txt:2",
+      "basis": "no material line supports the removed wording",
+      "script": "run.py:464"
+    },
+    {
+      "change": "dropped unfounded doubt",
+      "invariant": "D1",
+      "removed_text": "Trace-metal impurities, which this study did not measure, could still overturn the conversion result.",
+      "locator": "source_discussion.txt:5",
+      "basis": "no material line supports the removed wording",
+      "script": "run.py:464"
+    }
+  ],
+  "status": "完成",
+  "status_reason": "Audit clean: no unfounded doubt, overclaim or empty caveat survives.",
+  "outcome": "success",
+  "uncertainties": [],
+  "audit_passed": true,
+  "findings_count": 2,
+  "dropped_boundary_count": 0,
+  "output_contract": {
+    "case_id": "EXAMPLE-c02",
+    "result": {
+      "text": "# Discussion\n\nThe catalyst reached 87% conversion over six cycles. Feedstock batches were not randomized. Selectivity did not improve over the reference catalyst (Δ = -0.6 percentage points, 95% CI -3.0 to +1.8). A stated limitation is single-reactor testing over six cycles. Follow-up work could test whether a larger reactor changes selectivity.\n"
+    },
+    "evidence": [
+      {
+        "change": "removed set-up-then-deny overclaim",
+        "invariant": "D2",
+        "removed_text": "It may plausibly hold for every feedstock and every reactor scale; we cannot however claim such universal validity.",
+        "locator": "source_discussion.txt:2",
+        "basis": "no material line supports the removed wording",
+        "script": "run.py:464"
+      },
+      {
+        "change": "dropped unfounded doubt",
+        "invariant": "D1",
+        "removed_text": "Trace-metal impurities, which this study did not measure, could still overturn the conversion result.",
+        "locator": "source_discussion.txt:5",
+        "basis": "no material line supports the removed wording",
+        "script": "run.py:464"
+      }
+    ],
+    "status": "完成",
+    "uncertainties": []
+  }
+}

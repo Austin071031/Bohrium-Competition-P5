@@ -1,0 +1,25 @@
+{
+  "case_id": "EXAMPLE-c02",
+  "source": "materials\\manuscript.md",
+  "findings": [
+    {
+      "invariant": "D2",
+      "action": "removed set-up-then-deny overclaim",
+      "text": "It may plausibly hold for every feedstock and every reactor scale; we cannot however claim such universal validity.",
+      "repaired": "",
+      "locator": "source_discussion.txt:2",
+      "basis": "no material line supports the removed wording"
+    },
+    {
+      "invariant": "D1",
+      "action": "dropped unfounded doubt",
+      "text": "Trace-metal impurities, which this study did not measure, could still overturn the conversion result.",
+      "repaired": "",
+      "locator": "source_discussion.txt:5",
+      "basis": "no material line supports the removed wording"
+    }
+  ],
+  "dropped_boundaries": [],
+  "passed": true,
+  "notes": []
+}
