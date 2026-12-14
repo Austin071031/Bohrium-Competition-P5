@@ -31,13 +31,13 @@
 - 预检失败次数：0
 - 缺包次数：0
 - 被取代次数：0
-- 待出分次数：1（v1.2.0，attempt 161836，排队位置 355）
+- 待出分次数：1（v1.2.0，attempt 161836，仍排队、未进评测）
 - 最高终分：72（v1.1.1，attempt 158112）
 - 榜单分：72.0
 - rank：51（共 59 行）
 - 上一名差距：0.25（rank 50，hyx，attempts 4，score 72.25）
 - 下一名差距：1.25（rank 52，曹胜权，attempts 2，score 70.75）
-- 查询时间：2026-12-14 16:44（北京时间）
+- 查询时间：2026-12-14 17:56（北京时间）
 
 接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-c6011c12`（单题榜，共 59 行）。账号 `a0516`（A0516）出现在该题单题榜内，rank 51，score 72.0，attempts 2，与本题最高终分 72 一致；attempt 161836 仍在排队、未进入评分，故榜单分未变（榜单的 attempts 计数也暂不计入）。榜单接口未返回 `github_reason: not_found`，GitHub 附加分不涉及本次写回；仓库保持私有，未领这 5 分，也不据此重交。
 
