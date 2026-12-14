@@ -17,5 +17,23 @@
 | 父版本 | 无 |
 | 本地检查（夹具跑骨架前）退出码 | （无先前失败；首次夹具即为本次） |
 | 本地检查（夹具跑骨架后）退出码 | 0 |
+| 状态 | 待出分（`status: pending_review`，`scoringState.state: failed`，`harbor_status: needs_review`） |
+| 得分 | 未出分（外层 `score: 0` 为占位，`scoreIsFinal: false`，不是成绩） |
+| 查询命令 | `playground status --attempt-id 138073 --json` |
+| 查询时间（北京时间） | 2026-12-14 19:46 |
 
 一句话方向：能跑通的最小保真改写骨架，只做空白压缩与连续完全重复句删除，不加方向检查。
+
+<!-- platform-verbatim attempt=138073
+status: pending_review
+execStatus: completed
+resultsJson.harbor_status: needs_review
+resultsJson.non_scored_subtype: needs_review
+scoringState.state: failed
+scoringState.scoreIsFinal: false
+score: 0
+outcome: null
+execLog: null
+createdAt: 2026-12-02T16:33:08+00:00
+updatedAt: 2026-12-02T17:20:51+00:00
+-->
