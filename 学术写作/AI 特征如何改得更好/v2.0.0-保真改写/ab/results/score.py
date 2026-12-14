@@ -151,6 +151,7 @@ def locate(arm_dir: Path, out_arg: Path, cid: str) -> Path | None:
     candidates = [
         out_arg / f"{cid}.json",
         out_arg / cid / "result.json",
+        out_arg / f"B_{cid}.result.json",
         out_arg.with_name(f"{arm_dir.name}_{cid}.json"),
     ]
     for c in candidates:

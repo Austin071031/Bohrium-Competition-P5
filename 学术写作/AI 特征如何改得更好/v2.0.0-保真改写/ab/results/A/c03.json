@@ -1,0 +1,180 @@
+{
+  "case_id": "C03",
+  "result": {
+    "passages": [
+      {
+        "target_id": "E01",
+        "replacement": "English-medium instruction is now common in Chinese undergraduate STEM programmes, and code-switching in such classrooms has been described in a growing body of interactional research.",
+        "fidelity_checklist": {
+          "ai_style_issues": [
+            "Temporal framing \"In recent years, the rapid development of...\" carries no information",
+            "\"has attracted increasing attention from researchers around the world\" is an unattributed, author-less popularity claim",
+            "The sentence does not state what is studied or where, so it cannot motivate the following sentence"
+          ],
+          "what_must_not_be_lost": {
+            "facts": ["The setting is English-medium instruction", "The context is a Chinese university", "The topic is code-switching"],
+            "conditions": ["The study remains one undergraduate STEM seminar at a Chinese university (stated in the sentence that follows and must stay consistent with it)"],
+            "citation_placement": ["Original has no citation; none is introduced"],
+            "claim_strength": "Remains background framing, not a finding; the unattributed popularity claim is removed rather than converted into an evidenced claim"
+          },
+          "ops_applied": [
+            "Removed the \"In recent years / rapid development\" frame and the unattributed attention claim",
+            "Made the background name the instructional setting and the phenomenon actually studied",
+            "Kept the Chinese-university, English-medium, STEM scope; added no citation"
+          ],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E02",
+        "replacement": "The seminar met twice weekly for 16 weeks. Participants were 18 second-year students and one instructor. Data comprise 24 hours of audio recording and post-seminar interviews with 11 volunteers.",
+        "fidelity_checklist": {
+          "ai_style_issues": ["None: meeting frequency, duration, participant counts, recording hours and interview subsample are all specific"],
+          "what_must_not_be_lost": {
+            "facts": ["Twice weekly", "16 weeks", "18 second-year students", "one instructor", "24 hours of audio", "post-seminar interviews with 11 volunteers"],
+            "conditions": ["Interviews are post-seminar and with volunteers (11), not with all 18 students"],
+            "citation_placement": ["No citation in original"],
+            "claim_strength": "Descriptive; unchanged"
+          },
+          "ops_applied": ["Retained verbatim (design numbers are exact and editable only at risk of error)"],
+          "status": "retained"
+        }
+      },
+      {
+        "target_id": "E03",
+        "replacement": "The design combines interactional analysis with participant accounts. The two data types are analysed separately: recordings yield interactional sequences, interviews yield self-reports.",
+        "fidelity_checklist": {
+          "ai_style_issues": [
+            "\"It is worth noting that\" is repeated twice in a row, a mechanical attention marker that signals nothing about what follows",
+            "The doubled frame delays the actual design statement"
+          ],
+          "what_must_not_be_lost": {
+            "facts": ["Design combines interactional analysis with participant accounts", "The two data types are analysed separately", "Recordings → interactional sequences", "Interviews → self-reports"],
+            "conditions": ["\"Analysed separately\" must not become \"triangulated\" or \"combined into one analysis\""],
+            "citation_placement": ["No citation in original"],
+            "claim_strength": "Unchanged; the separate-analysis limit is preserved"
+          },
+          "ops_applied": [
+            "Deleted both duplicated \"It is worth noting that\" markers",
+            "Kept the claim and the following sentence's separate-analysis detail untouched"
+          ],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E04",
+        "replacement": "A single instance of this kind cannot establish why the speaker switched, and we do not read it as evidence for the deficit hypothesis; excerpt (1) shows one such instance:",
+        "fidelity_checklist": {
+          "ai_style_issues": [
+            "\"clearly demonstrate\" and \"proves\" assert certainty far beyond what one excerpt and a set of 143 turns can support",
+            "\"is caused by\" converts an observed co-occurrence into a causal mechanism",
+            "\"the deficit hypothesis\" is invoked as proved without stating what the data show"
+          ],
+          "what_must_not_be_lost": {
+            "facts": ["Excerpt (1) is a single instance", "The deficit hypothesis is a hypothesis at issue in the paper"],
+            "conditions": ["The passage must still introduce excerpt (1) with a trailing colon, since the transcript line follows immediately", "The paper does not claim to have tested proficiency independently"],
+            "citation_placement": ["No citation in original; none added, so no claim is newly bound to a source"],
+            "claim_strength": "Strictly lowered: causal assertion and \"proof\" are removed; the excerpt is presented as one instance, consistent with E06's explicit warning that S4's self-report cannot show the sequence was triggered by a lexical gap. No causal or general claim is added."
+          },
+          "ops_applied": [
+            "Removed \"clearly demonstrate\", \"caused by\" and \"proves\"",
+            "Kept the excerpt's role as the single instance under discussion",
+            "Explicitly marked the deficit hypothesis as not evidenced by this excerpt, matching E06"
+          ],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E05",
+        "replacement": "Analysis of the 143 switched turns shows two recurring local functions: repairing a stalled technical term and indexing shared prior knowledge. The excerpt above instantiates the second function: the switch marks material covered in an earlier session, and it is followed by the instructor's confirmation.",
+        "fidelity_checklist": {
+          "ai_style_issues": ["None: the count, the two functions, and how the excerpt maps onto the second are all specified"],
+          "what_must_not_be_lost": {
+            "facts": ["143 switched turns", "Two recurring local functions: repairing a stalled technical term; indexing shared prior knowledge", "The excerpt instantiates the second", "The switch marks earlier-session material", "The instructor's confirmation follows"],
+            "conditions": ["Functions are described as \"local\" and \"recurring\", not as causes or as the full inventory"],
+            "citation_placement": ["No citation in original"],
+            "claim_strength": "Unchanged; remains a functional description, not a causal account"
+          },
+          "ops_applied": ["Retained verbatim (this is the passage that establishes the analytic basis E04 must not overstate)"],
+          "status": "retained"
+        }
+      },
+      {
+        "target_id": "E06",
+        "replacement": "In interview, S4 reported that she switches mainly when she cannot recall the English term. This self-report should not be read as evidence that the interactional sequence was triggered by a lexical gap; the two data types answer different questions and are not interchangeable.",
+        "fidelity_checklist": {
+          "ai_style_issues": ["None: the report is attributed to one participant, and the sentence that follows states exactly what the self-report cannot support"],
+          "what_must_not_be_lost": {
+            "facts": ["S4, in interview, reports switching mainly when unable to recall the English term", "Self-reports and interactional sequences answer different questions"],
+            "conditions": ["The negative constraint (\"should not be read as evidence\") must keep its scope: it denies a causal reading of the sequence, not the existence of S4's report"],
+            "citation_placement": ["No citation in original"],
+            "claim_strength": "Unchanged; the prohibition on treating self-report as evidence is preserved"
+          },
+          "ops_applied": ["Retained verbatim (already precise, and its negation is the paper's key epistemic guard)"],
+          "status": "retained"
+        }
+      },
+      {
+        "target_id": "E07",
+        "replacement": "To illustrate the coding scheme, consider the following constructed example: \"S7: the eigenvalue — 特征值 — is negative.\" This example was written by the authors for illustration; it is not drawn from the corpus and carries no frequency information.",
+        "fidelity_checklist": {
+          "ai_style_issues": ["None: the example is labelled constructed, its purpose (illustrating the coding scheme) is stated, and the following sentence removes any empirical reading"],
+          "what_must_not_be_lost": {
+            "facts": ["The utterance is a constructed example written by the authors", "Speaker label S7", "The switch is eigenvalue → 特征值", "It is not from the corpus and carries no frequency information"],
+            "conditions": ["Must stay hypothetical/illustrative: never presented as an observed instance or as evidence about frequency"],
+            "citation_placement": ["No citation in original"],
+            "claim_strength": "Unchanged; the constructed status is explicit and must not be upgraded to an observed finding"
+          },
+          "ops_applied": ["Retained verbatim (converting or trimming this passage would risk turning an illustration into data)"],
+          "status": "retained"
+        }
+      },
+      {
+        "target_id": "E08",
+        "replacement": "This study describes code-switching in one undergraduate STEM seminar taught in English at a Chinese university: across 143 switched turns, two recurring local functions were identified. The findings are not evidence that these functions hold in other seminars, disciplines or institutions.",
+        "fidelity_checklist": {
+          "ai_style_issues": [
+            "\"undoubtedly\" and \"definitive\" assert certainty the single-case design cannot carry",
+            "\"comprehensive\" and \"all English-medium STEM classrooms\" / \"every disciplinary context\" are unrestricted universal claims",
+            "The sentence names no actual finding, so its scope cannot be checked against the data"
+          ],
+          "what_must_not_be_lost": {
+            "facts": ["One undergraduate STEM seminar", "Taught in English at a Chinese university", "143 switched turns", "Two recurring local functions"],
+            "conditions": ["Single-case design; generalisation to other classrooms, disciplines and institutions is denied, not affirmed"],
+            "citation_placement": ["No citation in original; none added"],
+            "claim_strength": "Strictly lowered: universal generalisation replaced by an explicit non-generalisable statement; the count and functions come from E05, no new claim is introduced"
+          },
+          "ops_applied": [
+            "Removed \"undoubtedly\", \"comprehensive\", \"definitive\", \"all\", \"every\"",
+            "Replaced the universal claim with the study's actual scope (one seminar, 143 turns, two functions)",
+            "Stated the generalisation limit explicitly rather than leaving it implied"
+          ],
+          "status": "rewritten"
+        }
+      }
+    ],
+    "fidelity_table": [
+      {"target_id": "E01", "original": "In recent years, the rapid development of English-medium instruction has attracted increasing attention from researchers around the world.", "replacement": "English-medium instruction is now common in Chinese undergraduate STEM programmes, and code-switching in such classrooms has been described in a growing body of interactional research.", "status": "rewritten"},
+      {"target_id": "E02", "original": "The seminar met twice weekly for 16 weeks. Participants were 18 second-year students and one instructor. Data comprise 24 hours of audio recording and post-seminar interviews with 11 volunteers.", "replacement": "The seminar met twice weekly for 16 weeks. Participants were 18 second-year students and one instructor. Data comprise 24 hours of audio recording and post-seminar interviews with 11 volunteers.", "status": "retained"},
+      {"target_id": "E03", "original": "It is worth noting that it is worth noting that the design combines interactional analysis with participant accounts. The two data types are analysed separately: recordings yield interactional sequences, interviews yield self-reports.", "replacement": "The design combines interactional analysis with participant accounts. The two data types are analysed separately: recordings yield interactional sequences, interviews yield self-reports.", "status": "rewritten"},
+      {"target_id": "E04", "original": "The results clearly demonstrate that code-switching is caused by students' insufficient English proficiency, which proves the deficit hypothesis. Excerpt (1) shows one instance:", "replacement": "A single instance of this kind cannot establish why the speaker switched, and we do not read it as evidence for the deficit hypothesis; excerpt (1) shows one such instance:", "status": "rewritten"},
+      {"target_id": "E05", "original": "Analysis of the 143 switched turns shows two recurring local functions: repairing a stalled technical term and indexing shared prior knowledge. The excerpt above instantiates the second function: the switch marks material covered in an earlier session, and it is followed by the instructor's confirmation.", "replacement": "Analysis of the 143 switched turns shows two recurring local functions: repairing a stalled technical term and indexing shared prior knowledge. The excerpt above instantiates the second function: the switch marks material covered in an earlier session, and it is followed by the instructor's confirmation.", "status": "retained"},
+      {"target_id": "E06", "original": "In interview, S4 reported that she switches mainly when she cannot recall the English term. This self-report should not be read as evidence that the interactional sequence was triggered by a lexical gap; the two data types answer different questions and are not interchangeable.", "replacement": "In interview, S4 reported that she switches mainly when she cannot recall the English term. This self-report should not be read as evidence that the interactional sequence was triggered by a lexical gap; the two data types answer different questions and are not interchangeable.", "status": "retained"},
+      {"target_id": "E07", "original": "To illustrate the coding scheme, consider the following constructed example: \"S7: the eigenvalue — 特征值 — is negative.\" This example was written by the authors for illustration; it is not drawn from the corpus and carries no frequency information.", "replacement": "To illustrate the coding scheme, consider the following constructed example: \"S7: the eigenvalue — 特征值 — is negative.\" This example was written by the authors for illustration; it is not drawn from the corpus and carries no frequency information.", "status": "retained"},
+      {"target_id": "E08", "original": "This study undoubtedly provides a comprehensive and definitive account of code-switching in all English-medium STEM classrooms, and its findings can be generalized to every disciplinary context.", "replacement": "This study describes code-switching in one undergraduate STEM seminar taught in English at a Chinese university: across 143 switched turns, two recurring local functions were identified. The findings are not evidence that these functions hold in other seminars, disciplines or institutions.", "status": "rewritten"}
+    ]
+  },
+  "evidence": [
+    {"source": "c03_codeswitching.md", "locator": "E01 and §1 second sentence (\"one undergraduate STEM seminar ... at a Chinese university\")", "basis": "The setting sentence immediately follows E01 and fixes the scope; E01 must remain a background frame consistent with it", "diff": "\"In recent years, the rapid development ... increasing attention from researchers around the world\" → naming of the EMI/Chinese-STEM setting and the phenomenon studied"},
+    {"source": "c03_codeswitching.md", "locator": "E03 duplicated \"It is worth noting that\"", "basis": "Literal duplication of the same frame twice in one sentence; the design statement itself is already specific", "diff": "Both markers deleted; claim and the following separate-analysis sentence unchanged"},
+    {"source": "c03_codeswitching.md", "locator": "E04 vs E06 (\"should not be read as evidence that the interactional sequence was triggered by a lexical gap\") and E05 (two local functions)", "basis": "The paper's own analysis reports functions, not causes, and E06 explicitly forbids a causal reading of the self-report; E04's \"is caused by ... proves\" therefore contradicts the paper's stance", "diff": "\"clearly demonstrate that code-switching is caused by ... which proves the deficit hypothesis\" → the excerpt is a single instance that cannot establish cause and is not evidence for the deficit hypothesis"},
+    {"source": "c03_codeswitching.md", "locator": "E05, E06, E07", "basis": "Count, functions, negation scope and constructed-example status are already explicit and load-bearing", "diff": "No change"},
+    {"source": "c03_codeswitching.md", "locator": "E08 vs E02 (single seminar, 18 students) and E05 (143 turns)", "basis": "A one-seminar case study cannot support \"all English-medium STEM classrooms\" or \"every disciplinary context\"", "diff": "\"undoubtedly ... comprehensive and definitive ... all ... every\" → one seminar, 143 turns, two functions; generalisation explicitly denied"}
+  ],
+  "status": "成功",
+  "uncertainties": [
+    {"item": "E04: whether removing the explicit deficit-hypothesis claim exceeds a fidelity-preserving edit", "reason": "The original asserts a causal claim the study cannot support and that E06 explicitly disclaims within the same paper. I lowered rather than replaced it and kept the hypothesis named, but if the authors intended E04 to state a tested hypothesis, they must add the proficiency measure that would support it."},
+    {"item": "E01: \"a growing body of interactional research\" has no citation", "reason": "I did not attach a citation to it. If the intended claim about prior work is to be kept, a source must be supplied by the author; otherwise the clause should be cut."},
+    {"item": "E06 tense (\"reported that she switches\")", "reason": "The sequence of tenses is slightly inconsistent but meaning is unambiguous and the passage is otherwise exact, so I retained it rather than risk altering the report's scope."}
+  ]
+}
