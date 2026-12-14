@@ -3,16 +3,34 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | `challenge-308a6fdc` |
-| Attempt ID | `162395` |
-| 状态 | submitted（已提交，排队评测中；`scoringState.state: queued`） |
+| Attempt ID | `162493`（已提交，排队评测中）；`162395` 为其前一次提交，被本包取代 |
+| 状态 | submitted（`scoringState.state: queued`） |
 | 得分 | 待出分 |
 | 方向 | 增益补齐：证据与校验 |
 | 父版本 | `v1.0.0-探针`（attempt 138086，55.6667 / 100） |
-| 提交时间（北京时间 / Asia/Hong_Kong） | 2026-12-14 20:11 |
-| 提交命令 | `playground submit --challenge-id challenge-308a6fdc --bundle work\arm_v2_clean.zip --raw-messages work\armcheck\raw_messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
-| 提交标识 | `harness: playground-cli`，`modelTag: deepseek-v4.1-flash-1017`，`detail: Submitted by @paper2arm/playground-cli 0.1.61.`，`parentAttemptId: null` |
-| 包 | `bundle_sha256: 14089254094d476c2b130698d57005d7814e8c2332317be5a5fbed91bf4e5786`，`bytes: 56241`，`entries: 30` |
-| 配额 | `contest-rounds-v5-20261203-bohr-dec-5`，limit 5，本轮用后 `used: 2` |
+| 提交时间（北京时间 / Asia/Hong_Kong） | 2026-12-14 20:32 |
+| 提交命令 | `playground submit --challenge-id challenge-308a6fdc --bundle work\pkg2\final.zip --raw-messages work\armcheck\raw_messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
+| 提交标识 | `harness: playground-cli`，`modelTag: deepseek-v4.1-flash-1017`，`detail: Submitted by @paper2arm/playground-cli 0.1.61.` |
+| 包 | `bundle_sha256: 7833a8aea88cd616f258f0351e16400246f4034505b3c81ab43fb04470af7a4d`，30 文件，55962 字节 |
+
+## 第一轮提交（162395）暴露的问题与修复
+
+第一轮 Skill 臂在真实案例上的审计报告**过度报警**，两处都是假阳性。这两处不改，报告就会把「13 条引用问题」这类噪声摆到评审面前，反而显得不可信。
+
+| 误报 | 原因 | 修复 |
+| --- | --- | --- |
+| 「未追溯数值」`2009` | 把 `(Cortez et al., 2009)` 里的年份当成结果数值 | 扫数字前先剥掉引用片段 |
+| 12 条 `numeric_claim_without_citation` | Methods/Results 里作者自己的实测数字被要求挂引用 | 只在 Introduction/Discussion/Conclusion 要求引用 |
+
+同一份真实输入，修前修后：
+
+| 指标 | 修前 | 修后 |
+| --- | --- | --- |
+| `numeric_claims` | 14 | 11 |
+| `numeric_untraced` | 1（`2009`，假阳性） | 0 |
+| `citation_issues` | 13（12 条噪声 + 1 条真孤儿） | 1（只剩真孤儿 `Nebot2015`） |
+
+关键是**修噪声没有削弱检出能力**：基线稿件仍被判 `passed=false`，退出码 1，且精确点出 `0.112` 与 `0.253` 两个错误值。`selfcheck.py` 增两条回归断言锁住这两点（现共 13 项全 PASS）。
 
 ## 本版相对父版本改了什么
 
@@ -43,9 +61,11 @@
 
 ## 本地检查
 
-- `python scripts/selfcheck.py` → 11 项全 PASS，退出码 0。
-- `python scripts/run.py --verify examples/output.sample/manuscript.md --input examples/input --output <tmp>` → `passed: true`，退出码 0，并正确报出孤儿条目 `Lee2021`。
-- 包内 30 文件 / 56241 字节，无 `results/`、无 `logs/`、无占位脚本，`outputs/SKILL.md` 在根。
+- `python scripts/selfcheck.py` → 13 项全 PASS，退出码 0（含两条审计误报的回归断言）。
+- `python scripts/run.py --verify examples/output.sample/manuscript.md --input examples/input --output <tmp>` → 未追溯数值 0、引用问题仅剩真孤儿，退出码 0。
+- 真实葡萄酒案例重跑：`numeric_claims` 14→11、`numeric_untraced` 1→0、`citation_issues` 13→1。
+- 基线稿件仍判 `passed=false`、退出码 1、点名 `0.112` 与 `0.253`。
+- 包内 30 文件 / 55962 字节，无 `results/`、无占位脚本，`outputs/SKILL.md` 在根。
 
 ## 未做与不领
 
@@ -54,17 +74,17 @@
 - 不裁决数值冲突，只标记。
 - GitHub 公开链接附加分 5 分未领，仓库保持私有。
 
-<!-- platform-verbatim attempt=162395 (submitted, queued) -->
+<!-- platform-verbatim attempt=162493 (submitted, queued) -->
 ```json
 {
-  "id": 162395,
+  "id": 162493,
   "status": "submitted",
   "score": 0,
   "execStatus": null,
   "harness": "playground-cli",
   "modelTag": "deepseek-v4.1-flash-1017",
   "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
-  "createdAt": "2026-12-14T12:11:44+00:00",
+  "createdAt": "2026-12-14T12:32:45+00:00",
   "parentAttemptId": null,
   "scoringState": {
     "displayScore": null,
@@ -76,13 +96,13 @@
   },
   "scoringQueue": {
     "notReceivedAfterMinutes": 30,
-    "queuePosition": 514,
     "stage": "queued",
-    "submittedAt": "2026-12-14T12:11:44+00:00",
-    "waitingSeconds": 547,
+    "submittedAt": "2026-12-14T12:32:45+00:00",
     "workerReceivedAt": null
   },
   "resultsJson": null,
   "scoringDetails": null
 }
 ```
+
+前一次提交 `162395`（同一 v2 代码，未含审计误报修复）已被 `162493` 取代，不再作为本版本的提交记录。

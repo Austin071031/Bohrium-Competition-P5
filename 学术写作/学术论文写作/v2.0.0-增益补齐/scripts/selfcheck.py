@@ -59,6 +59,15 @@ def main() -> int:
               result["consistency_report"]["numeric_traceable_overall"]
               == result["consistency_report"]["numeric_claims"])
 
+        # Regression: a citation year must not be counted as a result value, and a
+        # Methods/Results number must not be reported as needing a citation.
+        check("a citation year is not counted as a result value",
+              not any(n["value"] in ("2009", "2015", "2021")
+                      for n in result["consistency_report"]["numeric_untraced"]))
+        check("own measurements are not flagged as uncited claims",
+              not any(i["kind"] == "numeric_claim_without_citation"
+                      for i in result["consistency_report"]["citation_issues"]))
+
         # The verifier must accept its own output...
         vout = tmp / "vout"
         check("verifier accepts a traceable draft",

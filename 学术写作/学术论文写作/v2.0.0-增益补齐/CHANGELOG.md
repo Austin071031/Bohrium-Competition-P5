@@ -20,6 +20,15 @@
 - `pH` 不再被误判为未展开缩写。
 - 段落跨行不再把句子从中间截断。
 
+## 修复（第一轮运行暴露的审计误报）
+
+第一轮 Skill 臂在真实案例上过度报警，两处都是假阳性：
+
+- **引用年份被当成结果数值**：`(Cortez et al., 2009)` 的 `2009` 被计入未追溯数字。现在扫数字前先剥掉引用片段。真实案例 `numeric_untraced` 从 1 降到 0。
+- **作者自己的实测数字被要求挂引用**：Methods/Results 里 12 条 `numeric_claim_without_citation`。实测数字的依据是表格，不是文献；现在只在 Introduction/Discussion/Conclusion 要求引用。真实案例 `citation_issues` 从 13 降到 1（只剩真孤儿 `Nebot2015`）。
+
+修噪声没有削弱检出能力：基线稿件仍判 `passed=false`，退出码 1，并精确点出 `0.112` 与 `0.253`。`selfcheck.py` 增两条回归断言锁住这两点（共 13 项）。
+
 ## 验证
 
 真实数据：UCI Wine Quality 红葡萄酒 `winequality-red.csv` 前 30 行（原样），Crossref 真实文献元数据。脚本 `status=success`、章节 8/8、数值可追溯 13/14、引用绑定 3/3 解析到真实 DOI。

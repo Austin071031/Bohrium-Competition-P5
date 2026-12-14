@@ -496,7 +496,9 @@ def bind_claims_to_citations(
         for sent in split_sentences(rec["text"]):
             cites = extract_citations(sent)
             if not cites:
-                if NUMBER_RE.search(sent) and rec.get("section") in ("Methods", "Results", "Discussion", "Conclusion"):
+                # A number in Methods/Results is the author's own measurement, traceable to a
+                # table; it does not need a citation. Only chapters that lean on external work do.
+                if NUMBER_RE.search(sent) and rec.get("section") in ("Introduction", "Discussion", "Conclusion"):
                     issues.append({
                         "kind": "numeric_claim_without_citation",
                         "detail": "quantitative sentence carries no reference",
@@ -649,7 +651,12 @@ def reconcile_numbers(
         for sent in split_sentences(rec["text"]):
             low = sent.lower()
             is_derived = any(w in low for w in derived_words)
-            for m in NUM_UNIT_RE.finditer(sent):
+            # Strip citation fragments first: the year in "(Cortez et al., 2009)" is a
+            # bibliographic pointer, not a result value, and must not count as untraced.
+            scanned = sent
+            for c in extract_citations(sent):
+                scanned = scanned.replace(c["raw"], " ")
+            for m in NUM_UNIT_RE.finditer(scanned):
                 num = m.group("num")
                 if num in (None, "") or len(num.replace(".", "").replace("-", "")) < 2:
                     continue
