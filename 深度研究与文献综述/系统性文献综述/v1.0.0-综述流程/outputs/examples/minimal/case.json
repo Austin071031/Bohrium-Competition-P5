@@ -1,0 +1,14 @@
+{
+  "case_id": "example-minimal-slr",
+  "research_question": "Do transformer architectures outperform simple linear baselines for long-horizon time-series forecasting?",
+  "output_contract": {
+    "case_id": "input identifier",
+    "review_protocol": "search expressions and eligibility criteria",
+    "screening": "two-round screening records",
+    "appraisal": "quality appraisal per included study",
+    "evidence_matrix": "source, locator, verbatim quote",
+    "conflicts": "opposing evidence"
+  },
+  "constraints": {"time_range": "2019-2025", "language": "en"},
+  "materials": ["materials/record.txt", "materials/records.json"]
+}

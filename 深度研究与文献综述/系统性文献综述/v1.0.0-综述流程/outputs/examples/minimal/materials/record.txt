@@ -1,0 +1,8 @@
+Title: Forecasting architecture comparison record
+Year: 2022
+
+The transformer architecture achieves state-of-the-art accuracy and outperforms the linear baseline by 12.5 percent on the heuristic benchmark.
+However, a simple linear model outperforms the transformer, and the transformer fails on long horizons on the same heuristic benchmark.
+The benchmark dataset contains 321 series collected between 2019 and 2023.
+This limitation restricts generalization to unseen domains, so future work remains open.
+On the heuristic dataset, our model reduces MSE by 12.5% compared with the linear baseline at horizon 336.

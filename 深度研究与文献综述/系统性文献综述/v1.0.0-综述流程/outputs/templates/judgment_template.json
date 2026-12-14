@@ -1,0 +1,44 @@
+{
+  "sub_question_id": "SQ1",
+  "evidence": [
+    {
+      "source_id": "S01",
+      "page": 1,
+      "line": 12,
+      "quote": "<verbatim text copied from the source file, no paraphrase>",
+      "claim": "<one sentence this quote supports or challenges>",
+      "stance": "supports|challenges|qualifies|neutral",
+      "confidence": "high|medium|low",
+      "scope": "<where this holds and where it does not>",
+      "comparison_fields": {
+        "<declared field>": "<value the sentence states, or null>"
+      }
+    }
+  ],
+  "conclusions": [
+    {
+      "statement": "<conclusion>",
+      "sub_question_id": "SQ1",
+      "evidence_ids": ["E0001"],
+      "confidence": "medium",
+      "scope": "<applicability>",
+      "caveats": []
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "<what is in dispute>",
+      "side_a": ["E0001"],
+      "side_b": ["E0002"],
+      "strength_note": "<which side has stronger evidence and why>",
+      "scope_note": "<settings that explain the disagreement>"
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "<unresolved question>",
+      "basis": "<retrieval gap it rests on>",
+      "kind": "evidence_gap"
+    }
+  ]
+}
