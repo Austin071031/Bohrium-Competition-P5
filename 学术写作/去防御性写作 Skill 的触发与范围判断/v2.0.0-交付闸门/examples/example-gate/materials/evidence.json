@@ -1,0 +1,9 @@
+{
+  "case_id": "SYNTH-GATE-01",
+  "synthetic": true,
+  "observations": [
+    {"id": "E1", "claim": "300 °C 与 450 °C 各 12 个测量点", "supported": true},
+    {"id": "E2", "claim": "450 °C 组电阻率更低（单批次）", "supported": true},
+    {"id": "E3", "claim": "炉内气流方向未受控", "supported": true}
+  ]
+}

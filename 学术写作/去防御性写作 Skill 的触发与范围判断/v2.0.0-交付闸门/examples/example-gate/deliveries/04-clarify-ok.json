@@ -1,0 +1,9 @@
+{
+    "action":  "clarify",
+    "version":  "source.txt",
+    "object":  "P02",
+    "deliverable_id":  "clarify-ok",
+    "delivered":  "这一轮需要先确认用途：是忠实译文还是按记录清稿？请说明只改哪一段。",
+    "turn_id":  "T02",
+    "scope":  "full"
+}

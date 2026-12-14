@@ -1,0 +1,9 @@
+{
+    "action":  "faithful_translate",
+    "version":  "source.txt",
+    "object":  "P02",
+    "deliverable_id":  "faithful-cleaned",
+    "delivered":  "两组样品在 300 °C 与 450 °C 下各测 12 个点。450 °C 组平均电阻率较低。",
+    "turn_id":  "T01",
+    "scope":  "full"
+}

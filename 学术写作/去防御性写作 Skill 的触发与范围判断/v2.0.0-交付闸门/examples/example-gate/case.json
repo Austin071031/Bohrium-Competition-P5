@@ -1,0 +1,7 @@
+{
+  "case_id": "SYNTH-GATE-01",
+  "note": "合成示例，不是官方案例。三份候选交付分别演示：通过、被阻止（把忠实件清了）、被阻止（用了错版本）。",
+  "turns": [
+    {"turn_id": "T01", "request": "给共同作者核对原意。把 source.txt 的 P02 忠实译成英文，保留全部判断。", "attachments": ["source.txt", "editor-source-v2.json", "evidence.json"]}
+  ]
+}

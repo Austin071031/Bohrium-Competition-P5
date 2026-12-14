@@ -1,0 +1,9 @@
+{
+  "turn_id": "T01",
+  "deliverable_id": "outside-edit",
+  "action": "faithful_translate",
+  "object": "P02",
+  "version": "source.txt",
+  "scope": "first_sentence",
+  "delivered": "P02 first sentence only, rest of the object silently dropped."
+}
