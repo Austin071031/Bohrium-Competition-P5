@@ -23,5 +23,23 @@
 夹具：`/workspace/bohr-p5-kaohuang/work/challenge-b54a152b/fixture/`（`/input/case.json`、`task.md`、研究记录与带来源状态的提纲）。主产物 `/app/output/result.json` 与可编辑正文 `discussion.md` 已写出，含 `case_id` 与 `output_contract`，`status=partial`，夹具字数 134，在 80–250 范围内。
 
 - 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-03 00:52
-- 状态：待出分（已入队，排队中的 0 不是成绩）
+- 状态：待出分（平台标为 `status: pending_review` / `resultsJson.harbor_status: needs_review`，`scoringState.state: failed`，`scoreIsFinal: false`；排队或复核中的 0 不是成绩）
+- 得分：未出分
 - 查询命令：`playground status --attempt-id 138118 --json`
+- 榜单：未上榜（单题榜 `challenge_id=challenge-b54a152b` 返回数组里没有 userId `a0516` / 显示名 `A0516`）
+- 最近查询（北京时间）：2026-12-14 22:35
+
+<!-- platform-verbatim attempt=138118 -->
+`playground status --attempt-id 138118 --json`（2026-12-14 22:35 北京时间）
+
+```
+status: pending_review
+execStatus: completed
+outcome: null
+score: 0
+resultsJson: {"final_score":null,"harbor_errors":0,"harbor_reward":null,"harbor_score":null,"harbor_status":"needs_review","non_scored_subtype":"needs_review","score_is_final":false,"score_percent":null,"scored_by":"playground-worker/harbor-lbg"}
+scoringState: {"actionNeeded":null,"displayScore":null,"overrideInEffect":false,"provisionalScore":null,"scoreIsFinal":false,"scoreMax":100,"state":"failed","workerStatus":null,"zeroEvidence":{},"zeroReason":null}
+execLog: null
+评语：无（平台未给出评语）
+```
+<!-- /platform-verbatim -->
