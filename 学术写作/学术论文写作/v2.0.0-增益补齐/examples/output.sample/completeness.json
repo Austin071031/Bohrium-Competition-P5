@@ -1,0 +1,53 @@
+{
+  "required_sections": [
+    "Abstract",
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion",
+    "Conclusion",
+    "References",
+    "Data Availability"
+  ],
+  "sections_present": [
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion",
+    "Conclusion",
+    "References",
+    "Data Availability",
+    "Abstract"
+  ],
+  "sections_missing": [],
+  "section_modes": {
+    "Introduction": "derived_extractive",
+    "Methods": "verbatim",
+    "Results": "verbatim",
+    "Discussion": "derived_extractive",
+    "Conclusion": "derived_extractive",
+    "References": "rendered",
+    "Data Availability": "verbatim",
+    "Abstract": "derived_extractive"
+  },
+  "figures": [],
+  "tables": [
+    {
+      "id": "Table 1",
+      "source": "results.csv",
+      "n_rows": 4
+    }
+  ],
+  "references_total": 2,
+  "references_cited": 1,
+  "declarations_present": [
+    "Data Availability"
+  ],
+  "declarations_missing": [],
+  "score_inputs": {
+    "section_completeness": "8/8",
+    "figure_table_count": 1,
+    "citation_bindings": 1
+  },
+  "evidence": "scripts/run.py:1423"
+}

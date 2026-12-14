@@ -1,0 +1,726 @@
+{
+  "case_id": "example-manuscript-01",
+  "output_contract": {
+    "case_id": "example-manuscript-01",
+    "target_product": {
+      "path": "examples\\output.sample\\manuscript.md",
+      "format": "markdown",
+      "genre": "short methods-and-results manuscript",
+      "audience": "peer researchers in lithium-ion cathode studies",
+      "task_type": "generate",
+      "sections_present": [
+        "Introduction",
+        "Methods",
+        "Results",
+        "Discussion",
+        "Conclusion",
+        "References",
+        "Data Availability",
+        "Abstract"
+      ],
+      "sections_missing": [],
+      "section_sources": {
+        "Introduction": [
+          "experiment_notes.md:3"
+        ],
+        "Methods": [
+          "experiment_notes.md:3"
+        ],
+        "Results": [
+          "experiment_notes.md:6"
+        ],
+        "Discussion": [
+          "experiment_notes.md:6"
+        ],
+        "Conclusion": [
+          "experiment_notes.md:6"
+        ],
+        "References": [
+          "references.bib:Smith2020",
+          "references.bib:Lee2021"
+        ],
+        "Data Availability": [
+          "experiment_notes.md:9"
+        ],
+        "Abstract": [
+          "experiment_notes.md:3",
+          "experiment_notes.md:6"
+        ],
+        "Figures and Tables": [
+          "results.csv:1"
+        ],
+        "Claim–Citation Binding": [
+          "experiment_notes.md:3"
+        ]
+      },
+      "section_modes": {
+        "Introduction": "derived_extractive",
+        "Methods": "verbatim",
+        "Results": "verbatim",
+        "Discussion": "derived_extractive",
+        "Conclusion": "derived_extractive",
+        "References": "rendered",
+        "Data Availability": "verbatim",
+        "Abstract": "derived_extractive"
+      },
+      "citation_style": "author-year",
+      "editable": true
+    },
+    "fact_source_map": [
+      {
+        "claim_id": "C2",
+        "text": "## Methods\nThe NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil. The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume). Cells were assembled in an argon-filled glovebox and cycled at 25 °C. Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+        "source": "experiment_notes.md:3",
+        "kind": "numeric",
+        "section": "Methods",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C3",
+        "text": "## Results\nTable 1 lists discharge capacities measured on the same batch of cells. After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3). After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3). Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+        "source": "experiment_notes.md:6",
+        "kind": "numeric",
+        "section": "Results",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C4",
+        "text": "## Data Availability\nRaw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102. No additional external dataset DOI is provided in these materials.",
+        "source": "experiment_notes.md:9",
+        "kind": "numeric",
+        "section": "Data Availability",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C6",
+        "text": "cycle=1; capacity_mAh_g=205; std=4; n=3; C_rate=0.1",
+        "source": "results.csv:2",
+        "kind": "numeric",
+        "section": "Results",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C7",
+        "text": "cycle=5; capacity_mAh_g=192; std=3; n=3; C_rate=0.1",
+        "source": "results.csv:3",
+        "kind": "numeric",
+        "section": "Results",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C8",
+        "text": "cycle=50; capacity_mAh_g=176; std=5; n=3; C_rate=0.1",
+        "source": "results.csv:4",
+        "kind": "numeric",
+        "section": "Results",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C9",
+        "text": "cycle=100; capacity_mAh_g=168; std=6; n=3; C_rate=0.1",
+        "source": "results.csv:5",
+        "kind": "numeric",
+        "section": "Results",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C10",
+        "text": "@article{Smith2020,\n  author = {Smith, Jane and Ortiz, M.},\n  title = {A fixture protocol for NCM811 half cells},\n  journal = {Journal of Fixture Studies},\n  year = {2020},\n  volume = {12},\n  pages = {45-52},\n  doi = {10.0000/fixture.2020.001}\n}",
+        "source": "references.bib:1",
+        "kind": "reference",
+        "section": "References",
+        "evidence": "scripts/run.py:1090"
+      },
+      {
+        "claim_id": "C11",
+        "text": "@article{Lee2021,\n  author = {Lee, A. and Chen, B.},\n  title = {Capacity fade in layered oxide cathodes},\n  journal = {Example Energy Letters},\n  year = {2021},\n  volume = {3},\n  pages = {10-18},\n  doi = {10.0000/fixture.2021.010}\n}",
+        "source": "references.bib:11",
+        "kind": "reference",
+        "section": "References",
+        "evidence": "scripts/run.py:1090"
+      }
+    ],
+    "version_boundary": {
+      "diffs": [],
+      "human_confirmation": [
+        {
+          "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+          "locator": "experiment_notes.md:3",
+          "action": "verify against the reference list before submission"
+        },
+        {
+          "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+          "locator": "experiment_notes.md:3",
+          "action": "verify against the reference list before submission"
+        },
+        {
+          "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+          "locator": "experiment_notes.md:3",
+          "action": "verify against the reference list before submission"
+        },
+        {
+          "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+          "locator": "experiment_notes.md:6",
+          "action": "verify against the reference list before submission"
+        },
+        {
+          "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+          "locator": "experiment_notes.md:6",
+          "action": "verify against the reference list before submission"
+        },
+        {
+          "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+          "locator": "experiment_notes.md:6",
+          "action": "verify against the reference list before submission"
+        },
+        {
+          "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+          "locator": "experiment_notes.md:6",
+          "action": "verify against the reference list before submission"
+        },
+        {
+          "item": "orphan_reference: bibliography entry is never cited in the body",
+          "locator": "Lee2021",
+          "action": "verify against the reference list before submission"
+        }
+      ],
+      "material_gaps": [],
+      "exceptions": [],
+      "derived_sections": [
+        "Introduction",
+        "Discussion",
+        "Conclusion",
+        "Abstract"
+      ]
+    },
+    "status": "success",
+    "uncertainty": [
+      {
+        "type": "needs_confirmation",
+        "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+      },
+      {
+        "type": "needs_confirmation",
+        "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+      },
+      {
+        "type": "needs_confirmation",
+        "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+      },
+      {
+        "type": "needs_confirmation",
+        "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+      },
+      {
+        "type": "needs_confirmation",
+        "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+      },
+      {
+        "type": "needs_confirmation",
+        "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+      },
+      {
+        "type": "needs_confirmation",
+        "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+      },
+      {
+        "type": "needs_confirmation",
+        "detail": "orphan_reference: bibliography entry is never cited in the body"
+      }
+    ],
+    "sources": [
+      "examples\\input\\case.json",
+      "examples\\input\\task.md",
+      "C:\\Users\\austi\\Desktop\\玻尔竞赛\\12月月赛\\03学术写作\\repo\\学术写作\\学术论文写作\\v2.0.0-增益补齐\\examples\\input\\materials\\experiment_notes.md",
+      "C:\\Users\\austi\\Desktop\\玻尔竞赛\\12月月赛\\03学术写作\\repo\\学术写作\\学术论文写作\\v2.0.0-增益补齐\\examples\\input\\materials\\results.csv",
+      "C:\\Users\\austi\\Desktop\\玻尔竞赛\\12月月赛\\03学术写作\\repo\\学术写作\\学术论文写作\\v2.0.0-增益补齐\\examples\\input\\materials\\references.bib"
+    ],
+    "change_records": [
+      {
+        "action": "assembled manuscript from source excerpts; derived sections reuse verbatim sentences only",
+        "artifact": "manuscript.md",
+        "evidence": "scripts/run.py:1505",
+        "sources": [
+          "experiment_notes.md:1",
+          "experiment_notes.md:3",
+          "experiment_notes.md:6",
+          "experiment_notes.md:9",
+          "results.csv:1",
+          "results.csv:2",
+          "results.csv:3",
+          "results.csv:4",
+          "results.csv:5",
+          "references.bib:1",
+          "references.bib:11"
+        ]
+      },
+      {
+        "action": "bound each in-text citation to a bibliography entry and recorded the audit",
+        "artifact": "citation_map.json",
+        "evidence": "scripts/run.py:1509",
+        "n_bindings": 1
+      }
+    ],
+    "outcome": "success"
+  },
+  "status": "success",
+  "status_reason": "Every required section is filled from the materials (verbatim or extractive), each sentence tagged with a file:line locator; citations are bound to bibliography entries and audited.",
+  "outcome": "success",
+  "sources": [
+    "examples\\input\\case.json",
+    "examples\\input\\task.md",
+    "C:\\Users\\austi\\Desktop\\玻尔竞赛\\12月月赛\\03学术写作\\repo\\学术写作\\学术论文写作\\v2.0.0-增益补齐\\examples\\input\\materials\\experiment_notes.md",
+    "C:\\Users\\austi\\Desktop\\玻尔竞赛\\12月月赛\\03学术写作\\repo\\学术写作\\学术论文写作\\v2.0.0-增益补齐\\examples\\input\\materials\\results.csv",
+    "C:\\Users\\austi\\Desktop\\玻尔竞赛\\12月月赛\\03学术写作\\repo\\学术写作\\学术论文写作\\v2.0.0-增益补齐\\examples\\input\\materials\\references.bib"
+  ],
+  "uncertainty": [
+    {
+      "type": "needs_confirmation",
+      "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+    },
+    {
+      "type": "needs_confirmation",
+      "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+    },
+    {
+      "type": "needs_confirmation",
+      "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+    },
+    {
+      "type": "needs_confirmation",
+      "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+    },
+    {
+      "type": "needs_confirmation",
+      "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+    },
+    {
+      "type": "needs_confirmation",
+      "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+    },
+    {
+      "type": "needs_confirmation",
+      "detail": "numeric_claim_without_citation: quantitative sentence carries no reference"
+    },
+    {
+      "type": "needs_confirmation",
+      "detail": "orphan_reference: bibliography entry is never cited in the body"
+    }
+  ],
+  "change_records": [
+    {
+      "action": "assembled manuscript from source excerpts; derived sections reuse verbatim sentences only",
+      "artifact": "manuscript.md",
+      "evidence": "scripts/run.py:1505",
+      "sources": [
+        "experiment_notes.md:1",
+        "experiment_notes.md:3",
+        "experiment_notes.md:6",
+        "experiment_notes.md:9",
+        "results.csv:1",
+        "results.csv:2",
+        "results.csv:3",
+        "results.csv:4",
+        "results.csv:5",
+        "references.bib:1",
+        "references.bib:11"
+      ]
+    },
+    {
+      "action": "bound each in-text citation to a bibliography entry and recorded the audit",
+      "artifact": "citation_map.json",
+      "evidence": "scripts/run.py:1509",
+      "n_bindings": 1
+    }
+  ],
+  "target_product": {
+    "path": "examples\\output.sample\\manuscript.md",
+    "format": "markdown",
+    "genre": "short methods-and-results manuscript",
+    "audience": "peer researchers in lithium-ion cathode studies",
+    "task_type": "generate",
+    "sections_present": [
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "References",
+      "Data Availability",
+      "Abstract"
+    ],
+    "sections_missing": [],
+    "section_sources": {
+      "Introduction": [
+        "experiment_notes.md:3"
+      ],
+      "Methods": [
+        "experiment_notes.md:3"
+      ],
+      "Results": [
+        "experiment_notes.md:6"
+      ],
+      "Discussion": [
+        "experiment_notes.md:6"
+      ],
+      "Conclusion": [
+        "experiment_notes.md:6"
+      ],
+      "References": [
+        "references.bib:Smith2020",
+        "references.bib:Lee2021"
+      ],
+      "Data Availability": [
+        "experiment_notes.md:9"
+      ],
+      "Abstract": [
+        "experiment_notes.md:3",
+        "experiment_notes.md:6"
+      ],
+      "Figures and Tables": [
+        "results.csv:1"
+      ],
+      "Claim–Citation Binding": [
+        "experiment_notes.md:3"
+      ]
+    },
+    "section_modes": {
+      "Introduction": "derived_extractive",
+      "Methods": "verbatim",
+      "Results": "verbatim",
+      "Discussion": "derived_extractive",
+      "Conclusion": "derived_extractive",
+      "References": "rendered",
+      "Data Availability": "verbatim",
+      "Abstract": "derived_extractive"
+    },
+    "citation_style": "author-year",
+    "editable": true
+  },
+  "fact_source_map": [
+    {
+      "claim_id": "C2",
+      "text": "## Methods\nThe NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil. The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume). Cells were assembled in an argon-filled glovebox and cycled at 25 °C. Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+      "source": "experiment_notes.md:3",
+      "kind": "numeric",
+      "section": "Methods",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C3",
+      "text": "## Results\nTable 1 lists discharge capacities measured on the same batch of cells. After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3). After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3). Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "source": "experiment_notes.md:6",
+      "kind": "numeric",
+      "section": "Results",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C4",
+      "text": "## Data Availability\nRaw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102. No additional external dataset DOI is provided in these materials.",
+      "source": "experiment_notes.md:9",
+      "kind": "numeric",
+      "section": "Data Availability",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C6",
+      "text": "cycle=1; capacity_mAh_g=205; std=4; n=3; C_rate=0.1",
+      "source": "results.csv:2",
+      "kind": "numeric",
+      "section": "Results",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C7",
+      "text": "cycle=5; capacity_mAh_g=192; std=3; n=3; C_rate=0.1",
+      "source": "results.csv:3",
+      "kind": "numeric",
+      "section": "Results",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C8",
+      "text": "cycle=50; capacity_mAh_g=176; std=5; n=3; C_rate=0.1",
+      "source": "results.csv:4",
+      "kind": "numeric",
+      "section": "Results",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C9",
+      "text": "cycle=100; capacity_mAh_g=168; std=6; n=3; C_rate=0.1",
+      "source": "results.csv:5",
+      "kind": "numeric",
+      "section": "Results",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C10",
+      "text": "@article{Smith2020,\n  author = {Smith, Jane and Ortiz, M.},\n  title = {A fixture protocol for NCM811 half cells},\n  journal = {Journal of Fixture Studies},\n  year = {2020},\n  volume = {12},\n  pages = {45-52},\n  doi = {10.0000/fixture.2020.001}\n}",
+      "source": "references.bib:1",
+      "kind": "reference",
+      "section": "References",
+      "evidence": "scripts/run.py:1090"
+    },
+    {
+      "claim_id": "C11",
+      "text": "@article{Lee2021,\n  author = {Lee, A. and Chen, B.},\n  title = {Capacity fade in layered oxide cathodes},\n  journal = {Example Energy Letters},\n  year = {2021},\n  volume = {3},\n  pages = {10-18},\n  doi = {10.0000/fixture.2021.010}\n}",
+      "source": "references.bib:11",
+      "kind": "reference",
+      "section": "References",
+      "evidence": "scripts/run.py:1090"
+    }
+  ],
+  "citation_map": [
+    {
+      "claim_id": "K1",
+      "sentence": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+      "locator": "experiment_notes.md:3",
+      "section": "Methods",
+      "citation_raw": "Smith (2020)",
+      "citation_style": "narrative",
+      "bib_key": "Smith2020",
+      "bib_author": "Smith",
+      "bib_year": "2020",
+      "bib_journal": "Journal of Fixture Studies",
+      "bib_doi": "10.0000/fixture.2020.001",
+      "entry_complete": true,
+      "numbers_in_claim": [
+        "5 ",
+        "0.1 ",
+        "2020"
+      ],
+      "evidence": "scripts/run.py:532"
+    }
+  ],
+  "completeness": {
+    "required_sections": [
+      "Abstract",
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "References",
+      "Data Availability"
+    ],
+    "sections_present": [
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "References",
+      "Data Availability",
+      "Abstract"
+    ],
+    "sections_missing": [],
+    "section_modes": {
+      "Introduction": "derived_extractive",
+      "Methods": "verbatim",
+      "Results": "verbatim",
+      "Discussion": "derived_extractive",
+      "Conclusion": "derived_extractive",
+      "References": "rendered",
+      "Data Availability": "verbatim",
+      "Abstract": "derived_extractive"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "id": "Table 1",
+        "source": "results.csv",
+        "n_rows": 4
+      }
+    ],
+    "references_total": 2,
+    "references_cited": 1,
+    "declarations_present": [
+      "Data Availability"
+    ],
+    "declarations_missing": [],
+    "score_inputs": {
+      "section_completeness": "8/8",
+      "figure_table_count": 1,
+      "citation_bindings": 1
+    },
+    "evidence": "scripts/run.py:1423"
+  },
+  "consistency_report": {
+    "numeric_claims": 7,
+    "numeric_traceable_to_table": 6,
+    "numeric_traceable_overall": 7,
+    "numeric_untraced": [],
+    "value_conflicts": [],
+    "citation_issues": [
+      {
+        "kind": "numeric_claim_without_citation",
+        "detail": "quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:3",
+        "sentence": "## Methods The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil."
+      },
+      {
+        "kind": "numeric_claim_without_citation",
+        "detail": "quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:3",
+        "sentence": "The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume)."
+      },
+      {
+        "kind": "numeric_claim_without_citation",
+        "detail": "quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:3",
+        "sentence": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C."
+      },
+      {
+        "kind": "numeric_claim_without_citation",
+        "detail": "quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "sentence": "## Results Table 1 lists discharge capacities measured on the same batch of cells."
+      },
+      {
+        "kind": "numeric_claim_without_citation",
+        "detail": "quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "sentence": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "kind": "numeric_claim_without_citation",
+        "detail": "quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "sentence": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "kind": "numeric_claim_without_citation",
+        "detail": "quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "sentence": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+      },
+      {
+        "kind": "orphan_reference",
+        "detail": "bibliography entry is never cited in the body",
+        "bib_key": "Lee2021",
+        "year": "2021"
+      }
+    ],
+    "figure_table_issues": [],
+    "bibliography_incomplete": [],
+    "abbreviations": [
+      {
+        "abbreviation": "NCM811",
+        "expansion": "",
+        "locator": "experiment_notes.md:3",
+        "status": "used_without_expansion"
+      },
+      {
+        "abbreviation": "PVDF",
+        "expansion": "",
+        "locator": "experiment_notes.md:3",
+        "status": "used_without_expansion"
+      },
+      {
+        "abbreviation": "EC",
+        "expansion": "",
+        "locator": "experiment_notes.md:3",
+        "status": "used_without_expansion"
+      },
+      {
+        "abbreviation": "DMC",
+        "expansion": "",
+        "locator": "experiment_notes.md:3",
+        "status": "used_without_expansion"
+      },
+      {
+        "abbreviation": "LN",
+        "expansion": "",
+        "locator": "experiment_notes.md:9",
+        "status": "used_without_expansion"
+      }
+    ],
+    "abbreviations_without_expansion": [
+      "NCM811",
+      "PVDF",
+      "EC",
+      "DMC",
+      "LN"
+    ],
+    "evidence": "scripts/run.py:1437"
+  },
+  "version_boundary": {
+    "diffs": [],
+    "human_confirmation": [
+      {
+        "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:3",
+        "action": "verify against the reference list before submission"
+      },
+      {
+        "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:3",
+        "action": "verify against the reference list before submission"
+      },
+      {
+        "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:3",
+        "action": "verify against the reference list before submission"
+      },
+      {
+        "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "action": "verify against the reference list before submission"
+      },
+      {
+        "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "action": "verify against the reference list before submission"
+      },
+      {
+        "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "action": "verify against the reference list before submission"
+      },
+      {
+        "item": "numeric_claim_without_citation: quantitative sentence carries no reference",
+        "locator": "experiment_notes.md:6",
+        "action": "verify against the reference list before submission"
+      },
+      {
+        "item": "orphan_reference: bibliography entry is never cited in the body",
+        "locator": "Lee2021",
+        "action": "verify against the reference list before submission"
+      }
+    ],
+    "material_gaps": [],
+    "exceptions": [],
+    "derived_sections": [
+      "Introduction",
+      "Discussion",
+      "Conclusion",
+      "Abstract"
+    ]
+  },
+  "limits": [
+    "8 citation issue(s) recorded in consistency_report.json"
+  ],
+  "classification": {
+    "task_type": "generate",
+    "required_sections": [
+      "Abstract",
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "References",
+      "Data Availability"
+    ],
+    "audience": "peer researchers in lithium-ion cathode studies",
+    "genre": "short methods-and-results manuscript",
+    "format": "markdown",
+    "citation_style": "author-year",
+    "n_source_paragraphs": 11,
+    "n_facts": 9,
+    "n_citation_bindings": 1,
+    "n_bib_entries": 2,
+    "evidence": "scripts/run.py:1534"
+  }
+}

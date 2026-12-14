@@ -1,0 +1,74 @@
+[
+  {
+    "claim_id": "C2",
+    "text": "## Methods\nThe NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil. The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume). Cells were assembled in an argon-filled glovebox and cycled at 25 °C. Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+    "source": "experiment_notes.md:3",
+    "kind": "numeric",
+    "section": "Methods",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C3",
+    "text": "## Results\nTable 1 lists discharge capacities measured on the same batch of cells. After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3). After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3). Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+    "source": "experiment_notes.md:6",
+    "kind": "numeric",
+    "section": "Results",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C4",
+    "text": "## Data Availability\nRaw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102. No additional external dataset DOI is provided in these materials.",
+    "source": "experiment_notes.md:9",
+    "kind": "numeric",
+    "section": "Data Availability",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C6",
+    "text": "cycle=1; capacity_mAh_g=205; std=4; n=3; C_rate=0.1",
+    "source": "results.csv:2",
+    "kind": "numeric",
+    "section": "Results",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C7",
+    "text": "cycle=5; capacity_mAh_g=192; std=3; n=3; C_rate=0.1",
+    "source": "results.csv:3",
+    "kind": "numeric",
+    "section": "Results",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C8",
+    "text": "cycle=50; capacity_mAh_g=176; std=5; n=3; C_rate=0.1",
+    "source": "results.csv:4",
+    "kind": "numeric",
+    "section": "Results",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C9",
+    "text": "cycle=100; capacity_mAh_g=168; std=6; n=3; C_rate=0.1",
+    "source": "results.csv:5",
+    "kind": "numeric",
+    "section": "Results",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C10",
+    "text": "@article{Smith2020,\n  author = {Smith, Jane and Ortiz, M.},\n  title = {A fixture protocol for NCM811 half cells},\n  journal = {Journal of Fixture Studies},\n  year = {2020},\n  volume = {12},\n  pages = {45-52},\n  doi = {10.0000/fixture.2020.001}\n}",
+    "source": "references.bib:1",
+    "kind": "reference",
+    "section": "References",
+    "evidence": "scripts/run.py:1090"
+  },
+  {
+    "claim_id": "C11",
+    "text": "@article{Lee2021,\n  author = {Lee, A. and Chen, B.},\n  title = {Capacity fade in layered oxide cathodes},\n  journal = {Example Energy Letters},\n  year = {2021},\n  volume = {3},\n  pages = {10-18},\n  doi = {10.0000/fixture.2021.010}\n}",
+    "source": "references.bib:11",
+    "kind": "reference",
+    "section": "References",
+    "evidence": "scripts/run.py:1090"
+  }
+]

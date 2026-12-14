@@ -1,0 +1,99 @@
+{
+  "numeric_claims": 7,
+  "numeric_traceable_to_table": 6,
+  "numeric_traceable_overall": 7,
+  "numeric_untraced": [],
+  "value_conflicts": [],
+  "citation_issues": [
+    {
+      "kind": "numeric_claim_without_citation",
+      "detail": "quantitative sentence carries no reference",
+      "locator": "experiment_notes.md:3",
+      "sentence": "## Methods The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil."
+    },
+    {
+      "kind": "numeric_claim_without_citation",
+      "detail": "quantitative sentence carries no reference",
+      "locator": "experiment_notes.md:3",
+      "sentence": "The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume)."
+    },
+    {
+      "kind": "numeric_claim_without_citation",
+      "detail": "quantitative sentence carries no reference",
+      "locator": "experiment_notes.md:3",
+      "sentence": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C."
+    },
+    {
+      "kind": "numeric_claim_without_citation",
+      "detail": "quantitative sentence carries no reference",
+      "locator": "experiment_notes.md:6",
+      "sentence": "## Results Table 1 lists discharge capacities measured on the same batch of cells."
+    },
+    {
+      "kind": "numeric_claim_without_citation",
+      "detail": "quantitative sentence carries no reference",
+      "locator": "experiment_notes.md:6",
+      "sentence": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "kind": "numeric_claim_without_citation",
+      "detail": "quantitative sentence carries no reference",
+      "locator": "experiment_notes.md:6",
+      "sentence": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "kind": "numeric_claim_without_citation",
+      "detail": "quantitative sentence carries no reference",
+      "locator": "experiment_notes.md:6",
+      "sentence": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+    },
+    {
+      "kind": "orphan_reference",
+      "detail": "bibliography entry is never cited in the body",
+      "bib_key": "Lee2021",
+      "year": "2021"
+    }
+  ],
+  "figure_table_issues": [],
+  "bibliography_incomplete": [],
+  "abbreviations": [
+    {
+      "abbreviation": "NCM811",
+      "expansion": "",
+      "locator": "experiment_notes.md:3",
+      "status": "used_without_expansion"
+    },
+    {
+      "abbreviation": "PVDF",
+      "expansion": "",
+      "locator": "experiment_notes.md:3",
+      "status": "used_without_expansion"
+    },
+    {
+      "abbreviation": "EC",
+      "expansion": "",
+      "locator": "experiment_notes.md:3",
+      "status": "used_without_expansion"
+    },
+    {
+      "abbreviation": "DMC",
+      "expansion": "",
+      "locator": "experiment_notes.md:3",
+      "status": "used_without_expansion"
+    },
+    {
+      "abbreviation": "LN",
+      "expansion": "",
+      "locator": "experiment_notes.md:9",
+      "status": "used_without_expansion"
+    }
+  ],
+  "abbreviations_without_expansion": [
+    "NCM811",
+    "PVDF",
+    "EC",
+    "DMC",
+    "LN"
+  ],
+  "evidence": "scripts/run.py:1437"
+}

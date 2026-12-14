@@ -1,0 +1,22 @@
+[
+  {
+    "claim_id": "K1",
+    "sentence": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+    "locator": "experiment_notes.md:3",
+    "section": "Methods",
+    "citation_raw": "Smith (2020)",
+    "citation_style": "narrative",
+    "bib_key": "Smith2020",
+    "bib_author": "Smith",
+    "bib_year": "2020",
+    "bib_journal": "Journal of Fixture Studies",
+    "bib_doi": "10.0000/fixture.2020.001",
+    "entry_complete": true,
+    "numbers_in_claim": [
+      "5 ",
+      "0.1 ",
+      "2020"
+    ],
+    "evidence": "scripts/run.py:532"
+  }
+]
