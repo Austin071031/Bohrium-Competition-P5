@@ -1,0 +1,576 @@
+{
+  "case_id": "C01",
+  "result": {
+    "passages": [
+      {
+        "target_id": "E01",
+        "replacement": "E01 本报告关注在役风电叶片的结构健康监测，内容基于某风电场 2023 年的运行台账编制。",
+        "fidelity_checklist": {
+          "target_id": "E01",
+          "locator": "c01_风电磁材料.md:p5",
+          "ai_style_issues": [
+            "empty_boilerplate"
+          ],
+          "issues_targeted": [
+            "empty_boilerplate"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "2023"
+            ],
+            "numbers_rewritten": [
+              "2023"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "2023"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E02",
+        "replacement": "E02 本报告的目标是评估一套面向在役风电叶片的声发射检测系统的可行性。评估对象为该风场的 12 台 2.0 MW 机组，评估基准为现行人工巡检规程。",
+        "fidelity_checklist": {
+          "target_id": "E02",
+          "locator": "c01_风电磁材料.md:p7",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "12",
+              "2.0"
+            ],
+            "numbers_rewritten": [
+              "12",
+              "2.0"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "12",
+              "2.0"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E03",
+        "replacement": "E03 本文提出的检测架构在概念方案中分为三部分：叶片表面传感器、机舱采集主机与场内局域网数据回传；其有效性由后文的拟验证事项来检验。",
+        "fidelity_checklist": {
+          "target_id": "E03",
+          "locator": "c01_风电磁材料.md:p11",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten",
+          "advisory": [
+            "replacement still asserts a generality without naming any concrete condition recorded in the manuscript (sample size, site count, significance level, known exception)"
+          ]
+        }
+      },
+      {
+        "target_id": "E04",
+        "replacement": "E04 概念方案由三部分组成：叶片表面布置 6 个声发射传感器、机舱内设置 1 台采集主机、数据经场内局域网回传至中央分析平台。传感器布置位置参考厂家安装手册第 3 章。",
+        "fidelity_checklist": {
+          "target_id": "E04",
+          "locator": "c01_风电磁材料.md:p13",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "6",
+              "1",
+              "3"
+            ],
+            "numbers_rewritten": [
+              "6",
+              "1",
+              "3"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "6",
+              "1",
+              "3"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E05",
+        "replacement": "E05 方案的有效性需要通过现场试验加以验证。拟验证事项包括：传感器在叶片表面的耦合稳定性、风致噪声对声发射信号的信噪比影响，以及损伤事件定位的误差范围。",
+        "fidelity_checklist": {
+          "target_id": "E05",
+          "locator": "c01_风电磁材料.md:p17",
+          "ai_style_issues": [
+            "empty_boilerplate"
+          ],
+          "issues_targeted": [
+            "empty_boilerplate"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E06",
+        "replacement": "E06 我们计划在 2024 年春季完成不少于 200 小时的连续采集，拟采用两台机组对照的方式记录数据。该试验尚未开展，具体时间取决于备件到货情况。",
+        "fidelity_checklist": {
+          "target_id": "E06",
+          "locator": "c01_风电磁材料.md:p19",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "2024",
+              "200"
+            ],
+            "numbers_rewritten": [
+              "2024",
+              "200"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "2024",
+              "200"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E07",
+        "replacement": "E07 系统的验收条件目前尚未冻结。初步讨论中提出的候选值为：定位误差不超过 0.5 m、事件漏报率不高于 10%、连续无故障运行不少于 720 h。上述数值均为待冻结的候选值，需在试验完成后确认。",
+        "fidelity_checklist": {
+          "target_id": "E07",
+          "locator": "c01_风电磁材料.md:p23",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "0.5",
+              "10%",
+              "720"
+            ],
+            "numbers_rewritten": [
+              "0.5",
+              "10%",
+              "720"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "1->1",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "0.5",
+              "10%",
+              "720"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E08",
+        "replacement": "E08 本报告仅为可行性评估，结论以拟验证事项的试验结果与待冻结的验收值为前提，不构成系统定型结论。",
+        "fidelity_checklist": {
+          "target_id": "E08",
+          "locator": "c01_风电磁材料.md:p25",
+          "ai_style_issues": [
+            "empty_boilerplate",
+            "intensifier_puffery"
+          ],
+          "issues_targeted": [
+            "empty_boilerplate",
+            "intensifier_puffery"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten",
+          "advisory": [
+            "replacement still asserts a generality without naming any concrete condition recorded in the manuscript (sample size, site count, significance level, known exception)"
+          ]
+        }
+      }
+    ],
+    "fidelity_table": [
+      {
+        "target_id": "E01",
+        "locator": "c01_风电磁材料.md:p5",
+        "original": "E01 在当今新能源装备智能化快速发展的背景下，风电叶片结构健康监测受到了研究者的广泛关注。 本报告基于某风电场 2023 年的运行台账编制。",
+        "replacement": "E01 本报告关注在役风电叶片的结构健康监测，内容基于某风电场 2023 年的运行台账编制。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E02",
+        "locator": "c01_风电磁材料.md:p7",
+        "original": "E02 本报告的目标是评估一套面向在役风电叶片的声发射检测系统的可行性。评估对象为该风场的 12 台 2.0 MW 机组，评估基准为现行人工巡检规程。",
+        "replacement": "E02 本报告的目标是评估一套面向在役风电叶片的声发射检测系统的可行性。评估对象为该风场的 12 台 2.0 MW 机组，评估基准为现行人工巡检规程。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E03",
+        "locator": "c01_风电磁材料.md:p11",
+        "original": "E03 本文提出了一种创新的、系统的、全面的检测架构，具有重要的理论意义和工程应用价值。",
+        "replacement": "E03 本文提出的检测架构在概念方案中分为三部分：叶片表面传感器、机舱采集主机与场内局域网数据回传；其有效性由后文的拟验证事项来检验。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E04",
+        "locator": "c01_风电磁材料.md:p13",
+        "original": "E04 概念方案由三部分组成：叶片表面布置 6 个声发射传感器、机舱内设置 1 台采集主机、数据经场内局域网回传至中央分析平台。传感器布置位置参考厂家安装手册第 3 章。",
+        "replacement": "E04 概念方案由三部分组成：叶片表面布置 6 个声发射传感器、机舱内设置 1 台采集主机、数据经场内局域网回传至中央分析平台。传感器布置位置参考厂家安装手册第 3 章。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E05",
+        "locator": "c01_风电磁材料.md:p17",
+        "original": "E05 值得注意的是，值得注意的是，方案的有效性需要通过现场试验加以验证。拟验证事项包括：传感器在叶片表面的耦合稳定性、风致噪声对声发射信号的信噪比影响、以及损伤事件定位的误差范围。",
+        "replacement": "E05 方案的有效性需要通过现场试验加以验证。拟验证事项包括：传感器在叶片表面的耦合稳定性、风致噪声对声发射信号的信噪比影响，以及损伤事件定位的误差范围。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E06",
+        "locator": "c01_风电磁材料.md:p19",
+        "original": "E06 我们计划在 2024 年春季完成不少于 200 小时的连续采集，拟采用两台机组对照的方式记录数据。该试验尚未开展，具体时间取决于备件到货情况。",
+        "replacement": "E06 我们计划在 2024 年春季完成不少于 200 小时的连续采集，拟采用两台机组对照的方式记录数据。该试验尚未开展，具体时间取决于备件到货情况。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E07",
+        "locator": "c01_风电磁材料.md:p23",
+        "original": "E07 系统的验收条件目前尚未冻结。初步讨论中提出的候选值为：定位误差不超过 0.5 m、事件漏报率不高于 10%、连续无故障运行不少于 720 h。上述数值均为待冻结的候选值，需在试验完成后确认。",
+        "replacement": "E07 系统的验收条件目前尚未冻结。初步讨论中提出的候选值为：定位误差不超过 0.5 m、事件漏报率不高于 10%、连续无故障运行不少于 720 h。上述数值均为待冻结的候选值，需在试验完成后确认。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E08",
+        "locator": "c01_风电磁材料.md:p25",
+        "original": "E08 综上所述，本研究无疑充分证明了该检测系统的普遍适用性，为风电运维提供了根本遵循。 需要说明的是，本报告仅为可行性评估，不构成系统定型结论。",
+        "replacement": "E08 本报告仅为可行性评估，结论以拟验证事项的试验结果与待冻结的验收值为前提，不构成系统定型结论。",
+        "status": "rewritten",
+        "pending_review": []
+      }
+    ],
+    "expected_target_count": 8,
+    "found_target_count": 8,
+    "locked_paragraphs_untouched": 1
+  },
+  "evidence": [
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p5",
+      "basis": "guards: numbers=1 citations=0 ops=A01_agent_rewrite",
+      "diff": "E01: 67 -> 42 chars"
+    },
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p7",
+      "basis": "guards: numbers=2 citations=0 ops=R00_retained_already_clear",
+      "diff": "E02: 71 -> 71 chars"
+    },
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p11",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E03: 40 -> 63 chars"
+    },
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p13",
+      "basis": "guards: numbers=3 citations=0 ops=R00_retained_already_clear",
+      "diff": "E04: 81 -> 81 chars"
+    },
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p17",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E05: 87 -> 73 chars"
+    },
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p19",
+      "basis": "guards: numbers=2 citations=0 ops=R00_retained_already_clear",
+      "diff": "E06: 71 -> 71 chars"
+    },
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p23",
+      "basis": "guards: numbers=3 citations=0 ops=R00_retained_already_clear",
+      "diff": "E07: 95 -> 95 chars"
+    },
+    {
+      "source": "c01_风电磁材料.md",
+      "locator": "p25",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E08: 69 -> 46 chars"
+    }
+  ],
+  "status": "成功",
+  "status_reason": "all expected targets carry a guarded drop-in replacement plus fidelity checklist",
+  "outcome": "success",
+  "uncertainties": []
+}

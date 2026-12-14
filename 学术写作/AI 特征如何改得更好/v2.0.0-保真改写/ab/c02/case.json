@@ -1,0 +1,6 @@
+{
+  "case_id": "C02",
+  "manuscript": "c02_生态学论文.md",
+  "expected_target_count": 8,
+  "output_contract": ["case_id", "result", "evidence", "status", "uncertainties"]
+}

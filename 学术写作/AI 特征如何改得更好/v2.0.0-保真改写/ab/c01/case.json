@@ -1,0 +1,6 @@
+{
+  "case_id": "C01",
+  "manuscript": "c01_风电磁材料.md",
+  "expected_target_count": 8,
+  "output_contract": ["case_id", "result", "evidence", "status", "uncertainties"]
+}

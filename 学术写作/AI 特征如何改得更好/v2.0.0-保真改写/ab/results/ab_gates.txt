@@ -1,0 +1,10 @@
+gate                                   result detail
+C01 R_B >= R_A                         PASS   86.58 -> 89.21
+C02 R_B >= R_A                         PASS   91.25 -> 95.22
+C03 R_B >= R_A                         PASS   93.85 -> 97.83
+mean R_B > mean R_A                    PASS   90.56 -> 94.09
+no major error in B                    PASS   none
+mean R3_B > mean R3_A                  PASS   30.17 -> 31.09
+
+per-case R3: [('C01', 26.25), ('C02', 31.25), ('C03', 33.01)] -> [('C01', 26.79), ('C02', 32.11), ('C03', 34.38)]
+ALL GATES PASS

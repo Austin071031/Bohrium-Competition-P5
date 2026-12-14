@@ -1,0 +1,6 @@
+{
+  "case_id": "P01",
+  "manuscript": "paper.md",
+  "expected_target_count": 8,
+  "output_contract": ["case_id", "result", "evidence", "status", "uncertainties"]
+}

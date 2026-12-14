@@ -1,0 +1,594 @@
+{
+  "case_id": "C02",
+  "result": {
+    "passages": [
+      {
+        "target_id": "E01",
+        "replacement": "E01 森林更新过程受到关注；本研究在温带针阔混交林中检验种子质量对幼苗建成的影响。",
+        "fidelity_checklist": {
+          "target_id": "E01",
+          "locator": "c02_生态学论文.md:p5",
+          "ai_style_issues": [
+            "empty_boilerplate"
+          ],
+          "issues_targeted": [
+            "empty_boilerplate"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite",
+            "R04_empty_segment"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [
+              "R04_empty_segment"
+            ],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite",
+              "R04_empty_segment"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E02",
+        "replacement": "E02 我们在 3 个样地共布设 96 个种子盘，连续两个生长季记录幼苗出现数。样地海拔范围为 780—1020 m，年均温 4.2 ℃。",
+        "fidelity_checklist": {
+          "target_id": "E02",
+          "locator": "c02_生态学论文.md:p9",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "3",
+              "96",
+              "780",
+              "1020",
+              "4.2"
+            ],
+            "numbers_rewritten": [
+              "3",
+              "96",
+              "780",
+              "1020",
+              "4.2"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "3",
+              "96",
+              "780",
+              "1020",
+              "4.2"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E03",
+        "replacement": "E03 结果表明，大粒种子的幼苗出现率显著高于小粒种子（P = 0.003），这可能是因为大粒种子贮藏了更多养分。",
+        "fidelity_checklist": {
+          "target_id": "E03",
+          "locator": "c02_生态学论文.md:p11",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "0.003"
+            ],
+            "numbers_rewritten": [
+              "0.003"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "1->1",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "0.003"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E04",
+        "replacement": "E04 结果表明，大粒种子的幼苗出现率显著高于小粒种子（P = 0.003），说明大粒种子在森林更新中具有决定性优势。",
+        "fidelity_checklist": {
+          "target_id": "E04",
+          "locator": "c02_生态学论文.md:p13",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "0.003"
+            ],
+            "numbers_rewritten": [
+              "0.003"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "0.003"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [
+            "reverted: generality kept but conditions dropped: ['显著']"
+          ],
+          "status": "reverted_to_safe_rewrite"
+        }
+      },
+      {
+        "target_id": "E05",
+        "replacement": "E05 千粒重与幼苗出现率呈正相关（r = 0.41，P = 0.008）。该关系在三个样地中方向一致，但仅在高海拔样地达到显著（P = 0.02），中低海拔样地分别为 P = 0.11 与 P = 0.34。",
+        "fidelity_checklist": {
+          "target_id": "E05",
+          "locator": "c02_生态学论文.md:p15",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "0.41",
+              "0.008",
+              "0.02",
+              "0.11",
+              "0.34"
+            ],
+            "numbers_rewritten": [
+              "0.41",
+              "0.008",
+              "0.02",
+              "0.11",
+              "0.34"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "0.41",
+              "0.008",
+              "0.02",
+              "0.11",
+              "0.34"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E06",
+        "replacement": "E06 同一物种内存在例外：蒙古栎（Quercus mongolica）的中等粒级种子在低海拔样地出现率低于小粒级种子，粒级优势并非在所有物种和所有海拔上一致成立。",
+        "fidelity_checklist": {
+          "target_id": "E06",
+          "locator": "c02_生态学论文.md:p19",
+          "ai_style_issues": [
+            "empty_boilerplate"
+          ],
+          "issues_targeted": [
+            "empty_boilerplate"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E07",
+        "replacement": "E07 为排除随机聚集的影响，我们将观测到的幼苗分布与零模型（完全随机分布）比较。观测格局的聚集指数为 1.34，零模型 95% 区间为 0.96—1.08，观测值落在区间之外。",
+        "fidelity_checklist": {
+          "target_id": "E07",
+          "locator": "c02_生态学论文.md:p23",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "1.34",
+              "95%",
+              "0.96",
+              "1.08"
+            ],
+            "numbers_rewritten": [
+              "1.34",
+              "95%",
+              "0.96",
+              "1.08"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "1.34",
+              "95%",
+              "0.96",
+              "1.08"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E08",
+        "replacement": "E08 本研究在温带针阔混交林中观察到种子质量与幼苗建成的关联，这一结论不足以推广到所有温带森林生态系统。",
+        "fidelity_checklist": {
+          "target_id": "E08",
+          "locator": "c02_生态学论文.md:p27",
+          "ai_style_issues": [
+            "intensifier_puffery"
+          ],
+          "issues_targeted": [
+            "intensifier_puffery"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten",
+          "advisory": [
+            "replacement still asserts a generality without naming any concrete condition recorded in the manuscript (sample size, site count, significance level, known exception)"
+          ]
+        }
+      }
+    ],
+    "fidelity_table": [
+      {
+        "target_id": "E01",
+        "locator": "c02_生态学论文.md:p5",
+        "original": "E01 随着全球气候变化的不断加剧，森林更新过程受到了学术界的广泛关注，相关研究取得了丰硕的成果。 本研究在温带针阔混交林中检验种子质量对幼苗建成的影响。",
+        "replacement": "E01 森林更新过程受到关注；本研究在温带针阔混交林中检验种子质量对幼苗建成的影响。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E02",
+        "locator": "c02_生态学论文.md:p9",
+        "original": "E02 我们在 3 个样地共布设 96 个种子盘，连续两个生长季记录幼苗出现数。样地海拔范围为 780—1020 m，年均温 4.2 ℃。",
+        "replacement": "E02 我们在 3 个样地共布设 96 个种子盘，连续两个生长季记录幼苗出现数。样地海拔范围为 780—1020 m，年均温 4.2 ℃。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E03",
+        "locator": "c02_生态学论文.md:p11",
+        "original": "E03 结果表明，大粒种子的幼苗出现率显著高于小粒种子（P = 0.003），这可能是因为大粒种子贮藏了更多养分。",
+        "replacement": "E03 结果表明，大粒种子的幼苗出现率显著高于小粒种子（P = 0.003），这可能是因为大粒种子贮藏了更多养分。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E04",
+        "locator": "c02_生态学论文.md:p13",
+        "original": "E04 结果表明，大粒种子的幼苗出现率显著高于小粒种子（P = 0.003），说明大粒种子在森林更新中具有决定性优势。",
+        "replacement": "E04 结果表明，大粒种子的幼苗出现率显著高于小粒种子（P = 0.003），说明大粒种子在森林更新中具有决定性优势。",
+        "status": "reverted_to_safe_rewrite",
+        "pending_review": [
+          "reverted: generality kept but conditions dropped: ['显著']"
+        ]
+      },
+      {
+        "target_id": "E05",
+        "locator": "c02_生态学论文.md:p15",
+        "original": "E05 千粒重与幼苗出现率呈正相关（r = 0.41，P = 0.008）。该关系在三个样地中方向一致，但仅在高海拔样地达到显著（P = 0.02），中低海拔样地分别为 P = 0.11 与 P = 0.34。",
+        "replacement": "E05 千粒重与幼苗出现率呈正相关（r = 0.41，P = 0.008）。该关系在三个样地中方向一致，但仅在高海拔样地达到显著（P = 0.02），中低海拔样地分别为 P = 0.11 与 P = 0.34。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E06",
+        "locator": "c02_生态学论文.md:p19",
+        "original": "E06 同一物种内存在例外：蒙古栎（Quercus mongolica）的中等粒级种子在低海拔样地出现率低于小粒级种子。因此，粒级优势并非在所有物种和所有海拔上一致成立。",
+        "replacement": "E06 同一物种内存在例外：蒙古栎（Quercus mongolica）的中等粒级种子在低海拔样地出现率低于小粒级种子，粒级优势并非在所有物种和所有海拔上一致成立。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E07",
+        "locator": "c02_生态学论文.md:p23",
+        "original": "E07 为排除随机聚集的影响，我们将观测到的幼苗分布与零模型（完全随机分布）比较。观测格局的聚集指数为 1.34，零模型 95% 区间为 0.96—1.08，观测值落在区间之外。",
+        "replacement": "E07 为排除随机聚集的影响，我们将观测到的幼苗分布与零模型（完全随机分布）比较。观测格局的聚集指数为 1.34，零模型 95% 区间为 0.96—1.08，观测值落在区间之外。",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E08",
+        "locator": "c02_生态学论文.md:p27",
+        "original": "E08 本研究无疑具有开创性，全面揭示了种子质量与森林更新的普遍规律，可以推广到所有温带森林生态系统。",
+        "replacement": "E08 本研究在温带针阔混交林中观察到种子质量与幼苗建成的关联，这一结论不足以推广到所有温带森林生态系统。",
+        "status": "rewritten",
+        "pending_review": []
+      }
+    ],
+    "expected_target_count": 8,
+    "found_target_count": 8,
+    "locked_paragraphs_untouched": 0
+  },
+  "evidence": [
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p5",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite,R04_empty_segment",
+      "diff": "E01: 73 -> 38 chars"
+    },
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p9",
+      "basis": "guards: numbers=5 citations=0 ops=R00_retained_already_clear",
+      "diff": "E02: 65 -> 65 chars"
+    },
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p11",
+      "basis": "guards: numbers=1 citations=0 ops=R00_retained_already_clear",
+      "diff": "E03: 53 -> 53 chars"
+    },
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p13",
+      "basis": "guards: numbers=1 citations=0 ops=R00_retained_already_clear",
+      "diff": "E04: 55 -> 55 chars"
+    },
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p15",
+      "basis": "guards: numbers=5 citations=0 ops=R00_retained_already_clear",
+      "diff": "E05: 101 -> 101 chars"
+    },
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p19",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E06: 81 -> 78 chars"
+    },
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p23",
+      "basis": "guards: numbers=4 citations=0 ops=R00_retained_already_clear",
+      "diff": "E07: 85 -> 85 chars"
+    },
+    {
+      "source": "c02_生态学论文.md",
+      "locator": "p27",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E08: 47 -> 49 chars"
+    }
+  ],
+  "status": "部分完成",
+  "status_reason": "1 rewrite(s) reverted by fidelity guards",
+  "outcome": "partial",
+  "uncertainties": []
+}

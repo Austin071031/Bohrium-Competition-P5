@@ -1,0 +1,551 @@
+{
+  "case_id": "C03",
+  "result": {
+    "passages": [
+      {
+        "target_id": "E01",
+        "replacement": "E01 English-medium instruction has drawn increasing research attention; this paper examines code-switching in one undergraduate STEM seminar taught in English at a Chinese university.",
+        "fidelity_checklist": {
+          "target_id": "E01",
+          "locator": "c03_codeswitching.md:p5",
+          "ai_style_issues": [
+            "empty_boilerplate"
+          ],
+          "issues_targeted": [
+            "empty_boilerplate"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E02",
+        "replacement": "E02 The seminar met twice weekly for 16 weeks. Participants were 18 second-year students and one instructor. Data comprise 24 hours of audio recording and post-seminar interviews with 11 volunteers.",
+        "fidelity_checklist": {
+          "target_id": "E02",
+          "locator": "c03_codeswitching.md:p9",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "16",
+              "18",
+              "24",
+              "11"
+            ],
+            "numbers_rewritten": [
+              "16",
+              "18",
+              "24",
+              "11"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "16",
+              "18",
+              "24",
+              "11"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E03",
+        "replacement": "E03 The design combines interactional analysis with participant accounts. The two data types are analysed separately: recordings yield interactional sequences, interviews yield self-reports.",
+        "fidelity_checklist": {
+          "target_id": "E03",
+          "locator": "c03_codeswitching.md:p11",
+          "ai_style_issues": [
+            "empty_boilerplate"
+          ],
+          "issues_targeted": [
+            "empty_boilerplate"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E04",
+        "replacement": "E04 One reading of this switch is a proficiency gap: code-switching here may reflect insufficient English proficiency, but the excerpt alone does not prove the deficit hypothesis. Excerpt (1) shows one instance:",
+        "fidelity_checklist": {
+          "target_id": "E04",
+          "locator": "c03_codeswitching.md:p15",
+          "ai_style_issues": [
+            "intensifier_puffery"
+          ],
+          "issues_targeted": [
+            "intensifier_puffery"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "1"
+            ],
+            "numbers_rewritten": [
+              "1"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->1",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "1"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E05",
+        "replacement": "E05 Analysis of the 143 switched turns shows two recurring local functions: repairing a stalled technical term and indexing shared prior knowledge. The excerpt above instantiates the second function: the switch marks material covered in an earlier session, and it is followed by the instructor's confirmation.",
+        "fidelity_checklist": {
+          "target_id": "E05",
+          "locator": "c03_codeswitching.md:p19",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [
+              "143"
+            ],
+            "numbers_rewritten": [
+              "143"
+            ],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [
+              "143"
+            ],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E06",
+        "replacement": "E06 In interview, S4 reported that she switches mainly when she cannot recall the English term. This self-report should not be read as evidence that the interactional sequence was triggered by a lexical gap; the two data types answer different questions and are not interchangeable.",
+        "fidelity_checklist": {
+          "target_id": "E06",
+          "locator": "c03_codeswitching.md:p21",
+          "ai_style_issues": [
+            "already_clear_or_locked"
+          ],
+          "issues_targeted": [],
+          "ops_applied": [
+            "R00_retained_already_clear"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "R00_retained_already_clear"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E07",
+        "replacement": "E07 The following constructed example illustrates the coding scheme: \"S7: the eigenvalue — 特征值 — is negative.\" It was written by the authors for illustration; it is not drawn from the corpus and carries no frequency information.",
+        "fidelity_checklist": {
+          "target_id": "E07",
+          "locator": "c03_codeswitching.md:p25",
+          "ai_style_issues": [
+            "mechanical_structure"
+          ],
+          "issues_targeted": [
+            "mechanical_structure"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      },
+      {
+        "target_id": "E08",
+        "replacement": "E08 This study gives an account of code-switching in one undergraduate STEM seminar; its findings are not generalizable to every disciplinary context.",
+        "fidelity_checklist": {
+          "target_id": "E08",
+          "locator": "c03_codeswitching.md:p29",
+          "ai_style_issues": [
+            "intensifier_puffery"
+          ],
+          "issues_targeted": [
+            "intensifier_puffery"
+          ],
+          "ops_applied": [
+            "A01_agent_rewrite"
+          ],
+          "R1_facts": {
+            "numbers_preserved": true,
+            "numbers_original": [],
+            "numbers_rewritten": [],
+            "terms_and_conditions": "original condition wording and unit tokens retained"
+          },
+          "R2_evidence": {
+            "citations_preserved": true,
+            "citations_original": [],
+            "claim_strength_not_raised": true,
+            "hedge_marks": "0->0",
+            "plan_example_not_completed": true,
+            "causation_not_added": true,
+            "boundary_and_negation_kept": true
+          },
+          "R3_expression": {
+            "removed": [],
+            "kept_function": "paragraph keeps its original rhetorical function (background/plan/result/interpretation)"
+          },
+          "R4_delivery": {
+            "drop_in_replacement": true,
+            "diff_from_original": [
+              "A01_agent_rewrite"
+            ]
+          },
+          "what_must_not_be_lost": {
+            "unique_facts": [],
+            "conditions": "units, comparison baseline, sample scope",
+            "citation_placement": [],
+            "claim_strength": "no stronger than original"
+          },
+          "pending_review": [],
+          "status": "rewritten"
+        }
+      }
+    ],
+    "fidelity_table": [
+      {
+        "target_id": "E01",
+        "locator": "c03_codeswitching.md:p5",
+        "original": "E01 In recent years, the rapid development of English-medium instruction has attracted increasing attention from researchers around the world. This paper examines code-switching in one undergraduate STEM seminar taught in English at a Chinese university.",
+        "replacement": "E01 English-medium instruction has drawn increasing research attention; this paper examines code-switching in one undergraduate STEM seminar taught in English at a Chinese university.",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E02",
+        "locator": "c03_codeswitching.md:p9",
+        "original": "E02 The seminar met twice weekly for 16 weeks. Participants were 18 second-year students and one instructor. Data comprise 24 hours of audio recording and post-seminar interviews with 11 volunteers.",
+        "replacement": "E02 The seminar met twice weekly for 16 weeks. Participants were 18 second-year students and one instructor. Data comprise 24 hours of audio recording and post-seminar interviews with 11 volunteers.",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E03",
+        "locator": "c03_codeswitching.md:p11",
+        "original": "E03 It is worth noting that it is worth noting that the design combines interactional analysis with participant accounts. The two data types are analysed separately: recordings yield interactional sequences, interviews yield self-reports.",
+        "replacement": "E03 The design combines interactional analysis with participant accounts. The two data types are analysed separately: recordings yield interactional sequences, interviews yield self-reports.",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E04",
+        "locator": "c03_codeswitching.md:p15",
+        "original": "E04 The results clearly demonstrate that code-switching is caused by students' insufficient English proficiency, which proves the deficit hypothesis. Excerpt (1) shows one instance:",
+        "replacement": "E04 One reading of this switch is a proficiency gap: code-switching here may reflect insufficient English proficiency, but the excerpt alone does not prove the deficit hypothesis. Excerpt (1) shows one instance:",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E05",
+        "locator": "c03_codeswitching.md:p19",
+        "original": "E05 Analysis of the 143 switched turns shows two recurring local functions: repairing a stalled technical term and indexing shared prior knowledge. The excerpt above instantiates the second function: the switch marks material covered in an earlier session, and it is followed by the instructor's confirmation.",
+        "replacement": "E05 Analysis of the 143 switched turns shows two recurring local functions: repairing a stalled technical term and indexing shared prior knowledge. The excerpt above instantiates the second function: the switch marks material covered in an earlier session, and it is followed by the instructor's confirmation.",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E06",
+        "locator": "c03_codeswitching.md:p21",
+        "original": "E06 In interview, S4 reported that she switches mainly when she cannot recall the English term. This self-report should not be read as evidence that the interactional sequence was triggered by a lexical gap; the two data types answer different questions and are not interchangeable.",
+        "replacement": "E06 In interview, S4 reported that she switches mainly when she cannot recall the English term. This self-report should not be read as evidence that the interactional sequence was triggered by a lexical gap; the two data types answer different questions and are not interchangeable.",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E07",
+        "locator": "c03_codeswitching.md:p25",
+        "original": "E07 To illustrate the coding scheme, consider the following constructed example: \"S7: the eigenvalue — 特征值 — is negative.\" This example was written by the authors for illustration; it is not drawn from the corpus and carries no frequency information.",
+        "replacement": "E07 The following constructed example illustrates the coding scheme: \"S7: the eigenvalue — 特征值 — is negative.\" It was written by the authors for illustration; it is not drawn from the corpus and carries no frequency information.",
+        "status": "rewritten",
+        "pending_review": []
+      },
+      {
+        "target_id": "E08",
+        "locator": "c03_codeswitching.md:p29",
+        "original": "E08 This study undoubtedly provides a comprehensive and definitive account of code-switching in all English-medium STEM classrooms, and its findings can be generalized to every disciplinary context.",
+        "replacement": "E08 This study gives an account of code-switching in one undergraduate STEM seminar; its findings are not generalizable to every disciplinary context.",
+        "status": "rewritten",
+        "pending_review": []
+      }
+    ],
+    "expected_target_count": 8,
+    "found_target_count": 8,
+    "locked_paragraphs_untouched": 1
+  },
+  "evidence": [
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p5",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E01: 250 -> 179 chars"
+    },
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p9",
+      "basis": "guards: numbers=4 citations=0 ops=R00_retained_already_clear",
+      "diff": "E02: 194 -> 194 chars"
+    },
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p11",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E03: 234 -> 186 chars"
+    },
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p15",
+      "basis": "guards: numbers=1 citations=0 ops=A01_agent_rewrite",
+      "diff": "E04: 177 -> 207 chars"
+    },
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p19",
+      "basis": "guards: numbers=1 citations=0 ops=R00_retained_already_clear",
+      "diff": "E05: 305 -> 305 chars"
+    },
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p21",
+      "basis": "guards: numbers=0 citations=0 ops=R00_retained_already_clear",
+      "diff": "E06: 278 -> 278 chars"
+    },
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p25",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E07: 246 -> 224 chars"
+    },
+    {
+      "source": "c03_codeswitching.md",
+      "locator": "p29",
+      "basis": "guards: numbers=0 citations=0 ops=A01_agent_rewrite",
+      "diff": "E08: 194 -> 146 chars"
+    }
+  ],
+  "status": "成功",
+  "status_reason": "all expected targets carry a guarded drop-in replacement plus fidelity checklist",
+  "outcome": "success",
+  "uncertainties": []
+}
