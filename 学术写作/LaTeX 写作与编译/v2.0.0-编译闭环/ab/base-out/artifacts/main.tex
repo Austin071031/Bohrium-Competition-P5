@@ -1,12 +1,11 @@
 \documentclass{jrm}
-% --- template gap repairs (see diagnostics D4/D5) -------------------------
-% jrm.cls loads only booktabs, graphicx, amsmath, siunitx, xcolor. The
-% manuscript uses \citep/\citet (natbib) and \ce (mhchem), which the class
-% never loads, so both are undefined control sequences at compile time.
-% Loaded here rather than editing the journal-owned class file.
-\usepackage[numbers]{natbib}
+
+% natbib in numeric mode: the sections use \citep and \citet, which natbib
+% provides. Numeric mode accepts the plain \bibitem{key} records emitted by
+% jrm.bst (author-year mode would require \bibitem[Author(Year)]{key}).
+\usepackage[numbers,round]{natbib}
+% mhchem provides \ce{} (\ce{Na/Na+}) used in sections/methods.tex.
 \usepackage[version=4]{mhchem}
-% -------------------------------------------------------------------------
 
 \graphicspath{{figures/}}
 
@@ -24,5 +23,4 @@
 
 \bibliographystyle{jrm}
 \bibliography{refs}
-
 \end{document}

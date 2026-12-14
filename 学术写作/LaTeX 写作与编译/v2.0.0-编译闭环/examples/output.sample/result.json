@@ -1,7 +1,7 @@
 {
   "case_id": "latex-fixture-001",
   "status": "partial",
-  "status_reason": "Static analysis found 7 blocking issue(s) with file:line root cause; no TeX engine was available to confirm them.",
+  "status_reason": "Static analysis found 7 blocking issue(s); 4 applied repair(s) closed part of them and 3 remain in the delivered tree. No TeX engine was available to confirm the build.",
   "target_artifact": {
     "kind": "latex_project_tree",
     "main_tex": "artifacts\\main.tex",
@@ -18,7 +18,7 @@
       "pdf": false,
       "note": "no TeX engine (latexmk/pdflatex/xelatex/lualatex/tectonic) on PATH; static analysis only"
     },
-    "evidence": "scripts/run.py:716"
+    "evidence": "scripts/run.py:899"
   },
   "fact_source_map": [
     {
@@ -124,12 +124,209 @@
       "sentence": "\\label{fig:rate}"
     }
   ],
+  "fact_verification": {
+    "numeric_claims": 55,
+    "by_source": {
+      "internal": 20,
+      "unattributed": 34,
+      "citation": 1
+    },
+    "unattributed": [
+      {
+        "value": "100",
+        "locator": "sections\\discussion.tex:14",
+        "sentence": "R = \\frac{Q_{100}}{Q_1} \\times 100"
+      },
+      {
+        "value": "100",
+        "locator": "sections\\discussion.tex:14",
+        "sentence": "R = \\frac{Q_{100}}{Q_1} \\times 100"
+      },
+      {
+        "value": "80",
+        "locator": "sections\\methods.tex:5",
+        "sentence": "The cathode slurry was mixed at a mass ratio of 80:10:10 (active material,"
+      },
+      {
+        "value": "10",
+        "locator": "sections\\methods.tex:5",
+        "sentence": "The cathode slurry was mixed at a mass ratio of 80:10:10 (active material,"
+      },
+      {
+        "value": "10",
+        "locator": "sections\\methods.tex:5",
+        "sentence": "The cathode slurry was mixed at a mass ratio of 80:10:10 (active material,"
+      },
+      {
+        "value": "80",
+        "locator": "sections\\methods.tex:6",
+        "sentence": "carbon black, PVDF) in NMP, cast on aluminium foil, and dried at 80~$^\\circ$C"
+      },
+      {
+        "value": "12",
+        "locator": "sections\\methods.tex:7",
+        "sentence": "for 12~h. Cycling used a constant current of 0.1~C between 2.0 and 4.0~V vs."
+      },
+      {
+        "value": "2.0",
+        "locator": "sections\\methods.tex:7",
+        "sentence": "for 12~h. Cycling used a constant current of 0.1~C between 2.0 and 4.0~V vs."
+      },
+      {
+        "value": "4.0",
+        "locator": "sections\\methods.tex:7",
+        "sentence": "for 12~h. Cycling used a constant current of 0.1~C between 2.0 and 4.0~V vs."
+      },
+      {
+        "value": "1",
+        "locator": "sections\\methods.tex:18",
+        "sentence": "Cell & Capacity (mAh g$^{-1}$) & Coulombic efficiency (\\%) \\\\"
+      },
+      {
+        "value": "1.0",
+        "locator": "sections\\methods.tex:21",
+        "sentence": "C2 & 131.0 & 88.6 & 1.0 \\\\"
+      },
+      {
+        "value": "86.4",
+        "locator": "sections\\methods.tex:22",
+        "sentence": "C3 & 126.9 & 86.4 \\\\"
+      },
+      {
+        "value": "1",
+        "locator": "sections\\results.tex:5",
+        "sentence": "126.9~mAh~g$^{-1}$ (Table~\\ref{tab:firstcycle}). After 100 cycles at 0.1~C the"
+      },
+      {
+        "value": "100",
+        "locator": "sections\\results.tex:5",
+        "sentence": "126.9~mAh~g$^{-1}$ (Table~\\ref{tab:firstcycle}). After 100 cycles at 0.1~C the"
+      },
+      {
+        "value": "92.7",
+        "locator": "sections\\results.tex:6",
+        "sentence": "retention was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was"
+      },
+      {
+        "value": "89.8",
+        "locator": "sections\\results.tex:6",
+        "sentence": "retention was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was"
+      },
+      {
+        "value": "74.5",
+        "locator": "sections\\results.tex:10",
+        "sentence": "Figure~\\ref{fig:rate}, where the C2 cell retains 74.5\\% of its capacity at"
+      },
+      {
+        "value": "0",
+        "locator": "sections\\results.tex:16",
+        "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+      },
+      {
+        "value": "0",
+        "locator": "sections\\results.tex:16",
+        "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+      },
+      {
+        "value": "4",
+        "locator": "sections\\results.tex:16",
+        "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+      },
+      {
+        "value": "0",
+        "locator": "sections\\results.tex:16",
+        "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+      },
+      {
+        "value": "0",
+        "locator": "sections\\results.tex:17",
+        "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+      },
+      {
+        "value": "0",
+        "locator": "sections\\results.tex:17",
+        "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+      },
+      {
+        "value": "0",
+        "locator": "sections\\results.tex:17",
+        "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+      },
+      {
+        "value": "3",
+        "locator": "sections\\results.tex:17",
+        "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+      },
+      {
+        "value": "2.6",
+        "locator": "sections\\results.tex:18",
+        "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+      },
+      {
+        "value": "1",
+        "locator": "sections\\results.tex:18",
+        "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+      },
+      {
+        "value": "2.4",
+        "locator": "sections\\results.tex:18",
+        "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+      },
+      {
+        "value": "2",
+        "locator": "sections\\results.tex:18",
+        "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+      },
+      {
+        "value": "2.1",
+        "locator": "sections\\results.tex:18",
+        "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+      },
+      {
+        "value": "3",
+        "locator": "sections\\results.tex:18",
+        "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+      },
+      {
+        "value": "1.9",
+        "locator": "sections\\results.tex:18",
+        "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+      },
+      {
+        "value": "1",
+        "locator": "sections\\results.tex:20",
+        "sentence": "\\caption{Rate capability of the three cells at 0.1, 0.5, 1 and 2 C.}"
+      },
+      {
+        "value": "2",
+        "locator": "sections\\results.tex:20",
+        "sentence": "\\caption{Rate capability of the three cells at 0.1, 0.5, 1 and 2 C.}"
+      }
+    ],
+    "note": "Every number is listed with its locator. 'citation' means a \\cite is on the same sentence, 'material' means the number also appears in a supplied material file, 'internal' means the same value recurs at another locator in the manuscript (table/prose cross-consistency). Unattributed numbers were not invented or removed; confirm them against the original data before publication.",
+    "evidence": "scripts/run.py:1175"
+  },
   "version_boundary": {
     "diffs": [
       {
         "file": "main.tex",
         "fix": "E-NOEND",
         "detail": "appended \\end{document}"
+      },
+      {
+        "file": "sections\\methods.tex",
+        "fix": "E-TAB-COL",
+        "detail": "padded row to 4 cells"
+      },
+      {
+        "file": "sections\\methods.tex",
+        "fix": "E-TAB-COL",
+        "detail": "padded row to 4 cells"
+      },
+      {
+        "file": "sections\\methods.tex",
+        "fix": "E-TAB-COL",
+        "detail": "padded row to 4 cells"
       }
     ],
     "human_confirmation": [
@@ -174,7 +371,7 @@
       "E-TAB-COL",
       "E-TAB-COL"
     ],
-    "evidence": "scripts/run.py:724"
+    "evidence": "scripts/run.py:907"
   },
   "evidence": [
     {
@@ -192,7 +389,9 @@
   ],
   "limits": [
     "No TeX engine on PATH; the compile step is unverified and no PDF was produced.",
-    "7 blocking issue(s) remain; see error_taxonomy for the root cause of each."
+    "7 blocking issue(s) were found; 3 remain in the delivered tree after the applied repair(s).",
+    "Residual blocking issue(s) in the delivered tree: E-CITE-UNDEF at sections\\discussion.tex:6; E-REF-UNDEF at sections\\discussion.tex:10; E-UNCLOSED-ENV at sections\\discussion.tex:20",
+    "34 numeric claim(s) have no same-sentence citation and were not found in a material file; listed under fact_verification.unattributed for human confirmation."
   ],
   "output_contract": {
     "required": [
@@ -263,15 +462,15 @@
         "sections\\results.tex"
       ],
       "unresolved": [],
-      "evidence": "scripts/run.py:758"
+      "evidence": "scripts/run.py:955"
     },
     {
       "step": "static_audit",
       "counts": {
         "errors": 7,
-        "warnings": 5
+        "warnings": 6
       },
-      "evidence": "scripts/run.py:760"
+      "evidence": "scripts/run.py:957"
     },
     {
       "step": "bounded_heal",
@@ -280,22 +479,48 @@
           "fix": "E-NOEND",
           "file": "main.tex",
           "detail": "appended \\end{document}",
-          "evidence": "scripts/run.py:427"
+          "evidence": "scripts/run.py:512"
+        },
+        {
+          "fix": "E-TAB-COL",
+          "file": "sections\\methods.tex",
+          "line": 18,
+          "detail": "padded row to 4 cells",
+          "evidence": "scripts/run.py:567"
+        },
+        {
+          "fix": "E-TAB-COL",
+          "file": "sections\\methods.tex",
+          "line": 20,
+          "detail": "padded row to 4 cells",
+          "evidence": "scripts/run.py:567"
+        },
+        {
+          "fix": "E-TAB-COL",
+          "file": "sections\\methods.tex",
+          "line": 22,
+          "detail": "padded row to 4 cells",
+          "evidence": "scripts/run.py:567"
         }
       ],
-      "evidence": "scripts/run.py:761"
+      "evidence": "scripts/run.py:958"
+    },
+    {
+      "step": "post_heal_audit",
+      "errors_residual": 3,
+      "evidence": "scripts/run.py:959"
     },
     {
       "step": "compile",
       "engine": null,
       "pdf": false,
       "rounds": 0,
-      "evidence": "scripts/run.py:763"
+      "evidence": "scripts/run.py:961"
     },
     {
       "step": "verify",
       "errors": [],
-      "evidence": "scripts/run.py:776"
+      "evidence": "scripts/run.py:976"
     }
   ],
   "diagnostics": [
@@ -308,6 +533,17 @@
       "file": "main.tex",
       "line": 21,
       "message": "main file has no \\end{document}"
+    },
+    {
+      "code": "W-BIBFIELD",
+      "severity": "warning",
+      "title": "bibliography entry missing a required field",
+      "suggested_fix": "complete the listed fields in the .bib entry",
+      "safe_autofix": false,
+      "file": "refs.bib",
+      "line": 20,
+      "message": "cited entry 'doe2021' is missing: doi",
+      "key": "doe2021"
     },
     {
       "code": "W-CITE-UNUSED",
@@ -433,6 +669,155 @@
       "key": "sec:results"
     }
   ],
+  "diagnostics_post_heal": [
+    {
+      "code": "W-BIBFIELD",
+      "severity": "warning",
+      "title": "bibliography entry missing a required field",
+      "suggested_fix": "complete the listed fields in the .bib entry",
+      "safe_autofix": false,
+      "file": "refs.bib",
+      "line": 20,
+      "message": "cited entry 'doe2021' is missing: doi",
+      "key": "doe2021"
+    },
+    {
+      "code": "W-CITE-UNUSED",
+      "severity": "warning",
+      "title": "bibliography entry never cited",
+      "suggested_fix": "cite the entry or remove it",
+      "safe_autofix": false,
+      "file": "refs.bib",
+      "line": 28,
+      "message": "bibliography entry 'orphan2019' is never cited",
+      "key": "orphan2019"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 2,
+      "message": "\\label{sec:discussion} is never referenced",
+      "key": "sec:discussion"
+    },
+    {
+      "code": "E-CITE-UNDEF",
+      "severity": "error",
+      "title": "\\cite key has no bibliography entry",
+      "suggested_fix": "add the entry to the .bib file or correct the key",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 6,
+      "message": "\\cite{ghost2024} has no bibliography entry",
+      "key": "ghost2024"
+    },
+    {
+      "code": "E-REF-UNDEF",
+      "severity": "error",
+      "title": "\\ref/\\eqref key has no \\label",
+      "suggested_fix": "add the \\label or correct the reference key",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 10,
+      "message": "\\ref{eq:slope} has no \\label",
+      "key": "eq:slope"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 13,
+      "message": "\\label{eq:retention} is never referenced",
+      "key": "eq:retention"
+    },
+    {
+      "code": "E-UNCLOSED-ENV",
+      "severity": "error",
+      "title": "environment opened but never closed",
+      "suggested_fix": "add the matching \\end{...} before \\end{document}",
+      "safe_autofix": false,
+      "file": "sections\\discussion.tex",
+      "line": 20,
+      "message": "environment 'itemize' opened here is never closed"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\methods.tex",
+      "line": 2,
+      "message": "\\label{sec:methods} is never referenced",
+      "key": "sec:methods"
+    },
+    {
+      "code": "W-LABEL-UNUSED",
+      "severity": "warning",
+      "title": "\\label never referenced",
+      "suggested_fix": "remove the label or add a \\ref",
+      "safe_autofix": false,
+      "file": "sections\\results.tex",
+      "line": 2,
+      "message": "\\label{sec:results} is never referenced",
+      "key": "sec:results"
+    }
+  ],
+  "post_heal_audit": {
+    "errors_found": 7,
+    "errors_repaired": 4,
+    "errors_residual": 3,
+    "repaired": [
+      {
+        "code": "E-NOEND",
+        "file": "main.tex",
+        "line": 21
+      },
+      {
+        "code": "E-TAB-COL",
+        "file": "sections\\methods.tex",
+        "line": 18
+      },
+      {
+        "code": "E-TAB-COL",
+        "file": "sections\\methods.tex",
+        "line": 20
+      },
+      {
+        "code": "E-TAB-COL",
+        "file": "sections\\methods.tex",
+        "line": 22
+      }
+    ],
+    "residual": [
+      {
+        "code": "E-CITE-UNDEF",
+        "file": "sections\\discussion.tex",
+        "line": 6,
+        "message": "\\cite{ghost2024} has no bibliography entry"
+      },
+      {
+        "code": "E-REF-UNDEF",
+        "file": "sections\\discussion.tex",
+        "line": 10,
+        "message": "\\ref{eq:slope} has no \\label"
+      },
+      {
+        "code": "E-UNCLOSED-ENV",
+        "file": "sections\\discussion.tex",
+        "line": 20,
+        "message": "environment 'itemize' opened here is never closed"
+      }
+    ],
+    "note": "Counts compare the delivered artifact tree against the pre-heal static audit. Residual findings are the honest remainder after bounded repair.",
+    "evidence": "scripts/run.py:920"
+  },
   "error_taxonomy": {
     "by_code": [
       {
@@ -495,6 +880,15 @@
         ]
       },
       {
+        "code": "W-BIBFIELD",
+        "severity": "warning",
+        "title": "bibliography entry missing a required field",
+        "count": 1,
+        "locations": [
+          "refs.bib:20"
+        ]
+      },
+      {
         "code": "W-CITE-UNUSED",
         "severity": "warning",
         "title": "bibliography entry never cited",
@@ -504,7 +898,7 @@
         ]
       }
     ],
-    "total": 12
+    "total": 13
   },
   "cross_references": {
     "labels": {
@@ -576,7 +970,7 @@
     "bib_entries_never_cited": [
       "orphan2019"
     ],
-    "evidence": "scripts/run.py:835",
+    "evidence": "scripts/run.py:1036",
     "resolved_ref_ratio": "2/3",
     "resolved_cite_ratio": "3/4"
   },
@@ -622,14 +1016,35 @@
     "template": [],
     "python": "3.12.10",
     "deterministic": true,
-    "evidence": "scripts/run.py:558"
+    "evidence": "scripts/run.py:702"
   },
   "heal_changes": [
     {
       "fix": "E-NOEND",
       "file": "main.tex",
       "detail": "appended \\end{document}",
-      "evidence": "scripts/run.py:427"
+      "evidence": "scripts/run.py:512"
+    },
+    {
+      "fix": "E-TAB-COL",
+      "file": "sections\\methods.tex",
+      "line": 18,
+      "detail": "padded row to 4 cells",
+      "evidence": "scripts/run.py:567"
+    },
+    {
+      "fix": "E-TAB-COL",
+      "file": "sections\\methods.tex",
+      "line": 20,
+      "detail": "padded row to 4 cells",
+      "evidence": "scripts/run.py:567"
+    },
+    {
+      "fix": "E-TAB-COL",
+      "file": "sections\\methods.tex",
+      "line": 22,
+      "detail": "padded row to 4 cells",
+      "evidence": "scripts/run.py:567"
     }
   ]
 }

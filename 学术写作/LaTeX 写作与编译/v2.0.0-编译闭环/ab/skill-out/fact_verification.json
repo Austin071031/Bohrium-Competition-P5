@@ -1,0 +1,112 @@
+{
+  "numeric_claims": 34,
+  "by_source": {
+    "citation": 3,
+    "unattributed": 20,
+    "internal": 11
+  },
+  "unattributed": [
+    {
+      "value": "80",
+      "locator": "sections\\methods.tex:5",
+      "sentence": "ratio of \\SI{80}{wt\\%} : \\num{10} : \\num{10} in N-methyl-2-pyrrolidone and cast"
+    },
+    {
+      "value": "10",
+      "locator": "sections\\methods.tex:5",
+      "sentence": "ratio of \\SI{80}{wt\\%} : \\num{10} : \\num{10} in N-methyl-2-pyrrolidone and cast"
+    },
+    {
+      "value": "10",
+      "locator": "sections\\methods.tex:5",
+      "sentence": "ratio of \\SI{80}{wt\\%} : \\num{10} : \\num{10} in N-methyl-2-pyrrolidone and cast"
+    },
+    {
+      "value": "2",
+      "locator": "sections\\methods.tex:5",
+      "sentence": "ratio of \\SI{80}{wt\\%} : \\num{10} : \\num{10} in N-methyl-2-pyrrolidone and cast"
+    },
+    {
+      "value": "80",
+      "locator": "sections\\methods.tex:6",
+      "sentence": "on aluminium foil. Electrodes were dried at \\SI{80}{\\celsius} for \\SI{12}{\\hour}"
+    },
+    {
+      "value": "12",
+      "locator": "sections\\methods.tex:6",
+      "sentence": "on aluminium foil. Electrodes were dried at \\SI{80}{\\celsius} for \\SI{12}{\\hour}"
+    },
+    {
+      "value": "2.0",
+      "locator": "sections\\methods.tex:9",
+      "sentence": "\\SIrange{2.0}{4.0}{\\volt} versus \\ce{Na/Na+}. Specific capacity was computed"
+    },
+    {
+      "value": "4.0",
+      "locator": "sections\\methods.tex:9",
+      "sentence": "\\SIrange{2.0}{4.0}{\\volt} versus \\ce{Na/Na+}. Specific capacity was computed"
+    },
+    {
+      "value": "100",
+      "locator": "sections\\results.tex:5",
+      "sentence": "126.9~\\si{mAh\\per g} (Table~\\ref{tab:firstcycle}). Over 100 cycles the retention"
+    },
+    {
+      "value": "91.3",
+      "locator": "sections\\results.tex:6",
+      "sentence": "was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was 91.3\\% with"
+    },
+    {
+      "value": "92.7",
+      "locator": "sections\\results.tex:6",
+      "sentence": "was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was 91.3\\% with"
+    },
+    {
+      "value": "89.8",
+      "locator": "sections\\results.tex:6",
+      "sentence": "was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was 91.3\\% with"
+    },
+    {
+      "value": "91.3",
+      "locator": "sections\\results.tex:6",
+      "sentence": "was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was 91.3\\% with"
+    },
+    {
+      "value": "74.5",
+      "locator": "sections\\results.tex:9",
+      "sentence": "The rate capability is shown in Figure~\\ref{fig:rate}; cell C2 retained 74.5\\% of"
+    },
+    {
+      "value": "2",
+      "locator": "sections\\results.tex:10",
+      "sentence": "its capacity at \\SI{2}{\\celsius}. These figures are consistent with the trend"
+    },
+    {
+      "value": "100",
+      "locator": "sections\\results.tex:15",
+      "sentence": "R = \\frac{Q_{100}}{Q_1} \\times 100"
+    },
+    {
+      "value": "100",
+      "locator": "sections\\results.tex:15",
+      "sentence": "R = \\frac{Q_{100}}{Q_1} \\times 100"
+    },
+    {
+      "value": "0.5",
+      "locator": "sections\\results.tex:22",
+      "sentence": "\\SI{0.5}{\\celsius}, \\SI{1}{\\celsius} and \\SI{2}{\\celsius}.}"
+    },
+    {
+      "value": "1",
+      "locator": "sections\\results.tex:22",
+      "sentence": "\\SI{0.5}{\\celsius}, \\SI{1}{\\celsius} and \\SI{2}{\\celsius}.}"
+    },
+    {
+      "value": "2",
+      "locator": "sections\\results.tex:22",
+      "sentence": "\\SI{0.5}{\\celsius}, \\SI{1}{\\celsius} and \\SI{2}{\\celsius}.}"
+    }
+  ],
+  "note": "Every number is listed with its locator. 'citation' means a \\cite is on the same sentence, 'material' means the number also appears in a supplied material file, 'internal' means the same value recurs at another locator in the manuscript (table/prose cross-consistency). Unattributed numbers were not invented or removed; confirm them against the original data before publication.",
+  "evidence": "scripts/run.py:1175"
+}

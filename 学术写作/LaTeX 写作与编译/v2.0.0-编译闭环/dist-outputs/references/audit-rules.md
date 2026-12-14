@@ -28,7 +28,7 @@ is decided.
 | `E-TAB-COL` | error | a table row's cell count differs from the column spec | no |
 | `W-LABEL-UNUSED` | warning | `\label` never referenced | no |
 | `W-CITE-UNUSED` | warning | bibliography entry never cited | no |
-| `W-BIBFIELD` | warning | bibliography entry missing author/title/year | no |
+| `W-BIBFIELD` | warning | entry missing identity (author/title/year), or a *cited* entry missing venue/DOI | no |
 | `W-DUP-PKG` | warning | package loaded more than once | no |
 | `W-OVERFULL` / `W-UNDERFULL` | warning | overfull/underfull box from the engine log | no |
 | `W-ENC` | warning | UTF-8 BOM or non-UTF8 bytes | yes — strip BOM, decode UTF-8 |
@@ -68,3 +68,27 @@ PDF there is no proof the document builds, so the honest value is `partial` with
 | Material path missing | `uncertainty`, `version_boundary.material_gaps` | reported, not invented |
 | Unreadable / non-UTF8 file | `W-ENC`, UTF-8/latin-1 fallback | parsing continues |
 | Contract field undetermined | marked `draft` with the observed fact | never blank, never guessed |
+
+## Citation and fact verification
+
+The challenge asks two things the field checks alone do not cover: that cited
+entries carry author/title/year/venue/DOI, and that numbers are traceable.
+
+- **Cited-entry fields** — `parse_bib` records identity (author/title/year) for
+  every entry; `cross_file_audit` then adds `W-BIBFIELD` for any *cited* entry
+  that lacks a venue (`journal`/`booktitle`/`journaltitle`) or a DOI locator
+  (`doi`/`url`/`eprint`). Uncited entries are only checked for identity, since
+  they should be removed or cited anyway.
+- **Numeric claims** — `numeric_claims` locates every numeric literal in the
+  manuscript, tagging each `citation` (a `\cite` on the same sentence),
+  `material` (the number also appears in a supplied non-TeX file), `internal`
+  (the same value recurs at another locator in the manuscript, e.g. a table cell
+  and the prose that quotes it), or `unattributed`. Structural spans — `\ref`/
+  `\cite` keys, tabular column specs, `\documentclass` arguments — are blanked
+  rather than dropping the whole line, so a real sentence that happens to cite
+  still has its numbers audited. `verify_facts` summarises the counts and lists
+  the unattributed numbers with locators and their sentence. No number is
+  invented, removed or re-sourced; gaps are reported for a human.
+
+Both land in `result.json` under `fact_verification`; the numeric report is also
+written to `/app/output/fact_verification.json`.

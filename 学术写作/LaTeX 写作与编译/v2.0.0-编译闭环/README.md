@@ -38,18 +38,20 @@ TeX 日志停在第一条致命错误，却常把根因藏起来：缺一个 `\e
 
 1. 分类案例：读 `case.json` 与 `task.md`，解析材料路径（文件或目录），找不到再扫输入树；主文件优先取含 `\documentclass` 的 `.tex`（名为 `main`/`paper`/`ms` 者优先）。
 2. 解析全树：逐文件建立结构模型——导言区、`\usepackage`、`\begin`/`\end` 栈、跨行括号深度、数学定界符、`\label`/`\ref`/`\cite`/`\includegraphics`、表格列式。
-3. 跨文件审计：`\ref` 无 `\label`、`\label` 重复、`\cite` 无 `.bib` 条目、条目从未被引、文献缺 author/title/year、`\includegraphics` 文件不存在（认 `\graphicspath`）、命令所需宏包既不在项目也不在模板类里加载（读 `.cls`/`.sty` 的 `\RequirePackage`）、表格行单元格数与列式不符、`\documentclass`/`\bibliographystyle`/`\bibliography` 点名的文件不在树里。
-4. 有界修复（`bounded_heal`）：只在 artifacts 副本里做语义安全的修复——补 `\end{document}`、去 UTF-8 BOM。其余全部报告，不静默改写。不擅自加宏包、改公式、重排表格。
-5. 编译核验闭环（`run_engine`）：有引擎就按引擎所需轮次运行（`pdflatex`/`xelatex` 两遍，`tectonic` 一遍），记录每轮命令与退出码，解析日志，把 PDF 与 `compile.log` 收进 artifacts。没有引擎就如实说明，绝不伪造 PDF 或编译结果。
-6. 契约预填，再交付核验（JSON 可解析、必填字段齐全、`target_artifact.main_tex` 确实在盘上），然后落盘。
+3. 跨文件审计：`\ref` 无 `\label`、`\label` 重复、`\cite` 无 `.bib` 条目、条目从未被引、文献缺 author/title/year，以及**被引条目**缺刊物/DOI、`\includegraphics` 文件不存在（认 `\graphicspath`）、命令所需宏包既不在项目也不在模板类里加载（读 `.cls`/`.sty` 的 `\RequirePackage`）、表格行单元格数与列式不符、`\documentclass`/`\bibliographystyle`/`\bibliography` 点名的文件不在树里。
+4. 事实与引用核验：定位正文里每个数字，标为 `citation`（同句有 `\cite`）、`material`（同值出现在材料文件里）、`internal`（同值在正文别处复现，即表/正文互证）或 `unattributed`（其余）；被引条目的刊物/DOI 缺失单列。不补造来源，缺口留给人核对。有界修复后再复审一次治愈后的源码树，把「已修复 / 仍残留」分别计数并逐条列 `file:line`（`post_heal_audit`、`diagnostics_post_heal`）。
+5. 有界修复（`bounded_heal`）：只在 artifacts 副本里做语义安全的修复——补 `\end{document}`、去 UTF-8 BOM。其余全部报告，不静默改写。不擅自加宏包、改公式、重排表格。
+6. 编译核验闭环（`run_engine`）：有引擎就按引擎所需轮次运行（`pdflatex`/`xelatex` 两遍，`tectonic` 一遍），记录每轮命令与退出码，解析日志，把 PDF 与 `compile.log` 收进 artifacts。没有引擎就如实说明，绝不伪造 PDF 或编译结果。
+7. 契约预填，再交付核验（JSON 可解析、必填字段齐全、`target_artifact.main_tex` 确实在盘上），然后落盘。
 
 ## 产物
 
 | 文件 | 含义 |
 | --- | --- |
-| `/app/output/result.json` | `case_id`、全部 `output_contract` 字段、`status`、`sources`、`uncertainty`、`change_records`、`diagnostics`、`error_taxonomy`、`cross_references`、`compile`、`reproducibility_manifest` |
+| `/app/output/result.json` | `case_id`、全部 `output_contract` 字段、`status`、`sources`、`uncertainty`、`change_records`、`diagnostics`、`diagnostics_post_heal`、`post_heal_audit`、`error_taxonomy`、`cross_references`、`fact_verification`、`compile`、`reproducibility_manifest` |
 | `/app/output/diagnostics.json` | 扁平诊断表，每条含错误码、严重度、`file:line`、根因、有界修复 |
 | `/app/output/cross_references.json` | 标签、未解析引用、未解析引用键、孤儿文献条目、解析比率 |
+| `/app/output/fact_verification.json` | 每个数字的定位与来源分类（`citation`/`material`/`internal`/`unattributed`） |
 | `/app/output/reproducibility.json` | 逐输入 sha256、模板类版本、引擎路径、Python 版本、确定性标记 |
 | `/app/output/artifacts/` | 可编辑工程树（主文件 + 章节 + `.bib` + 类文件），相对布局保留；跑过引擎时附 `compile.log` 与 PDF |
 

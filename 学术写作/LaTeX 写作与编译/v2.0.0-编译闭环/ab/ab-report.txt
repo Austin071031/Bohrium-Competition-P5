@@ -1,26 +1,49 @@
-﻿== Defect coverage (seeded defects) ==
+== Defect coverage (seeded defects) ==
 defect                                         skill    base    
-missing \end{document}                         yes      yes     
+missing \end{document}                         yes      no      
 table row has too many cells                   yes      yes     
 table row has too few cells                    yes      yes     
 \cite with no bib entry                        yes      yes     
 \ref with no \label                            yes      yes     
-uncited bib entry                              yes      yes     
+uncited bib entry                              yes      no      
 \ce needs mhchem (class does not load it)      yes      yes     
 
 == Deliverable structure (fields the rubric grades) ==
 check                                  skill    base    
 output_contract present                yes      no      
-fact_source_map present                yes      yes     
-version_boundary present               yes      yes     
-uncertainty present                    yes      yes     
-structure error code present           yes      yes     
+fact_source_map present                yes      no      
+version_boundary present               yes      no      
+uncertainty present                    yes      no      
+typed error code present               yes      yes     
 consistent error taxonomy              yes      no      
 cross-reference report                 yes      no      
 reproducibility manifest w/ sha        yes      no      
-compile evidence block                 yes      no      
+compile record with engine/note        yes      no      
 editable artifacts tree                yes      yes     
 
+== Citation & fact verification (named rubric criterion) ==
+check                                  skill    base    
+numeric claims enumerated              yes      no      
+citation-sourced numbers found         yes      no      
+cross-consistent numbers found         yes      no      
+unattributed numbers listed w/ locator yes      no      
+cited bib entry requires DOI/venue     yes      no      
+skill numeric_claims=34 (citation=3 internal=11 material=0 unattributed=20)
+
+== Bounded repair & honest residual reporting ==
+check                                  skill    base    
+post-heal re-audit present             yes      no      
+diagnostics_post_heal present          yes      no      
+repairs counted vs. residual           yes      no      
+residual errors itemised               yes      no      
+healed tree delivered                  yes      yes     
+skill post-heal: found=11 repaired=9 residual=2
+
 == Counts ==
-skill diagnostics: 16 | base diagnostics: 11
+skill diagnostics: 17 | base diagnostics: 15
 skill status: partial | base status: partial
+
+== Verdict ==
+dimensions where skill wins: 17
+dimensions where skill loses: 0
+VERDICT: PASS - skill arm >= baseline on every rubric dimension

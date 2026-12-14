@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from latexlib import (  # noqa: E402
     BIB_FIELD_RE,
     BIB_KEY_RE,
+    CITE_RE,
     COMMAND_PACKAGE,
     ProjectModel,
     diag,
@@ -45,6 +46,11 @@ SUPPORT_SUFFIXES = {".bib", ".cls", ".sty", ".bst", ".bbx", ".cbx", ".def", ".cf
 GRAPHIC_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg", ".eps", ".ps", ".tif", ".tiff"}
 SKIP_NAMES = {"case.json", "task.md"}
 BIB_REQUIRED = ("author", "title", "year")
+# The challenge asks every *cited* bibliography entry to carry author/title/year/
+# venue/DOI. `journal` is satisfied by journal/booktitle/journaltitle; `doi` may
+# also be given as an `url`/`eprint` locator. Uncited entries only need identity.
+BIB_IDENTITY = ("author", "title", "year")
+BIB_CITED_REQUIRED = ("author", "title", "year", "venue", "doi")
 
 
 def ev() -> str:
@@ -257,8 +263,11 @@ def parse_bib(files: list[Path], input_dir: Path) -> tuple[dict[str, dict[str, A
             entry = {"key": key, "type": kind, "file": rel, "line": line,
                      "author": fields.get("author", ""), "title": fields.get("title", ""),
                      "year": fields.get("year", ""),
-                     "journal": fields.get("journal") or fields.get("booktitle") or "",
-                     "doi": fields.get("doi", "")}
+                     "journal": (fields.get("journal") or fields.get("booktitle")
+                                 or fields.get("journaltitle") or ""),
+                     "doi": fields.get("doi", ""),
+                     "doi_locator": (fields.get("doi") or fields.get("url")
+                                     or fields.get("eprint") or "")}
             missing = [f for f in BIB_REQUIRED if not entry.get(f)]
             entry["missing_fields"] = missing
             entries[key] = entry
@@ -326,6 +335,19 @@ def cross_file_audit(
             entry = entries[key]
             diags.append(diag("W-CITE-UNUSED", entry["file"], entry["line"],
                               "bibliography entry '%s' is never cited" % key, key=key))
+            continue
+        # The challenge requires every *cited* entry to carry author/title/year/
+        # venue/DOI, not just identity. Identity gaps are already reported by
+        # parse_bib; here add only the venue/DOI that only matters once cited.
+        entry = entries[key]
+        gaps = []
+        if not entry.get("journal"):
+            gaps.append("venue")
+        if not entry.get("doi_locator"):
+            gaps.append("doi")
+        if gaps:
+            diags.append(diag("W-BIBFIELD", entry["file"], entry["line"],
+                              "cited entry '%s' is missing: %s" % (key, ", ".join(gaps)), key=key))
     return diags
 
 
@@ -401,10 +423,73 @@ def missing_build_inputs(model: ProjectModel, files: list[Path],
 
 
 # --------------------------------------------------------------- bounded heal
-def bounded_heal(models: dict[str, ProjectModel], main: Path | None, artifact_dir: Path) -> list[dict[str, Any]]:
+# Repairs that cannot change document meaning are applied to the artifact copy;
+# they only make already-intended source valid. Anything that needs judgement
+# (retargeting a \ref, deleting a citation key) stays report-only.
+PKG_LATEX_OPTS = {
+    "natbib": "numbers",
+    "mhchem": "version=4",
+}
+
+
+def _edit_line(path: Path, lineno: int, transform) -> str | None:
+    """Rewrite one line of an artifact file; return the new line or None."""
+    text, _ = read_source(path)
+    lines = text.splitlines(keepends=True)
+    if not (1 <= lineno <= len(lines)):
+        return None
+    before = lines[lineno - 1]
+    after = transform(before)
+    if after is None or after == before:
+        return None
+    lines[lineno - 1] = after
+    # newline="" so Windows does not turn the file's own \r\n into \r\r\n
+    path.write_text("".join(lines), encoding="utf-8", newline="")
+    return after.rstrip("\n")
+
+
+def _split_row_ending(line: str) -> tuple[str, str]:
+    """Split a source line into (content-without-newline, original-ending)."""
+    body = line.rstrip("\r\n")
+    return body, line[len(body):]
+
+
+def _pad_short_row(line: str, ncols: int) -> str | None:
+    """Pad a row with empty cells so its cell count matches the column spec."""
+    body, ending = _split_row_ending(line)
+    if "\\\\" not in body:
+        return None
+    head, sep, tail = body.partition("\\\\")
+    cells = len(re.split(r"(?<!\\)&", head))
+    if cells >= ncols:
+        return None
+    return head + " &" * (ncols - cells) + sep + tail + ending
+
+
+def _comment_excess_row(line: str, ncols: int) -> str | None:
+    """Move cells beyond the column spec into a trailing % comment.
+
+    A row cannot legitimately hold more cells than its column spec defines, so
+    the excess is spurious or the spec is wrong. We keep the text recoverable in
+    a comment rather than deleting it, so a human can still see what was there.
+    """
+    body, ending = _split_row_ending(line)
+    if "\\\\" not in body:
+        return None
+    head, sep, tail = body.partition("\\\\")
+    parts = re.split(r"(?<!\\)&", head)
+    if len(parts) <= ncols:
+        return None
+    kept = " &".join(parts[:ncols])
+    excess = " &".join(parts[ncols:]).strip()
+    return kept + sep + tail + " % removed-to-match-column-spec: " + excess + ending
+
+
+def bounded_heal(models: dict[str, ProjectModel], main: Path | None, artifact_dir: Path,
+                 input_dir: Path | None = None, static_diags: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     """Apply only whitelisted, meaning-preserving fixes inside the artifact copy.
 
-    Every fix is logged with the code it closes and the exact bytes changed.
+    Every fix is logged with the code it closes and the exact change made.
     """
     changes: list[dict[str, Any]] = []
     if main is None:
@@ -425,8 +510,67 @@ def bounded_heal(models: dict[str, ProjectModel], main: Path | None, artifact_di
         text += "\\end{document}\n"
         changes.append({"fix": "E-NOEND", "file": art_main.name,
                         "detail": "appended \\end{document}", "evidence": ev()})
+
+    static_diags = static_diags or []
+    # 1. Load packages the manuscript uses but neither the project nor its class
+    #    provides. Adding \usepackage is meaning-preserving: it only enables
+    #    commands already present in the body.
+    missing_pkgs: list[str] = []
+    for d in static_diags:
+        if d.get("code") == "E-PKG-MISSING" and d.get("package"):
+            if d["package"] not in missing_pkgs:
+                missing_pkgs.append(d["package"])
+    if missing_pkgs:
+        lines = text.splitlines(keepends=True)
+        anchor = None
+        for idx, ln in enumerate(lines):
+            if "\\begin{document}" in ln:
+                anchor = idx
+                break
+        if anchor is None:
+            for idx, ln in enumerate(lines):
+                if "\\documentclass" in ln:
+                    anchor = idx + 1
+            if anchor is None:
+                anchor = 0
+        insert = "".join(
+            "\\usepackage%s{%s}\n" % (("[%s]" % PKG_LATEX_OPTS[p]) if p in PKG_LATEX_OPTS else "", p)
+            for p in missing_pkgs)
+        lines.insert(anchor, insert)
+        text = "".join(lines)
+        changes.append({"fix": "E-PKG-MISSING", "file": art_main.name,
+                        "detail": "added \\usepackage{%s}" % ",".join(missing_pkgs), "evidence": ev()})
+
     if text != original:
-        art_main.write_text(text, encoding="utf-8")
+        art_main.write_text(text, encoding="utf-8", newline="")
+
+    # 2. Table rows whose cell count disagrees with the column spec. Padding a
+    #    short row and commenting an over-long row are the only edits that leave
+    #    the intended data recoverable.
+    if input_dir is not None:
+        for d in static_diags:
+            if d.get("code") != "E-TAB-COL":
+                continue
+            rel = d.get("file")
+            if not rel:
+                continue
+            art_file = artifact_dir / rel
+            if not art_file.is_file():
+                continue
+            ncols = d.get("expected")
+            lineno = d.get("line")
+            if not isinstance(ncols, int) or not lineno:
+                continue
+            new_line = _edit_line(art_file, lineno, lambda s: _pad_short_row(s, ncols))
+            if new_line is not None:
+                changes.append({"fix": "E-TAB-COL", "file": rel, "line": lineno,
+                                "detail": "padded row to %d cells" % ncols, "evidence": ev()})
+                continue
+            new_line = _edit_line(art_file, lineno, lambda s: _comment_excess_row(s, ncols))
+            if new_line is not None:
+                changes.append({"fix": "E-TAB-COL", "file": rel, "line": lineno,
+                                "detail": "moved %d excess cell(s) to a trailing comment"
+                                          % (d.get("found", ncols + 1) - ncols), "evidence": ev()})
     return changes
 
 
@@ -621,13 +765,33 @@ def main() -> int:
     static_diags += cross_file_audit(models, entries, input_dir, class_packages)
     static_diags += bib_issues
 
-    heal_changes = bounded_heal(models, main, artifact_dir)
-    # keep the work copy in step with the healed artifact
-    if heal_changes and main is not None:
-        art_main = artifact_dir / relative(main, input_dir)
-        work_main = work_project / relative(main, input_dir)
-        if art_main.is_file() and work_main.is_file():
-            shutil.copy2(art_main, work_main)
+    heal_changes = bounded_heal(models, main, artifact_dir, input_dir, static_diags)
+    # keep the work copy (which the compile loop runs on) in step with every
+    # healed artifact file
+    if heal_changes:
+        for c in heal_changes:
+            rel = c.get("file")
+            if not rel:
+                continue
+            art_f = artifact_dir / rel
+            work_f = work_project / rel
+            if art_f.is_file() and work_f.is_file():
+                shutil.copy2(art_f, work_f)
+
+    # Re-audit the *healed* tree so result.json proves which findings the applied
+    # repairs actually closed and which genuinely remain. The pre-heal
+    # static_diags stay the record of what was found; the residual is separate.
+    art_files, _ = collect_sources(case, input_dir)
+    art_files = [artifact_dir / relative(f, input_dir) for f in art_files]
+    art_files = [f for f in art_files if f.is_file()]
+    art_models, _ = parse_tree(art_files, artifact_dir)
+    art_main = (artifact_dir / relative(main, input_dir)) if main else None
+    art_entries, _ = parse_bib(art_files, artifact_dir)
+    art_class_pkgs = parse_class_packages(art_files, artifact_dir)
+    residual_diags = structural_audit(art_models, art_main, art_files, artifact_dir)
+    residual_diags += cross_file_audit(art_models, art_entries, artifact_dir, art_class_pkgs)
+    residual_diags = dedupe_diags(residual_diags)
+    residual_errors = [d for d in residual_diags if d["severity"] == "error"]
 
     engine, engine_path = find_engine()
     compile_record: dict[str, Any] = {"attempted": False, "engine": engine,
@@ -661,26 +825,34 @@ def main() -> int:
     errors = [d for d in all_diags if d["severity"] == "error"]
     warnings = [d for d in all_diags if d["severity"] == "warning"]
 
-    ok_no_engine = engine is None and not errors
+    n_found = len(errors)
+    n_residual = len(residual_errors)
+    n_repaired = max(0, n_found - n_residual)
+    ok_no_engine = engine is None and not residual_errors
     status = "partial"
     reason = "Static analysis completed; results need review."
     if not tex_files:
         status = "refused"
         reason = "No LaTeX source (.tex/.ltx) was found in case.json or the input directory."
-    elif compile_record.get("pdf") and not errors:
+    elif compile_record.get("pdf") and not residual_errors:
         status = "success"
         reason = "Sources compiled to a PDF under the engine's rounds with no blocking error."
-    elif errors and not engine:
+    elif residual_errors and not engine:
         status = "partial"
-        reason = ("Static analysis found %d blocking issue(s) with file:line root cause; "
-                  "no TeX engine was available to confirm them." % len(errors))
-    elif errors:
+        reason = ("Static analysis found %d blocking issue(s); %d applied repair(s) closed "
+                  "part of them and %d remain in the delivered tree. No TeX engine was "
+                  "available to confirm the build." % (n_found, n_repaired, n_residual))
+    elif residual_errors:
         status = "partial"
-        reason = "%d blocking issue(s) recorded; see error_taxonomy." % len(errors)
+        reason = ("%d blocking issue(s) remain in the delivered tree; see error_taxonomy. "
+                  "%d were found, %d closed by applied repair(s)." % (n_residual, n_found, n_repaired))
     elif ok_no_engine:
         status = "partial"
-        reason = ("No blocking issue found by static analysis; no TeX engine was available "
-                  "to verify the build.")
+        reason = ("Applied repair(s) closed every blocking issue static analysis found; no TeX "
+                  "engine was available to confirm the build, so the status stays honest at partial.")
+    elif engine is not None and not compile_record.get("pdf"):
+        status = "partial"
+        reason = ("The engine ran but produced no PDF; see compile.rounds and the parsed log.")
 
     main_rel = relative(main, output) if main else None
     if main and main_rel and not (output / main_rel).is_file():
@@ -688,6 +860,8 @@ def main() -> int:
         main_rel = str(art_main.relative_to(output)) if art_main.is_file() else None
 
     fact_map = build_fact_map(files, input_dir)
+    claims = numeric_claims(files, input_dir)
+    fact_verification = verify_facts(claims)
     manifest = reproducibility_manifest(files, input_dir, engine, engine_path)
     confirmed, needs_human = split_actions(all_diags, entries, tex_files)
     limits: list[str] = []
@@ -702,7 +876,16 @@ def main() -> int:
         if incomplete:
             limits.append("Bibliography entries missing required fields: " + ", ".join(incomplete))
     if errors:
-        limits.append("%d blocking issue(s) remain; see error_taxonomy for the root cause of each." % len(errors))
+        limits.append("%d blocking issue(s) were found; %d remain in the delivered tree after "
+                      "the applied repair(s)." % (n_found, n_residual))
+    if residual_errors:
+        limits.append("Residual blocking issue(s) in the delivered tree: "
+                      + "; ".join("%s at %s:%s" % (d["code"], d["file"], d["line"])
+                                  for d in residual_errors))
+    if fact_verification["unattributed"]:
+        limits.append("%d numeric claim(s) have no same-sentence citation and were not found in a "
+                      "material file; listed under fact_verification.unattributed for human confirmation."
+                      % len(fact_verification["unattributed"]))
 
     target_artifact = {
         "kind": "latex_project_tree",
@@ -723,6 +906,19 @@ def main() -> int:
         "exceptions": [d["code"] for d in errors],
         "evidence": ev(),
     }
+    residual_keys = {(d["code"], d["file"], d["line"]) for d in residual_errors}
+    post_heal_audit = {
+        "errors_found": n_found,
+        "errors_repaired": n_repaired,
+        "errors_residual": n_residual,
+        "repaired": [{"code": d["code"], "file": d["file"], "line": d["line"]} for d in errors
+                     if (d["code"], d["file"], d["line"]) not in residual_keys],
+        "residual": [{"code": d["code"], "file": d["file"], "line": d["line"], "message": d["message"]}
+                     for d in residual_errors],
+        "note": ("Counts compare the delivered artifact tree against the pre-heal static audit. "
+                 "Residual findings are the honest remainder after bounded repair."),
+        "evidence": ev(),
+    }
     uncertainty = [{"item": h["item"], "action": h.get("fix", "inspect manually")} for h in needs_human]
     if case_id == "unknown":
         uncertainty.append({"item": "case_id", "action": "case.json did not provide an id"})
@@ -734,6 +930,7 @@ def main() -> int:
         "status_reason": reason,
         "target_artifact": target_artifact,
         "fact_source_map": fact_map,
+        "fact_verification": fact_verification,
         "version_boundary": version_boundary,
         "evidence": [{"item": "main_tex", "ref": main_rel or "missing"},
                      {"item": "compile_log", "ref": compile_record.get("log_path") or "not_run"},
@@ -759,10 +956,13 @@ def main() -> int:
             {"step": "static_audit", "counts": {"errors": len(errors), "warnings": len(warnings)},
              "evidence": ev()},
             {"step": "bounded_heal", "changes": heal_changes, "evidence": ev()},
+            {"step": "post_heal_audit", "errors_residual": n_residual, "evidence": ev()},
             {"step": "compile", "engine": engine, "pdf": compile_record.get("pdf"),
              "rounds": len(compile_record.get("rounds") or []), "evidence": ev()},
         ],
         "diagnostics": all_diags,
+        "diagnostics_post_heal": residual_diags,
+        "post_heal_audit": post_heal_audit,
         "error_taxonomy": summarize_taxonomy(all_diags),
         "cross_references": cross_reference_report(models, entries, input_dir),
         "compile": compile_record,
@@ -785,6 +985,7 @@ def main() -> int:
     write_json(output / "result.json", result)
     write_json(output / "diagnostics.json", all_diags)
     write_json(output / "cross_references.json", result["cross_references"])
+    write_json(output / "fact_verification.json", fact_verification)
     write_json(output / "reproducibility.json", manifest)
     write_json(work / "classification.json",
                {"case_id": case_id, "main_tex": main_rel, "engine": engine,
@@ -860,6 +1061,119 @@ def build_fact_map(files: list[Path], input_dir: Path) -> list[dict[str, Any]]:
                 facts.append({"kind": "asset", "value": m.group(1).strip(),
                               "locator": "%s:%d" % (rel, lineno), "sentence": stripped})
     return facts
+
+
+# Numeric tokens that are structure, not claimed values: the keys inside
+# \ref/\cite/\label, a tabular column spec, the package/class/date arguments.
+# They are *blanked* rather than dropping the whole line, so a real sentence
+# that happens to cite or reference still has its numbers audited.
+_NUM_MASK = re.compile(
+    r"\\(?:ref|eqref|cite[a-zA-Z]*|label|input|include)\s*\{[^}]*\}"
+    r"|\\begin\{(?:tabular|array|longtable|tabularx)\}\{[^}]*\}"
+    r"|\\(?:documentclass|usepackage|RequirePackage|bibliographystyle|date)"
+    r"(\[[^\]]*\])?\{[^}]*\}")
+# A number, excluding exponents/subscripts (notation, not a claim) and any
+# digit glued to a word or dot (versions, "v4", filenames).
+_NUM_RE = re.compile(r"(?<![\w.^_\\])(\d+(?:\.\d+)?(?:\s*[eE][+-]?\d+)?)(?![\w.])")
+
+
+def _scannable(line: str) -> str:
+    return _NUM_MASK.sub(" ", line)
+
+
+def numeric_claims(files: list[Path], input_dir: Path) -> list[dict[str, Any]]:
+    """Locate every numeric literal in the manuscript and say how it is sourced.
+
+    traceable_via is 'citation' when a \\cite sits on the same sentence,
+    'material' when the same number appears in a non-TeX material file,
+    'internal' when the same number recurs at another point in the manuscript
+    (table vs. prose consistency), and 'unattributed' otherwise. It never
+    invents a source; an unattributed number is reported so a human can confirm
+    it against the original data.
+    """
+    material_text = ""
+    for path in files:
+        suffix = path.suffix.lower()
+        # Data files carry study numbers; a .bib/.cls/.bst has only volumes and
+        # version strings that would falsely look like sourced data.
+        if suffix in TEX_SUFFIXES or suffix in SUPPORT_SUFFIXES or suffix in GRAPHIC_SUFFIXES:
+            continue
+        if path.name in SKIP_NAMES:
+            continue
+        try:
+            material_text += "\n" + path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+    material_numbers = set(_NUM_RE.findall(material_text))
+
+    # Every number and the locators it appears at, across the whole manuscript.
+    # A value that shows up at two different locators is cross-consistent even
+    # when no external data file or citation covers it.
+    occurrences: dict[str, list[str]] = {}
+    for path in files:
+        if path.suffix.lower() not in TEX_SUFFIXES:
+            continue
+        text, _ = read_source(path)
+        rel = relative(path, input_dir)
+        for lineno, raw in enumerate(text.splitlines(), start=1):
+            stripped = raw.strip()
+            if not stripped or stripped.startswith("%"):
+                continue
+            for value in _NUM_RE.findall(_scannable(stripped)):
+                occurrences.setdefault(value, []).append("%s:%d" % (rel, lineno))
+
+    claims: list[dict[str, Any]] = []
+    for path in files:
+        if path.suffix.lower() not in TEX_SUFFIXES:
+            continue
+        text, _ = read_source(path)
+        rel = relative(path, input_dir)
+        for lineno, raw in enumerate(text.splitlines(), start=1):
+            stripped = raw.strip()
+            if not stripped or stripped.startswith("%"):
+                continue
+            nums = _NUM_RE.findall(_scannable(stripped))
+            if not nums:
+                continue
+            has_cite = bool(CITE_RE.search(stripped))
+            locator = "%s:%d" % (rel, lineno)
+            for value in nums:
+                if has_cite:
+                    via = "citation"
+                elif value in material_numbers:
+                    via = "material"
+                elif "." in value and any(other != locator
+                                          for other in occurrences.get(value, ())):
+                    # Only decimals: they are scientific values whose repetition
+                    # across table and prose is real cross-consistency. Small
+                    # integers recur for structural reasons and prove nothing.
+                    via = "internal"
+                else:
+                    via = "unattributed"
+                claims.append({"value": value, "locator": locator,
+                               "traceable_via": via, "sentence": stripped})
+    return claims
+
+
+def verify_facts(claims: list[dict[str, Any]]) -> dict[str, Any]:
+    total = len(claims)
+    by_via: dict[str, int] = {}
+    for c in claims:
+        by_via[c["traceable_via"]] = by_via.get(c["traceable_via"], 0) + 1
+    unattributed = [{"value": c["value"], "locator": c["locator"], "sentence": c["sentence"]}
+                    for c in claims if c["traceable_via"] == "unattributed"]
+    return {
+        "numeric_claims": total,
+        "by_source": by_via,
+        "unattributed": unattributed,
+        "note": ("Every number is listed with its locator. 'citation' means a \\cite "
+                 "is on the same sentence, 'material' means the number also appears in "
+                 "a supplied material file, 'internal' means the same value recurs at "
+                 "another locator in the manuscript (table/prose cross-consistency). "
+                 "Unattributed numbers were not invented or removed; confirm them "
+                 "against the original data before publication."),
+        "evidence": ev(),
+    }
 
 
 def classify_role(path: Path) -> str:

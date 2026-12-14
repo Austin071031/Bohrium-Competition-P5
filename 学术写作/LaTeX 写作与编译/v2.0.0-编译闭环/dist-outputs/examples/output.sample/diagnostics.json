@@ -10,6 +10,17 @@
     "message": "main file has no \\end{document}"
   },
   {
+    "code": "W-BIBFIELD",
+    "severity": "warning",
+    "title": "bibliography entry missing a required field",
+    "suggested_fix": "complete the listed fields in the .bib entry",
+    "safe_autofix": false,
+    "file": "refs.bib",
+    "line": 20,
+    "message": "cited entry 'doe2021' is missing: doi",
+    "key": "doe2021"
+  },
+  {
     "code": "W-CITE-UNUSED",
     "severity": "warning",
     "title": "bibliography entry never cited",

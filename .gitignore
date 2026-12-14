@@ -19,3 +19,6 @@ _submit3/
 _submit5/final_bundle.zip
 _submit5/pkg/
 work/
+
+# dist bundle zips (rebuilt locally, not source)
+dist-bundle*.zip

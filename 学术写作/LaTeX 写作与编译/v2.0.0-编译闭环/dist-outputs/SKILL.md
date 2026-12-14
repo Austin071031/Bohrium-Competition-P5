@@ -21,9 +21,10 @@ Answers the challenge's four graded questions for **LaTeX 写作与编译**:
 | Question | What the skill delivers |
 | --- | --- |
 | 编译得通 compile-through | every blocking error with `file:line` and a root cause, plus a bounded repair and a compile-verify loop |
-| 改得对 correct edit | cross-file audit of `\ref`/`\cite`/`\label`/`\includegraphics`/table columns against the real `.bib`, `.cls` and sibling files |
+| 改得对 correct edit | cross-file audit of `\ref`/`\cite`/`\label`/`\includegraphics`/table columns against the real `.bib`, `.cls` and sibling files, plus the challenge's cited-entry field rule (author/title/year/venue/DOI) |
 | 交得可用 usable deliverable | an editable `.tex` project tree under `/app/output/artifacts`, relative layout preserved |
 | 复现得了 reproducible build | engine, class-version and per-file sha256 evidence in `reproducibility.json` |
+| 事实与引用核验 fact & citation verification | every numeric literal located and tagged `citation`/`material`/`internal`/`unattributed`, so nothing is invented and gaps are listed for a human; cited entries must carry author/title/year/venue/DOI |
 
 Install path: `/skills/weekly-skill`. One command, no flags required on Harbor:
 
@@ -81,10 +82,11 @@ messages.
    specifications.
 3. **Audit across files**: `\ref` with no `\label`, duplicated `\label`,
    `\cite` with no `.bib` entry, uncited entries, bibliography entries missing
-   author/title/year, `\includegraphics` whose file is absent (honouring
-   `\graphicspath`), a command whose package is loaded nowhere in the project
-   *or its template class* (`.cls`/`.sty` `\RequirePackage` is read too), and
-   table rows whose cell count disagrees with the column spec.
+   author/title/year and — for every *cited* entry — the challenge's required
+   venue (`journal`/`booktitle`) and DOI, `\includegraphics` whose file is absent
+   (honouring `\graphicspath`), a command whose package is loaded nowhere in the
+   project *or its template class* (`.cls`/`.sty` `\RequirePackage` is read too),
+   and table rows whose cell count disagrees with the column spec.
 4. **Bounded heal** (`bounded_heal`): apply only meaning-preserving fixes inside
    the artifact copy — append a missing `\end{document}`, strip a UTF-8 BOM.
    Every other finding is reported, not silently rewritten. Nothing semantic is
@@ -102,9 +104,10 @@ messages.
 
 | File | Meaning |
 | --- | --- |
-| `/app/output/result.json` | `case_id`, all `output_contract` fields, `status`, `sources`, `uncertainty`, `change_records`, `diagnostics`, `error_taxonomy`, `cross_references`, `compile`, `reproducibility_manifest` |
+| `/app/output/result.json` | `case_id`, all `output_contract` fields, `status`, `sources`, `uncertainty`, `change_records`, `diagnostics`, `error_taxonomy`, `cross_references`, `fact_verification`, `compile`, `reproducibility_manifest` |
 | `/app/output/diagnostics.json` | the flat diagnostic list, each with code, severity, `file:line`, message, root cause and bounded fix |
 | `/app/output/cross_references.json` | labels, unresolved refs, unresolved citations, orphan bibliography entries, resolved ratios |
+| `/app/output/fact_verification.json` | every numeric claim with its locator and source class (`citation`/`material`/`internal`/`unattributed`) |
 | `/app/output/reproducibility.json` | per-input sha256, engine path, Python version, determinism flag |
 | `/app/output/artifacts/` | the editable project tree (main + sections + `.bib` + class), relative layout preserved; plus `compile.log` and the PDF when an engine ran |
 

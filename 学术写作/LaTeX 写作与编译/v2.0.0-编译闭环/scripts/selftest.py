@@ -27,9 +27,10 @@ MAIN = r"""\documentclass{article}
 SEC = r"""\section{Results}
 \label{sec:res}
 Cells gave 128.4, 131.0 and 126.9 mAh g$^{-1}$ (Table~\ref{tab:x}).
-A stray reference \ref{eq:absent} and a ghost citation \cite{ghost} appear here.
+A stray reference \ref{eq:absent} and a ghost citation \cite{ghost} appear here,
+alongside a healthy one \cite{known} that should still warn about a missing DOI.
 \begin{tabular}{lcc}
-a & 1 & 2 \\
+a & 128.4 & 2 \\
 b & 3 \\
 \end{tabular}
 \begin{itemize}
@@ -118,6 +119,19 @@ def check() -> int:
         expect("engine absence recorded honestly",
                result["compile"]["engine"] is not None or "no tex engine" in result["compile"]["note"].lower())
         expect("change_records present", len(result["change_records"]) >= 4)
+        fv = result["fact_verification"]
+        expect("fact_verification counts numeric claims", fv["numeric_claims"] >= 3)
+        expect("fact_verification classifies sources",
+               set(fv["by_source"]) <= {"citation", "material", "internal", "unattributed"})
+        expect("repeated value classified as internal",
+               fv["by_source"].get("internal", 0) >= 1)
+        expect("unattributed numbers listed with locator",
+               all(u.get("locator") for u in fv["unattributed"]))
+        # cited but DOI-less entry must be flagged now
+        expect("cited entry missing DOI flagged",
+               any(d["code"] == "W-BIBFIELD" and "doi" in d["message"]
+                   for d in result["diagnostics"]))
+        expect("fact_verification.json on disk", (run["out"] / "fact_verification.json").is_file())
 
         # determinism: a second run writes byte-identical result.json
         first = (run["out"] / "result.json").read_text(encoding="utf-8")

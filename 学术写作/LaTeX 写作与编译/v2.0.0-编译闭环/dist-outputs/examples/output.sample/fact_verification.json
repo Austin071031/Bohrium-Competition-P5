@@ -1,0 +1,182 @@
+{
+  "numeric_claims": 55,
+  "by_source": {
+    "internal": 20,
+    "unattributed": 34,
+    "citation": 1
+  },
+  "unattributed": [
+    {
+      "value": "100",
+      "locator": "sections\\discussion.tex:14",
+      "sentence": "R = \\frac{Q_{100}}{Q_1} \\times 100"
+    },
+    {
+      "value": "100",
+      "locator": "sections\\discussion.tex:14",
+      "sentence": "R = \\frac{Q_{100}}{Q_1} \\times 100"
+    },
+    {
+      "value": "80",
+      "locator": "sections\\methods.tex:5",
+      "sentence": "The cathode slurry was mixed at a mass ratio of 80:10:10 (active material,"
+    },
+    {
+      "value": "10",
+      "locator": "sections\\methods.tex:5",
+      "sentence": "The cathode slurry was mixed at a mass ratio of 80:10:10 (active material,"
+    },
+    {
+      "value": "10",
+      "locator": "sections\\methods.tex:5",
+      "sentence": "The cathode slurry was mixed at a mass ratio of 80:10:10 (active material,"
+    },
+    {
+      "value": "80",
+      "locator": "sections\\methods.tex:6",
+      "sentence": "carbon black, PVDF) in NMP, cast on aluminium foil, and dried at 80~$^\\circ$C"
+    },
+    {
+      "value": "12",
+      "locator": "sections\\methods.tex:7",
+      "sentence": "for 12~h. Cycling used a constant current of 0.1~C between 2.0 and 4.0~V vs."
+    },
+    {
+      "value": "2.0",
+      "locator": "sections\\methods.tex:7",
+      "sentence": "for 12~h. Cycling used a constant current of 0.1~C between 2.0 and 4.0~V vs."
+    },
+    {
+      "value": "4.0",
+      "locator": "sections\\methods.tex:7",
+      "sentence": "for 12~h. Cycling used a constant current of 0.1~C between 2.0 and 4.0~V vs."
+    },
+    {
+      "value": "1",
+      "locator": "sections\\methods.tex:18",
+      "sentence": "Cell & Capacity (mAh g$^{-1}$) & Coulombic efficiency (\\%) \\\\"
+    },
+    {
+      "value": "1.0",
+      "locator": "sections\\methods.tex:21",
+      "sentence": "C2 & 131.0 & 88.6 & 1.0 \\\\"
+    },
+    {
+      "value": "86.4",
+      "locator": "sections\\methods.tex:22",
+      "sentence": "C3 & 126.9 & 86.4 \\\\"
+    },
+    {
+      "value": "1",
+      "locator": "sections\\results.tex:5",
+      "sentence": "126.9~mAh~g$^{-1}$ (Table~\\ref{tab:firstcycle}). After 100 cycles at 0.1~C the"
+    },
+    {
+      "value": "100",
+      "locator": "sections\\results.tex:5",
+      "sentence": "126.9~mAh~g$^{-1}$ (Table~\\ref{tab:firstcycle}). After 100 cycles at 0.1~C the"
+    },
+    {
+      "value": "92.7",
+      "locator": "sections\\results.tex:6",
+      "sentence": "retention was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was"
+    },
+    {
+      "value": "89.8",
+      "locator": "sections\\results.tex:6",
+      "sentence": "retention was 91.3\\% (C1), 92.7\\% (C2) and 89.8\\% (C3); the mean retention was"
+    },
+    {
+      "value": "74.5",
+      "locator": "sections\\results.tex:10",
+      "sentence": "Figure~\\ref{fig:rate}, where the C2 cell retains 74.5\\% of its capacity at"
+    },
+    {
+      "value": "0",
+      "locator": "sections\\results.tex:16",
+      "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+    },
+    {
+      "value": "0",
+      "locator": "sections\\results.tex:16",
+      "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+    },
+    {
+      "value": "4",
+      "locator": "sections\\results.tex:16",
+      "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+    },
+    {
+      "value": "0",
+      "locator": "sections\\results.tex:16",
+      "sentence": "\\draw[->] (0,0) -- (4,0) node[right] {C-rate};"
+    },
+    {
+      "value": "0",
+      "locator": "sections\\results.tex:17",
+      "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+    },
+    {
+      "value": "0",
+      "locator": "sections\\results.tex:17",
+      "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+    },
+    {
+      "value": "0",
+      "locator": "sections\\results.tex:17",
+      "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+    },
+    {
+      "value": "3",
+      "locator": "sections\\results.tex:17",
+      "sentence": "\\draw[->] (0,0) -- (0,3) node[above] {retention (\\%)};"
+    },
+    {
+      "value": "2.6",
+      "locator": "sections\\results.tex:18",
+      "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+    },
+    {
+      "value": "1",
+      "locator": "sections\\results.tex:18",
+      "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+    },
+    {
+      "value": "2.4",
+      "locator": "sections\\results.tex:18",
+      "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+    },
+    {
+      "value": "2",
+      "locator": "sections\\results.tex:18",
+      "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+    },
+    {
+      "value": "2.1",
+      "locator": "sections\\results.tex:18",
+      "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+    },
+    {
+      "value": "3",
+      "locator": "sections\\results.tex:18",
+      "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+    },
+    {
+      "value": "1.9",
+      "locator": "sections\\results.tex:18",
+      "sentence": "\\draw (0.5,2.6) -- (1,2.4) -- (2,2.1) -- (3,1.9);"
+    },
+    {
+      "value": "1",
+      "locator": "sections\\results.tex:20",
+      "sentence": "\\caption{Rate capability of the three cells at 0.1, 0.5, 1 and 2 C.}"
+    },
+    {
+      "value": "2",
+      "locator": "sections\\results.tex:20",
+      "sentence": "\\caption{Rate capability of the three cells at 0.1, 0.5, 1 and 2 C.}"
+    }
+  ],
+  "note": "Every number is listed with its locator. 'citation' means a \\cite is on the same sentence, 'material' means the number also appears in a supplied material file, 'internal' means the same value recurs at another locator in the manuscript (table/prose cross-consistency). Unattributed numbers were not invented or removed; confirm them against the original data before publication.",
+  "evidence": "scripts/run.py:1175"
+}

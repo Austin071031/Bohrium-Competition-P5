@@ -10,7 +10,8 @@ Run through this before handing the result to a reader.
 - [ ] `target_artifact.main_tex` is a path that really exists under `/app/output`.
 - [ ] The editable tree under `/app/output/artifacts` keeps the source relative
       layout (main file, `sections/`, `.bib`, class file, figures).
-- [ ] `diagnostics.json`, `cross_references.json`, `reproducibility.json` are present.
+- [ ] `diagnostics.json`, `cross_references.json`, `fact_verification.json`,
+      `reproducibility.json` are present.
 
 ## Correctness
 
@@ -21,7 +22,12 @@ Run through this before handing the result to a reader.
       brace spanning several lines is not reported unbalanced.
 - [ ] Every `\ref` resolves, or is listed in `cross_references.refs_unresolved`.
 - [ ] Every `\cite` resolves, or is listed in `cross_references.citations_unresolved`.
-- [ ] Cited bibliography entries carry author/title/year, or the gap is in `W-BIBFIELD`.
+- [ ] Cited bibliography entries carry author/title/year/venue/DOI, or each gap is in `W-BIBFIELD`.
+- [ ] Every numeric claim is in `fact_verification`, tagged `citation`/`material`/
+      `internal`/`unattributed`; `unattributed` numbers are listed with locators
+      and their sentence for review.
+- [ ] After bounded repair, `post_heal_audit` counts what was repaired vs. what
+      remains, and `diagnostics_post_heal` lists the residual `file:line` items.
 
 ## Honesty
 

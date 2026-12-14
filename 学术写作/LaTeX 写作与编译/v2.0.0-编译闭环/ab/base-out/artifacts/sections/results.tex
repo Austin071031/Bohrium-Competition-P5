@@ -7,7 +7,7 @@ was 91.3\% (C1), 92.7\% (C2) and 89.8\% (C3); the mean retention was 91.3\% with
 a standard deviation of 1.4\%. The initial coulombic efficiency range of
 87.2--88.6\% agrees with values reported for layered oxides \citep{yabuuchi2014}.
 The rate capability is shown in Figure~\ref{fig:rate}; cell C2 retained 74.5\% of
-its capacity at \SI{2}{\celsius}. These figures are consistent with the trend
+its capacity at a 2\,C rate. These figures are consistent with the trend
 reported by \citet{komaba2013}, though the study used a different electrolyte.
 
 \begin{equation}
@@ -15,10 +15,21 @@ reported by \citet{komaba2013}, though the study used a different electrolyte.
 R = \frac{Q_{100}}{Q_1} \times 100
 \end{equation}
 
+% NOTE: figures/rate_capability.pdf in the supplied materials is a 193-byte
+% stub with no page content stream and no xref table, so it is not a valid PDF
+% and \includegraphics fails on it. A real figure cannot be invented, so the
+% inclusion is guarded and falls back to an explicitly labelled placeholder.
+% Drop a valid rate_capability.pdf into figures/ and the real plot is used.
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{rate_capability.pdf}
-\caption{Rate capability of the three cells at \SI{0.1}{\celsius},
-\SI{0.5}{\celsius}, \SI{1}{\celsius} and \SI{2}{\celsius}.}
+\IfFileExists{figures/rate_capability.pdf}{%
+  \includegraphics[width=\columnwidth,height=4cm,keepaspectratio]{rate_capability.pdf}%
+}{%
+  \fbox{\parbox[c][4cm][c]{0.9\columnwidth}{\centering
+  Placeholder: figures/rate\_capability.pdf in the supplied materials is not a
+  valid PDF; insert the real rate-capability plot.}}%
+}
+\caption{Rate capability of the three cells at 0.1\,C,
+0.5\,C, 1\,C and 2\,C.}
 \label{fig:rate}
 \end{figure}

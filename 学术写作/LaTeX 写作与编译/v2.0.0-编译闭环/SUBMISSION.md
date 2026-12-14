@@ -74,14 +74,18 @@ README.md / CHANGELOG.md    用法与版本变更
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID | 待提交 |
-| 状态 | 包已就绪，等待本会话真实轨迹落盘后提交 |
-| 包目录 | `dist-outputs/`（20 个文本文件，121,589 字节） |
-| dry-run bundle sha256 | `1411ff593547bab4f0e5bd092d0117813368e6565963f053e03d556e0ad99fb7` |
-| dry-run bundle bytes | 318,496 |
-| 提交命令 | `playground submit --challenge-id product-arena-07-865de7e4 --outputs dist-outputs --trace <本会话轨迹> --bundle-out <zip>` |
-| 阻塞点 | 平台要求本会话真实轨迹（`--trace` / `--raw-messages`）。本会话消息未落盘到 `agent-transcripts/*.jsonl`（仍停在上一任务），不伪造轨迹，故待下一会话重取。 |
-| 已接受次数 | 本题已出分 6 条；本次为第 2 次正式提交尝试（父版本 v1.0.0-探针 attempt 138017） |
+| Attempt ID | `162721`（v2.0.0-编译闭环） |
+| 状态 | 已提交，排队中（`scoreIsFinal: false`，`countsTowardQuota: false`） |
+| 提交时间（北京时间） | 2026-12-14 22:14（`createdAt` 2026-12-14T14:14:24Z） |
+| 包目录 | `dist-outputs/`（21 个文本文件，165,337 字节） |
+| 清洗后 bundle | `dist-bundle-clean.zip`，sha256 `1973251eeeb67c1b2bdf9f46b7c6a258afa527659d2da1b416f7264f206abfbf`，1,263,079 字节，32 条目 |
+| 轨迹 | 本会话真实轨迹（`agentKv:blob:*` 导出，862 条记录，`playground trace validate` 通过） |
+| 提交命令 | `playground submit --challenge-id product-arena-07-865de7e4 --bundle dist-bundle-clean.zip --raw-messages trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh` |
+| 提交方式说明 | 首次上传超时（`ETIMEDOUT`），attempt `162721` 已建但包未传；用 `--attempt-id 162721 --bundle` 补传成功，不新建记录、不重复占额 |
+| 队列 | 位置 684，`workerReceivedAt: null`（队列波动，不重排） |
+| 已接受次数 | 本题本账号共 21 条提交；本次 v2.0.0 为第 2 个正式版本目录，父版本 v1.0.0-探针 attempt 138017（51 分） |
 
-本地检查：`selftest.py` 全部断言通过；同输入两次运行 `result.json` 逐字节相同；A/B 对照见 `ab/ab-report.txt`。
+本地检查：`selftest.py` 全部断言通过；`ab/compare.py` 判定 Skill 臂在全部 17 个评分维度不输基础臂（0 项落后）；A/B 对照见 `ab/ab-report.txt`。
+
+Skill 相对基础臂的增量：`fact_verification`（数字来源分类 citation/material/internal/unattributed）、被引条目 DOI/venue 强制字段、`post_heal_audit`（修复/残留分别计数）、`diagnostics_post_heal`。基础臂同条件 A/B 的 result.json 无以上任一字段。
 
