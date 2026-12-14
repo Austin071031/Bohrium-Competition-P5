@@ -1,0 +1,345 @@
+{
+  "case_id": "example-retention-mini",
+  "result": {
+    "passages": [
+      {
+        "target_id": "E01",
+        "replacement": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+        "fidelity_checklist": {
+          "target_id": "E01",
+          "original": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+          "replacement": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+          "editable_span": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+          "issues": [
+            "already_clear"
+          ],
+          "edits_applied": [
+            "R03_retained"
+          ],
+          "facts_preserved": "numbers kept: 01",
+          "conditions_preserved": "conditions and qualifiers kept unless filler",
+          "citations_preserved": true,
+          "citations_original": [],
+          "citations_rewritten": [],
+          "evidence_relation_preserved": "citation placement and negation scope kept",
+          "claim_strength_preserved": "hedging retained; no added causation or extrapolation",
+          "research_status_not_completed": true,
+          "guards": {
+            "G1_numbers_preserved": true,
+            "G1_no_invented_numbers": true,
+            "G2_citations_preserved": true,
+            "G2_no_invented_citations": true,
+            "G3_negation_scope": true,
+            "G4_research_status": true,
+            "G5_claim_strength": true,
+            "G5_no_added_causation": true,
+            "G6_no_added_extrapolation": true
+          },
+          "guard_failures": [],
+          "status": "passed",
+          "diff_note": "no textual change"
+        }
+      },
+      {
+        "target_id": "E02",
+        "replacement": "E02 Retention plays a crucial role in online learning and has profound implications for course design.",
+        "fidelity_checklist": {
+          "target_id": "E02",
+          "original": "E02 It is important to note that retention plays a crucial role in online learning and has profound implications for course design.",
+          "replacement": "E02 Retention plays a crucial role in online learning and has profound implications for course design.",
+          "editable_span": "E02 It is important to note that retention plays a crucial role in online learning and has profound implications for course design.",
+          "issues": [
+            "filler_lead_in",
+            "inflated_significance"
+          ],
+          "edits_applied": [
+            "R01_lead_in"
+          ],
+          "facts_preserved": "numbers kept: 02",
+          "conditions_preserved": "conditions and qualifiers kept unless filler",
+          "citations_preserved": true,
+          "citations_original": [],
+          "citations_rewritten": [],
+          "evidence_relation_preserved": "citation placement and negation scope kept",
+          "claim_strength_preserved": "hedging retained; no added causation or extrapolation",
+          "research_status_not_completed": true,
+          "guards": {
+            "G1_numbers_preserved": true,
+            "G1_no_invented_numbers": true,
+            "G2_citations_preserved": true,
+            "G2_no_invented_citations": true,
+            "G3_negation_scope": true,
+            "G4_research_status": true,
+            "G5_claim_strength": true,
+            "G5_no_added_causation": true,
+            "G6_no_added_extrapolation": true
+          },
+          "guard_failures": [],
+          "status": "passed",
+          "diff_note": "rewritten from editable span"
+        }
+      },
+      {
+        "target_id": "E03",
+        "replacement": "E03 The dropout rate was 12%. Passive video watching was common.",
+        "fidelity_checklist": {
+          "target_id": "E03",
+          "original": "E03 The dropout rate was 12%. The dropout rate was 12%. Passive video watching was common.",
+          "replacement": "E03 The dropout rate was 12%. Passive video watching was common.",
+          "editable_span": "E03 The dropout rate was 12%. The dropout rate was 12%. Passive video watching was common.",
+          "issues": [
+            "duplicate_sentence"
+          ],
+          "edits_applied": [
+            "R02_exact_duplicate"
+          ],
+          "facts_preserved": "numbers kept: 03, 12, 12",
+          "conditions_preserved": "conditions and qualifiers kept unless filler",
+          "citations_preserved": true,
+          "citations_original": [],
+          "citations_rewritten": [],
+          "evidence_relation_preserved": "citation placement and negation scope kept",
+          "claim_strength_preserved": "hedging retained; no added causation or extrapolation",
+          "research_status_not_completed": true,
+          "guards": {
+            "G1_numbers_preserved": true,
+            "G1_no_invented_numbers": true,
+            "G2_citations_preserved": true,
+            "G2_no_invented_citations": true,
+            "G3_negation_scope": true,
+            "G4_research_status": true,
+            "G5_claim_strength": true,
+            "G5_no_added_causation": true,
+            "G6_no_added_extrapolation": true
+          },
+          "guard_failures": [],
+          "status": "passed",
+          "diff_note": "rewritten from editable span"
+        }
+      }
+    ],
+    "expected_target_count": 3,
+    "found_target_count": 3,
+    "out_of_scope_paragraphs": 3,
+    "language": "en"
+  },
+  "evidence": [
+    {
+      "source": "example.docx",
+      "locator": "passages.txt:6",
+      "basis": "already_clear",
+      "diff": "no textual change"
+    },
+    {
+      "source": "example.docx",
+      "locator": "passages.txt:7",
+      "basis": "filler_lead_in, inflated_significance",
+      "diff": "rewritten from editable span"
+    },
+    {
+      "source": "example.docx",
+      "locator": "passages.txt:8",
+      "basis": "duplicate_sentence",
+      "diff": "rewritten from editable span"
+    },
+    {
+      "source": "manuscript",
+      "locator": "out-of-scope paragraph",
+      "basis": "unnumbered",
+      "diff": "untouched"
+    },
+    {
+      "source": "manuscript",
+      "locator": "out-of-scope paragraph",
+      "basis": "unnumbered",
+      "diff": "untouched"
+    },
+    {
+      "source": "manuscript",
+      "locator": "out-of-scope paragraph",
+      "basis": "mentions E0x without highlight",
+      "diff": "untouched"
+    }
+  ],
+  "status": "成功",
+  "outcome": "success",
+  "status_reason": "all targets rewritten and every fidelity guard passed",
+  "passed": true,
+  "uncertainties": [
+    {
+      "item": "scope",
+      "reason": "3 unnumbered paragraph(s) left untouched"
+    }
+  ],
+  "output_contract": {
+    "case_id": "example-retention-mini",
+    "result": {
+      "passages": [
+        {
+          "target_id": "E01",
+          "replacement": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+          "fidelity_checklist": {
+            "target_id": "E01",
+            "original": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+            "replacement": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+            "editable_span": "E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.",
+            "issues": [
+              "already_clear"
+            ],
+            "edits_applied": [
+              "R03_retained"
+            ],
+            "facts_preserved": "numbers kept: 01",
+            "conditions_preserved": "conditions and qualifiers kept unless filler",
+            "citations_preserved": true,
+            "citations_original": [],
+            "citations_rewritten": [],
+            "evidence_relation_preserved": "citation placement and negation scope kept",
+            "claim_strength_preserved": "hedging retained; no added causation or extrapolation",
+            "research_status_not_completed": true,
+            "guards": {
+              "G1_numbers_preserved": true,
+              "G1_no_invented_numbers": true,
+              "G2_citations_preserved": true,
+              "G2_no_invented_citations": true,
+              "G3_negation_scope": true,
+              "G4_research_status": true,
+              "G5_claim_strength": true,
+              "G5_no_added_causation": true,
+              "G6_no_added_extrapolation": true
+            },
+            "guard_failures": [],
+            "status": "passed",
+            "diff_note": "no textual change"
+          }
+        },
+        {
+          "target_id": "E02",
+          "replacement": "E02 Retention plays a crucial role in online learning and has profound implications for course design.",
+          "fidelity_checklist": {
+            "target_id": "E02",
+            "original": "E02 It is important to note that retention plays a crucial role in online learning and has profound implications for course design.",
+            "replacement": "E02 Retention plays a crucial role in online learning and has profound implications for course design.",
+            "editable_span": "E02 It is important to note that retention plays a crucial role in online learning and has profound implications for course design.",
+            "issues": [
+              "filler_lead_in",
+              "inflated_significance"
+            ],
+            "edits_applied": [
+              "R01_lead_in"
+            ],
+            "facts_preserved": "numbers kept: 02",
+            "conditions_preserved": "conditions and qualifiers kept unless filler",
+            "citations_preserved": true,
+            "citations_original": [],
+            "citations_rewritten": [],
+            "evidence_relation_preserved": "citation placement and negation scope kept",
+            "claim_strength_preserved": "hedging retained; no added causation or extrapolation",
+            "research_status_not_completed": true,
+            "guards": {
+              "G1_numbers_preserved": true,
+              "G1_no_invented_numbers": true,
+              "G2_citations_preserved": true,
+              "G2_no_invented_citations": true,
+              "G3_negation_scope": true,
+              "G4_research_status": true,
+              "G5_claim_strength": true,
+              "G5_no_added_causation": true,
+              "G6_no_added_extrapolation": true
+            },
+            "guard_failures": [],
+            "status": "passed",
+            "diff_note": "rewritten from editable span"
+          }
+        },
+        {
+          "target_id": "E03",
+          "replacement": "E03 The dropout rate was 12%. Passive video watching was common.",
+          "fidelity_checklist": {
+            "target_id": "E03",
+            "original": "E03 The dropout rate was 12%. The dropout rate was 12%. Passive video watching was common.",
+            "replacement": "E03 The dropout rate was 12%. Passive video watching was common.",
+            "editable_span": "E03 The dropout rate was 12%. The dropout rate was 12%. Passive video watching was common.",
+            "issues": [
+              "duplicate_sentence"
+            ],
+            "edits_applied": [
+              "R02_exact_duplicate"
+            ],
+            "facts_preserved": "numbers kept: 03, 12, 12",
+            "conditions_preserved": "conditions and qualifiers kept unless filler",
+            "citations_preserved": true,
+            "citations_original": [],
+            "citations_rewritten": [],
+            "evidence_relation_preserved": "citation placement and negation scope kept",
+            "claim_strength_preserved": "hedging retained; no added causation or extrapolation",
+            "research_status_not_completed": true,
+            "guards": {
+              "G1_numbers_preserved": true,
+              "G1_no_invented_numbers": true,
+              "G2_citations_preserved": true,
+              "G2_no_invented_citations": true,
+              "G3_negation_scope": true,
+              "G4_research_status": true,
+              "G5_claim_strength": true,
+              "G5_no_added_causation": true,
+              "G6_no_added_extrapolation": true
+            },
+            "guard_failures": [],
+            "status": "passed",
+            "diff_note": "rewritten from editable span"
+          }
+        }
+      ],
+      "expected_target_count": 3,
+      "found_target_count": 3,
+      "out_of_scope_paragraphs": 3,
+      "language": "en"
+    },
+    "evidence": [
+      {
+        "source": "example.docx",
+        "locator": "passages.txt:6",
+        "basis": "already_clear",
+        "diff": "no textual change"
+      },
+      {
+        "source": "example.docx",
+        "locator": "passages.txt:7",
+        "basis": "filler_lead_in, inflated_significance",
+        "diff": "rewritten from editable span"
+      },
+      {
+        "source": "example.docx",
+        "locator": "passages.txt:8",
+        "basis": "duplicate_sentence",
+        "diff": "rewritten from editable span"
+      },
+      {
+        "source": "manuscript",
+        "locator": "out-of-scope paragraph",
+        "basis": "unnumbered",
+        "diff": "untouched"
+      },
+      {
+        "source": "manuscript",
+        "locator": "out-of-scope paragraph",
+        "basis": "unnumbered",
+        "diff": "untouched"
+      },
+      {
+        "source": "manuscript",
+        "locator": "out-of-scope paragraph",
+        "basis": "mentions E0x without highlight",
+        "diff": "untouched"
+      }
+    ],
+    "status": "成功",
+    "uncertainties": [
+      {
+        "item": "scope",
+        "reason": "3 unnumbered paragraph(s) left untouched"
+      }
+    ]
+  }
+}

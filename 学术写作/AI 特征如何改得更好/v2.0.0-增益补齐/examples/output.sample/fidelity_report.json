@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "per_target": [
+    {
+      "target_id": "E01",
+      "guards": {
+        "G1_numbers_preserved": true,
+        "G1_no_invented_numbers": true,
+        "G2_citations_preserved": true,
+        "G2_no_invented_citations": true,
+        "G3_negation_scope": true,
+        "G4_research_status": true,
+        "G5_claim_strength": true,
+        "G5_no_added_causation": true,
+        "G6_no_added_extrapolation": true
+      },
+      "ai_tell_residue": [
+        "already_clear"
+      ],
+      "changed": false
+    },
+    {
+      "target_id": "E02",
+      "guards": {
+        "G1_numbers_preserved": true,
+        "G1_no_invented_numbers": true,
+        "G2_citations_preserved": true,
+        "G2_no_invented_citations": true,
+        "G3_negation_scope": true,
+        "G4_research_status": true,
+        "G5_claim_strength": true,
+        "G5_no_added_causation": true,
+        "G6_no_added_extrapolation": true
+      },
+      "ai_tell_residue": [
+        "already_clear"
+      ],
+      "changed": true
+    },
+    {
+      "target_id": "E03",
+      "guards": {
+        "G1_numbers_preserved": true,
+        "G1_no_invented_numbers": true,
+        "G2_citations_preserved": true,
+        "G2_no_invented_citations": true,
+        "G3_negation_scope": true,
+        "G4_research_status": true,
+        "G5_claim_strength": true,
+        "G5_no_added_causation": true,
+        "G6_no_added_extrapolation": true
+      },
+      "ai_tell_residue": [
+        "already_clear"
+      ],
+      "changed": true
+    }
+  ],
+  "guard_failures": [],
+  "targets_found": [
+    "E01",
+    "E02",
+    "E03"
+  ],
+  "targets_missing": []
+}

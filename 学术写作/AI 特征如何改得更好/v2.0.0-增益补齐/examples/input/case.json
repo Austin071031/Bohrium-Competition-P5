@@ -1,0 +1,16 @@
+{
+  "case_id": "example-retention-mini",
+  "language": "en",
+  "genre": "short research note",
+  "expected_target_count": 3,
+  "materials": [
+    "materials/notes.md"
+  ],
+  "output_contract": {
+    "case_id": "example-retention-mini",
+    "result": {},
+    "evidence": [],
+    "status": "",
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,6 @@
+1 Introduction
+Retention is a common concern in online courses. This note frames the test.
+E01 This note examines learner retention in one introductory statistics MOOC; the cohort analysis is planned but has not yet been run.
+E02 It is important to note that retention plays a crucial role in online learning and has profound implications for course design.
+E03 The dropout rate was 12%. The dropout rate was 12%. Passive video watching was common.
+A schedule for session E01 is in the appendix.
