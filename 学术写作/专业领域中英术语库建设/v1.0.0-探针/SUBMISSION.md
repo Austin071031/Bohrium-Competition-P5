@@ -23,5 +23,11 @@
 夹具：`/workspace/bohr-p5-kaohuang/work/challenge-4ca18f1d/fixture/`（`/input/case.json`、`task.md`、brief 与来源卡，另备 C01/C03 流程夹具）。主产物七个契约文件与 `/app/output/result.json` 已写出，含 `case_id` 与 `output_contract`，`status=partial`。建表夹具收录 5 条有证据术语，未为达到目标 6 条而编造；「回滞环」进入待补证表。
 
 - 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-03 01:07
-- 状态：待出分（已入队，排队中的 0 不是成绩）
+- 状态：待出分（`status: pending_review`，`harbor_status: needs_review`，`scoreIsFinal: false`；外层 `score: 0` 是占位不是成绩）
+- 得分：无（未出分）
 - 查询命令：`playground status --attempt-id 138163 --json`
+- 查询时间（北京时间）：2026-12-14 23:26
+
+<!-- platform-verbatim attempt=138163 -->
+`execLog` 为 null，无评语原文。`status: pending_review`，`scoringState.state: failed`，`scoreIsFinal: false`，`non_scored_subtype: needs_review`。
+<!-- /platform-verbatim -->
