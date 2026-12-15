@@ -1,0 +1,2 @@
+https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/科研绘图/电池充放电与循环性能作图/v1.0.0-图稿渲染校验
+SKILL.md
