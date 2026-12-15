@@ -97,4 +97,23 @@ python3 "$SKILL/scripts/run.py"
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | 一句话方向 |
 | --- | --- | --- | --- | --- |
-| <!-- ATTEMPT --> | 待出分 | 待出分 | 实际效果 40 / 使用增益 25 / 创新增益 15 / 可靠体验 10 / 生态贡献 10 | v1.0.0 四类产物：三口径年份 + 逐来源解析年、转折点判据、主题轨迹与术语漂移、方法首创加权代表作、空白三件套；fail-closed 闸门；selftest PASS 36/36 |
+| `161952` | 已出分 | **60.3333** | 实际效果 40 / 使用增益 25 / 创新增益 15 / 可靠体验 10 / 生态贡献 10 | v1.0.0 四类产物：三口径年份 + 逐来源解析年、转折点判据、主题轨迹与术语漂移、方法首创加权代表作、空白三件套；fail-closed 闸门；selftest PASS 36/36 |
+
+查询命令与时间（北京时间 2026-12-15 09:26）：
+
+```bash
+playground status --attempt-id 161952 --json
+```
+
+平台字段：`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`scoringState.state=final`、`score=60.3333`、`scoringDetails.total_score=60.333333`、`outcome=partial`、`parentAttemptId=null`。
+
+<!-- platform-verbatim attempt=161952 -->
+```
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+resultsJson: harbor_errors=0, harbor_reward=0.60333333, harbor_score=60.333333, harbor_status=scored, scored_by=playground-worker/harbor-lbg
+scorecard: harbor_replay_executed=1, harbor_reward=0.60333333, harbor_score=60.333333
+scoringState: scoreIsFinal=true, state=final, scoreMax=100, actionNeeded=false, overrideInEffect=false
+status=scored, outcome=partial, execStatus=completed, countsTowardQuota=false, authorId=a0516
+createdAt=2026-12-14T09:30:33+00:00, updatedAt=2026-12-14T16:19:43+00:00
+execLog: 无「未进入沙箱评测」「不扣次数」「unsupported Skill resource」「未收到提交包」「已被后续提交取代」任一记录；本题无 github_reason。
+```
