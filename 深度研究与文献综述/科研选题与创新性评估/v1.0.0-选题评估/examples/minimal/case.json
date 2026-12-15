@@ -1,0 +1,24 @@
+{
+  "case_id": "example-minimal",
+  "research_question": "Assess a proposal to add frequency-enhancement blocks to channel-mixing forecast models: is it testable, what prior work is nearest, which increments are new, and is it feasible on the authors' data?",
+  "task_type": "research_topic_novelty_assessment",
+  "materials": ["materials/record.txt"],
+  "constraints": {
+    "inclusion": "local material only; the source must bear on the proposal, its prior work or its feasibility",
+    "exclusion": "no network retrieval"
+  },
+  "output_contract": {
+    "case_id": "input identifier, copied through unchanged",
+    "research_question": "the question actually answered",
+    "problem_definition": "the proposal restated as a testable problem",
+    "prior_work_comparison": "comparison matrix on task, method, data, evaluation, conclusion",
+    "novelty": "increment ledger classified by type and prior-work coverage",
+    "feasibility": "premises, risk statements and a conditional verdict",
+    "evidence_matrix": "source, locator, verbatim quote, comparison fields",
+    "conflicts": "opposing conclusions with both verbatim sides",
+    "synthesis": "conclusions linked to evidence ids",
+    "research_gaps": "gaps with the basis they rest on",
+    "uncertainty": "conflicts, bias, gaps, undetermined items",
+    "run_status": "status and limits"
+  }
+}
