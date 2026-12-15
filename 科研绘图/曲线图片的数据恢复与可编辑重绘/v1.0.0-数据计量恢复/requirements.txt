@@ -1,0 +1,6 @@
+# curve-data-metrology runtime dependencies (challenge-c429b75d).
+# Main path uses numpy + Pillow. A stdlib PNG decoder fallback covers PNG
+# when Pillow is absent; JPG requires Pillow. Python >= 3.10 (verified 3.12.2).
+numpy>=1.24
+Pillow>=10.0
+# No network, no model requests, no credentials at run time.
