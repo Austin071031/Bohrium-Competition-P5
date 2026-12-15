@@ -1,0 +1,36 @@
+{
+  "case_id": "xrd-synthetic-tio2-defects",
+  "note": "Ground-truth defect list for the synthetic fixture (5 elements, 4 categories).",
+  "issues": [
+    {
+      "element_id": "peak-0-25.3",
+      "category": "peak_label",
+      "found": "(100)",
+      "expected": "(101)"
+    },
+    {
+      "element_id": "sample-label-0",
+      "category": "sample_name",
+      "found": "Rutile TiO2",
+      "expected": "Anatase TiO2"
+    },
+    {
+      "element_id": "sample-label-1",
+      "category": "sample_name",
+      "found": "Anatase TiO2",
+      "expected": "Rutile TiO2"
+    },
+    {
+      "element_id": "card-label-0",
+      "category": "pdf_card_number",
+      "found": "01-075-1243",
+      "expected": "01-075-1234"
+    },
+    {
+      "element_id": "legend-swatch-1",
+      "category": "legend_color",
+      "found": "#2ca02c",
+      "expected": "#d62728"
+    }
+  ]
+}

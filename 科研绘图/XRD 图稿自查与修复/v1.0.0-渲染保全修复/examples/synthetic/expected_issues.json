@@ -1,0 +1,36 @@
+{
+  "case_id": "xrd-synthetic-lfp-defects",
+  "note": "Ground-truth defect list for the synthetic fixture (5 elements, 5 categories).",
+  "issues": [
+    {
+      "element_id": "peak-0-29.7",
+      "category": "peak_label",
+      "found": "29.2",
+      "expected": "29.7"
+    },
+    {
+      "element_id": "sample-label-1",
+      "category": "sample_name",
+      "found": "LiFePO4",
+      "expected": "FePO4"
+    },
+    {
+      "element_id": "card-label-0",
+      "category": "pdf_card_number",
+      "found": "01-081-1137",
+      "expected": "01-081-1173"
+    },
+    {
+      "element_id": "legend-swatch-0",
+      "category": "legend_color",
+      "found": "#ff7f0e",
+      "expected": "#1f77b4"
+    },
+    {
+      "element_id": "ticklabel-a-40",
+      "category": "axis_tick",
+      "found": "45",
+      "expected": "40"
+    }
+  ]
+}
