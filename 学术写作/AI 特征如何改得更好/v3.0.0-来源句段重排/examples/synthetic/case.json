@@ -1,0 +1,7 @@
+{
+  "case_id": "SYNTHETIC-PROVENANCE-01",
+  "manuscript": "manuscript.md",
+  "expected_target_count": 5,
+  "output_contract": ["case_id", "result", "evidence", "status", "uncertainties"],
+  "note": "合成示例，不是比赛固定案例，也不是公开开发案例。"
+}
