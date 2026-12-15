@@ -21,3 +21,13 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
 ## 好效果
 
 `examples/synthetic/` 是合成示例，不是平台案例。自检 `scripts/selftest.py` 断言：缺 Methods、equation 里的 `&`、未配对 `\left`、浮动体外标题、标题前标签，以及 bibtex 在配方的第二步。同一输入跑两次，`result.json` 逐字节相同。
+
+## 提交登记
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | `163899` |
+| 状态 | 已提交，排队中（`score` 0 不是终分） |
+| 提交时间（北京时间） | 2026-12-15 14:35 |
+| 包 | `bundle-clean.zip`，sha256 `670d019c67ee566ecebc470b8ac45b35a02476ec493f23023a29e7296952c83c`，47795 字节，27 条 |
+| 查询命令 | `playground status --attempt-id 163899 --json` |
