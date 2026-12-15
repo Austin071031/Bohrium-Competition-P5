@@ -76,15 +76,38 @@ python3 "$SKILL/scripts/run.py"
 - **多数据库真实检索**：题面固定案例只给本机材料，本 Skill 诚实写明"数据库=本机文件集"，检索设计（概念块/布尔/限制）可迁移，但未在真实在线数据库上执行。
 - **`GITHUB_URL.txt`**：本包未放（本会话不领 GitHub 附加分，仓库保持私有）。
 
-<!-- platform-verbatim 占位：本轮出分后按平台原文回填，未出分前此处留空 -->
+<!-- platform-verbatim attempt=162002 -->
+`playground status --attempt-id 162002 --json` 原文关键字段（2026-12-15 09:15 北京时间查询）：
+
+```json
+"status": "scored",
+"outcome": "partial",
+"execStatus": "completed",
+"score": 59,
+"countsTowardQuota": false,
+"resultsJson": {"harbor_errors": 0, "harbor_reward": 0.59, "harbor_score": 59,
+                "harbor_status": "scored", "score_percent": 59,
+                "scored_by": "playground-worker/harbor-lbg"},
+"scoringState": {"displayScore": 59, "scoreIsFinal": true, "scoreMax": 100,
+                 "state": "final", "zeroReason": null},
+"scoringDetails": {"gradable": true, "harbor_reward": 0.59, "playground_score": 59,
+                   "source": "harbor_worker", "total_score": 59, "trace_factor": 1,
+                   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution."}
+```
+
+execLog 为空（无预检失败 / 缺包 / 被取代记录）。
+
+<!-- platform-verbatim-end attempt=162002 -->
 
 ## 版本与提交记录
 
 | Attempt ID | 状态 | 得分 | 覆盖维度 | 一句话方向 |
 | --- | --- | --- | --- | --- |
-| 162002 | submitted/queued | 待出分 | 五维全部 | v1.0.0 综述流程：一条命令出检索式/两轮筛选/质量评价/证据回链/冲突/空白/不确定性 |
+| 162002 | scored / final | **59 / 100** | 五维全部 | v1.0.0 综述流程：一条命令出检索式/两轮筛选/质量评价/证据回链/冲突/空白/不确定性 |
 
-提交时间：北京时间 2026-12-14 17:49；通道 `--bundle`；bundle sha256 `2e5b194188aed6e13349b3b7e9a99243358d6c566039feb92916736ae1928d94`（36 文件）；返回 `status=submitted`、`state=queued`、`score=0` 为排队占位、`countsTowardQuota=false`、额度已用 1/5。本包未放 `GITHUB_URL.txt`（仓库私有，不领公开链接 5 分）。
+提交时间：北京时间 2026-12-14 17:49；出分时间：北京时间 2026-12-15 01:11（`updatedAt` 2026-12-14T17:11:53Z）；通道 `--bundle`；bundle sha256 `2e5b194188aed6e13349b3b7e9a99243358d6c566039feb92916736ae1928d94`（36 文件）；`countsTowardQuota=false`、额度已用 1/5。本包未放 `GITHUB_URL.txt`（仓库私有，不领公开链接 5 分）。
+
+查询命令：`playground status --attempt-id 162002 --json`（本次仅查一次，未轮询）。`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`scoringState.state=final`、`harbor_reward=0.59`、`harbor_errors=0`、`execStatus=completed`、`outcome=partial`。
 
 **本地 A/B verdict 摘要**（脚本退出码 **0**，`pass=true`，完整见包外 `_ab-real-slr/out/verdict.json`）：题面五维考察内容行为召回 1.000 vs 基础 0.231、字段覆盖 1.000 vs 0.460、precision 1.000、quote/locator veracity 1.000、材料级发现召回 0.833 持平；六条门限全 true。
 

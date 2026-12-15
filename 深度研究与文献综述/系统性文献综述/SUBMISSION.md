@@ -8,7 +8,7 @@
 
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| v1.0.0-综述流程 | 深度研究与文献综述/系统性文献综述/v1.0.0-综述流程 | 162002 | submitted/queued | 待出分（`countsTowardQuota=false`；额度已用 1/5） | 综述流程：一条命令出检索式/两轮筛选/质量评价/证据回链/冲突/空白/不确定性，fail-closed 引文+定位闸门；真实 9 篇本地 A/B 题面五维考察内容行为召回 1.00 vs 基础 0.23、字段覆盖 1.00 vs 0.46、precision 1.0、引文/定位真实性 1.0、材料级发现 0.833 持平；23 文件 268KB、selftest PASS 65/65、纯管线 `status=success` 六方面 6/6 |
+| v1.0.0-综述流程 | 深度研究与文献综述/系统性文献综述/v1.0.0-综述流程 | 162002 | scored / final | **59** | 综述流程：一条命令出检索式/两轮筛选/质量评价/证据回链/冲突/空白/不确定性，fail-closed 引文+定位闸门；真实 9 篇本地 A/B 题面五维考察内容行为召回 1.00 vs 基础 0.23、字段覆盖 1.00 vs 0.46、precision 1.0、引文/定位真实性 1.0、材料级发现 0.833 持平；23 文件 268KB、selftest PASS 65/65、纯管线 `status=success` 六方面 6/6 |
 
 ## 提交记录
 
@@ -19,4 +19,28 @@
 - 返回：`status=submitted`、`state=queued`、`score=0` 为排队占位、`countsTowardQuota=false`、`contest_upload_quota.used=1`
 - 本包未放 `GITHUB_URL.txt`：仓库保持私有，不领「公开作品链接」5 分
 
-<!-- platform-verbatim 占位：本轮出分后按平台原文回填，未出分前此处留空 -->
+## 榜单
+
+| 项 | 值 |
+| --- | --- |
+| 已出分次数（含 0 分） | 1 |
+| evaluation_error 次数 | 0 |
+| 预检失败次数 | 0 |
+| 缺包次数 | 0 |
+| 被取代次数 | 0 |
+| 待出分次数 | 0 |
+| 最高终分 | 59 |
+| 榜单分 | 59.0 |
+| rank | 34 |
+| 上一名 | rank 33，GGB（userId 4683967，attempts 1，score 60.0），差距 1.0 |
+| 下一名 | rank 35，早睡早起（userId 4744193，attempts 1，score 58.0），差距 1.0 |
+| 查询时间 | 2026-12-15 09:15（北京时间） |
+
+- 榜单接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-51977f9b`（38 行，均本题 `challengeId`；本账号 userId `a0516` / 显示名 `A0516` 在 rank 34）
+- 最高终分与榜单分一致（59 = 59.0）。名次与前后差距以榜单接口为准。
+- 仓库保持私有，本包未放 `GITHUB_URL.txt`，未领「公开作品链接」5 分；不改仓库可见性，也不据此重交。
+
+## 提交说明
+
+- 本会话只做成绩回写，未调用 `playground submit`、未上传包。
+- 平台上本题仅有 attempt `162002` 一条，已登记在 `v1.0.0-综述流程/SUBMISSION.md`，无未登记 attempt，故未建 `提交登记说明.md`。
