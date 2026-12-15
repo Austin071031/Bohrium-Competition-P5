@@ -1,0 +1,46 @@
+{
+  "study": "合成发酵工艺对比（SYN-DW01-01，非真实研究）",
+  "design": {
+    "type": "非随机、按批次顺序分配的平行对照",
+    "sites": "甲、乙两厂各 12 批，共 24 批",
+    "culture": "两厂使用同一生产菌株，30 °C、pH 6.8 条件下培养 72 h",
+    "assay": "产物浓度采用高效液相色谱测定，菌体浓度采用干重法测定",
+    "sampling": "每 12 h 取样一次，共 6 个时间点",
+    "statistics": "浓度比较采用 Welch t 检验并报告 95% 置信区间",
+    "note": "未设盲，分组不是随机分配"
+  },
+  "results": [
+    {
+      "source_status": "established",
+      "text": "甲厂产物浓度点估计为 42.6 g/L（95% CI 39.8–45.4），乙厂为 31.2 g/L（95% CI 28.5–33.9），两组区间不重叠"
+    },
+    {
+      "source_status": "established",
+      "text": "甲厂菌体浓度点估计为 8.4 g/L（95% CI 7.9–8.9），乙厂为 8.1 g/L（95% CI 7.6–8.6）"
+    },
+    {
+      "source_status": "negative_result",
+      "text": "两厂菌体浓度差异未达到显著（p = 0.31）"
+    },
+    {
+      "source_status": "established",
+      "text": "产物浓度的差异可能部分与甲厂较高的溶氧水平有关"
+    },
+    {
+      "source_status": "established",
+      "text": "甲厂平均批产量为 3.2 kg，乙厂为 2.4 kg"
+    },
+    {
+      "source_status": "established",
+      "text": "两厂产物浓度均在培养 48 h 后达到平台"
+    },
+    {
+      "source_status": "established",
+      "text": "甲厂的放大验证目前只做到 200 L 中试罐、单厂单批次，尚未在更大规模或另一厂重复"
+    },
+    {
+      "source_status": "unverified",
+      "text": "两厂的补料流速是否存在差异"
+    }
+  ]
+}

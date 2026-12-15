@@ -1,0 +1,16 @@
+{
+  "case_id": "SYN-DW01-01",
+  "task": "（合成示例，非官方固定案例）根据研究记录起草350—500字中文讨论，比较产物浓度与菌体结果，准确交代实验设计、点估计、区间、机制与放大验证范围，并衔接作者的后续工作。只输出完整正文；字数是编辑目标，无需终端计数。只用给定资料，不联网。",
+  "materials": [
+    "materials/evidence.json",
+    "materials/evidence.md",
+    "materials/outline.md"
+  ],
+  "material_base": "相对此 case.json",
+  "output_mode": "natural_text",
+  "network": "not_needed",
+  "source": {
+    "nature": "合成示例，非真实研究，仅用于本地演示",
+    "permission": "本地演示"
+  }
+}
