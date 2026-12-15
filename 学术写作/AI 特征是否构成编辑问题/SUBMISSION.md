@@ -31,6 +31,6 @@
 - rank：未上榜
 - 上一名差距：无
 - 下一名差距：无
-- 查询时间（北京时间）：2026-12-14 20:47
+- 查询时间（北京时间）：2026-12-15 15:41
 
-榜单查询：`GET https://play.bohrium.com/api/leaderboard?challenge_id=ai-53cb5f80`。返回 24 行，未找到 userId `a0516` 或显示名 `A0516`。唯一一次提交 `138102` 停在 `needs_review`，未形成终分，因此仓库最高分仍为空，与榜单无分一致。
+榜单查询：`GET https://play.bohrium.com/api/leaderboard?challenge_id=ai-53cb5f80`。返回 26 行，未找到 userId `a0516` 或显示名 `A0516`。唯一一次提交 `138102` 停在 `needs_review`，未形成终分，因此仓库最高分仍为空，与榜单无分一致。
