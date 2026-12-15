@@ -1,0 +1,34 @@
+{
+  "case_id": "SYNTHETIC-ADMISSION-01",
+  "task_type": "revise",
+  "audience": "synthetic-example readers",
+  "genre": "short methods-and-results note",
+  "format": "markdown",
+  "required_sections": [
+    "Abstract",
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion",
+    "Conclusion",
+    "References",
+    "Data Availability"
+  ],
+  "materials": [
+    "materials/notes.md",
+    "materials/results.csv",
+    "materials/refs.bib",
+    "materials/draft.md"
+  ],
+  "output_contract": {
+    "case_id": "",
+    "target_product": {},
+    "fact_source_map": [],
+    "version_boundary": {},
+    "status": "",
+    "uncertainty": [],
+    "sources": [],
+    "change_records": [],
+    "outcome": ""
+  }
+}

@@ -1,0 +1,2 @@
+https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C/%E5%AD%A6%E6%9C%AF%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C/v3.0.0-%E5%87%86%E5%85%A5%E9%97%B8%E9%97%A8
+outputs/SKILL.md
