@@ -1,0 +1,24 @@
+{
+  "schema_status": "synthetic_example",
+  "case_id": "C01",
+  "difficulty": "合成示例",
+  "material": {
+    "filename": "synthetic_case.docx",
+    "path": "synthetic_case.docx",
+    "format": "docx"
+  },
+  "instruction": "合成示例：读取 Word 黄色高亮候选，逐候选输出二元判断，不改写原文。",
+  "candidate_groups": [
+    {
+      "id": "C01-8",
+      "scope": "同一自然段内所有列出的序数，作为一个候选，输出一次",
+      "paragraph_anchor": "主要结局指标包括",
+      "members": ["其一，", "其二，", "其三，"],
+      "label_on": "first_member",
+      "reference_boundary": "段内枚举是表层触发，不自动等同连续正文段首的事件。"
+    }
+  ],
+  "expected_candidate_count": 8,
+  "output_contract": ["case_id", "result", "evidence", "status", "uncertainties"],
+  "note": "合成示例，不是固定案例，不是官方开发案例。"
+}
