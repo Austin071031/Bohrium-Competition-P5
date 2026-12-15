@@ -17,7 +17,7 @@
 - 状态：scored（已出分）。`scoreIsFinal: true`，`scoringState.state: final`，`resultsJson.harbor_status: scored`，`outcome: partial`
 - 得分：55.6667 / 100（平台 `score: 55.6667`，`harbor_reward: 0.55666667`，`scoreMax: 100`）
 - 出分时间（北京时间 / Asia/Hong_Kong）：2026-12-03 09:20
-- 查询时间（北京时间 / Asia/Hong_Kong）：2026-12-14 19:16
+- 查询时间（北京时间）：2026-12-15 12:03
 - 查询命令：`playground status --attempt-id 138086 --json`
 - 提交标识：`harness: cursor-agent`，`modelTag: grok-bot`，`detail: Submitted by @paper2arm/playground-cli 0.1.59.`，`countsTowardQuota: false`
 - 评语：Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.

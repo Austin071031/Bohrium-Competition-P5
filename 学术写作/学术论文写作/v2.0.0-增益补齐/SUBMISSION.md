@@ -3,12 +3,16 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | `challenge-308a6fdc` |
-| Attempt ID | `162493`（已提交，排队评测中）；`162395` 为其前一次提交，被本包取代 |
-| 状态 | submitted（`scoringState.state: queued`） |
-| 得分 | 待出分 |
+| Attempt ID | `162493`（已出分）；`162395`（evaluation_error，不计 0 分） |
+| 状态 | 162493：scored（`scoreIsFinal: true`，`state: final`，`harbor_status: scored`）；162395：evaluation_error（`harbor_status` 与 `non_scored_subtype` 均为 evaluation_error，`scoreIsFinal: false`） |
+| 得分 | 162493：58.6667 / 100；162395：—（外层 score 0，不计 0 分） |
 | 方向 | 增益补齐：证据与校验 |
 | 父版本 | `v1.0.0-探针`（attempt 138086，55.6667 / 100） |
-| 提交时间（北京时间 / Asia/Hong_Kong） | 2026-12-14 20:32 |
+| 提交时间（北京时间） | 2026-12-14 20:32 |
+| 出分时间（北京时间，162493） | 2026-12-15 05:33 |
+| 查询时间（北京时间） | 2026-12-15 12:03 |
+| 查询命令 | `playground status --attempt-id 162493 --json`；`playground status --attempt-id 162395 --json` |
+| 评语（162493） | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 提交命令 | `playground submit --challenge-id challenge-308a6fdc --bundle work\pkg2\final.zip --raw-messages work\armcheck\raw_messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
 | 提交标识 | `harness: playground-cli`，`modelTag: deepseek-v4.1-flash-1017`，`detail: Submitted by @paper2arm/playground-cli 0.1.61.` |
 | 包 | `bundle_sha256: 7833a8aea88cd616f258f0351e16400246f4034505b3c81ab43fb04470af7a4d`，30 文件，55962 字节 |
@@ -119,4 +123,18 @@
 }
 ```
 
-前一次提交 `162395`（同一 v2 代码，未含审计误报修复）已被 `162493` 取代，不再作为本版本的提交记录。
+前一次提交 `162395` 本次查询为 evaluation_error（`resultsJson.harbor_status` 与 `non_scored_subtype` 均为 evaluation_error，`scoreIsFinal: false`，`state: failed`）。execLog 不含「已被后续提交取代」或 superseded，不计被取代；外层 score 0 不计 0 分。评语为空。
+
+<!-- platform-verbatim attempt=162395 -->
+```
+评语：（无）
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["/app/submission", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": false, "credential_values_omitted": [redacted]], "submission_sha256": "b80af2722577118daaf1cd8fd27f05b93c1e82b2030e08066e1d0569336d5739", "files": 19}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+```
