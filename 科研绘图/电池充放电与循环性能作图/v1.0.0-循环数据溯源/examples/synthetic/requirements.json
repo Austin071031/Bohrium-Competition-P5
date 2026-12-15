@@ -1,0 +1,15 @@
+{
+  "active_mass": 3.2,
+  "active_mass_unit": "mg",
+  "capacity_type": "discharge",
+  "retention_basis": 2,
+  "ce_definition": "discharge/charge",
+  "target_cycles": [
+    1,
+    5,
+    12
+  ],
+  "figure_width_px": 760,
+  "title": "Synthetic graphite half-cell (invented data)",
+  "label": "SYNTHETIC EXAMPLE (invented data; not an official case)"
+}

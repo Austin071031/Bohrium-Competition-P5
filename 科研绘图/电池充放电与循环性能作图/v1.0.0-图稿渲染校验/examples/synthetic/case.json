@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-battery-forge-001",
+  "label": "SYNTHETIC EXAMPLE - invented rows, for skill demonstration only",
+  "output_contract": [
+    "figure_svg",
+    "cycle_metrics",
+    "render_spec",
+    "figure_manifest",
+    "verification",
+    "missing_data",
+    "capacity_type",
+    "ce_definition",
+    "retention_reference_cycle",
+    "status"
+  ]
+}

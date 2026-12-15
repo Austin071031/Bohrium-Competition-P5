@@ -1,0 +1,44 @@
+{
+  "_note": "SYNTHETIC EXAMPLE expectations. All rows are invented; these numbers are not an official answer.",
+  "case_id": "synthetic-battery-forge-001",
+  "status": "partial",
+  "observed_cycles": [
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "missing_cycles": [
+    4
+  ],
+  "incomplete_cycles": [
+    6
+  ],
+  "active_mass_g": 0.004,
+  "capacity_type": "discharge",
+  "capacity_basis": "specific",
+  "capacity_mode": "counter/reset",
+  "ce_definition": "charge/discharge",
+  "retention_reference_cycle": 1,
+  "retention_reference_capacity_mAh_g": 146.0,
+  "cycle_1": {
+    "charge_specific_capacity_mAh_g": 150.0,
+    "discharge_specific_capacity_mAh_g": 146.0,
+    "coulombic_efficiency_percent": 102.73972602739725
+  },
+  "cycle_5_retention_percent": 94.52054794520548,
+  "cycle_6": {
+    "incomplete": true,
+    "discharge_specific_capacity_mAh_g": null
+  },
+  "missing_rows_voltage": 1,
+  "missing_rows_capacity": 1,
+  "figure_width_attr": "170mm",
+  "verify_passed": true,
+  "verify_checks": 24,
+  "manifest_capacity_points": 4,
+  "manifest_profile_series": 6,
+  "svg_text_elements": 80,
+  "svg_image_elements": 0
+}

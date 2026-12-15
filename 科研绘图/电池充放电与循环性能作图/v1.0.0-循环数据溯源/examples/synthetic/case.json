@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-battery-prov-001",
+  "label": "SYNTHETIC EXAMPLE - invented rows, for skill demonstration only",
+  "title": "Synthetic graphite half-cell (invented data)",
+  "output_contract": {
+    "figure": "figure.svg",
+    "cycle_metrics": "per-cycle charge/discharge capacity, coulombic efficiency and retention",
+    "capacity_type": "capacity branch used for the cycling panel",
+    "retention_basis": "reference cycle and branch for retention",
+    "coulombic_efficiency_definition": "numerator/denominator definition",
+    "missing_data": "missing rows, absent cycles and incomplete cycles with handling policy",
+    "status": "success | partial | blocked"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "active_mass_mg": 4.0,
+  "capacity_type": "discharge",
+  "capacity_mode": "lifetime",
+  "retention_basis": "first",
+  "ce_definition": "charge/discharge",
+  "target_cycles": [
+    1,
+    2,
+    5
+  ],
+  "figure_width_mm": 170,
+  "title": "Synthetic NMC half-cell (invented data)",
+  "label": "SYNTHETIC EXAMPLE - invented rows; not an official case"
+}

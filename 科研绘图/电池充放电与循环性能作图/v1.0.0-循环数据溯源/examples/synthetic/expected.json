@@ -1,0 +1,41 @@
+{
+  "_note": "SYNTHETIC EXAMPLE expectations. All rows are invented; these numbers are not an official answer.",
+  "case_id": "synthetic-battery-prov-001",
+  "status": "partial",
+  "observed_cycles": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "missing_cycles": [
+    7
+  ],
+  "incomplete_cycles": [
+    10
+  ],
+  "active_mass_g": 0.0032,
+  "capacity_type": "discharge",
+  "retention_reference_cycle": 2,
+  "cycle_1": {
+    "charge_capacity_mah": 0.55,
+    "discharge_capacity_mah": 0.495,
+    "charge_specific_capacity_mah_g": 171.875,
+    "discharge_specific_capacity_mah_g": 154.6875,
+    "coulombic_efficiency_percent": 90.0
+  },
+  "cycle_2_retention_percent": 100.0,
+  "cycle_12_retention_percent": 94.9449729528073,
+  "missing_rows_voltage": 1,
+  "missing_rows_capacity": 1,
+  "figure_width_attr": "760",
+  "svg_text_elements": 53,
+  "svg_image_elements": 0
+}
