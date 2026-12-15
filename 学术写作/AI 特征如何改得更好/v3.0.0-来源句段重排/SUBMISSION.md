@@ -5,15 +5,18 @@
 - 挑战 ID：`ai-e194e609`
 - 方向：来源句段重排（替换稿只由同一段已有子句复制、删除或前移）
 - 父版本：无（不沿用 v1 探针、v2 护栏或 v2 两段式改写）
-- Attempt ID：
+- Attempt ID：163947
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID | |
+| Attempt ID | 163947 |
 | 挑战 ID | ai-e194e609 |
 | 方向 | 来源句段重排 |
 | 父版本 | 无 |
-| 查询命令 | |
+| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
+| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 提交时间（北京时间） | 2026-12-15 14:55 |
+| 查询命令 | `playground status --attempt-id 163947 --json` |
 
 ## 好任务
 
