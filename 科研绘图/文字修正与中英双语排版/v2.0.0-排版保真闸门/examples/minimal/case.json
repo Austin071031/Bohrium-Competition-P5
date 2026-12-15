@@ -1,0 +1,10 @@
+{
+  "case_id": "SYNTH-V2-LAYOUT-001",
+  "title": "合成示例：长标题换行、同图双语与阈值删除的排版保真",
+  "task_file": "task.md",
+  "output_contract": {
+    "figure": {"type": "path", "required": true, "value": "figure.png"},
+    "labels_check": {"type": "path", "required": true, "value": "labels_check.json"}
+  },
+  "output_root": "/app/output"
+}

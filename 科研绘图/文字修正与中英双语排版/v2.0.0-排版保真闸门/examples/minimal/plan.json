@@ -1,0 +1,100 @@
+{
+  "schema": "label-render-preserve/1",
+  "source": "original.png",
+  "output": "figure.png",
+  "check": "labels_check.json",
+  "case_id": "SYNTH-V2-LAYOUT-001",
+  "target_language": "custom",
+  "style": "sans",
+  "min_font_size": 14,
+  "font_rules": {
+    "target_language": "custom",
+    "font_family": "Arial",
+    "cjk_font": "Noto Sans CJK SC",
+    "latin_font": "Arial",
+    "min_font_size": 14,
+    "bilingual_order": "zh_then_en",
+    "leading": 1.22
+  },
+  "protect": [
+    [432, 200, 522, 250],
+    [688, 282, 732, 381],
+    [612, 566, 968, 642]
+  ],
+  "edits": [
+    {
+      "id": "T01",
+      "action": "replace",
+      "mode": "rewrite",
+      "old_text": "RA Mechanism",
+      "text": "Mechanism of Matrix Metalloproteinases (MMPs) in Rheumatoid Arthritis: A Long Title",
+      "box": [420, 18, 680, 84],
+      "slot": [60, 8, 1040, 130],
+      "target_lines": 2,
+      "max_lines": 2,
+      "align": "center",
+      "lang": "en",
+      "min_scale": 0.80
+    },
+    {
+      "id": "T02",
+      "action": "replace",
+      "mode": "rewrite",
+      "old_text": "Data Input",
+      "text": "Data Input",
+      "lines": [
+        {"text": "数据输入", "scale": 1.0},
+        {"text": "Data Input", "scale": 0.86}
+      ],
+      "box": [175, 196, 335, 254],
+      "slot": [90, 180, 420, 270],
+      "align": "center",
+      "lang": "bilingual",
+      "min_scale": 0.78
+    },
+    {
+      "id": "T03",
+      "action": "replace",
+      "mode": "rewrite",
+      "old_text": "Feature Extraction",
+      "text": "特征提取",
+      "box": [585, 198, 835, 252],
+      "slot": [530, 180, 890, 270],
+      "align": "center",
+      "lang": "zh",
+      "min_scale": 0.80
+    },
+    {
+      "id": "T04",
+      "action": "replace",
+      "mode": "rewrite",
+      "old_text": "Model Training",
+      "text": "模型训练",
+      "box": [595, 408, 825, 462],
+      "slot": [530, 390, 890, 480],
+      "align": "center",
+      "lang": "zh",
+      "min_scale": 0.80
+    },
+    {
+      "id": "T05",
+      "action": "replace",
+      "mode": "rewrite",
+      "old_text": "Accuracy",
+      "text": "准确率",
+      "box": [185, 408, 325, 462],
+      "slot": [90, 390, 420, 480],
+      "align": "center",
+      "lang": "zh",
+      "min_scale": 0.80
+    },
+    {
+      "id": "T06",
+      "action": "delete",
+      "mode": "rewrite",
+      "old_text": "p < 0.05",
+      "box": [215, 558, 385, 614],
+      "lang": "en"
+    }
+  ]
+}

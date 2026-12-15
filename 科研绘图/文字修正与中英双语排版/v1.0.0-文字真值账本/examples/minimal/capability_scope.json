@@ -1,0 +1,7 @@
+{
+  "target_language": "zh",
+  "in_scope": ["label_text", "scientific_symbols", "bilingual_layout"],
+  "out_of_scope": ["redraw_shapes", "change_colors", "invent_translations"],
+  "must_preserve": ["boxes", "arrows", "palette", "layout"],
+  "notes": "Only replace label text with the confirmed glossary; formulas and numbers stay verbatim."
+}

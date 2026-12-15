@@ -1,0 +1,9 @@
+{
+  "target_language": "custom",
+  "font_family": "Arial",
+  "cjk_font": "Noto Sans CJK SC",
+  "latin_font": "Arial",
+  "min_font_size": 14,
+  "bilingual_order": "zh_then_en",
+  "leading": 1.22
+}

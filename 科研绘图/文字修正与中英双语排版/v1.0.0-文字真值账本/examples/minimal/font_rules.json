@@ -1,0 +1,7 @@
+{
+  "target_language": "zh",
+  "font_family": "Arial",
+  "cjk_font": "Noto Sans CJK SC",
+  "min_font_size": 16,
+  "bilingual_order": "zh_then_en"
+}
