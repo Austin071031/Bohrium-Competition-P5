@@ -75,14 +75,19 @@ README.md / CHANGELOG.md    用法与版本变更
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | `162721`（v2.0.0-编译闭环） |
-| 状态 | 已提交，排队中（`scoreIsFinal: false`，`countsTowardQuota: false`） |
+| 状态 | scored（已出分，`scoreIsFinal: true`，`scoringState.state: final`，`resultsJson.harbor_status: scored`） |
+| 得分 | 63.6667 / 100 |
 | 提交时间（北京时间） | 2026-12-14 22:14（`createdAt` 2026-12-14T14:14:24Z） |
+| 出分时间（北京时间） | 2026-12-15 08:44（`updatedAt` 2026-12-15T00:44:26Z） |
+| 查询时间（北京时间） | 2026-12-15 14:16 |
+| 查询命令 | `playground status --attempt-id 162721 --json` |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 包目录 | `dist-outputs/`（21 个文本文件，165,337 字节） |
 | 清洗后 bundle | `dist-bundle-clean.zip`，sha256 `1973251eeeb67c1b2bdf9f46b7c6a258afa527659d2da1b416f7264f206abfbf`，1,263,079 字节，32 条目 |
 | 轨迹 | 本会话真实轨迹（`agentKv:blob:*` 导出，862 条记录，`playground trace validate` 通过） |
 | 提交命令 | `playground submit --challenge-id product-arena-07-865de7e4 --bundle dist-bundle-clean.zip --raw-messages trace.jsonl --model deepseek-v4.1-flash-1017 --harness dsh` |
 | 提交方式说明 | 首次上传超时（`ETIMEDOUT`），attempt `162721` 已建但包未传；用 `--attempt-id 162721 --bundle` 补传成功，不新建记录、不重复占额 |
-| 队列 | 位置 684，`workerReceivedAt: null`（队列波动，不重排） |
+| 队列 | 已出分，不再排队 |
 | 已接受次数 | 本题本账号共 21 条提交；本次 v2.0.0 为第 2 个正式版本目录，父版本 v1.0.0-探针 attempt 138017（51 分） |
 
 本地检查：`selftest.py` 全部断言通过；`ab/compare.py` 判定 Skill 臂在全部 17 个评分维度不输基础臂（0 项落后）；A/B 对照见 `ab/ab-report.txt`。
@@ -90,4 +95,51 @@ README.md / CHANGELOG.md    用法与版本变更
 回写状态：本次提交已在本地 commit `48f6aa2`。推送 `origin/main` 时本机到 `github.com:443` 连接超时（`Failed to connect ... port 443`），两次重试均失败，故远程尚未更新；待网络恢复后重推该 commit 即可，无需重提。远端地址 `https://github.com/Austin071031/Bohrium-Competition-P5.git`。
 
 Skill 相对基础臂的增量：`fact_verification`（数字来源分类 citation/material/internal/unattributed）、被引条目 DOI/venue 强制字段、`post_heal_audit`（修复/残留分别计数）、`diagnostics_post_heal`。基础臂同条件 A/B 的 result.json 无以上任一字段。
+
+<!-- platform-verbatim attempt=162721 -->
+```json
+{
+  "status": "scored",
+  "outcome": "partial",
+  "score": 63.6667,
+  "execStatus": "completed",
+  "harness": "dsh",
+  "modelTag": "deepseek-v4.1-flash-1017",
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
+  "createdAt": "2026-12-14T14:14:24+00:00",
+  "updatedAt": "2026-12-15T00:44:26+00:00",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.63666667,
+    "harbor_score": 63.666667,
+    "harbor_status": "scored",
+    "score_percent": 63.666667,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.63666667,
+    "playground_score": 63.666667,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 63.666667,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 63.6667,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "execLog": null
+}
+```
 
