@@ -5,6 +5,18 @@
 - 题目链接：https://play.bohrium.com/challenge/challenge-b54a152b
 - 方向：承接 v1.0.0-预防闸门（attempt 162839，73.6667）的下游不变量闸门方向继续提分
 - 版本说明：`CHANGELOG.md`；公开链接：`GITHUB_URL.txt`
+- Attempt ID：164275
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 164275 |
+| 挑战 ID | challenge-b54a152b |
+| 方向 | 下游预防闸门扩到 F1–F7（预防闸门 v2.0.0） |
+| 父版本 | v1.0.0-预防闸门（attempt 162839，73.6667） |
+| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
+| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 提交时间（北京时间） | 2026-12-15 17:26 |
+| 查询命令 | `playground status --attempt-id 164275 --json` |
 
 ## 好任务
 
