@@ -18,8 +18,10 @@
 
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| v1.0.0-数据真值审计 | `v1.0.0-数据真值审计/` | 163496 | submitted/排队（scoreIsFinal=false，score 0 为占位） | 待出分 | 方向 A·上游数据真实性：data.json 编译期望台账（逐事实 JSON pointer），期望→图稿逐槽绑定裁决，仅 mismatch 做最小文本/属性拼接；鲁棒轴标定；保全哈希对账；selftest 23/23 |
-| v1.0.0-渲染保全修复 | `v1.0.0-渲染保全修复/` | 163497 | submitted/排队（scoreIsFinal=false，score 0 为占位） | 待出分 | 方向 B·下游渲染工程：文档清点+角色核验→字节级订单拼接→保全证明→导出五闸门（解码/宽高比/重跑确定性/曲线轨迹/图例色块）→订单↔差异 1:1 对账；selftest 33/33（含空白 PNG 篡改必拒） |
+| v1.0.0-数据真值审计 | `v1.0.0-数据真值审计/` | 163496 | scored / final（scoreIsFinal=true，harbor_status=scored） | 0（已出分） | 方向 A·上游数据真实性：data.json 编译期望台账（逐事实 JSON pointer），期望→图稿逐槽绑定裁决，仅 mismatch 做最小文本/属性拼接；鲁棒轴标定；保全哈希对账；selftest 23/23 |
+| v1.0.0-渲染保全修复 | `v1.0.0-渲染保全修复/` | 163497 | scored / final（scoreIsFinal=true，harbor_status=scored） | 0（已出分） | 方向 B·下游渲染工程：文档清点+角色核验→字节级订单拼接→保全证明→导出五闸门（解码/宽高比/重跑确定性/曲线轨迹/图例色块）→订单↔差异 1:1 对账；selftest 33/33（含空白 PNG 篡改必拒） |
+
+`v1.0.0-数据真值审计/` 与 `v1.0.0-渲染保全修复/` 的版本目录 `SUBMISSION.md` 表内未写 Attempt ID。按约定，唯一的对应关系是版本目录 `SUBMISSION.md` 表内的 Attempt ID，故 attempts 163496、163497 不写入任何版本目录，单独登记在 `提交登记说明.md` 待人工确认；本题最高终分 0，取自这两条已出分记录。
 
 两个方向相互独立、零共享文件（逐文件 sha256 交集为空）：A 的重心是「每项修改的数据引证与裁决」，B 的重心是「最小侵入的保全证明与导出一致性测量」；脚本模块、references、示例材料（TiO2 双栏 vs LiFePO4 单栏堆叠）、台账结构均不重叠。
 
@@ -36,3 +38,20 @@
 | 查询命令 | `playground status --attempt-id 163496 --json` | `playground status --attempt-id 163497 --json` |
 
 GitHub 附加分：仓库已按要求公开（匿名 API 200、两个版本目录匿名 200），两包根均含 GITHUB_URL.txt 指向各自版本目录。
+
+## 榜单
+
+| 项 | 值 |
+| --- | --- |
+| 已出分次数（含 0 分） | 2 |
+| evaluation_error 次数 | 0 |
+| 预检失败次数 | 0 |
+| 缺包次数 | 0 |
+| 被取代次数 | 0 |
+| 待出分次数 | 0 |
+| 最高终分 | 0 |
+| 榜单分 | 0.0 |
+| rank | 18 |
+| 上一名差距 | 0（rank 17 Kevin，attempts 4，score 0.0） |
+| 下一名差距 | 0（rank 19 张成威，attempts 3，score 0.0） |
+| 查询时间（北京时间） | 2026-12-15 16:06 |
