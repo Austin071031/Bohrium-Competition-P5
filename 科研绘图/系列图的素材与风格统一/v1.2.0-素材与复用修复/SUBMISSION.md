@@ -9,13 +9,20 @@
 | 挑战 ID | `challenge-c6011c12` |
 | 提交时间（北京时间） | 2026-12-14 16:43 |
 | 提交时状态 | `submitted` / `queued`（`scoringState.state: queued`，`scoreIsFinal: false`；排队位置 355，`countsTowardQuota: false`） |
-| 得分 | 待出分（提交返回里的 `score: 0` 是排队占位，不是成绩） |
+| 得分 | **74**（已出分，`scored` / `final`，`scoreIsFinal: true`；出分时间 2026-12-14 20:27 北京时间） |
 | 包 | `--outputs build/outputs-v120`（12 个纯文本文件、149,431 字节）；bundle 24 条目 / 929,181 字节，sha256 `c30c845cdcc8f4ee64b51ee30a5398b14de48f4f1ed196ec1d14717c2b45fa1d`；`native_trace/native_trace.jsonl` 恰好一份 |
 | 查询命令 | `playground status --attempt-id 161836 --json` |
 
 本版是父版 v1.1.1（attempt 158112，72 分）的复用修复版：PIPELINE 由 1.1.1 升到 1.2.0，修四类真实缺陷（复用路径改写已确认画布、声明素材没落到对象与图、PNG 与 SVG 不同源、契约 `figures` 形状多套一层）。四处均以真实 sub-agent 加载本 Skill、跑真实数据得到的真实产物复验。
 
 <!-- platform-verbatim attempt=161836 -->
+- 查询时间：2026-12-15 09:02（北京时间）
+- status：scored；score：74；outcome：partial
+- resultsJson.harbor_status：scored；resultsJson.non_scored_subtype：null
+- scoringState.scoreIsFinal：true；scoringState.state：final
+- scoringDetails.summary：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- execLog：无
+- 出分时间（北京时间）：2026-12-14 20:27（updatedAt 2026-12-14T12:27:36+00:00）
 - status：submitted；outcome：null；score：0（排队占位）
 - scoringState.state：queued；scoringState.scoreIsFinal：false；scoreMax：100
 - scoringQueue.queuePosition：355；workerReceivedAt：null
