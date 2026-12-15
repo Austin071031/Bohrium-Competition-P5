@@ -1,0 +1,68 @@
+{
+ "case_id": "example-minimal-001",
+ "figures": [
+  {
+   "figure_id": "fig_example_a",
+   "path": "materials/example_slice.kgml",
+   "title": "Example pathway slice A",
+   "keep": [
+    "labels",
+    "node_count",
+    "edges"
+   ]
+  },
+  {
+   "figure_id": "fig_example_b",
+   "path": "materials/example_slice.kgml",
+   "title": "Example pathway slice B",
+   "keep": [
+    "labels",
+    "node_count",
+    "edges"
+   ],
+   "objects": [
+    "GNA12, HG1M1, NNX3, RMP, gep...",
+    "RASA2, GAP1M"
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "icon_gene",
+   "name": "gene",
+   "kind": "node_shape"
+  },
+  {
+   "asset_id": "icon_compound",
+   "name": "compound",
+   "kind": "node_shape"
+  }
+ ],
+ "style_rules": {
+  "palette": {
+   "gene": "#CFE3F5",
+   "compound": "#F9E3C8"
+  },
+  "font": {
+   "family": "DejaVu Sans",
+   "size_scale": {
+    "title": 16,
+    "node": 10,
+    "edge": 8,
+    "legend": 8
+   }
+  },
+  "canvas": {
+   "width": 900,
+   "height": 600
+  }
+ },
+ "output_contract": {
+  "case_id": "example-minimal-001",
+  "figures": [
+   "svg"
+  ],
+  "style_config": "style.json",
+  "asset_map": "asset_map.json"
+ }
+}
