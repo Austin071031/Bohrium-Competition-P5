@@ -20,7 +20,7 @@
 | 状态 | 待出分（`status: pending_review`，`scoringState.state: failed`，`harbor_status: needs_review`） |
 | 得分 | 未出分（外层 `score: 0` 为占位，`scoreIsFinal: false`，不是成绩） |
 | 查询命令 | `playground status --attempt-id 138073 --json` |
-| 查询时间（北京时间） | 2026-12-14 19:46 |
+| 查询时间（北京时间） | 2026-12-15 14:42 |
 
 一句话方向：能跑通的最小保真改写骨架，只做空白压缩与连续完全重复句删除，不加方向检查。
 

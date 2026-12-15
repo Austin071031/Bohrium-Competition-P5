@@ -123,7 +123,30 @@
 | 轨迹 | 本会话原生 JSONL，31 条事件，sha256 92ca383d…a87a5 |
 | harness / model | cursor-agent / grok-bot |
 | 本轮配额 | 3 / 5 |
-| 状态 | submitted（scoringState.state: queued，scoreIsFinal: false） |
-| 查询命令 | playground status --attempt-id 162705 --json |
+| 状态 | evaluation_error（`harbor_status: evaluation_error`，`non_scored_subtype: evaluation_error`） |
+| 得分 | —（外层 `score: 0`，`scoreIsFinal: false`，不是 0 分） |
+| 查询命令 | `playground status --attempt-id 162705 --json` |
+| 查询时间（北京时间） | 2026-12-15 14:42 |
+| 更新时间（北京时间） | 2026-12-15 01:10 |
 
-按本次任务要求未轮询出分。
+<!-- platform-verbatim attempt=162705
+status: pending_review
+execStatus: failed
+resultsJson.harbor_status: evaluation_error
+resultsJson.non_scored_subtype: evaluation_error
+scoringState.state: failed
+scoringState.scoreIsFinal: false
+score: 0
+outcome: null
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["/app/submission", "[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": false, "credential_values_omitted": [redacted]], "submission_sha256": "07686582db05f462d235241259bb84296c4722c7b9b5da0b33e9f0b5de3d481c", "files": 25}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+createdAt: 2026-12-14T14:06:49+00:00
+updatedAt: 2026-12-14T17:10:11+00:00
+-->

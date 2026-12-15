@@ -7,9 +7,12 @@
 | 方向 | 增益补齐：AI 特征清单 + 六条保真护栏 + 三段式可核交付 |
 | 父版本 | `v1.0.0-探针`（attempt 138073，待出分） |
 | 落点 | `outputs/SKILL.md`（Harbor 挂载 `/skills/weekly-skill`，入口 `/app/submission/SKILL.md`） |
-| Attempt ID | `162669`（已提交，排队评测中） |
-| 状态 | submitted（`scoringState.state: queued`，`stage: awaiting_receipt`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| Attempt ID | `162669` |
+| 状态 | scored（已出分，`scoreIsFinal: true`，`state: final`，`harbor_status: scored`） |
+| 得分 | 56.3333 / 100 |
+| 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
+| 出分时间（北京时间） | 2026-12-15 00:30 |
+| 查询时间（北京时间） | 2026-12-15 14:42 |
 | 提交时间（北京时间） | 2026-12-14 21:52 |
 | 提交命令 | `playground submit --challenge-id ai-e194e609 --bundle work\pkg2\final.zip --raw-messages work\pkg2\x_final\traces\raw_messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
 | 提交标识 | `harness: playground-cli`，`modelTag: deepseek-v4.1-flash-1017`，`detail: Submitted by @paper2arm/playground-cli 0.1.61.` |
@@ -62,17 +65,16 @@ R2（证据与论断）、R4（交付与可核对）合计 65 分全部押在「
 详细对照见 `examples/ab-report.md`。
 
 <!-- platform-verbatim attempt=162669
-status: submitted
-execStatus: null
-scoringState.state: queued
-scoringQueue.stage: awaiting_receipt
-scoreIsFinal: false
-score: 0
-outcome: null
+status: scored
+execStatus: completed
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.56333333
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 56.3333
+outcome: partial
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
 execLog: null
-bundle_sha256: d88f5a837c41440a94fa90f84e494d1cf5c2a227e5cc4cba48a5b052bc02d917
-bundle_bytes: 37252
-bundle_entries: 25
 createdAt: 2026-12-14T13:52:09+00:00
-contest_upload_quota: used=2 limit=5
+updatedAt: 2026-12-14T16:30:02+00:00
 -->
