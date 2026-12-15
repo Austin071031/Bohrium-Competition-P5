@@ -1,0 +1,20 @@
+{
+  "case_id": "synthetic-example-tiff",
+  "synthetic": true,
+  "note": "SYNTHETIC example: invented data, not an official contest case.",
+  "file_name": "synthetic_example.tiff",
+  "format": "TIFF",
+  "width_mm": 120,
+  "height_mm": 90,
+  "dpi": 300,
+  "color_mode": "RGB",
+  "compression": "LZW",
+  "font": "DejaVu Sans",
+  "transparent": false,
+  "line_width_pt": 1.0,
+  "max_file_size_kb": 2048,
+  "output_contract": {
+    "figure": "synthetic_example.tiff",
+    "preflight": "preflight.json"
+  }
+}

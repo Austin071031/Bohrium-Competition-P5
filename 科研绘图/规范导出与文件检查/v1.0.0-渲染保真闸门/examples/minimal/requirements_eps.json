@@ -1,0 +1,19 @@
+{
+  "case_id": "synthetic-gate-eps",
+  "synthetic": true,
+  "note": "SYNTHETIC example: invented data, not an official contest case.",
+  "file_name": "synthetic_gate.eps",
+  "format": "EPS",
+  "width_mm": 120,
+  "height_mm": 90,
+  "dpi": 300,
+  "color_mode": "RGB",
+  "compression": "none",
+  "font": "DejaVu Sans",
+  "font_embed": true,
+  "transparent": false,
+  "line_width_pt": 1.0,
+  "require_vector": true,
+  "max_file_size_kb": 1024,
+  "output_contract": {"figure": "synthetic_gate.eps", "preflight": "preflight.json"}
+}

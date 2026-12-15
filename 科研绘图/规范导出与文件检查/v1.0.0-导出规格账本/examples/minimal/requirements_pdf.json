@@ -1,0 +1,22 @@
+{
+  "case_id": "synthetic-example-pdf",
+  "synthetic": true,
+  "note": "SYNTHETIC example: invented data, not an official contest case.",
+  "file_name": "synthetic_example.pdf",
+  "format": "PDF",
+  "width_mm": 120,
+  "height_mm": 90,
+  "dpi": 300,
+  "color_mode": "RGB",
+  "compression": "deflate",
+  "font": "DejaVu Sans",
+  "font_embed": true,
+  "transparent": true,
+  "line_width_pt": 1.0,
+  "require_vector": true,
+  "max_file_size_kb": 500,
+  "output_contract": {
+    "figure": "synthetic_example.pdf",
+    "preflight": "preflight.json"
+  }
+}
