@@ -25,9 +25,9 @@
 - 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-03 00:52
 - 状态：待出分（平台标为 `status: pending_review` / `resultsJson.harbor_status: needs_review`，`scoringState.state: failed`，`scoreIsFinal: false`；排队或复核中的 0 不是成绩）
 - 得分：未出分
-- 查询命令：`playground status --attempt-id 138118 --json`
-- 榜单：未上榜（单题榜 `challenge_id=challenge-b54a152b` 返回数组里没有 userId `a0516` / 显示名 `A0516`）
-- 最近查询（北京时间）：2026-12-14 22:35
+- 查询命令：`playground status --attempt-id 138118 --json`（2026-12-15 16:30 北京时间）
+- 榜单：rank 17（榜单分 73.67；本题最高终分 73.6667 来自 attempt 162839）
+- 最近查询（北京时间）：2026-12-15 16:30
 
 <!-- platform-verbatim attempt=138118 -->
 `playground status --attempt-id 138118 --json`（2026-12-14 22:35 北京时间）
