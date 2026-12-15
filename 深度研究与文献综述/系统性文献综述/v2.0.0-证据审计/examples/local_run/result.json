@@ -1,0 +1,309 @@
+{
+  "case_id": "synthetic-demo-001",
+  "research_question": "Do patch-based Transformer models improve long-horizon time-series forecasting over one-layer linear baselines?",
+  "audit_scope": "full_draft",
+  "claim_audit": [
+    {
+      "claim_id": "C1",
+      "claim": "Patching reduces the input length the model must attend to.",
+      "quote": "By patching the series we shorten the sequence the attention layer sees.",
+      "source": "s1_patch.txt",
+      "recorded_page": 1,
+      "recorded_line": null,
+      "verdict": "supported",
+      "locator_recovered": 1,
+      "note": "quote verbatim on the recorded page"
+    },
+    {
+      "claim_id": "C2",
+      "claim": "The linear baseline was competitive in the reported comparison.",
+      "quote": "the linear baseline remained competitive on several horizons",
+      "source": "s2_linear.txt",
+      "recorded_page": 1,
+      "recorded_line": null,
+      "verdict": "supported",
+      "locator_recovered": 1,
+      "note": "quote verbatim on the recorded page"
+    },
+    {
+      "claim_id": "C3",
+      "claim": "Patching improved accuracy by 41% over the linear baseline.",
+      "quote": "patching lowered the error against the linear baseline",
+      "source": "s2_linear.txt",
+      "recorded_page": 1,
+      "recorded_line": null,
+      "verdict": "quantitative_mismatch",
+      "locator_recovered": 1,
+      "note": "claim states 41% not present in the quote"
+    },
+    {
+      "claim_id": "C4",
+      "claim": "Longer look-back windows did not help.",
+      "quote": "expanding the look-back window beyond the default gave no consistent gain",
+      "source": "s3_lookback.txt",
+      "recorded_page": 1,
+      "recorded_line": null,
+      "verdict": "locator_mismatch",
+      "locator_recovered": 2,
+      "note": "quote verbatim on page 2, not the recorded page"
+    },
+    {
+      "claim_id": "C5",
+      "claim": "The benchmark suite was reused across all studies.",
+      "quote": "we evaluate on the standard nine-benchmark suite",
+      "source": "s9_absent.txt",
+      "recorded_page": 1,
+      "recorded_line": null,
+      "verdict": "source_missing",
+      "locator_recovered": null,
+      "note": "source not present in material"
+    },
+    {
+      "claim_id": "C6",
+      "claim": "Patch length should be tuned jointly with the horizon.",
+      "quote": "",
+      "source": null,
+      "recorded_page": null,
+      "recorded_line": null,
+      "verdict": "unsupported_no_quote",
+      "locator_recovered": null,
+      "note": "claim carries no quote"
+    },
+    {
+      "claim_id": "C7",
+      "claim": "Patch-based models are cheaper to train than recurrent ones.",
+      "quote": "training cost is strictly lower than any recurrent architecture",
+      "source": "s1_patch.txt",
+      "recorded_page": 1,
+      "recorded_line": null,
+      "verdict": "quote_not_verbatim",
+      "locator_recovered": null,
+      "note": "quote not found in any page of the source"
+    }
+  ],
+  "claim_metrics": {
+    "claims": 7,
+    "supported": 2,
+    "support_rate": 0.2857,
+    "quote_veracity": 0.8,
+    "locator_veracity": 0.5
+  },
+  "screening_audit": {
+    "records": 8,
+    "recomputed_included": [
+      "S1",
+      "S2",
+      "S5"
+    ],
+    "declared_included": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "excluded": [
+      "S3"
+    ],
+    "issues": [
+      {
+        "issue": "declared_missing_included",
+        "severity": "blocking",
+        "detail": "screening includes these but the draft does not: S5"
+      },
+      {
+        "issue": "declared_extra_included",
+        "severity": "blocking",
+        "detail": "draft includes these but screening does not: S3, S4"
+      }
+    ],
+    "consistency_rate": 0.4
+  },
+  "prisma_audit": {
+    "declared": {
+      "identified": 40,
+      "after_duplicates": 30,
+      "screened": 30,
+      "full_text_assessed": 10,
+      "excluded_full_text": 7,
+      "included": 4
+    },
+    "checks": [
+      {
+        "check": "identified >= after_duplicates",
+        "pass": true,
+        "detail": "40 vs 30"
+      },
+      {
+        "check": "after_duplicates >= screened",
+        "pass": true,
+        "detail": "30 vs 30"
+      },
+      {
+        "check": "included == assessed - excluded_full_text",
+        "pass": false,
+        "detail": "4 vs 10 - 7"
+      },
+      {
+        "check": "included == recomputed inclusion",
+        "pass": false,
+        "detail": "4 vs 3"
+      }
+    ],
+    "arithmetic_ok": false
+  },
+  "criteria_audit": {
+    "declared_clause_ids": [
+      "E1",
+      "E2",
+      "I1",
+      "I2"
+    ],
+    "issues": [
+      {
+        "issue": "unknown_clause",
+        "severity": "major",
+        "detail": "exclusion cites an undeclared clause: S5"
+      },
+      {
+        "issue": "criteria_incomplete",
+        "severity": "major",
+        "detail": "no priority_order among clauses"
+      },
+      {
+        "issue": "criteria_incomplete",
+        "severity": "major",
+        "detail": "no conflict_handling rule"
+      }
+    ],
+    "criteria_decidable": false
+  },
+  "integrity_scorecard": {
+    "claims": 7,
+    "supported_claims": 2,
+    "support_rate": 0.2857,
+    "quote_veracity": 0.8,
+    "locator_veracity": 0.5,
+    "consistency_rate": 0.4,
+    "prisma_arithmetic_ok": false,
+    "criteria_decidable": false,
+    "overall": "needs_repair"
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "area": "claims",
+      "detail": "C5: source_missing - source not present in material"
+    },
+    {
+      "severity": "blocking",
+      "area": "claims",
+      "detail": "C6: unsupported_no_quote - claim carries no quote"
+    },
+    {
+      "severity": "blocking",
+      "area": "claims",
+      "detail": "C7: quote_not_verbatim - quote not found in any page of the source"
+    },
+    {
+      "severity": "blocking",
+      "area": "screening/criteria",
+      "detail": "declared_missing_included - screening includes these but the draft does not: S5"
+    },
+    {
+      "severity": "blocking",
+      "area": "screening/criteria",
+      "detail": "declared_extra_included - draft includes these but screening does not: S3, S4"
+    },
+    {
+      "severity": "major",
+      "area": "claims",
+      "detail": "C3: quantitative_mismatch - claim states 41% not present in the quote"
+    },
+    {
+      "severity": "major",
+      "area": "claims",
+      "detail": "C4: locator_mismatch - quote verbatim on page 2, not the recorded page"
+    },
+    {
+      "severity": "major",
+      "area": "screening/criteria",
+      "detail": "unknown_clause - exclusion cites an undeclared clause: S5"
+    },
+    {
+      "severity": "major",
+      "area": "screening/criteria",
+      "detail": "criteria_incomplete - no priority_order among clauses"
+    },
+    {
+      "severity": "major",
+      "area": "screening/criteria",
+      "detail": "criteria_incomplete - no conflict_handling rule"
+    },
+    {
+      "severity": "major",
+      "area": "prisma",
+      "detail": "included == assessed - excluded_full_text failed (4 vs 10 - 7)"
+    },
+    {
+      "severity": "major",
+      "area": "prisma",
+      "detail": "included == recomputed inclusion failed (4 vs 3)"
+    }
+  ],
+  "uncertainty": {
+    "undecidable": [
+      "C6"
+    ],
+    "notes": [
+      "1 claim(s) quote real text but cite the wrong page; locator_recovered names the page that actually holds the quote.",
+      "The audit verifies the draft against the material; it does not judge whether the study design was appropriate for the question."
+    ]
+  },
+  "run_status": {
+    "status": "partial",
+    "status_breakdown": {
+      "missing_material": [],
+      "undecidable_items": [
+        "C6"
+      ],
+      "run_failures": []
+    }
+  },
+  "sources": [
+    {
+      "source_id": "expected_output.md",
+      "kind": "text",
+      "quotable": true,
+      "method": "raw",
+      "pages": 1
+    },
+    {
+      "source_id": "materials/s1_patch.txt",
+      "kind": "text",
+      "quotable": true,
+      "method": "raw",
+      "pages": 1
+    },
+    {
+      "source_id": "materials/s2_linear.txt",
+      "kind": "text",
+      "quotable": true,
+      "method": "raw",
+      "pages": 1
+    },
+    {
+      "source_id": "materials/s3_lookback.txt",
+      "kind": "text",
+      "quotable": true,
+      "method": "raw",
+      "pages": 2
+    }
+  ],
+  "contract_map": {
+    "claim_audit": "mapped",
+    "screening_audit": "mapped",
+    "prisma_audit": "mapped",
+    "criteria_audit": "mapped",
+    "integrity_scorecard": "mapped"
+  }
+}

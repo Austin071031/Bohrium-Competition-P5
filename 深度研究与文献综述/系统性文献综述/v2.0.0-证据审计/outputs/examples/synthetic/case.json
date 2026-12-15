@@ -1,0 +1,87 @@
+{
+  "case_id": "synthetic-demo-001",
+  "research_question": "Do patch-based Transformer models improve long-horizon time-series forecasting over one-layer linear baselines?",
+  "note": "SYNTHETIC EXAMPLE. Every source, claim and count below is fabricated for demonstrating the audit. It is not a real review and not a platform case.",
+  "output_contract": ["claim_audit", "screening_audit", "prisma_audit", "criteria_audit", "integrity_scorecard"],
+  "criteria": {
+    "inclusion": [
+      {"id": "I1", "text": "long-horizon forecasting task"},
+      {"id": "I2", "text": "reports a benchmark comparison"}
+    ],
+    "exclusion": [
+      {"id": "E1", "text": "no full text available"},
+      {"id": "E2", "text": "not in English"}
+    ]
+  },
+  "draft": {
+    "included": ["S1", "S2", "S3", "S4"],
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "Patching reduces the input length the model must attend to.",
+        "quote": "By patching the series we shorten the sequence the attention layer sees.",
+        "source": "s1_patch.txt",
+        "page": 1
+      },
+      {
+        "claim_id": "C2",
+        "text": "The linear baseline was competitive in the reported comparison.",
+        "quote": "the linear baseline remained competitive on several horizons",
+        "source": "s2_linear.txt",
+        "page": 1
+      },
+      {
+        "claim_id": "C3",
+        "text": "Patching improved accuracy by 41% over the linear baseline.",
+        "quote": "patching lowered the error against the linear baseline",
+        "source": "s2_linear.txt",
+        "page": 1
+      },
+      {
+        "claim_id": "C4",
+        "text": "Longer look-back windows did not help.",
+        "quote": "expanding the look-back window beyond the default gave no consistent gain",
+        "source": "s3_lookback.txt",
+        "page": 1
+      },
+      {
+        "claim_id": "C5",
+        "text": "The benchmark suite was reused across all studies.",
+        "quote": "we evaluate on the standard nine-benchmark suite",
+        "source": "s9_absent.txt",
+        "page": 1
+      },
+      {
+        "claim_id": "C6",
+        "text": "Patch length should be tuned jointly with the horizon."
+      },
+      {
+        "claim_id": "C7",
+        "text": "Patch-based models are cheaper to train than recurrent ones.",
+        "quote": "training cost is strictly lower than any recurrent architecture",
+        "source": "s1_patch.txt",
+        "page": 1
+      }
+    ]
+  },
+  "screening": {
+    "records": [
+      {"id": "S1", "stage": "title_abstract", "decision": "include", "clause_id": "I1", "reason": "long-horizon forecasting", "screener": "A"},
+      {"id": "S1", "stage": "full_text", "decision": "include", "clause_id": "I2", "reason": "reports benchmark", "screener": "B"},
+      {"id": "S2", "stage": "title_abstract", "decision": "include", "clause_id": "I1", "reason": "long-horizon forecasting", "screener": "A"},
+      {"id": "S2", "stage": "full_text", "decision": "include", "clause_id": "I2", "reason": "reports benchmark", "screener": "B"},
+      {"id": "S3", "stage": "title_abstract", "decision": "include", "clause_id": "I1", "reason": "long-horizon forecasting", "screener": "A"},
+      {"id": "S3", "stage": "full_text", "decision": "exclude", "clause_id": "E1", "reason": "no full text", "screener": "B"},
+      {"id": "S5", "stage": "title_abstract", "decision": "include", "clause_id": "I1", "reason": "long-horizon forecasting", "screener": "A"},
+      {"id": "S5", "stage": "full_text", "decision": "include", "clause_id": "I9", "reason": "reports benchmark", "screener": "B"}
+    ]
+  },
+  "prisma": {
+    "identified": 40,
+    "after_duplicates": 30,
+    "screened": 30,
+    "full_text_assessed": 10,
+    "excluded_full_text": 7,
+    "included": 4
+  }
+}

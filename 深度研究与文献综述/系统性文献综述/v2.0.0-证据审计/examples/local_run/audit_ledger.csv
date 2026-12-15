@@ -1,0 +1,8 @@
+claim_id,verdict,source,recorded_page,locator_recovered,note,claim,quote
+C1,supported,s1_patch.txt,1,1,quote verbatim on the recorded page,Patching reduces the input length the model must attend to.,By patching the series we shorten the sequence the attention layer sees.
+C2,supported,s2_linear.txt,1,1,quote verbatim on the recorded page,The linear baseline was competitive in the reported comparison.,the linear baseline remained competitive on several horizons
+C3,quantitative_mismatch,s2_linear.txt,1,1,claim states 41% not present in the quote,Patching improved accuracy by 41% over the linear baseline.,patching lowered the error against the linear baseline
+C4,locator_mismatch,s3_lookback.txt,1,2,"quote verbatim on page 2, not the recorded page",Longer look-back windows did not help.,expanding the look-back window beyond the default gave no consistent gain
+C5,source_missing,s9_absent.txt,1,,source not present in material,The benchmark suite was reused across all studies.,we evaluate on the standard nine-benchmark suite
+C6,unsupported_no_quote,,,,claim carries no quote,Patch length should be tuned jointly with the horizon.,
+C7,quote_not_verbatim,s1_patch.txt,1,,quote not found in any page of the source,Patch-based models are cheaper to train than recurrent ones.,training cost is strictly lower than any recurrent architecture

@@ -1,0 +1,5 @@
+SYNTHETIC EXAMPLE SOURCE - s2_linear.txt - fabricated, not a real paper.
+
+A one-layer linear model against Transformer baselines. In the comparison the
+linear baseline remained competitive on several horizons, and patching lowered
+the error against the linear baseline on the longest horizon.

@@ -1,0 +1,5 @@
+SYNTHETIC EXAMPLE SOURCE - s1_patch.txt - fabricated, not a real paper.
+
+Patch-based forecasting. By patching the series we shorten the sequence the
+attention layer sees, so the cost per token drops while the horizon stays long.
+The patch length is a free parameter and is tuned per dataset.

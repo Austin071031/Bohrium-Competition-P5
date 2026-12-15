@@ -1,0 +1,7 @@
+SYNTHETIC EXAMPLE SOURCE - s3_lookback.txt - fabricated, not a real paper.
+
+Page one discusses the default look-back window only.
+
+SYNTHETIC EXAMPLE SOURCE - s3_lookback.txt - page 2 - fabricated.
+
+On robustness, expanding the look-back window beyond the default gave no consistent gain across datasets.
