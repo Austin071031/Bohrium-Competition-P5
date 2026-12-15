@@ -1,0 +1,70 @@
+{
+  "case_id": "synthetic-premise-audit-001",
+  "note": "SYNTHETIC EXAMPLE. Every source, premise and figure below is fabricated to demonstrate the audit. It is not a real proposal and not a platform case.",
+  "research_question": "Can a siting study for grid-scale storage in a coastal corridor be completed within the stated window using openly available queue records?",
+  "output_contract": [
+    "case_id",
+    "premise_ledger",
+    "constraint_matrix",
+    "feasibility_verdict",
+    "evidence_matrix",
+    "findings",
+    "uncertainty",
+    "run_status"
+  ],
+  "proposal": {
+    "title": "Siting grid-scale storage from interconnection queue records",
+    "summary": "We will estimate feasible storage capacity across four coastal corridors using the open Regional Interconnection Queue Extract of 41,208 records covering 2018-2024. The work requires a site access agreement with each corridor operator within the 18-month study window. We plan three training runs on an 8-GPU node totaling about 600 GPU-hours, and we will hire two domain annotators in month 2. Results will be validated against operator calibration records."
+  },
+  "premises": [
+    {
+      "id": "P1",
+      "kind": "data",
+      "text": "The queue extract contains 41,208 records covering 2018-2024."
+    },
+    {
+      "id": "P2",
+      "kind": "compute",
+      "text": "Three training runs fit within a 600 GPU-hour budget on one 8-GPU node."
+    },
+    {
+      "id": "P3",
+      "kind": "access",
+      "text": "A site access agreement can be obtained from each corridor operator."
+    },
+    {
+      "id": "P4",
+      "kind": "personnel",
+      "text": "Two domain annotators can be hired in month 2."
+    },
+    {
+      "id": "P5",
+      "kind": "data",
+      "text": "The queue extract needs no licence for academic use."
+    },
+    {
+      "id": "P6",
+      "kind": "data",
+      "text": "Queue records include withdrawn projects so the raw extract needs no correction step."
+    },
+    {
+      "id": "P7",
+      "kind": "instrument",
+      "text": "The project must budget for instrument calibration of corridor sensors."
+    },
+    {
+      "id": "P8",
+      "kind": "data",
+      "text": "The pilot recommends a 8 percent upward correction for withdrawn projects."
+    }
+  ],
+  "constraints": {
+    "study_window": "18 months from award",
+    "compute": "one 8-GPU node, shared cluster",
+    "personnel": "two annotators from month 2"
+  },
+  "materials": [
+    "materials/s1_feasibility_notes.txt",
+    "materials/s2_benchmark_notes.txt"
+  ]
+}

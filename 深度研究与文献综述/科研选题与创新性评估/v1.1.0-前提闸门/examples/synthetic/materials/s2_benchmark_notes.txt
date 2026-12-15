@@ -1,0 +1,21 @@
+# SYNTHETIC EXAMPLE MATERIAL - fabricated for this demo, not a real paper.
+
+Page 1
+
+We compare three forecasting backbones on the standard nine-benchmark suite.
+All models use an identical look-back window of 336 steps and an identical
+horizon of 96 steps. Reported numbers are means over three seeds.
+
+The linear baseline remained competitive on several horizons, and on the
+Electricity benchmark it matched the patch-based model within 0.4 percent.
+
+Training used four A100 GPUs for 120 GPU-hours in total across all runs, which
+is well below the 600 GPU-hours in the siting plan.
+
+Page 2
+
+We did not observe a consistent gain from expanding the look-back window beyond
+the default, which matches the earlier negative result.
+
+Withdrawn projects are counted as active in the queue extract used here. This is
+a known limitation of the source and it biases capacity estimates upward.

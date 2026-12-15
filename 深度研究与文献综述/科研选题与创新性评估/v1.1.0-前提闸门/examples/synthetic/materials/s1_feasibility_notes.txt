@@ -1,0 +1,34 @@
+# SYNTHETIC EXAMPLE MATERIAL - fabricated for this demo, not a real paper.
+
+Grid-scale storage siting study: feasibility notes
+
+Page 1
+
+We report a siting study for grid-scale lithium-iron-phosphate storage in a
+coastal transmission corridor. The candidate dataset is the open Regional
+Interconnection Queue Extract, which contains 41,208 records covering
+2018-2024. Every record carries a county code and a requested in-service year.
+
+The compute plan assumes a single 8-GPU node running for about 600 GPU-hours;
+this is enough for the three training runs described in Section 3. The cluster
+is shared with two other projects, so wall-clock time depends on queue depth.
+
+Field validation requires a site access agreement with each of the four
+corridor operators. As of this writing no agreement has been signed, and the
+operators have not confirmed that they can grant access within the study window.
+
+The study window is 18 months from award. Recruitment of two domain annotators
+is planned in month 2 and is not yet funded.
+
+Page 2
+
+The queue extract is publicly available and needs no licence for academic use.
+We verified this against the extract's own terms page, which states the data are
+released for research use without restriction.
+
+Instrument calibration is performed by the corridor operators, not by this
+project, so no calibration budget is requested.
+
+A prior pilot on two corridors found that queue records under-report withdrawn
+projects. The pilot therefore recommends a 15 percent upward correction before
+any capacity estimate. Our plan does not include this correction step.

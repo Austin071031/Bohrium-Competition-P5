@@ -1,0 +1,93 @@
+{
+  "case_id": "synthetic-novelty-dossier-001",
+  "note": "SYNTHETIC EXAMPLE. Every prior work, axis value and contribution below is fabricated for this demo. It is not a real paper and not a platform case.",
+  "research_question": "Does a sparsity-aware patch encoder improve long-horizon forecasting on irregularly sampled clinical vitals?",
+  "output_contract": [
+    "case_id",
+    "idea_profile",
+    "comparison_matrix",
+    "increment_ledger",
+    "coverage_verdicts",
+    "decision",
+    "findings",
+    "uncertainty",
+    "run_status"
+  ],
+  "idea": {
+    "title": "Sparsity-aware patch encoder for irregular clinical vitals",
+    "task": "long-horizon forecasting of irregularly sampled clinical vital signs",
+    "method": "sparsity-aware patch encoder with a mask-conditioned attention bias",
+    "data": "a new multi-site clinical vitals corpus of 12000 patient episodes",
+    "evaluation": "horizon-wise MAE against a persistence baseline and a linear baseline",
+    "conclusion": "mask-conditioned patching reduces long-horizon error on irregular sampling"
+  },
+  "contributions": [
+    {
+      "id": "C1",
+      "type": "method",
+      "text": "We propose a sparsity-aware patch encoder with a mask-conditioned attention bias."
+    },
+    {
+      "id": "C2",
+      "type": "data",
+      "text": "We collect a new multi-site clinical vitals corpus of 12000 patient episodes."
+    },
+    {
+      "id": "C3",
+      "type": "method",
+      "text": "We introduce patching of the input series to shorten the sequence the attention layer sees."
+    },
+    {
+      "id": "C4",
+      "type": "conclusion",
+      "text": "We show that mask-conditioned patching reduces long-horizon error under irregular sampling."
+    },
+    {
+      "id": "C5",
+      "type": "scenario",
+      "text": "We apply patch-based forecasting to clinical vitals for the first time."
+    }
+  ],
+  "prior_works": [
+    {
+      "id": "W1",
+      "title": "Patching for long-horizon forecasting",
+      "year": 2021,
+      "task": "long-horizon forecasting of regularly sampled series",
+      "method": "patch encoder over fixed-length subseries",
+      "data": "standard nine-benchmark suite",
+      "evaluation": "horizon-wise MAE against a linear baseline",
+      "conclusion": "patching shortens the attended sequence and lowers long-horizon error"
+    },
+    {
+      "id": "W2",
+      "title": "Linear baselines revisited",
+      "year": 2023,
+      "task": "long-horizon forecasting of regularly sampled series",
+      "method": "one-layer linear projection",
+      "data": "standard nine-benchmark suite",
+      "evaluation": "horizon-wise MAE against a linear baseline",
+      "conclusion": "linear models remain competitive on several horizons"
+    },
+    {
+      "id": "W3",
+      "title": "Irregular clinical time series imputation",
+      "year": 2022,
+      "task": "imputation of irregularly sampled clinical vitals",
+      "method": "mask-aware recurrent encoder",
+      "data": "a single-site clinical vitals corpus",
+      "evaluation": "reconstruction error against mean imputation",
+      "conclusion": "mask-aware encoders handle irregular sampling better than mean imputation"
+    },
+    {
+      "id": "W4",
+      "title": "Patch encoders on clinical vitals",
+      "year": 2024,
+      "task": "long-horizon forecasting of irregularly sampled clinical vital signs",
+      "method": "patch encoder over fixed-length subseries",
+      "data": "a multi-site clinical vitals corpus",
+      "evaluation": "horizon-wise MAE against a persistence baseline",
+      "conclusion": "patching transfers to clinical vitals and lowers long-horizon error"
+    }
+  ]
+}
