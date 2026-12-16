@@ -10,11 +10,11 @@
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-探针 | 学术写作/LaTeX 写作与编译/v1.0.0-探针 | 138017 | scored（已出分，final） | 51 | 能跑通的最小探针骨架：盘点 TeX 工程并预填可编辑源码与 result.json，不加方向检查 |
 | v2.0.0-编译闭环 | 学术写作/LaTeX 写作与编译/v2.0.0-编译闭环 | 162721 | scored（已出分，final） | 63.6667 | 全树根因诊断 + 编译核验闭环 + 可复现清单，并按评分细则补齐引用与事实核验：数字来源分类、被引条目 DOI/venue、修复后再复审 |
-| v2.1.0-编译收敛 | 学术写作/LaTeX 写作与编译/v2.1.0-编译收敛 | 163899 | 已提交，排队中 | — | 参考文献四回合配方 + 题面必填项逐条核对 + 公式与浮动体根因 |
+| v2.1.0-编译收敛 | 学术写作/LaTeX 写作与编译/v2.1.0-编译收敛 | 163899 | scored（已出分，final） | 54.6667 | 参考文献四回合配方 + 题面必填项逐条核对 + 公式与浮动体根因 |
 
 ## 提交总表
 
-本表覆盖平台该题本账号截至 2026-12-15 14:35（北京时间）的提交。`138017`、`162721`、`163899` 落在版本目录里；其余没有版本目录的号登记在 `提交登记说明.md`，版本归属待人工确认。
+本表覆盖平台该题本账号截至 2026-12-16 10:31（北京时间）的 22 条提交。`138017`、`162721`、`163899` 落在版本目录里；其余 19 条没有版本目录的号登记在 `提交登记说明.md`，版本归属待人工确认。
 
 | Attempt | 版本 | 状态 | 得分 |
 | --- | --- | --- | --- |
@@ -39,13 +39,13 @@
 | 66367 | 待人工确认 | scored（已出分，final） | 68 |
 | 66101 | 待人工确认 | scored（已出分，final） | 58.6667 |
 | 65658 | 待人工确认 | scored（已出分，final） | 56 |
-| 163899 | v2.1.0-编译收敛 | 已提交，排队中 | — |
+| 163899 | v2.1.0-编译收敛 | scored（已出分，final） | 54.6667 |
 
-分类口径按字段判定：`status=scored` + `resultsJson.harbor_status=scored` + `scoringState.scoreIsFinal=true` + `scoringState.state=final` 记为已出分；`harbor_status` 或 `non_scored_subtype` 为 `evaluation_error` 记为 evaluation_error。本轮已出分 8、evaluation_error 13、预检失败 0、缺包 0、被取代 0、待出分 0。
+分类口径按字段判定：`status=scored` + `resultsJson.harbor_status=scored` + `scoringState.scoreIsFinal=true` + `scoringState.state=final` 记为已出分；`harbor_status` 或 `non_scored_subtype` 为 `evaluation_error` 记为 evaluation_error。本轮已出分 9、evaluation_error 13、预检失败 0、缺包 0、被取代 0、待出分 0。
 
 ## 榜单
 
-- 已出分次数（含 0 分）：8
+- 已出分次数（含 0 分）：9
 - evaluation_error 次数：13
 - 预检失败次数：0
 - 缺包次数：0
@@ -53,7 +53,7 @@
 - 待出分次数：0
 - 最高终分：68（attempt 66367；该 attempt 未落在任何版本目录）
 - 榜单分：68.0
-- rank：55
-- 上一名差距：0（rank 54，夏旻泰，attempts 1）
-- 下一名差距：0.33（rank 56，微信用户9ya0，attempts 8）
-- 查询时间（北京时间）：2026-12-15 14:16
+- rank：56
+- 上一名差距：0（rank 55，夏旻泰，attempts 1）
+- 下一名差距：0.33（rank 57，微信用户9ya0，attempts 8）
+- 查询时间（北京时间）：2026-12-16 10:31

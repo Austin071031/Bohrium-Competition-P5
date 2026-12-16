@@ -27,7 +27,60 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | `163899` |
-| 状态 | 已提交，排队中（`score` 0 不是终分） |
+| 状态 | scored（已出分，`scoreIsFinal: true`，`scoringState.state: final`，`resultsJson.harbor_status: scored`） |
+| 得分 | 54.6667 / 100 |
 | 提交时间（北京时间） | 2026-12-15 14:35 |
-| 包 | `bundle-clean.zip`，sha256 `670d019c67ee566ecebc470b8ac45b35a02476ec493f23023a29e7296952c83c`，47795 字节，27 条 |
+| 出分时间（北京时间） | 2026-12-16 01:00（`updatedAt` 2026-12-15T17:00:05Z） |
+| 查询时间（北京时间） | 2026-12-16 10:31 |
 | 查询命令 | `playground status --attempt-id 163899 --json` |
+| 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
+| 包 | `bundle-clean.zip`，sha256 `670d019c67ee566ecebc470b8ac45b35a02476ec493f23023a29e7296952c83c`，47795 字节，27 条 |
+
+本地合成示例 `SYNTHETIC-LATEX-01` 的真实产物在 `5th/学术写作/865de7e4__latex-compile-loop/outputs/final/`。
+
+<!-- platform-verbatim attempt=163899 -->
+```json
+{
+  "status": "scored",
+  "outcome": "partial",
+  "score": 54.6667,
+  "execStatus": "completed",
+  "harness": "cursor-agent",
+  "modelTag": "grok-4.7",
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
+  "createdAt": "2026-12-15T06:35:42+00:00",
+  "updatedAt": "2026-12-15T17:00:05+00:00",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.54666667,
+    "harbor_score": 54.666667000000004,
+    "harbor_status": "scored",
+    "score_percent": 54.666667,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.54666667,
+    "playground_score": 54.666667,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+    "total_score": 54.666667,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 54.6667,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "execLog": null
+}
+```
