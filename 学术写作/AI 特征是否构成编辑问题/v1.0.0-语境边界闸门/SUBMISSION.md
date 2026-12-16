@@ -13,9 +13,12 @@
 | Attempt ID | 164112 |
 | 挑战 ID | ai-53cb5f80 |
 | 方向 | 下游语境功能裁决与不变量边界保护 |
-| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | scored（已出分，`harbor_status: scored`，`state: final`，`scoreIsFinal: true`） |
+| 得分 | 67.6667 |
 | 提交时间（北京时间） | 2026-12-15 16:18 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
+| 出分时间（北京时间） | 2026-12-15 17:19:10 |
+| 查询时间（北京时间） | 2026-12-16 10:58 |
 | 查询命令 | `playground status --attempt-id 164112 --json` |
 
 ## 好任务
@@ -58,3 +61,19 @@ R1 二元判断的环节。
 固定案例 Word 原稿与冻结标签，以上不是基准分数；规则对未收录的新颖套话或需结合全篇论证链判断
 的候选会保守判 `应保留`，可由 `--overrides` 提交人工决定但仍受闸门约束；扫描件与修订痕迹未做
 OCR/修订处理。
+
+<!-- platform-verbatim attempt=164112
+status: scored
+execStatus: completed
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.67666667
+resultsJson.harbor_score: 67.666667
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 67.6667
+outcome: partial
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog: null
+createdAt: 2026-12-15T08:15:51+00:00
+updatedAt: 2026-12-15T09:19:10+00:00
+-->

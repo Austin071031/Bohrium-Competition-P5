@@ -13,9 +13,12 @@
 | Attempt ID | 164105 |
 | 挑战 ID | ai-53cb5f80 |
 | 方向 | 上游候选锚点发现与证据真实性账本 |
-| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | scored（已出分，`harbor_status: scored`，`state: final`，`scoreIsFinal: true`） |
+| 得分 | 69.6667 |
 | 提交时间（北京时间） | 2026-12-15 16:11 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
+| 出分时间（北京时间） | 2026-12-15 17:04:21 |
+| 查询时间（北京时间） | 2026-12-16 10:58 |
 | 查询命令 | `playground status --attempt-id 164105 --json` |
 
 ## 好任务
@@ -50,3 +53,19 @@
 `应修改`。限制：本地无官方固定案例 Word 原稿与冻结标签，以上不是基准分数；纯规则对新颖套话或
 跨远距离上下文判断可能保守判 `应保留`，可由 `decisions.json` 或人工复核补判；扫描件与修订痕迹
 未做 OCR/修订处理。
+
+<!-- platform-verbatim attempt=164105
+status: scored
+execStatus: completed
+resultsJson.harbor_status: scored
+resultsJson.harbor_reward: 0.69666667
+resultsJson.harbor_score: 69.666667
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 69.6667
+outcome: partial
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog: null
+createdAt: 2026-12-15T08:11:39+00:00
+updatedAt: 2026-12-15T09:04:21+00:00
+-->
