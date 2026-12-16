@@ -13,10 +13,22 @@
 | 挑战 ID | challenge-b54a152b |
 | 方向 | 下游预防闸门扩到 F1–F7（预防闸门 v2.0.0） |
 | 父版本 | v1.0.0-预防闸门（attempt 162839，73.6667） |
-| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | scored / final（`scoreIsFinal: true`，`harbor_status: scored`，`scoringState.state: final`） |
+| 得分 | 71.3333（已出分） |
 | 提交时间（北京时间） | 2026-12-15 17:26 |
 | 查询命令 | `playground status --attempt-id 164275 --json` |
+| 最近查询（北京时间） | 2026-12-16 14:04 |
+
+<!-- platform-verbatim attempt=164275 -->
+`playground status --attempt-id 164275 --json`（2026-12-16 14:04 北京时间）
+
+- status：scored；score：71.3333
+- resultsJson.harbor_status：scored；resultsJson.harbor_score：71.333333；resultsJson.harbor_errors：0
+- scoringState.scoreIsFinal：true；scoringState.state：final；scoringState.zeroReason：null
+- scoringDetails.summary：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- execLog：无
+- 查询命令：`playground status --attempt-id 164275 --json`
+<!-- /platform-verbatim attempt=164275 -->
 
 ## 好任务
 
