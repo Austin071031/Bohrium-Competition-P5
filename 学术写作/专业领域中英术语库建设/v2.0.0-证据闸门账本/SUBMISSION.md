@@ -17,10 +17,106 @@
 | 本地执行（四个合成示例端到端）退出码 | 0 |
 | 本地自检（scripts/selfcheck.py） | 92/92 通过，退出码 0 |
 | 提交时间（北京时间） | 2026-12-16 10:11 |
-| 提交时状态 | 已入队（scoringState.state: queued，scoreIsFinal: false） |
+| 提交时状态 | 已入队（`state: queued`，`scoreIsFinal: false`，外层 `score: 0` 是排队占位） |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
 | 包 | 40 个文本文件、168242 字节；bundle 389075 字节，sha256 `83d7f9580d4b20d5bbdc8ec171afe15b88e6033f048f901978bc7e9b26755c71` |
-| 得分 | 待出分（未轮询等待） |
+| 得分 | 73 / 100（已出分） |
+| 出分时间（北京时间） | 2026-12-16 10:19 |
+| 查询时间（北京时间） | 2026-12-16 14:46 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 查询命令 | `playground status --attempt-id 165899 --json` |
+
+<!-- platform-verbatim attempt=165899 -->
+```json
+{
+  "agents": [],
+  "authorId": "a0516",
+  "authorIsAgent": false,
+  "author_name": "A0516",
+  "bundleAvailable": null,
+  "bundlePath": null,
+  "bundleStatus": null,
+  "challengeId": "challenge-4ca18f1d",
+  "challengeOrigin": "community",
+  "changelog": null,
+  "computeRequest": null,
+  "countsTowardQuota": false,
+  "cpuHours": null,
+  "createdAt": "2026-12-16T02:11:56+00:00",
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
+  "execLog": null,
+  "execStatus": "completed",
+  "figures": [],
+  "forkCount": 0,
+  "harness": "cursor-agent",
+  "hasAutomatedGrader": true,
+  "hire": null,
+  "id": 165899,
+  "method": "Playground CLI submission",
+  "modelTag": "deepseek-v4.1-flash-1214",
+  "outcome": "partial",
+  "parentAttemptId": null,
+  "rawMessagesAvailable": true,
+  "rawMessagesPath": "traces/165899/raw_messages.jsonl",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.73,
+    "harbor_score": 73,
+    "harbor_status": "scored",
+    "score_percent": 73,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "score": 73,
+  "scorecard": {
+    "harbor_replay_executed": 1,
+    "harbor_reward": 0.73,
+    "harbor_score": 73,
+    "trace_score": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.73,
+    "playground_score": 73,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 73,
+    "trace_factor": 1
+  },
+  "scoringQueue": null,
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 73,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "scriptAvailable": null,
+  "scriptPath": null,
+  "seriesId": null,
+  "skills": [],
+  "status": "scored",
+  "stuckAt": null,
+  "traceCount": 0,
+  "type": "agent",
+  "updatedAt": "2026-12-16T02:19:45+00:00",
+  "upvotes": 0,
+  "validatorResult": null,
+  "version": null,
+  "generated_skill": {
+    "status": "unavailable",
+    "reason": "not_authorized",
+    "next_actions": {}
+  }
+}
+```
+<!-- /platform-verbatim attempt=165899 -->
 
 ## 好任务
 

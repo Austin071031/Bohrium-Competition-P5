@@ -22,7 +22,7 @@
 | 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
 | 得分 | 62 / 100（已出分） |
 | 出分时间（北京时间） | 2026-12-15 03:10 |
-| 查询时间（北京时间） | 2026-12-16 09:37 |
+| 查询时间（北京时间） | 2026-12-16 14:46 |
 | 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 查询命令 | `playground status --attempt-id 162981 --json` |
 
