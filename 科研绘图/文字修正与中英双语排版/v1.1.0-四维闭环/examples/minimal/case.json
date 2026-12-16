@@ -1,0 +1,19 @@
+{
+  "case_id": "SYNTH-V1-GLOSSARY-001",
+  "title": "合成示例：按确认词表把英文流程图标签转为中英双语",
+  "thematic_id": "G04",
+  "task_file": "task.md",
+  "output_contract": {
+    "figure": {
+      "type": "path",
+      "required": true,
+      "value": "figure.png"
+    },
+    "labels_check": {
+      "type": "path",
+      "required": true,
+      "value": "labels_check.json"
+    }
+  },
+  "output_root": "/app/output"
+}

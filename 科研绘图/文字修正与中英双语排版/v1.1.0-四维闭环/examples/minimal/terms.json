@@ -1,0 +1,32 @@
+{
+  "glossary": [
+    {
+      "en": "Data Input",
+      "zh": "数据输入"
+    },
+    {
+      "en": "Feature Extraction",
+      "zh": "特征提取"
+    },
+    {
+      "en": "Model Training",
+      "zh": "模型训练"
+    },
+    {
+      "en": "Accuracy",
+      "zh": "准确率"
+    },
+    {
+      "en": "Pipeline",
+      "zh": "流程"
+    },
+    {
+      "en": "Learning Rate η",
+      "zh": "学习率 η"
+    }
+  ],
+  "keep_english": [
+    "p < 0.05",
+    "η"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "target_language": "bilingual",
+  "in_scope": [
+    "label_text",
+    "scientific_symbols",
+    "bilingual_layout"
+  ],
+  "out_of_scope": [
+    "redraw_shapes",
+    "change_colors",
+    "invent_translations"
+  ],
+  "must_preserve": [
+    "boxes",
+    "arrows",
+    "palette",
+    "layout"
+  ],
+  "notes": "Only replace label text with the confirmed glossary; output Chinese primary + English secondary; formulas and numbers stay verbatim."
+}
