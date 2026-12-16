@@ -12,7 +12,7 @@
 | 得分 | 62.63 / 100（已出分） |
 | 提交时间（北京时间 / Asia/Hong_Kong） | 2026-12-14 23:44 |
 | 出分时间（北京时间） | 2026-12-15 03:28 |
-| 查询时间（北京时间） | 2026-12-16 08:58 |
+| 查询时间（北京时间） | 2026-12-16 14:20 |
 | 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 提交命令 | `playground submit --challenge-id challenge-44dab433 --bundle work\B-final.zip --raw-messages work\traces-44dab433\dirB-raw-messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
 | 提交标识 | `harness: playground-cli`，`modelTag: deepseek-v4.1-flash-1017`，`detail: Submitted by @paper2arm/playground-cli 0.1.61.` |

@@ -8,9 +8,12 @@
 | 父版本 | `v2.0.0-证据账本`（attempt 162896，66.08） |
 | 落点 | 提交包根 `SKILL.md`，Harbor 挂载 `/skills/weekly-skill`，入口 `python3 /skills/weekly-skill/scripts/run.py` |
 | Attempt ID | `165878` |
-| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | scored（`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 72.6 / 100（已出分） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 提交时间（北京时间） | 2026-12-16 09:37 |
+| 出分时间（北京时间） | 2026-12-16 10:20 |
+| 查询时间（北京时间） | 2026-12-16 14:20 |
 | 查询命令 | `playground status --attempt-id 165878 --json` |
 
 # 好任务
@@ -104,3 +107,57 @@ ground test / 保护规则；`scripts/` 是完整管线。
 - 防御措辞与受保护边界融合在同一不可分子句内时不拆分子句，原样保留并报 `partial`（宁留不错删）。
 - 不生成更顺滑的同义改写，只做删除与连接词修整；幸存句可能仍略显生硬。
 - 没有在官方固定案例 C01–C03 上运行或报分；`examples/` 是合成示例，`output.sample/` 不是正式成绩。
+
+<!-- platform-verbatim attempt=165878 -->
+```json
+{
+  "id": 165878,
+  "status": "scored",
+  "execStatus": "completed",
+  "score": 72.6,
+  "outcome": "partial",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.726,
+    "harbor_score": 72.6,
+    "harbor_status": "scored",
+    "score_percent": 72.6,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.726,
+    "playground_score": 72.6,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 72.6,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 72.6,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "createdAt": "2026-12-16T01:37:34+00:00",
+  "updatedAt": "2026-12-16T02:20:25+00:00",
+  "harness": "harbor-lbg",
+  "modelTag": "unknown",
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
+  "author_name": "A0516",
+  "authorId": "a0516",
+  "challengeId": "challenge-44dab433",
+  "bundlePath": null,
+  "bundleStatus": null,
+  "execLog": null
+}
+```
+<!-- /platform-verbatim -->
