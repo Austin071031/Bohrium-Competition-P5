@@ -1,0 +1,5 @@
+[[page 1]]
+DecompNet: series decomposition inside the block
+Alex Kim
+Published in Proceedings of NeurIPS 2022
+Abstract. We propose an inner decomposition block, not a preprocessing step. We challenge the assumption that patching alone is enough. The interaction between decomposition and patching remains open.

@@ -1,0 +1,7 @@
+[[page 1]]
+PatchMix: patching for long-horizon series forecasting
+Jane Doe, John Roe
+Published in Proceedings of ICLR 2023
+Abstract. Long-horizon forecasting has shifted from attention to patching. We propose PatchMix, which splits a series into subseries-level patches and applies a linear encoder. Future work remains open on scaling to irregular sampling.
+[[page 2]]
+Our approach removes self-attention entirely. It remains unclear how patching behaves under missing channels.

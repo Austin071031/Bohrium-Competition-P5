@@ -1,0 +1,28 @@
+{
+  "case_id": "synthetic-frontier-dossier",
+  "research_question": "How did the synthetic long-horizon forecasting material change across 2021-2023, and which themes, representatives, gaps and conflicts can be supported verbatim?",
+  "time_range": "2021-2023",
+  "materials": [
+    "materials/m1.txt",
+    "materials/m2.txt",
+    "materials/m3.txt"
+  ],
+  "records": [
+    {"source_id": "S01", "file": "materials/m1.txt", "title": "PatchMix: patching for long-horizon series forecasting", "first_author": "Jane Doe", "year": 2023, "venue": "ICLR"},
+    {"source_id": "S02", "file": "materials/m2.txt", "title": "SpectralLite: frequency blocks for long-horizon forecasting", "first_author": "Maria Lopez", "year": 2021, "venue": "arXiv"},
+    {"source_id": "S03", "file": "materials/m3.txt", "title": "DecompNet: series decomposition inside the block", "first_author": "Alex Kim", "year": 2022, "venue": "NeurIPS"}
+  ],
+  "output_contract": {
+    "case_id": "input identifier, copied through unchanged",
+    "research_question": "the question answered",
+    "time_trend": "per-year counts with year basis and turning-point test",
+    "theme_evolution": "themes with years and evidence, term drift",
+    "representative_works": "per-stage representative works with the rule and coverage",
+    "research_gaps": "gaps with retrieval range and exclusion",
+    "evidence_matrix": "source, locator, verbatim quote",
+    "conflicts": "opposing claims with both verbatim sides",
+    "synthesis": "conclusions linked to evidence ids",
+    "uncertainty": "conflicts, rejected claims, undetermined items, limits",
+    "run_status": "status, limits, status_breakdown"
+  }
+}

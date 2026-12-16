@@ -1,0 +1,71 @@
+{
+  "_note": "SYNTHETIC EXAMPLE annotation file. Every quote below is copied verbatim from the synthetic materials in examples/synthetic/materials/.",
+  "time_trend": {
+    "year_basis": "resolved",
+    "turning_points": [
+      {"year": 2023, "direction": "rise", "is_turning_point": true, "because": "patching becomes a first-class mechanism in S01"}
+    ]
+  },
+  "themes": [
+    {
+      "name": "patching",
+      "definition": "splitting a series into subseries-level patches as a mechanism",
+      "status": "rising",
+      "evidence": [
+        {"source": "S01", "page": 1, "quote": "We propose PatchMix, which splits a series into subseries-level patches and applies a linear encoder."},
+        {"source": "S03", "page": 1, "quote": "We challenge the assumption that patching alone is enough."}
+      ]
+    },
+    {
+      "name": "series decomposition",
+      "definition": "moving decomposition from preprocessing into a model block",
+      "status": "shifting",
+      "evidence": [
+        {"source": "S03", "page": 1, "quote": "We propose an inner decomposition block, not a preprocessing step."}
+      ]
+    },
+    {
+      "name": "frequency blocks",
+      "definition": "frequency-domain/spectral encoders for long-horizon forecasting",
+      "status": "present",
+      "evidence": [
+        {"source": "S02", "page": 1, "quote": "We propose a frequency-domain block and a spectral encoder."}
+      ]
+    }
+  ],
+  "term_drift": [
+    {
+      "term": "decomposition",
+      "sense_a": {"meaning": "a preprocessing step before the model", "source": "S03", "page": 1, "quote": "We propose an inner decomposition block, not a preprocessing step."},
+      "sense_b": {"meaning": "an inner block inside the model", "source": "S03", "page": 1, "quote": "DecompNet: series decomposition inside the block"}
+    }
+  ],
+  "representative_works": [
+    {"source": "S02", "page": 1, "quote": "We propose a frequency-domain block and a spectral encoder.", "stage": "frequency", "rule": "first to propose a spectral encoder in this corpus"},
+    {"source": "S03", "page": 1, "quote": "We propose an inner decomposition block, not a preprocessing step.", "stage": "decomposition", "rule": "first to move decomposition inside the block"},
+    {"source": "S01", "page": 1, "quote": "We propose PatchMix, which splits a series into subseries-level patches and applies a linear encoder.", "stage": "patching", "rule": "first to make patching the core mechanism"}
+  ],
+  "research_gaps": [
+    {"statement": "patching under irregular sampling is unresolved", "source": "S01", "page": 1,
+     "quote": "Future work remains open on scaling to irregular sampling.",
+     "retrieval_range": "this synthetic corpus (3 sources)", "exclusion": "not admissible when merely 'not found'",
+     "repeated_in": ["S01"], "type": "unresolved_question"},
+    {"statement": "frequency and patching interaction is unresolved", "source": "S02", "page": 1,
+     "quote": "How frequency blocks interact with patching remains open.",
+     "retrieval_range": "this synthetic corpus (3 sources)", "exclusion": "not admissible when merely 'not found'",
+     "repeated_in": ["S02", "S03"], "type": "repeatedly_raised"}
+  ],
+  "conflicts": [
+    {"topic": "whether attention is needed", "status": "unresolved", "scope": "synthetic corpus only",
+     "side_a": {"claim": "attention is removed entirely", "source": "S01", "page": 2, "quote": "Our approach removes self-attention entirely."},
+     "side_b": {"claim": "attention is revisited as a gating mechanism", "source": "S02", "page": 1, "quote": "Self-attention is revisited as a gating mechanism."}}
+  ],
+  "synthesis": [
+    {"conclusion": "Between 2021 and 2023 the synthetic material moves from a frequency block to an inner decomposition block and then to patching as the first-class mechanism; the decomposition term itself drifts from preprocessing to an inner block.",
+     "evidence": [
+       {"source": "S02", "page": 1, "quote": "We propose a frequency-domain block and a spectral encoder."},
+       {"source": "S03", "page": 1, "quote": "We propose an inner decomposition block, not a preprocessing step."},
+       {"source": "S01", "page": 1, "quote": "We propose PatchMix, which splits a series into subseries-level patches and applies a linear encoder."}
+     ]}
+  ]
+}

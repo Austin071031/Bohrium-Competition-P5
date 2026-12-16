@@ -1,0 +1,7 @@
+[[page 1]]
+SpectralLite: frequency blocks for long-horizon forecasting
+Maria Lopez
+arXiv:2106.12345v2
+Abstract. We propose a frequency-domain block and a spectral encoder. Self-attention is revisited as a gating mechanism. How frequency blocks interact with patching remains open.
+[[page 2]]
+We report mean squared error over seven benchmark datasets.
