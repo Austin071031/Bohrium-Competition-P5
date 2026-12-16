@@ -3,7 +3,7 @@
 - 挑战：`challenge-51977f9b`（https://play.bohrium.com/challenge/challenge-51977f9b）
 - 赛道：深度研究与文献综述
 - 期次仓库：https://github.com/Austin071031/Bohrium-Competition-P5.git
-- 本次 attempt：`163339`（2026-12-15 09:40 +08:00 提交，状态 `submitted`）
+- 本次 attempt：`163339`（2026-12-15 09:40 +08:00 提交；已出分：scored / final，**64.3333 / 100**）
 - 上一份：attempt `162002`（v1.0.0-综述流程，59 / 100，rank 34 / 38，partial）
 
 ## 方向：与首次提交错位
@@ -64,3 +64,38 @@
 - 无可抽取文本的来源（扫描 PDF、元数据 JSON）无法审计，报为 `source_not_quotable`，不静默跳过。
 - 数字校验是 token 级：能抓出引文里没有的数字，不处理数字存在但被重新解释的情形。
 - 仅标准库；PDF 优先 `pdftotext`，可选 `pypdf` 回退。
+
+<!-- platform-verbatim attempt=163339 -->
+`playground status --attempt-id 163339 --json` 原文关键字段（2026-12-16 16:09 北京时间查询）：
+
+```json
+"status": "scored",
+"outcome": "partial",
+"execStatus": "completed",
+"score": 64.3333,
+"countsTowardQuota": false,
+"createdAt": "2026-12-15T01:40:08+00:00",
+"updatedAt": "2026-12-15T06:29:53+00:00",
+"resultsJson": {"harbor_errors": 0, "harbor_reward": 0.64333333, "harbor_score": 64.333333,
+                "harbor_status": "scored", "score_percent": 64.333333,
+                "scored_by": "playground-worker/harbor-lbg"},
+"scoringState": {"displayScore": 64.3333, "scoreIsFinal": true, "scoreMax": 100,
+                 "state": "final", "zeroReason": null},
+"scoringDetails": {"gradable": true, "harbor_reward": 0.64333333, "playground_score": 64.333333,
+                   "source": "harbor_worker", "total_score": 64.333333, "trace_factor": 1,
+                   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution."}
+```
+
+execLog 为空（无预检失败 / 缺包 / 被取代记录）。
+
+<!-- platform-verbatim-end attempt=163339 -->
+
+## 成绩回写（2026-12-16 16:09 北京时间）
+
+| Attempt ID | 状态 | 得分 | 查询命令 |
+| --- | --- | --- | --- |
+| 163339 | scored / final | **64.3333 / 100** | `playground status --attempt-id 163339 --json` |
+
+- 提交时间：北京时间 2026-12-15 09:40（`createdAt` 2026-12-15T01:40:08+00:00）；出分时间：北京时间 2026-12-15 14:29（`updatedAt` 2026-12-15T06:29:53+00:00）。
+- 本次仅查一次 `playground status --attempt-id 163339 --json`（未轮询）：`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`scoringState.state=final`、`harbor_reward=0.64333333`、`harbor_errors=0`、`execStatus=completed`、`outcome=partial`。
+- 本题榜单（`GET /api/leaderboard?challenge_id=challenge-51977f9b`）：rank 28，榜单分 64.33（仓库最高终分 64.3333，两者不一致，均记录）。
