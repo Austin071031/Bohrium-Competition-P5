@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "work_id": "SYN-H-01",
+      "path": "materials/sources/S01.md",
+      "language": "zh",
+      "link": "synthetic://hypothesis/S01",
+      "status": "read"
+    },
+    {
+      "id": "S02",
+      "work_id": "SYN-H-02",
+      "path": "materials/sources/S02.md",
+      "language": "zh",
+      "link": "synthetic://hypothesis/S02",
+      "status": "read"
+    },
+    {
+      "id": "S03",
+      "work_id": "SYN-H-03",
+      "path": "materials/sources/S03.md",
+      "language": "zh",
+      "link": "synthetic://hypothesis/S03",
+      "status": "access_failed",
+      "read_scope": ""
+    }
+  ]
+}

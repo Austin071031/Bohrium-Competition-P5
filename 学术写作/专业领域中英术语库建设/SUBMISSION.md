@@ -11,6 +11,7 @@
 | v1.0.0-探针 | 学术写作/专业领域中英术语库建设/v1.0.0-探针 | 138163 | 待出分（pending_review，needs_review，scoreIsFinal false） | — | 能跑通的最小术语库骨架：从本地材料建表/核对/维护并预填契约文件与 result.json，不加方向检查 |
 | v1.1.0-证据闸门 | 学术写作/专业领域中英术语库建设/v1.1.0-证据闸门 | 162980 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 70（已出分） | A 方向·上游证据真实性：五道闸门（配对完整/引文逐字可查/定位符行内含引文/来源已读/概念对应）决定收录，抽取只产候选；30/30 自检 |
 | v1.2.0-维护账本 | 学术写作/专业领域中英术语库建设/v1.2.0-维护账本 | 162981 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 62（已出分） | B 方向·下游版本演进：上一版每行必须有且只有一个处置（retain/merge/revise/hold），合并记去向、修订不改 ID、请求三态记账；32/32 自检 |
+| v2.0.0-证据闸门账本 | 学术写作/专业领域中英术语库建设/v2.0.0-证据闸门账本 | 165899 | submitted / queued（`scoringState.state: queued`，`scoreIsFinal: false`） | 待出分 | 统一 build/audit/maintain：七道有序证据闸门 + 维护账本；四合成示例端到端退出 0、selfcheck 92/92 |
 
 ## 榜单
 

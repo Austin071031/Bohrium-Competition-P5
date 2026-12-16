@@ -1,0 +1,52 @@
+{
+  "note": "SYNTHETIC change requests (6), one per public maintenance request pattern.",
+  "change_requests": [
+    {
+      "id": "R01",
+      "term_ids": [
+        "A-002"
+      ],
+      "expect": "check",
+      "text": "核对孔容的中英对应是否成立"
+    },
+    {
+      "id": "R02",
+      "term_ids": [
+        "A-002",
+        "A-006"
+      ],
+      "expect": "merge",
+      "text": "合并重复词形 孔容 / 孔容积"
+    },
+    {
+      "id": "R03",
+      "term_ids": [
+        "A-001"
+      ],
+      "expect": "check",
+      "text": "核对同一论文不同入口获得的比表面积证据"
+    },
+    {
+      "id": "R04",
+      "term_ids": [
+        "A-005"
+      ],
+      "expect": "check",
+      "text": "核对孔宽边界下微孔的归属"
+    },
+    {
+      "id": "R05",
+      "term_ids": [],
+      "expect": "add",
+      "text": "尝试新增回滞环 hysteresis loop"
+    },
+    {
+      "id": "R06",
+      "term_ids": [
+        "A-005"
+      ],
+      "expect": "note",
+      "text": "说明未取得全文对微孔条目的影响"
+    }
+  ]
+}

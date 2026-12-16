@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "work_id": "SYN-WORK-01",
+      "path": "materials/sources/S01.md",
+      "language": "zh",
+      "link": "synthetic://S01",
+      "title": "合成来源卡：物理吸附基础",
+      "read_scope": "whole card, 6 lines",
+      "status": "read"
+    },
+    {
+      "id": "S02",
+      "work_id": "SYN-WORK-02",
+      "path": "materials/sources/S02.md",
+      "language": "en",
+      "link": "synthetic://S02",
+      "title": "Synthetic card: adsorption and hysteresis (synthetic text)",
+      "read_scope": "whole card, 5 lines",
+      "status": "read"
+    },
+    {
+      "id": "S03",
+      "work_id": "SYN-WORK-03",
+      "path": "materials/sources/S03.md",
+      "language": "zh",
+      "link": "synthetic://S03",
+      "title": "合成来源卡：旧笔记中的错误对应",
+      "read_scope": "whole card, 5 lines",
+      "status": "read"
+    },
+    {
+      "id": "S04",
+      "work_id": "SYN-WORK-04",
+      "path": "materials/sources/S04.md",
+      "language": "zh",
+      "link": "synthetic://S04",
+      "title": "合成来源卡：未取得全文的条目",
+      "read_scope": "",
+      "status": "access_failed"
+    }
+  ]
+}

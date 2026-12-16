@@ -1,0 +1,21 @@
+{
+  "note": "SYNTHETIC evidence records for hypothesis promotion testing.",
+  "evidence": [
+    {
+      "evidence_id": "H-E-001",
+      "term_id": "H-001",
+      "source_id": "S01",
+      "quote": "比表面积（specific surface area）是指单位质量固体所拥有的总表面积。",
+      "locator": "materials/sources/S01.md:5",
+      "read_scope": "whole card, 5 lines"
+    },
+    {
+      "evidence_id": "H-E-002",
+      "term_id": "H-002",
+      "source_id": "S03",
+      "quote": "回滞环（hysteresis loop）这一条没有可用的全文依据。",
+      "locator": "materials/sources/S03.md:5",
+      "read_scope": ""
+    }
+  ]
+}
