@@ -9,8 +9,11 @@
 
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
-| v1.0.0 | `v1.0.0-文字真值账本/` | 163470 | submitted（v1 evaluating；待出分） | — | 上游文字真值：语言锁、词表唯一真值、逐条旧→新账本，确定性字面重贴 |
-| v2.0.0 | `v2.0.0-排版保真闸门/` | 163471 | submitted（v2 evaluating；待出分） | — | 下游渲染与保真：确认 map、槽位/保护框、长标题两行、双语行栈、像素审计、模型干净底片掩膜合成 |
+| v1.0.0 | `v1.0.0-文字真值账本/` | 163470 | 已出分（scored / final） | 97 | 上游文字真值：语言锁、词表唯一真值、逐条旧→新账本，确定性字面重贴 |
+| v2.0.0 | `v2.0.0-排版保真闸门/` | 163471 | 已出分（scored / final） | 82 | 下游渲染与保真：确认 map、槽位/保护框、长标题两行、双语行栈、像素审计、模型干净底片掩膜合成 |
+
+
+> 注意：上述版本表的 Attempt 记录来自题目级历史汇总；两个版本目录 `v1.0.0-文字真值账本/SUBMISSION.md` 与 `v2.0.0-排版保真闸门/SUBMISSION.md` 目前都没有 Attempt ID 表。按本次同步规则，163470/163471 没有写入任何三级版本目录，已登记在 `提交登记说明.md` 待人工确认。
 
 ## 两个方向的关系
 
@@ -24,13 +27,12 @@
 - 所有合成示例均明确标注 `SYNTH-*`，不是官方隐藏案例；本地没有官方隐藏图与在线生图/VLM 服务，不声称平台分数。
 - 正式提交使用本次真实会话导出的 conversation-record JSONL，由 `playground trace validate` 通过；没有伪造轨迹。
 
-
 ## 提交总表
 
-| Attempt | 版本 | 提交时间（北京时间） | 状态（查询时） | 域名/包 |
-| --- | --- | --- | --- | --- |
-| 163470 | v1.0.0-文字真值账本 | 2026-12-15 11:02 | submitted；scoringState= evaluating；scoreIsFinal=false | bundle sha256 `071fac17c743a16f6a61db6844cf680243c3c730e1cb0d08cb5fe2177946decd`，852,175 B |
-| 163471 | v2.0.0-排版保真闸门 | 2026-12-15 11:02 | submitted；scoringState= queued；scoreIsFinal=false | bundle sha256 `77a958827ff57ade7ecf40b0d5cd39a6588e380643c76adde6e35f8c38fee91a`，851,599 B |
+| Attempt | 版本 | 提交时间（北京时间） | 状态 | 得分 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| 163470 | v1.0.0-文字真值账本 | 2026-12-15 11:02 | 已出分（scored / final） | 97 | 版本目录无 Attempt ID，见 `提交登记说明.md` |
+| 163471 | v2.0.0-排版保真闸门 | 2026-12-15 11:02 | 已出分（scored / final） | 82 | 版本目录无 Attempt ID，见 `提交登记说明.md` |
 
 查询命令：
 
@@ -39,4 +41,19 @@ playground status --attempt-id 163470 --json
 playground status --attempt-id 163471 --json
 ```
 
-两组查询时 `status=submitted`、`scoreIsFinal=false`，外层 `score=0` 是排队/评测占位，不是终分；未声称任何分数。GitHub 公开作品链接已放在两个版本目录根 `GITHUB_URL.txt`，仓库已公开并已用未登录访问验证。
+两组查询结果均为 `status=scored`、`resultsJson.harbor_status=scored`、`scoringState.state=final`、`scoringState.scoreIsFinal=true`；`outcome` 均为 `partial`。版本目录内没有 Attempt ID，故本表不替代版本目录的对应关系。
+
+## 榜单
+
+- 已出分次数（含 0 分）：2
+- evaluation_error 次数：0
+- 预检失败次数：0
+- 缺包次数：0
+- 被取代次数：0
+- 待出分次数：0
+- 最高终分：97
+- 榜单分：97.0
+- rank：86
+- 上一名差距：0（rank 85，name `bohr5780b4`，attempts 1，score 97.0）
+- 下一名差距：0（rank 87，name `bohr84c8c3`，attempts 2，score 97.0）
+- 查询时间（北京时间）：2026-12-16 15:11
