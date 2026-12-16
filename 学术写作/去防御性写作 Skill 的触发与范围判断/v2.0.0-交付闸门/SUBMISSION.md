@@ -56,13 +56,16 @@
 - 方向：下游 — 交付越界审计（与 `v2.0.0-边界路由` 错位，两份 bundle 零共享文件）
 - 父版本：v1.0.0-探针
 - Attempt ID：`162925`
-- 提交时间：北京时间 2026-12-15 00:00
+- 提交时间：北京时间 2026-12-15 00:00:47
 
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | 162925 |
-| 状态 | 已提交，排队评测中（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | —（未出分；外层 `score: 0` 是排队占位，不是终分） |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 53 / 100（已出分） |
+| 出分时间（北京时间） | 2026-12-15 03:09:08 |
+| 查询时间（北京时间） | 2026-12-16 09:08 |
+| 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 包 sha256 | `1c2a7adce9b55134c252f2536178c4832066b371ca9b4e3eadc7fe462a24817c`（2,259,577 bytes） |
 | 本地自检 | `python3 scripts/selfcheck.py` → ALL PASS（含 5 类拒绝用例与端到端批量审计） |
 | 提交命令 | `playground submit --challenge-id challenge-7817b701 --outputs ... --trace ... --model grok-bot --harness cursor-agent` |
@@ -76,3 +79,37 @@
 | R2 对象/版本/授权范围 | `G2_outside_scope` 与 `G3_version_match` 直接针对这两类错误 |
 | R3 事实与力度 | `G1b` 的 marker class 覆盖 negation / limit，清理过头会被拦下 |
 | R4 独立交付 | `G4_clarify_not_a_draft` 拦「该问却交了稿」；结论带 locator，可复算 |
+
+<!-- platform-verbatim attempt=162925 -->
+```json
+{
+  "status": "scored",
+  "execStatus": "completed",
+  "score": 53,
+  "outcome": "partial",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.53,
+    "harbor_score": 53,
+    "harbor_status": "scored",
+    "score_percent": 53
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "playground_score": 53,
+    "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+    "total_score": 53
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "zeroReason": null
+  },
+  "execLog": null,
+  "createdAt": "2026-12-14T16:00:47+00:00",
+  "updatedAt": "2026-12-14T19:09:08+00:00",
+  "查询命令": "playground status --attempt-id 162925 --json"
+}
+```
+<!-- /platform-verbatim -->

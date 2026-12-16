@@ -52,13 +52,16 @@
 - 方向：上游 — 任务边界路由与弃权（与 `v2.0.0-交付闸门` 错位，两份 bundle 零共享文件）
 - 父版本：v1.0.0-探针
 - Attempt ID：`162919`
-- 提交时间：北京时间 2026-12-15 00:00
+- 提交时间：北京时间 2026-12-15 00:00:31
 
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | 162919 |
-| 状态 | 已提交，排队评测中（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | —（未出分；外层 `score: 0` 是排队占位，不是终分） |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 75.3333 / 100（已出分） |
+| 出分时间（北京时间） | 2026-12-15 02:59:22 |
+| 查询时间（北京时间） | 2026-12-16 09:08 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 包 sha256 | `1e4bd614dcce680eb9fb16726b070871da4a437e8965582d87954ea938db4270`（2,267,662 bytes，39 entries） |
 | 本地自检 | `python3 scripts/selfcheck.py` → ALL PASS（27 条断言，含端到端与反向断言） |
 | 提交命令 | `playground submit --challenge-id challenge-7817b701 --outputs ... --trace ... --model grok-bot --harness cursor-agent` |
@@ -72,3 +75,37 @@
 | R2 对象/版本/授权范围 | `detect_object` / `detect_version` / `detect_scope`；「最初 source.txt」优先于手头新附件；`只给一段译文` 记 full（交付长度非源范围） |
 | R3 事实与力度 | 清理臂只做有界填充语删除，证据支持的限定逐句 `keep` 并记录理由 |
 | R4 独立交付 | 每轮交真实主响应；澄清轮 `authorized=false` 且正文无稿 |
+
+<!-- platform-verbatim attempt=162919 -->
+```json
+{
+  "status": "scored",
+  "execStatus": "completed",
+  "score": 75.3333,
+  "outcome": "partial",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.75333333,
+    "harbor_score": 75.333333,
+    "harbor_status": "scored",
+    "score_percent": 75.333333
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "playground_score": 75.333333,
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 75.333333
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "zeroReason": null
+  },
+  "execLog": null,
+  "createdAt": "2026-12-14T16:00:31+00:00",
+  "updatedAt": "2026-12-14T18:59:22+00:00",
+  "查询命令": "playground status --attempt-id 162919 --json"
+}
+```
+<!-- /platform-verbatim -->
