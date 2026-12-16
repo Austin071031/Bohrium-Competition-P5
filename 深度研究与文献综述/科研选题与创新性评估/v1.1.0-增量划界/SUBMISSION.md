@@ -56,3 +56,62 @@ DONE: /tmp/o/result.json  decision=revise  works=4  contributions=5
 - 输出：`/app/output/result.json`，含 `case_id` 与全部 `output_contract` 字段
 - 降级：无对照工作 / 无创新陈述 / 对照工作全无维度 → `partial` + `undetermined`；异常 → `failed` + traceback 写入 `dossier.md`，仍写出可解析的 `result.json`
 - 依赖：Python 3 标准库；不联网、不调用模型、输出确定
+
+## 版本与提交记录
+
+| Attempt ID | 状态 | 得分 | 覆盖维度 | 一句话方向 |
+| --- | --- | --- | --- | --- |
+| 163412 | evaluation_error（`harbor_status: evaluation_error`、`non_scored_subtype: evaluation_error`，`JudgeUnavailable`；不算已出分，外层 `score: 0` 不是 0 分） | 无 | 实际效果 40 / 使用增益 25 / 创新增益 15 / 可靠体验 10 / 生态贡献 10 | 方向二·下游增量划界：五维比较矩阵（task/method/data/evaluation/conclusion）+ 逐维 delta + 增量四型分型 + 区别性术语覆盖判定 + go/revise/no_go 决策；`uncertainty.scope` 限缩为相对提供工作集；selftest PASS 29/29 |
+
+### 提交记录（北京时间 2026-12-15 10:15 提交，2026-12-15 17:54 更新）
+
+- 查分命令：`playground status --attempt-id 163412 --json`（北京时间 2026-12-16 17:33 查询，只查一次）
+- attempt_id：`163412`；attempt_url：https://play.bohrium.com/#challenge/challenge-041f89c5
+- 包：`bundle_sha256 88661606b8b603d6116a35ad0b1a30f106af387c611749ea296056a1fcfb3495`，`bytes 41277`
+- 提交分支：`main`（题目目录 `v1.1.0-增量划界/`）
+
+<!-- platform-verbatim attempt=163412 -->
+`playground status --attempt-id 163412 --json` 原文关键字段（2026-12-16 17:33 北京时间查询）：
+
+```json
+"status": "pending_review",
+"outcome": null,
+"execStatus": "failed",
+"score": 0,
+"countsTowardQuota": false,
+"createdAt": "2026-12-15T02:15:02+00:00",
+"updatedAt": "2026-12-15T09:54:57+00:00",
+"resultsJson": {"final_score": null, "harbor_errors": 0, "harbor_reward": null,
+                "harbor_score": null, "harbor_status": "evaluation_error",
+                "non_scored_subtype": "evaluation_error", "score_is_final": false,
+                "score_percent": null, "scored_by": "playground-worker/harbor-lbg"},
+"scoringState": {"actionNeeded": null, "displayScore": null, "overrideInEffect": false,
+                 "provisionalScore": null, "scoreIsFinal": false, "scoreMax": 100,
+                 "state": "failed", "zeroReason": null},
+"scoringDetails": null
+```
+
+execLog 原文：
+
+```
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["/app/submission", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": false, "credential_values_omitted": [redacted], "submission_sha256": "afd000b1935401f79621f98757df50ff45519d88c41cebdd997f178738cec351", "files": 13}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+```
+
+<!-- platform-verbatim-end attempt=163412 -->
+
+## 成绩回写（2026-12-16 17:33 北京时间）
+
+| Attempt ID | 状态 | 得分 | 查询命令 |
+| --- | --- | --- | --- |
+| 163412 | evaluation_error（`JudgeUnavailable`，不算已出分） | 无（外层 `score: 0` 不是 0 分） | `playground status --attempt-id 163412 --json` |
+
+- 分类依据：`resultsJson.harbor_status: evaluation_error` 且 `non_scored_subtype: evaluation_error`；`scoringState.scoreIsFinal: false`、`state: failed`。按分类规则不算已出分，也不记 0 分。
+- 失败发生在判官启动阶段（`JudgeUnavailable`），不是包结构被拒；`files: 13` 与包内提交内容一致。不原样重交。
+- 本题榜单（`GET /api/leaderboard?challenge_id=challenge-041f89c5`）：rank 17，榜单分 66（由已出分的 163408 计入；仓库最高终分 66，两者一致）。

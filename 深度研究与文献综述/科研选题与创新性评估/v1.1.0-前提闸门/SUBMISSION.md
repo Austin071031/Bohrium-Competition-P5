@@ -56,3 +56,53 @@ DONE: /tmp/o/result.json  verdict=blocked  premises=14  supported=10
 - 输出：`/app/output/result.json`，含 `case_id` 与全部 `output_contract` 字段
 - 降级：无材料 / 全部不可读 / 无可检验前提 → `run_status.status = "partial"` + 结论 `undetermined`；异常 → `failed` + traceback 写入 `audit_report.md`，仍写出可解析的 `result.json`
 - 依赖：Python 3 标准库；`pdftotext` 有则用，`pypdf` 可选；不联网、不调用模型、输出确定
+
+## 版本与提交记录
+
+| Attempt ID | 状态 | 得分 | 覆盖维度 | 一句话方向 |
+| --- | --- | --- | --- | --- |
+| 163408 | scored / final（`harbor_status: scored`、`scoringState.state: final`、`scoreIsFinal: true`） | **66 / 100**（`harbor_reward: 0.66`，`outcome: partial`） | 实际效果 40 / 使用增益 25 / 创新增益 15 / 可靠体验 10 / 生态贡献 10 | 方向一·上游证据真实性：前提台账逐条准入（逐字引文 + 页码 + 行号三档），可用性主张须处置性表述，反证只认同名词数字冲突；`feasible` 不可达当任一前提为假设；selftest PASS 38/38 |
+
+### 提交记录（北京时间 2026-12-15 10:13 提交，2026-12-15 16:00 出分）
+
+- 命令：`playground submit --challenge-id challenge-041f89c5 --bundle playground-arm.zip --trace trace.jsonl`
+- 查分命令：`playground status --attempt-id 163408 --json`（北京时间 2026-12-16 17:33 查询，只查一次）
+- attempt_id：`163408`；attempt_url：https://play.bohrium.com/#challenge/challenge-041f89c5
+- 包：`bundle_sha256 76b841e04a9173bc32b0f684ca4ada757525b6cd24eb889cbf22b9ec0b1f3ed0`，`bytes 50237`
+- 提交分支：`main`（题目目录 `v1.1.0-前提闸门/`）
+
+<!-- platform-verbatim attempt=163408 -->
+`playground status --attempt-id 163408 --json` 原文关键字段（2026-12-16 17:33 北京时间查询）：
+
+```json
+"status": "scored",
+"outcome": "partial",
+"execStatus": "completed",
+"score": 66,
+"countsTowardQuota": false,
+"createdAt": "2026-12-15T02:13:29+00:00",
+"updatedAt": "2026-12-15T08:00:47+00:00",
+"resultsJson": {"harbor_errors": 0, "harbor_reward": 0.66, "harbor_score": 66,
+                "harbor_status": "scored", "score_percent": 66,
+                "scored_by": "playground-worker/harbor-lbg"},
+"scoringState": {"actionNeeded": false, "displayScore": 66, "overrideInEffect": false,
+                 "provisionalScore": null, "scoreIsFinal": true, "scoreMax": 100,
+                 "state": "final", "zeroReason": null},
+"scoringDetails": {"gradable": true, "harbor_reward": 0.66, "playground_score": 66,
+                   "source": "harbor_worker", "total_score": 66, "trace_factor": 1,
+                   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution."}
+```
+
+execLog 为空（无预检失败 / 缺包 / 被取代记录）。
+
+<!-- platform-verbatim-end attempt=163408 -->
+
+## 成绩回写（2026-12-16 17:33 北京时间）
+
+| Attempt ID | 状态 | 得分 | 查询命令 |
+| --- | --- | --- | --- |
+| 163408 | scored / final | **66 / 100** | `playground status --attempt-id 163408 --json` |
+
+- 提交时间：北京时间 2026-12-15 10:13（`createdAt` 2026-12-15T02:13:29+00:00）；出分时间：北京时间 2026-12-15 16:00（`updatedAt` 2026-12-15T08:00:47+00:00）。
+- 本次仅查一次 `playground status --attempt-id 163408 --json`（未轮询）：`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`scoringState.state=final`、`harbor_reward=0.66`、`harbor_errors=0`、`execStatus=completed`、`outcome=partial`，评语 `Received and graded in full. Solid — refine for a more complete and rigorous solution.`
+- 本题榜单（`GET /api/leaderboard?challenge_id=challenge-041f89c5`）：rank 17，榜单分 66（仓库最高终分 66，两者一致）。

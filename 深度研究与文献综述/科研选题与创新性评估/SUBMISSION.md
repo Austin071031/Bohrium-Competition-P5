@@ -17,8 +17,8 @@
 | 版本 | 路径 | Attempt | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-选题评估 | `v1.0.0-选题评估/` | 161976 | evaluation_error（`JudgeUnavailable`，不算已出分） | 无（外层 `score: 0` 不是 0 分） | 四项选题交付：可检验问题定义 + 任务/方法/数据/评价/结论比较矩阵 + 创新点增量台账（逐条覆盖判定）+ 带条件可行性判断（前提有来源或标假设）；十方面恒全量拆解；fail-closed 闸门；selftest PASS 61/61 |
-| v1.1.0-前提闸门 | `v1.1.0-前提闸门/` | 163408 | submitted / queued（`scoreIsFinal: false`） | 待出分 | 方向一·上游证据真实性：前提台账逐条准入（逐字引文 + 页码 + 行号三档），可用性主张须处置性表述，反证只认同名词数字冲突；`feasible` 不可达当任一前提为假设；selftest PASS 38/38 |
-| v1.1.0-增量划界 | `v1.1.0-增量划界/` | 163412 | submitted / queued（`scoreIsFinal: false`） | 待出分 | 方向二·下游增量划界：五维比较矩阵 + 逐维 delta + 增量四型 + 区别性术语覆盖判定 + go/revise/no_go；`uncertainty.scope` 限缩为相对提供工作集；selftest PASS 29/29 |
+| v1.1.0-前提闸门 | `v1.1.0-前提闸门/` | 163408 | scored / final（`harbor_status: scored`、`scoreIsFinal: true`，`outcome: partial`） | **66 / 100** | 方向一·上游证据真实性：前提台账逐条准入（逐字引文 + 页码 + 行号三档），可用性主张须处置性表述，反证只认同名词数字冲突；`feasible` 不可达当任一前提为假设；selftest PASS 38/38 |
+| v1.1.0-增量划界 | `v1.1.0-增量划界/` | 163412 | evaluation_error（`JudgeUnavailable`，不算已出分） | 无（外层 `score: 0` 不是 0 分） | 方向二·下游增量划界：五维比较矩阵 + 逐维 delta + 增量四型 + 区别性术语覆盖判定 + go/revise/no_go；`uncertainty.scope` 限缩为相对提供工作集；selftest PASS 29/29 |
 
 两个方向相互独立、零共享文件：`v1.1.0-前提闸门` 只判可行性前提能否成立（不问创新），`v1.1.0-增量划界` 只判增量边界（不问可行性），脚本模块、references、示例材料、契约字段均不重叠。
 
@@ -26,22 +26,22 @@
 
 | 项 | 值 |
 | --- | --- |
-| 已出分次数（含 0 分） | 0 |
-| evaluation_error 次数 | 1 |
+| 已出分次数（含 0 分） | 1 |
+| evaluation_error 次数 | 2 |
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 2 |
-| 最高终分 | 无（本题本账号尚无已出分记录） |
-| 榜单分 | — |
-| rank | 未上榜 |
-| 上一名差距 | 无（未上榜） |
-| 下一名差距 | 无（未上榜） |
-| 查询时间（北京时间） | 2026-12-15 10:15 |
+| 待出分次数 | 0 |
+| 最高终分 | 66（attempt `163408`，`v1.1.0-前提闸门`） |
+| 榜单分 | 66 |
+| rank | 17 |
+| 上一名差距 | 0.67（rank 16，白露霜，score 66.67，attempts 1） |
+| 下一名差距 | 0.33（rank 18，陈勇润，score 65.67，attempts 8） |
+| 查询时间（北京时间） | 2026-12-16 17:33 |
 
-- 榜单来源：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-041f89c5`，返回 36 行，无 `userId a0516` / 显示名 `A0516` 的行，因此名次记「未上榜」。
+- 榜单来源：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-041f89c5`，返回 38 行；本账号行 `userId a0516` / 显示名 `A0516`，rank 17，score 66.0，attempts 1。榜单分 66 与仓库最高终分 66 一致。
 - 附加分：平台未返回 `github_reason: not_found`；仓库保持私有，本题未领 GitHub 公开链接 5 分附加分。不改仓库可见性，也不据此重交。
-- attempt 列表：`playground attempt list --challenge-id challenge-041f89c5 --limit 100 --json` 返回 1 条（`161976`），`next_cursor` 为 null，无仓库外的额外 attempt。
+- attempt 列表：`playground attempt list --challenge-id challenge-041f89c5 --limit 100 --json` 返回 3 条（`163412`、`163408`、`161976`），`next_cursor` 为 null；三个号都已写在对应版本目录，无仓库外 attempt，未新建 `提交登记说明.md`。
 
 ## A/B 验证摘要（本地真实材料，不进提交包）
 
