@@ -3,6 +3,29 @@
 挑战：科研绘图 · 曲线图片的数据恢复与可编辑重绘（`challenge-c429b75d`）
 方向 B：下游渲染工程 / 可编辑性与渲染契约审计（render-contract-first）。
 
+## 提交
+
+| 项 | 值 |
+| --- | --- |
+| 版本 | `v1.0.0-渲染契约重绘` |
+| Attempt ID | 163895 |
+| 挑战 ID | `challenge-c429b75d` |
+| 提交时间（北京时间） | 2026-12-15 14:30 |
+| 状态 | scored（已出分） |
+| 得分 | **0**（已出分，`scored` / `final`，`scoreIsFinal: true`；出分时间 2026-12-15 14:51 北京时间） |
+| 查询命令 | `playground status --attempt-id 163895 --json` |
+
+<!-- platform-verbatim attempt=163895 -->
+- 查询时间：2026-12-16 15:29（北京时间）
+- status：scored；score：0；outcome：failed
+- resultsJson.harbor_status：scored；resultsJson.non_scored_subtype：null
+- scoringState.scoreIsFinal：true；scoringState.state：final
+- scoringDetails.summary：Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.
+- execLog：无
+- 出分时间（北京时间）：2026-12-15 14:51（updatedAt 2026-12-15T06:51:56+00:00）
+- 提交时间（北京时间）：2026-12-15 14:30（createdAt 2026-12-15T06:30:00+00:00）
+<!-- /platform-verbatim attempt=163895 -->
+
 ## 好任务
 
 面向「把曲线图片重绘成**真正可编辑**、且与 meta.json 坐标说明严格对应的矢量图」

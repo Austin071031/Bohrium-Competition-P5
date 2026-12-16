@@ -3,6 +3,29 @@
 挑战：科研绘图 · 曲线图片的数据恢复与可编辑重绘（`challenge-c429b75d`）
 方向 A：上游数据真实性 / 计量学恢复（measurement-first）。
 
+## 提交
+
+| 项 | 值 |
+| --- | --- |
+| 版本 | `v1.0.0-数据计量恢复` |
+| Attempt ID | 163894 |
+| 挑战 ID | `challenge-c429b75d` |
+| 提交时间（北京时间） | 2026-12-15 14:29 |
+| 状态 | scored（已出分） |
+| 得分 | **0**（已出分，`scored` / `final`，`scoreIsFinal: true`；出分时间 2026-12-15 14:51 北京时间） |
+| 查询命令 | `playground status --attempt-id 163894 --json` |
+
+<!-- platform-verbatim attempt=163894 -->
+- 查询时间：2026-12-16 15:29（北京时间）
+- status：scored；score：0；outcome：failed
+- resultsJson.harbor_status：scored；resultsJson.non_scored_subtype：null
+- scoringState.scoreIsFinal：true；scoringState.state：final
+- scoringDetails.summary：Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.
+- execLog：无
+- 出分时间（北京时间）：2026-12-15 14:51（updatedAt 2026-12-15T06:51:34+00:00）
+- 提交时间（北京时间）：2026-12-15 14:29（createdAt 2026-12-15T06:29:52+00:00）
+<!-- /platform-verbatim attempt=163894 -->
+
 ## 好任务
 
 面向「只剩一张 PNG/JPG 曲线图 + 一份 meta.json 坐标说明，需要把图中可辨认的
