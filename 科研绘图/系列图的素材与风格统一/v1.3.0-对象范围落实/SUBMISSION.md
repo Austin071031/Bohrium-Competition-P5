@@ -9,12 +9,23 @@
 | 父版 | v1.2.0（attempt 161836，74 分） |
 | 挑战 ID | `challenge-c6011c12` |
 | 提交时间（北京时间） | 2026-12-15 09:36 |
-| 提交时状态 | `submitted`（已上传，待评测） |
-| 得分 | 待出分 |
+| 提交时状态 | `submitted`（已上传；后因预检失败未进入沙箱评测） |
+| 得分 | —（**预检失败，未出分**：`execLog` 含「未进入沙箱评测」「不扣次数」，原因 `unsupported Skill resource: example_slice.kgml`；不计入已出分，也不计 0 分） |
 | 包 | `build/final-v130.zip`；bundle 24 条目 / 1,399,230 字节，sha256 `73166706f0a07c069b440e99b36fd7dd6b575c778d6e075d19bbebc79a65237b`；技能载荷 12 个纯文本文件 / 154,546 字节；`native_trace/native_trace.jsonl` 恰好一份 |
 | 查询命令 | `playground status --attempt-id 163322 --json` |
 
 本版只补题面第一维里此前完全没接住的一半：**案例指定的对象**。题面原文是「案例指定的对象、可用素材**及数量**等要求是否在图稿中准确落实」——父版把「可用素材」接住了（v1.2.0 的素材绑定），但 `figures[i].objects` 这类按图声明的对象清单从没被读过。
+
+<!-- platform-verbatim attempt=163322 -->
+- 查询时间：2026-12-16 15:19（北京时间）
+- status：pending_review；score：0（外层占位，非成绩）；outcome：null
+- execStatus：failed；scoringState.state：failed；scoringState.scoreIsFinal：false
+- resultsJson：null（未进入评测）
+- execLog（原文）：【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/examples/minimal/materials/example_slice.kgml 属于不支持的文件类型（unsupported Skill resource: example_slice.kgml）。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。
+- 分类：预检失败（未进入沙箱评测 / 不扣次数 / unsupported Skill resource）
+- countsTowardQuota：false；createdAt 2026-12-15T01:36:42+00:00（北京时间 2026-12-15 09:36）
+- 包：`build/final-v130.zip`；bundle_sha256 `73166706f0a07c069b440e99b36fd7dd6b575c778d6e075d19bbebc79a65237b`，bundle_bytes 1399230
+<!-- /platform-verbatim attempt=163322 -->
 
 ## 好任务
 

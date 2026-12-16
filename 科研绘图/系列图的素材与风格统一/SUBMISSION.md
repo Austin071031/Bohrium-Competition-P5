@@ -13,7 +13,7 @@
 | v1.1.0 | `v1.1.0-案例规格优先/` | 158087 | 已出分（scored / final） | 65 | 单一令牌源驱动全系列；角色定形定色；产出回读核验；案例声明值整体替换默认值（画布/线宽/字号/字体）；`extend` 复用已有令牌 |
 | v1.1.1 | `v1.1.0-案例规格优先/`（同目录内 PIPELINE=1.1.1） | 158112 | 已出分（scored / final） | 72 | 同上，另修三处「自检把内容丢失判成通过」：SVG 连线端点吸附而非丢弃、`asset_map.counts` 以 `asset_usage` 为准、评估容差不再放过整类丢失 |
 | v1.2.0 | `v1.2.0-素材与复用修复/` | 161836 | 已出分（scored / final） | 74 | 以 v1.1.1（72）为父版，修四处真实缺陷：复用路径不得改写已确认画布、声明素材绑定到对象并画到图上、PNG 与 SVG 同源、契约 `figures` 形状修正 |
-| v1.3.0 | `v1.3.0-对象范围落实/` | 163322 | 待出分（submitted） | — | 以 v1.2.0（74）为父版，补题面第一维此前完全没接住的一半：按图声明的对象清单（`figures[i].objects` 等）标记并强调，不删未声明对象；新增回读产出的 `content.declared_objects_present`；稀疏图缩放封顶 |
+| v1.3.0 | `v1.3.0-对象范围落实/` | 163322 | 预检失败（未进入沙箱评测，不扣次数） | — | 以 v1.2.0（74）为父版，补题面第一维此前完全没接住的一半：按图声明的对象清单（`figures[i].objects` 等）标记并强调，不删未声明对象；新增回读产出的 `content.declared_objects_present`；稀疏图缩放封顶 |
 
 ## 提交总表
 
@@ -22,26 +22,26 @@
 | 158087 | v1.1.0 | 已出分（scored / final） | 65 |
 | 158112 | v1.1.1 | 已出分（scored / final） | 72 |
 | 161836 | v1.2.0 | 已出分（scored / final） | 74 |
-| 163322 | v1.3.0 | 待出分（submitted） | — |
+| 163322 | v1.3.0 | 预检失败（未进入沙箱评测，不扣次数） | — |
 
-`v1.1.0` 与 `v1.1.1` 的版本列为任务级版本表的既有绑定（`## 版本`）。按约定，唯一的对应关系是版本目录 `SUBMISSION.md` 表内的 Attempt ID，而 `v1.1.0-案例规格优先/` 的 `SUBMISSION.md` 表内没有写 Attempt ID，故这两个 attempt 未写入该版本目录，单独登记在 `提交登记说明.md` 待人工确认。`v1.2.0` 的 attempt 161836 已写在 `v1.2.0-素材与复用修复/SUBMISSION.md` 表内。最高终分 74，取自 attempt 161836；v1.3.0（attempt 163322）待出分。
+`v1.1.0` 与 `v1.1.1` 的版本列为任务级版本表的既有绑定（`## 版本`）。按约定，唯一的对应关系是版本目录 `SUBMISSION.md` 表内的 Attempt ID，而 `v1.1.0-案例规格优先/` 的 `SUBMISSION.md` 表内没有写 Attempt ID，故这两个 attempt 未写入该版本目录，单独登记在 `提交登记说明.md` 待人工确认。`v1.2.0` 的 attempt 161836 已写在 `v1.2.0-素材与复用修复/SUBMISSION.md` 表内。最高终分 74，取自 attempt 161836；v1.3.0（attempt 163322）预检失败（`unsupported Skill resource: example_slice.kgml`，未进入沙箱评测、不扣次数），未形成分数。
 
 ## 榜单
 
 - 已出分次数（含 0 分）：3
 - evaluation_error 次数：0
-- 预检失败次数：0
+- 预检失败次数：1（v1.3.0，attempt 163322）
 - 缺包次数：0
 - 被取代次数：0
-- 待出分次数：1（v1.3.0，attempt 163322）
+- 待出分次数：0
 - 最高终分：74（v1.2.0，attempt 161836）
 - 榜单分：74.0
-- rank：49（共 85 行）
-- 上一名差距：0（rank 47~51 五者同为 74.0，按 attempts 少者在前）
-- 下一名差距：0（74.0 同分并列）
-- 查询时间：2026-12-15 09:38（北京时间）
+- rank：81（共 137 行）
+- 上一名差距：0（rank 80，NeoQUAN99，attempts 1，score 74.0）
+- 下一名差距：0（rank 82，何明一，attempts 1，score 74.0）
+- 查询时间：2026-12-16 15:19（北京时间）
 
-接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-c6011c12`（单题榜，共 85 行）。账号 `a0516`（A0516）出现在该题单题榜内，rank 49，score 74.0，attempts 3，与本题最高终分 74 一致；attempt 163322 已提交、尚未进入评分，故榜单分未变。榜单接口未返回 `github_reason: not_found`，GitHub 附加分不涉及本次写回；仓库保持私有，未领这 5 分，也不据此重交。
+接口：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-c6011c12`（单题榜，共 137 行）。账号 `a0516`（A0516）出现在该题单题榜内，rank 81，score 74.0，attempts 3，与本题最高终分 74 一致（榜单尚未计入预检失败的 163322）。榜单接口未返回 `github_reason: not_found`，GitHub 附加分不涉及本次写回；仓库保持私有，未领这 5 分，也不据此重交。
 
 ## 验证（本会话，真实两臂）
 
