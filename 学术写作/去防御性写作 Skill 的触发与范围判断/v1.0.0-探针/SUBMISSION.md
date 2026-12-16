@@ -19,7 +19,7 @@
 | 得分 | —（未出分；平台外层 score 0 是占位，不是终分） |
 | 本地检查（夹具跑骨架前）退出码 | （无先前失败；首次夹具即为本次） |
 | 本地检查（夹具跑骨架后）退出码 | 0 |
-| 查询命令 | `playground status --attempt-id 138133 --json`（2026-12-16 09:08 北京时间，查一次；状态仍为 pending_review / needs_review，未出分） |
+| 查询命令 | `playground status --attempt-id 138133 --json`（2026-12-16 14:36 北京时间，查一次；状态仍为 pending_review / needs_review，未出分） |
 
 <!-- platform-verbatim attempt=138133 -->
 ```

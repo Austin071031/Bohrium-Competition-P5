@@ -64,7 +64,7 @@
 | 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
 | 得分 | 53 / 100（已出分） |
 | 出分时间（北京时间） | 2026-12-15 03:09:08 |
-| 查询时间（北京时间） | 2026-12-16 09:08 |
+| 查询时间（北京时间） | 2026-12-16 14:36 |
 | 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 包 sha256 | `1c2a7adce9b55134c252f2536178c4832066b371ca9b4e3eadc7fe462a24817c`（2,259,577 bytes） |
 | 本地自检 | `python3 scripts/selfcheck.py` → ALL PASS（含 5 类拒绝用例与端到端批量审计） |

@@ -1,6 +1,6 @@
 # 好任务
 
-> 提交记录：挑战 `challenge-7817b701` ｜ 版本 `v3.0.0-边界路由升级` ｜ 父版本 `v2.0.0-边界路由`（attempt 162919，75.3333）｜ Attempt ID `165892` ｜ 提交时间 北京时间 2026-12-16 09:56 ｜ 状态 submitted（排队中，待出分）｜ 查询命令 `playground status --attempt-id 165892 --json` ｜ 模型 `deepseek-v4.1-flash-1214` ｜ Harness `cursor-agent`。
+> 提交记录：挑战 `challenge-7817b701` ｜ 版本 `v3.0.0-边界路由升级` ｜ 父版本 `v2.0.0-边界路由`（attempt 162919，75.3333）｜ Attempt ID `165892` ｜ 提交时间 北京时间 2026-12-16 09:56 ｜ 状态 scored（已出分，75.3333）｜ 查询命令 `playground status --attempt-id 165892 --json` ｜ 模型 `deepseek-v4.1-flash-1214` ｜ Harness `cursor-agent`。
 
 **面向的任务**：多轮科研写作对话里的**任务边界识别与任务切换**——每一轮动笔前先判定这一轮的动作、对象、版本与授权范围，并判断防御性表达的清理是否获准。它判定的不是句子写得好不好，而是「这一轮让我做什么、对哪份文本、改多大范围」。
 
@@ -86,10 +86,12 @@
 | --- | --- |
 | Attempt ID | 165892 |
 | 挑战 ID | challenge-7817b701 |
-| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`；外层 `score: 0` 为排队占位） |
-| 得分 | 待出分 |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 75.3333 / 100（已出分） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 提交时间（北京时间） | 2026-12-16 09:56 |
-| 查询时间（北京时间） | 2026-12-16 09:56（仅提交，未轮询） |
+| 出分时间（北京时间） | 2026-12-16 10:15 |
+| 查询时间（北京时间） | 2026-12-16 14:36 |
 | 模型 / Harness | `deepseek-v4.1-flash-1214` / `cursor-agent` |
 | 包 sha256 | `024ce84242104886a24f54dac76e77c2dbf991ed8246d5de52564d7befdc0d85` |
 | 本地自检 | `python3 scripts/selfcheck.py` → ALL PASS（46 条断言，含端到端、反向断言、无预读、缺输入） |
@@ -108,12 +110,51 @@
 <!-- platform-verbatim attempt=165892 -->
 ```json
 {
-  "attempt_id": "165892",
-  "status": "submitted",
-  "bundle_sha256": "024ce84242104886a24f54dac76e77c2dbf991ed8246d5de52564d7befdc0d85",
-  "bundle_response_status": "queued",
-  "job_id": 136028,
+  "id": 165892,
+  "status": "scored",
+  "execStatus": "completed",
+  "outcome": "partial",
+  "score": 75.3333,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.75333333,
+    "harbor_score": 75.333333,
+    "harbor_status": "scored",
+    "score_percent": 75.333333,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.75333333,
+    "playground_score": 75.333333,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 75.333333,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 75.3333,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "execLog": null,
   "createdAt": "2026-12-16T01:56:11+00:00",
+  "updatedAt": "2026-12-16T02:15:19+00:00",
+  "harness": "cursor-agent",
+  "modelTag": "deepseek-v4.1-flash-1214",
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
+  "author_name": "A0516",
+  "authorId": "a0516",
+  "challengeId": "challenge-7817b701",
   "查询命令": "playground status --attempt-id 165892 --json"
 }
 ```

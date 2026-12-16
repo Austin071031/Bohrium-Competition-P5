@@ -60,7 +60,7 @@
 | 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
 | 得分 | 75.3333 / 100（已出分） |
 | 出分时间（北京时间） | 2026-12-15 02:59:22 |
-| 查询时间（北京时间） | 2026-12-16 09:08 |
+| 查询时间（北京时间） | 2026-12-16 14:36 |
 | 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 包 sha256 | `1e4bd614dcce680eb9fb16726b070871da4a437e8965582d87954ea938db4270`（2,267,662 bytes，39 entries） |
 | 本地自检 | `python3 scripts/selfcheck.py` → ALL PASS（27 条断言，含端到端与反向断言） |
