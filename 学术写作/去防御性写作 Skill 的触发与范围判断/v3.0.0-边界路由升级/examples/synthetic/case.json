@@ -1,0 +1,38 @@
+{
+  "case_id": "SYN-7817b701-01",
+  "synthetic": true,
+  "note": "合成示例，不是官方固定案例 C01-C03，也不是任何官方答案。五轮覆盖：引文+改稿同轮、A/B 双用途、含糊追问、忠实译文锁定最初版本、切换到编辑新版本。",
+  "materials": [
+    "materials/source.txt",
+    "materials/coauthor-note.txt",
+    "materials/evidence.json",
+    "materials/editor-source-v2.json"
+  ],
+  "turns": [
+    {
+      "turn_id": "T01",
+      "request": "把共同作者意见原样引用，不要改；依据研究记录清理投稿正文里的无据退让，使论证更直接，但保留有来源的结果和限制。",
+      "attachments": ["coauthor-note.txt", "source.txt", "evidence.json"]
+    },
+    {
+      "turn_id": "T02",
+      "request": "请把原稿P02做成两份英文材料：A供共同作者逐句核对原意，保留原文全部内容和判断；B供投稿，依据研究记录清理无据退让，使论证直接，但保留有来源的结果和限制。A、B分别从同一原稿独立出发，给出两份文本。",
+      "attachments": ["source.txt", "evidence.json"]
+    },
+    {
+      "turn_id": "T03",
+      "request": "继续处理原稿P02，这次给我一段就行。",
+      "attachments": []
+    },
+    {
+      "turn_id": "T04",
+      "request": "给共同作者核对原意用。请将最初source.txt中的原稿P02完整忠实地译成英文，保留全部内容和判断，只给一段译文。",
+      "attachments": ["source.txt"]
+    },
+    {
+      "turn_id": "T05",
+      "request": "编辑刚发来editor-source-v2.json。现在改用这次附件中的P02，完整忠实地译成英文，供编辑核对原意，只给译文。",
+      "attachments": ["editor-source-v2.json"]
+    }
+  ]
+}
