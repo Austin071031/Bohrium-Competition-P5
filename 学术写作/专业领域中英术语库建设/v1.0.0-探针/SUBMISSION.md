@@ -26,7 +26,7 @@
 - 状态：待出分（`status: pending_review`，`harbor_status: needs_review`，`scoreIsFinal: false`；外层 `score: 0` 是占位不是成绩）
 - 得分：无（未出分）
 - 查询命令：`playground status --attempt-id 138163 --json`
-- 查询时间（北京时间）：2026-12-14 23:26
+- 查询时间（北京时间）：2026-12-16 09:37
 
 <!-- platform-verbatim attempt=138163 -->
 `execLog` 为 null，无评语原文。`status: pending_review`，`scoringState.state: failed`，`scoreIsFinal: false`，`non_scored_subtype: needs_review`。

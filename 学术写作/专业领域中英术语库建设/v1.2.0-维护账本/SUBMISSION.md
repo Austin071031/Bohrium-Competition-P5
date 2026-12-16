@@ -19,6 +19,11 @@
 | 提交时间（北京时间） | 2026-12-15 00:35 |
 | 提交时状态 | 已入队（`state: queued`，`scoreIsFinal: false`，外层 `score: 0` 是排队占位） |
 | 包 | 19 个 outputs 文件、63575 字节；bundle 409804 字节，sha256 `8b6fab141fb6816c185d38d4d7c6d95481682b2a2c00f6466da33294396b524d` |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 62 / 100（已出分） |
+| 出分时间（北京时间） | 2026-12-15 03:10 |
+| 查询时间（北京时间） | 2026-12-16 09:37 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 查询命令 | `playground status --attempt-id 162981 --json` |
 
 ## 与另一方向的分工
@@ -76,3 +81,37 @@
 - 合成夹具的旧表是情景模拟材料，不是真实历史提交。
 - 未做联网搜集，未做增益对照实验，不声称相对基础 Agent 的量化增益。
 - 不带 `--fail-on-unbalanced` 时账本失衡不会以非零码退出，只体现在 `result.json` 的 `ledger_balanced`。
+
+<!-- platform-verbatim attempt=162981 -->
+```json
+{
+  "status": "scored",
+  "execStatus": "completed",
+  "score": 62,
+  "outcome": "partial",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.62,
+    "harbor_score": 62,
+    "harbor_status": "scored",
+    "score_percent": 62
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "playground_score": 62,
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 62
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "zeroReason": null
+  },
+  "execLog": null,
+  "createdAt": "2026-12-14T16:34:56+00:00",
+  "updatedAt": "2026-12-14T19:10:16+00:00",
+  "查询命令": "playground status --attempt-id 162981 --json"
+}
+```
+<!-- /platform-verbatim -->

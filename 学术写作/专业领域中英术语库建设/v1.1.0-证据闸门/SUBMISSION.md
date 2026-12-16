@@ -19,6 +19,11 @@
 | 提交时间（北京时间） | 2026-12-15 00:34 |
 | 提交时状态 | 已入队（`state: queued`，`scoreIsFinal: false`，外层 `score: 0` 是排队占位） |
 | 包 | 17 个 outputs 文件、60086 字节；bundle 409313 字节，sha256 `9f28fd641c6ae8a98fc04079e28c57759fea40e5f8e249c94ad5578cd5041ce2` |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 70 / 100（已出分） |
+| 出分时间（北京时间） | 2026-12-15 03:05 |
+| 查询时间（北京时间） | 2026-12-16 09:37 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 查询命令 | `playground status --attempt-id 162980 --json` |
 
 ## 与另一方向的分工
@@ -75,3 +80,37 @@
 - 合成夹具不是真实文献，不能作为学术来源引用。
 - 未做联网搜集，C02 的"外部搜集能力"这一条本版不声称。
 - 未做增益对照实验，不声称相对基础 Agent 的量化增益。
+
+<!-- platform-verbatim attempt=162980 -->
+```json
+{
+  "status": "scored",
+  "execStatus": "completed",
+  "score": 70,
+  "outcome": "partial",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.7,
+    "harbor_score": 70,
+    "harbor_status": "scored",
+    "score_percent": 70
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "playground_score": 70,
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 70
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "zeroReason": null
+  },
+  "execLog": null,
+  "createdAt": "2026-12-14T16:34:38+00:00",
+  "updatedAt": "2026-12-14T19:05:49+00:00",
+  "查询命令": "playground status --attempt-id 162980 --json"
+}
+```
+<!-- /platform-verbatim -->
