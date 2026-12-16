@@ -4,11 +4,28 @@
 | --- | --- |
 | 挑战 ID | `challenge-308a6fdc` |
 | Attempt ID | `163863` |
-| 状态 | submitted（`scoreIsFinal: false`，`state: queued`） |
-| 得分 | 待出分（返回的 score 0 是排队占位） |
+| 状态 | evaluation_error（`status: pending_review`，`resultsJson.harbor_status: evaluation_error`，`non_scored_subtype: evaluation_error`，`scoreIsFinal: false`，`state: failed`） |
+| 得分 | —（evaluation_error，未出分；外层 score 0 不计 0 分） |
 | 提交时间（北京时间） | 2026-12-15 14:06 |
-| 查询时间（北京时间） | 2026-12-15 14:10 |
+| 状态更新时间（北京时间） | 2026-12-16 00:30 |
+| 查询时间（北京时间） | 2026-12-16 09:48 |
 | 查询命令 | `playground status --attempt-id 163863 --json` |
+
+提交时间 2026-12-15 14:06，状态更新时间 2026-12-16 00:30（均为北京时间）。`163863` 的 execLog 为 `[Harbor Verifier Failure]` / `Standalone evaluation failed: JudgeUnavailable`，不含「未进入沙箱评测」「未收到提交包」「已被后续提交取代」等字样。评语为空。
+
+<!-- platform-verbatim attempt=163863 -->
+```
+评语：（无）
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["/app/submission", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": false, "credential_values_omitted": [redacted]], "submission_sha256": "c3e172d5ff22c5565d4db9946401b2717650e95a5387c8c0171033f5b2af5b69", "files": 13}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+```
 
 ## 好任务
 
