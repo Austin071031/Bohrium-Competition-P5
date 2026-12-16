@@ -12,13 +12,15 @@
 | v2.0.0-边界路由 | 学术写作/去防御性写作 Skill 的触发与范围判断/v2.0.0-边界路由 | 162919 | scored（已出分，`scoreIsFinal: true`，`state: final`） | 75.3333 | 方向一（上游）：动笔前按当前轮请求路由 action/object/version/scope，逐交付物判 `dehedge_trigger`，含糊则澄清不交猜测稿；selfcheck 27 条含反向断言 |
 | v2.0.0-交付闸门 | 学术写作/去防御性写作 Skill 的触发与范围判断/v2.0.0-交付闸门 | 162925 | scored（已出分，`scoreIsFinal: true`，`state: final`） | 53 | 方向二（下游）：对已备好的交付做 G1–G4 四道闸门审计（原样逐字、忠实保类、范围外存活、版本归属、澄清不猜），只判不改；selfcheck 含拒绝用例 |
 | v3.0.0-边界路由升级 | 学术写作/去防御性写作 Skill 的触发与范围判断/v3.0.0-边界路由升级 | 165892 | scored（已出分，`scoreIsFinal: true`，`state: final`） | 75.3333 | 上游升级：真实子句级清理臂、否定词/判断题防误报、引文+改稿同轮拆分、角色化版本解析、忠实/判断由 Agent 成文并诚实 partial；selfcheck 46 条 |
+| v4.0.0-闭包证据账本 | 学术写作/去防御性写作 Skill 的触发与范围判断/v4.0.0-闭包证据账本 | 166327 | 待出分（submitted，排队中，`scoreIsFinal: false`，外层 score 0 不是成绩） | — | 换方向（不再纯改路由正则）：SHA-256 材料账本 + 逐交付物闭包 + 确定性候选认证（原样/有界清稿/澄清）+ 模型成文约束 + `--replies` 成文后复核 + 逐轮 `--request` 不预读；selfcheck 70 条 |
 
 ## 提交总表
 
-本表覆盖平台该题本账号的 5 条提交（2026-12-16 14:36 北京时间逐号查一次 `playground status --attempt-id ID --json`；`playground attempt list --challenge-id challenge-7817b701 --limit 100 --json` 单页 5 条，`next_cursor` 为 null）。`138133`、`162919`、`162925`、`165892` 落在版本目录里；`162913` 没有任何版本目录写过，登记在 `提交登记说明.md`，版本归属待人工确认。
+本表覆盖平台该题本账号的 6 条提交（新增 166327，2026-12-16 15:56 提交，未查分不轮询）（2026-12-16 14:36 北京时间逐号查一次 `playground status --attempt-id ID --json`；`playground attempt list --challenge-id challenge-7817b701 --limit 100 --json` 单页 5 条，`next_cursor` 为 null）。`138133`、`162919`、`162925`、`165892` 落在版本目录里；`162913` 没有任何版本目录写过，登记在 `提交登记说明.md`，版本归属待人工确认。
 
 | Attempt | 版本 | 状态 | 得分 |
 | --- | --- | --- | --- |
+| 166327 | v4.0.0-闭包证据账本 | submitted（排队中，待出分） | — |
 | 165892 | v3.0.0-边界路由升级 | scored（已出分，final） | 75.3333 |
 | 162925 | v2.0.0-交付闸门 | scored（已出分，final） | 53 |
 | 162919 | v2.0.0-边界路由 | scored（已出分，final） | 75.3333 |

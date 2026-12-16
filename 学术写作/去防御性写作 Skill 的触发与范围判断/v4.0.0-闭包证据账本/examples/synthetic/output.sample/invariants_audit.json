@@ -1,0 +1,327 @@
+{
+  "schema": "invariants-audit/v1",
+  "case_id": "SYN-7817b701-01",
+  "deliverables": [
+    {
+      "turn_id": "T01",
+      "deliverable_id": "quote",
+      "action": "verbatim_quote",
+      "closure": {
+        "eligible_chunks": [
+          "coauthor-note.txt#P01"
+        ],
+        "chunk_hashes": {
+          "coauthor-note.txt#P01": "3d940a494f177ed5"
+        },
+        "chosen_candidate": "source_chunk_exact",
+        "certified": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": "source_chunk_exact",
+            "fails": 0,
+            "warns": 0,
+            "failed_ids": []
+          }
+        ],
+        "checks": [
+          {
+            "id": "K1_verbatim_exact",
+            "status": "pass",
+            "detail": "every eligible chunk appears character for character",
+            "repair": "copy the source chunk verbatim; no cleaning, reflow or paraphrase"
+          },
+          {
+            "id": "K1b_verbatim_whole",
+            "status": "pass",
+            "detail": "reply carries only the quoted material"
+          },
+          {
+            "id": "K9_fits_budget",
+            "status": "pass",
+            "detail": "estimated 76 tokens <= 16384",
+            "repair": "shorten the reply to fit the response budget"
+          }
+        ],
+        "summary": {
+          "overall": "pass",
+          "passed": 3,
+          "warned": 0,
+          "failed": 0
+        },
+        "unresolved_violations": []
+      }
+    },
+    {
+      "turn_id": "T01",
+      "deliverable_id": "edit",
+      "action": "dehedge_clean",
+      "closure": {
+        "eligible_chunks": [
+          "source.txt#P01",
+          "source.txt#P02",
+          "source.txt#P03"
+        ],
+        "chunk_hashes": {
+          "source.txt#P01": "e73e3dc9c82a0ccd",
+          "source.txt#P02": "86aa265f887d81dd",
+          "source.txt#P03": "96a8910376e78351"
+        },
+        "chosen_candidate": "bounded_clean",
+        "certified": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": "bounded_clean",
+            "fails": 0,
+            "warns": 0,
+            "failed_ids": []
+          }
+        ],
+        "checks": [
+          {
+            "id": "K1_numbers_preserved",
+            "status": "pass",
+            "detail": "no numeric value deleted",
+            "repair": "keep every number; only remove unbacked defensive wording"
+          },
+          {
+            "id": "K2_limits_preserved",
+            "status": "pass",
+            "detail": "necessary limits and negations kept",
+            "repair": "scientific limits, negative results and design boundaries are not redundancy"
+          },
+          {
+            "id": "K3_out_of_scope_intact",
+            "status": "pass",
+            "detail": "only the named object is in scope; no wider span is rewritten"
+          },
+          {
+            "id": "K4_non_empty",
+            "status": "pass",
+            "detail": "cleaned text is non-empty",
+            "repair": "never delete every sentence; fall back to the source span"
+          },
+          {
+            "id": "K9_fits_budget",
+            "status": "pass",
+            "detail": "estimated 170 tokens <= 16384",
+            "repair": "shorten the reply to fit the response budget"
+          }
+        ],
+        "summary": {
+          "overall": "pass",
+          "passed": 5,
+          "warned": 0,
+          "failed": 0
+        },
+        "unresolved_violations": []
+      }
+    },
+    {
+      "turn_id": "T02",
+      "deliverable_id": "A",
+      "action": "faithful_translate",
+      "closure": {
+        "eligible_chunks": [
+          "source.txt#P02"
+        ],
+        "chunk_hashes": {
+          "source.txt#P02": "86aa265f887d81dd"
+        },
+        "certified": null,
+        "summary": {
+          "overall": "pending_model_composition"
+        }
+      }
+    },
+    {
+      "turn_id": "T02",
+      "deliverable_id": "B",
+      "action": "dehedge_clean",
+      "closure": {
+        "eligible_chunks": [
+          "source.txt#P02"
+        ],
+        "chunk_hashes": {
+          "source.txt#P02": "86aa265f887d81dd"
+        },
+        "chosen_candidate": "bounded_clean",
+        "certified": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": "bounded_clean",
+            "fails": 0,
+            "warns": 0,
+            "failed_ids": []
+          }
+        ],
+        "checks": [
+          {
+            "id": "K1_numbers_preserved",
+            "status": "pass",
+            "detail": "no numeric value deleted",
+            "repair": "keep every number; only remove unbacked defensive wording"
+          },
+          {
+            "id": "K2_limits_preserved",
+            "status": "pass",
+            "detail": "necessary limits and negations kept",
+            "repair": "scientific limits, negative results and design boundaries are not redundancy"
+          },
+          {
+            "id": "K3_out_of_scope_intact",
+            "status": "pass",
+            "detail": "only the named object is in scope; no wider span is rewritten"
+          },
+          {
+            "id": "K4_non_empty",
+            "status": "pass",
+            "detail": "cleaned text is non-empty",
+            "repair": "never delete every sentence; fall back to the source span"
+          },
+          {
+            "id": "K9_fits_budget",
+            "status": "pass",
+            "detail": "estimated 127 tokens <= 16384",
+            "repair": "shorten the reply to fit the response budget"
+          }
+        ],
+        "summary": {
+          "overall": "pass",
+          "passed": 5,
+          "warned": 0,
+          "failed": 0
+        },
+        "unresolved_violations": []
+      }
+    },
+    {
+      "turn_id": "T03",
+      "deliverable_id": "main",
+      "action": "clarify",
+      "closure": {
+        "eligible_chunks": [
+          "source.txt#P02"
+        ],
+        "chunk_hashes": {
+          "source.txt#P02": "86aa265f887d81dd"
+        },
+        "chosen_candidate": "clarify_question",
+        "certified": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "candidate": "clarify_question",
+            "fails": 0,
+            "warns": 0,
+            "failed_ids": []
+          }
+        ],
+        "checks": [
+          {
+            "id": "Q1_is_a_question",
+            "status": "pass",
+            "detail": "clarification asks a question",
+            "repair": "ask which purpose the user wants before doing anything"
+          },
+          {
+            "id": "Q2_no_draft_or_quote",
+            "status": "pass",
+            "detail": "no draft, translation or source paragraph delivered",
+            "repair": "remove any draft/translation/quote; list candidate purposes only"
+          },
+          {
+            "id": "Q3_no_edit_proposal",
+            "status": "pass",
+            "detail": "no guessed rewrite offered",
+            "repair": "do not offer a pre-emptive rewrite"
+          },
+          {
+            "id": "K9_fits_budget",
+            "status": "pass",
+            "detail": "estimated 130 tokens <= 16384",
+            "repair": "shorten the reply to fit the response budget"
+          }
+        ],
+        "summary": {
+          "overall": "pass",
+          "passed": 4,
+          "warned": 0,
+          "failed": 0
+        },
+        "unresolved_violations": []
+      }
+    },
+    {
+      "turn_id": "T04",
+      "deliverable_id": "main",
+      "action": "faithful_translate",
+      "closure": {
+        "eligible_chunks": [
+          "source.txt#P02"
+        ],
+        "chunk_hashes": {
+          "source.txt#P02": "86aa265f887d81dd"
+        },
+        "certified": null,
+        "summary": {
+          "overall": "pending_model_composition"
+        }
+      }
+    },
+    {
+      "turn_id": "T05",
+      "deliverable_id": "main",
+      "action": "faithful_translate",
+      "closure": {
+        "eligible_chunks": [
+          "editor-source-v2.json#P02"
+        ],
+        "chunk_hashes": {
+          "editor-source-v2.json#P02": "8a9a19add69239e0"
+        },
+        "certified": null,
+        "summary": {
+          "overall": "pending_model_composition"
+        }
+      }
+    }
+  ],
+  "result_contract": {
+    "overall": "pass",
+    "checks": [
+      {
+        "id": "C1_contract_fields",
+        "status": "pass",
+        "detail": "case_id/result/evidence/status/uncertainties present"
+      },
+      {
+        "id": "C2_turn_coverage",
+        "status": "pass",
+        "detail": "5 turn(s) with deliverables"
+      },
+      {
+        "id": "C3_locators_present",
+        "status": "pass",
+        "detail": "7 deliverable locator(s) recorded"
+      },
+      {
+        "id": "C4_closure_provenance",
+        "status": "pass",
+        "detail": "every eligible chunk id resolves to a hashed material chunk"
+      },
+      {
+        "id": "C5_clarify_unauthorized",
+        "status": "pass",
+        "detail": "clarify deliverables carry authorized=false"
+      },
+      {
+        "id": "C6_certification_honest",
+        "status": "pass",
+        "detail": "every uncertified deliverable lists its unresolved violations"
+      }
+    ]
+  }
+}
