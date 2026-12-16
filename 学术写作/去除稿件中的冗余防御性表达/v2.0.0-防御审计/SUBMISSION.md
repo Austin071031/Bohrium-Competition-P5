@@ -8,9 +8,12 @@
 | 父版本 | `v1.0.0-探针`（attempt 138129，evaluation_error 未出分） |
 | 落点 | `outputs/SKILL.md`（Harbor 挂载 `/skills/weekly-skill`，入口 `/app/submission/SKILL.md`） |
 | Attempt ID | `162897` |
-| 状态 | submitted（`scoringState.state: queued`，`stage: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | scored（`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 62.63 / 100（已出分） |
 | 提交时间（北京时间 / Asia/Hong_Kong） | 2026-12-14 23:44 |
+| 出分时间（北京时间） | 2026-12-15 03:28 |
+| 查询时间（北京时间） | 2026-12-16 08:58 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 提交命令 | `playground submit --challenge-id challenge-44dab433 --bundle work\B-final.zip --raw-messages work\traces-44dab433\dirB-raw-messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
 | 提交标识 | `harness: playground-cli`，`modelTag: deepseek-v4.1-flash-1017`，`detail: Submitted by @paper2arm/playground-cli 0.1.61.` |
 | 包 | `bundle_sha256: d62ce4bebc0c5efa012a9947b134ec6950fb1645745c3f71931811443bb03d0a`，27 文件，30541 字节 |
@@ -80,3 +83,37 @@
   真的丢了边界由 D4 兜住并标 `partial`。
 - 若研究记录缺失，只能退化为 `partial` 并说明，不会编造判据。
 - `examples/` 是合成示例，不是官方案例；`output.sample/` 不是正式成绩。
+
+<!-- platform-verbatim attempt=162897 -->
+```json
+{
+  "status": "scored",
+  "execStatus": "completed",
+  "score": 62.63,
+  "outcome": "partial",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.6263,
+    "harbor_score": 62.629999999999995,
+    "harbor_status": "scored",
+    "score_percent": 62.63
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "playground_score": 62.63,
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 62.63
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "zeroReason": null
+  },
+  "execLog": null,
+  "createdAt": "2026-12-14T15:44:53+00:00",
+  "updatedAt": "2026-12-14T19:28:24+00:00",
+  "查询命令": "playground status --attempt-id 162897 --json"
+}
+```
+<!-- /platform-verbatim -->

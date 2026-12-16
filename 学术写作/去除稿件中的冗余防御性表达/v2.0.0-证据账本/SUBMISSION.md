@@ -8,9 +8,12 @@
 | 父版本 | `v1.0.0-探针`（attempt 138129，evaluation_error 未出分） |
 | 落点 | `outputs/SKILL.md`（Harbor 挂载 `/skills/weekly-skill`，入口 `/app/submission/SKILL.md`） |
 | Attempt ID | `162896` |
-| 状态 | submitted（`scoringState.state: queued`，`stage: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | scored（`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 66.08 / 100（已出分） |
 | 提交时间（北京时间 / Asia/Hong_Kong） | 2026-12-14 23:44 |
+| 出分时间（北京时间） | 2026-12-15 03:08 |
+| 查询时间（北京时间） | 2026-12-16 08:58 |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 提交命令 | `playground submit --challenge-id challenge-44dab433 --bundle work\A-final.zip --raw-messages work\traces-44dab433\dirA-raw-messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
 | 提交标识 | `harness: playground-cli`，`modelTag: deepseek-v4.1-flash-1017`，`detail: Submitted by @paper2arm/playground-cli 0.1.61.` |
 | 包 | `bundle_sha256: 62fddd063853e7a2fbe0cd7d516e4e53b091bf9b6d391ac4e56de3b603797411`，27 文件，33046 字节 |
@@ -87,3 +90,37 @@
   （保守方向：宁可留一句，也不错删）。
 - 若研究记录缺失，只能退化为 `partial` 并说明，不会编造判据。
 - `examples/` 是合成示例，不是官方案例；本题 `output_contract` 字段名以 case 文件为准。
+
+<!-- platform-verbatim attempt=162896 -->
+```json
+{
+  "status": "scored",
+  "execStatus": "completed",
+  "score": 66.08,
+  "outcome": "partial",
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.6608,
+    "harbor_score": 66.08000000000001,
+    "harbor_status": "scored",
+    "score_percent": 66.08
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "playground_score": 66.08,
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 66.08
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "zeroReason": null
+  },
+  "execLog": null,
+  "createdAt": "2026-12-14T15:44:42+00:00",
+  "updatedAt": "2026-12-14T19:08:34+00:00",
+  "查询命令": "playground status --attempt-id 162896 --json"
+}
+```
+<!-- /platform-verbatim -->

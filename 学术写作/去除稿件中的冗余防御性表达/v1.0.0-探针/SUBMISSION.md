@@ -23,7 +23,7 @@
 - 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-03 00:56
 - 状态：evaluation_error（未出分；`harbor_status` 与 `non_scored_subtype` 均为 `evaluation_error`，`scoringState.state` 为 `failed`，`scoreIsFinal` 为 false；外层 `score: 0` 不算成绩）
 - 查询命令：`playground status --attempt-id 138129 --json`
-- 查询时间（北京时间）：2026-12-14 22:56
+- 查询时间（北京时间）：2026-12-16 08:58
 
 <!-- platform-verbatim attempt=138129 -->
 ```json
