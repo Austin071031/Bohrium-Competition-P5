@@ -13,9 +13,12 @@
 | 挑战 ID | ai-e194e609 |
 | 方向 | 来源句段重排 |
 | 父版本 | 无 |
-| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | evaluation_error（`non_scored_subtype: evaluation_error`；`status: scored`、`harbor_status: scored`、`state: final`、`scoreIsFinal: true`，按字段口径不算已出分） |
+| 得分 | —（外层 `score: 47` 不记为终分） |
+| 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 提交时间（北京时间） | 2026-12-15 14:55 |
+| 出分时间（北京时间） | 2026-12-15 16:02 |
+| 查询时间（北京时间） | 2026-12-16 10:50 |
 | 查询命令 | `playground status --attempt-id 163947 --json` |
 
 ## 好任务
@@ -51,3 +54,20 @@
 缺稿时 `status` 为 `失败`，仍写出 `result.json`。最小 docx 里未高亮的 `LOCKED-TAIL.` 原样保留，高亮套话被去掉，批注 `author note kept` 只出现在 `evidence`。
 
 仍会失败或做不到的地方：不会换近义词，所以句子可以仍然生硬；套话里夹着数字或否定时不会删；带引文或否定的子句不会前移；小数点不再当句号，但 `e.g.` 这类缩写仍可能被切开。没有在 C01–C03 的官方 Word 上跑过，不报分数。
+
+<!-- platform-verbatim attempt=163947
+status: scored
+execStatus: completed
+resultsJson.harbor_status: scored
+resultsJson.non_scored_subtype: evaluation_error
+resultsJson.harbor_reward: 0.47
+resultsJson.harbor_score: 47
+scoringState.state: final
+scoringState.scoreIsFinal: true
+score: 47
+outcome: partial
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+execLog: null
+createdAt: 2026-12-15T06:55:48+00:00
+updatedAt: 2026-12-15T08:02:50+00:00
+-->
