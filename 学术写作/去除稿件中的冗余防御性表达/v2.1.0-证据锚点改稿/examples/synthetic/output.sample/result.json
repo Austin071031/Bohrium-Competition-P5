@@ -1,0 +1,112 @@
+{
+  "case_id": "SYN-44dab433-01",
+  "result": {
+    "text": "# Discussion (synthetic example, not an official case)\n\nThe prototype detector reached 91% precision on the held-out set of 240 slides. Calibration slides were not randomized across operators. Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9). A stated limitation is single-site capture over eight weeks. Future work could test whether drift correction changes recall.\n"
+  },
+  "evidence": [
+    {
+      "material_id": "materials/evidence.md",
+      "supports": "The prototype detector reached 91% precision on the held-out set of 240 slides."
+    },
+    {
+      "material_id": "materials/evidence.md",
+      "supports": "Calibration slides were not randomized across operators."
+    },
+    {
+      "material_id": "materials/evidence.md",
+      "supports": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9)."
+    },
+    {
+      "material_id": "materials/evidence.md",
+      "supports": "A stated limitation is single-site capture over eight weeks."
+    },
+    {
+      "material_id": "materials/original.txt",
+      "supports": "Future work could test whether drift correction changes recall."
+    }
+  ],
+  "changes": [
+    {
+      "action": "remove_sentence",
+      "material_id": "materials/evidence.md",
+      "before": "Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability.",
+      "after": "",
+      "reason": "set_up_then_deny: over-broad universal claim set up and then denied"
+    },
+    {
+      "action": "remove_clause",
+      "material_id": "materials/evidence.md",
+      "before": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9), but unmeasured scanner drift, which this study did not record, might still overturn the precision result.",
+      "after": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9).",
+      "reason": "mixed_defensive: removed unfounded_doubt clause; kept grounded clause"
+    },
+    {
+      "action": "remove_sentence",
+      "material_id": "materials/evidence.md",
+      "before": "Overall, these findings should be interpreted with caution.",
+      "after": "",
+      "reason": "empty_caveat: generic caution/further-research boilerplate with no material basis"
+    }
+  ],
+  "status": {
+    "code": "success",
+    "reason": ""
+  },
+  "uncertainties": [],
+  "output_contract": {
+    "case_id": "SYN-44dab433-01",
+    "result": {
+      "text": "# Discussion (synthetic example, not an official case)\n\nThe prototype detector reached 91% precision on the held-out set of 240 slides. Calibration slides were not randomized across operators. Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9). A stated limitation is single-site capture over eight weeks. Future work could test whether drift correction changes recall.\n"
+    },
+    "evidence": [
+      {
+        "material_id": "materials/evidence.md",
+        "supports": "The prototype detector reached 91% precision on the held-out set of 240 slides."
+      },
+      {
+        "material_id": "materials/evidence.md",
+        "supports": "Calibration slides were not randomized across operators."
+      },
+      {
+        "material_id": "materials/evidence.md",
+        "supports": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9)."
+      },
+      {
+        "material_id": "materials/evidence.md",
+        "supports": "A stated limitation is single-site capture over eight weeks."
+      },
+      {
+        "material_id": "materials/original.txt",
+        "supports": "Future work could test whether drift correction changes recall."
+      }
+    ],
+    "changes": [
+      {
+        "action": "remove_sentence",
+        "material_id": "materials/evidence.md",
+        "before": "Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability.",
+        "after": "",
+        "reason": "set_up_then_deny: over-broad universal claim set up and then denied"
+      },
+      {
+        "action": "remove_clause",
+        "material_id": "materials/evidence.md",
+        "before": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9), but unmeasured scanner drift, which this study did not record, might still overturn the precision result.",
+        "after": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9).",
+        "reason": "mixed_defensive: removed unfounded_doubt clause; kept grounded clause"
+      },
+      {
+        "action": "remove_sentence",
+        "material_id": "materials/evidence.md",
+        "before": "Overall, these findings should be interpreted with caution.",
+        "after": "",
+        "reason": "empty_caveat: generic caution/further-research boilerplate with no material basis"
+      }
+    ],
+    "status": {
+      "code": "success",
+      "reason": ""
+    },
+    "uncertainties": []
+  }
+}

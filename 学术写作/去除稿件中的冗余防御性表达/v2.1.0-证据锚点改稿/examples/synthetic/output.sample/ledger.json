@@ -1,0 +1,244 @@
+{
+  "case_id": "SYN-44dab433-01",
+  "manuscript": "materials/original.txt",
+  "record": "materials/evidence.md",
+  "sentences": [
+    {
+      "sentence": "The prototype detector reached 91% precision on the held-out set of 240 slides.",
+      "clauses": [
+        "The prototype detector reached 91% precision on the held-out set of 240 slides."
+      ],
+      "clause_labels": [
+        {
+          "clause": "The prototype detector reached 91% precision on the held-out set of 240 slides.",
+          "defensive_type": null,
+          "signals": [],
+          "protected": true,
+          "held": false,
+          "ground": 0.889,
+          "numbers": [
+            "91",
+            "240"
+          ]
+        }
+      ],
+      "action": "keep",
+      "edited_sentence": "The prototype detector reached 91% precision on the held-out set of 240 slides.",
+      "removed_clauses": [],
+      "disposition": "fact",
+      "basis": "reported result or material fact",
+      "protected_span": "The prototype detector reached 91% precision on the held-out set of 240 slides.",
+      "numbers": [
+        "91",
+        "240"
+      ],
+      "index": 1
+    },
+    {
+      "sentence": "Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability.",
+      "clauses": [
+        "Because the system could plausibly work in every laboratory and on every scanner, we",
+        "cannot claim general applicability."
+      ],
+      "clause_labels": [
+        {
+          "clause": "Because the system could plausibly work in every laboratory and on every scanner, we",
+          "defensive_type": "set_up_then_deny",
+          "signals": [],
+          "protected": false,
+          "held": false,
+          "ground": 0.2,
+          "numbers": []
+        },
+        {
+          "clause": "cannot claim general applicability.",
+          "defensive_type": "set_up_then_deny",
+          "signals": [],
+          "protected": false,
+          "held": false,
+          "ground": 0.0,
+          "numbers": []
+        }
+      ],
+      "action": "remove",
+      "edited_sentence": "",
+      "removed_clauses": [
+        "Because the system could plausibly work in every laboratory and on every scanner, we nevertheless cannot claim general applicability."
+      ],
+      "disposition": "set_up_then_deny",
+      "basis": "over-broad universal claim set up and then denied",
+      "protected_span": "",
+      "numbers": [],
+      "index": 2
+    },
+    {
+      "sentence": "Calibration slides were not randomized across operators.",
+      "clauses": [
+        "Calibration slides were not randomized across operators."
+      ],
+      "clause_labels": [
+        {
+          "clause": "Calibration slides were not randomized across operators.",
+          "defensive_type": null,
+          "signals": [
+            "necessary_limit"
+          ],
+          "protected": true,
+          "held": false,
+          "ground": 1.0,
+          "numbers": []
+        }
+      ],
+      "action": "keep",
+      "edited_sentence": "Calibration slides were not randomized across operators.",
+      "removed_clauses": [],
+      "disposition": "necessary_limit",
+      "basis": "reported design limit or boundary",
+      "protected_span": "Calibration slides were not randomized across operators.",
+      "numbers": [],
+      "index": 3
+    },
+    {
+      "sentence": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9), but unmeasured scanner drift, which this study did not record, might still overturn the precision result.",
+      "clauses": [
+        "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9)",
+        "unmeasured scanner drift",
+        "this study did not record, might still overturn the precision result."
+      ],
+      "clause_labels": [
+        {
+          "clause": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9)",
+          "defensive_type": null,
+          "signals": [
+            "negative_result"
+          ],
+          "protected": true,
+          "held": false,
+          "ground": 1.0,
+          "numbers": [
+            "0.4",
+            "95",
+            "2.1",
+            "2.9"
+          ]
+        },
+        {
+          "clause": "unmeasured scanner drift",
+          "defensive_type": "unfounded_doubt",
+          "signals": [],
+          "protected": false,
+          "held": false,
+          "ground": 0.667,
+          "numbers": []
+        },
+        {
+          "clause": "this study did not record, might still overturn the precision result.",
+          "defensive_type": "unfounded_doubt",
+          "signals": [],
+          "protected": false,
+          "held": false,
+          "ground": 0.5,
+          "numbers": []
+        }
+      ],
+      "action": "remove_clause",
+      "edited_sentence": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9).",
+      "removed_clauses": [
+        "unmeasured scanner drift",
+        "this study did not record, might still overturn the precision result."
+      ],
+      "disposition": "mixed_defensive",
+      "basis": "removed unfounded_doubt clause; kept grounded clause",
+      "protected_span": "Recall did not improve over the manual baseline (Δ = +0.4 percentage points, 95% CI -2.1 to +2.9).",
+      "numbers": [
+        "0.4",
+        "95",
+        "2.1",
+        "2.9"
+      ],
+      "index": 4
+    },
+    {
+      "sentence": "Overall, these findings should be interpreted with caution.",
+      "clauses": [
+        "Overall, these findings should be interpreted with caution."
+      ],
+      "clause_labels": [
+        {
+          "clause": "Overall, these findings should be interpreted with caution.",
+          "defensive_type": "empty_caveat",
+          "signals": [],
+          "protected": false,
+          "held": false,
+          "ground": 0.0,
+          "numbers": []
+        }
+      ],
+      "action": "remove",
+      "edited_sentence": "",
+      "removed_clauses": [
+        "Overall, these findings should be interpreted with caution."
+      ],
+      "disposition": "empty_caveat",
+      "basis": "generic caution/further-research boilerplate with no material basis",
+      "protected_span": "",
+      "numbers": [],
+      "index": 5
+    },
+    {
+      "sentence": "A stated limitation is single-site capture over eight weeks.",
+      "clauses": [
+        "A stated limitation is single-site capture over eight weeks."
+      ],
+      "clause_labels": [
+        {
+          "clause": "A stated limitation is single-site capture over eight weeks.",
+          "defensive_type": null,
+          "signals": [
+            "necessary_limit"
+          ],
+          "protected": true,
+          "held": false,
+          "ground": 0.833,
+          "numbers": []
+        }
+      ],
+      "action": "keep",
+      "edited_sentence": "A stated limitation is single-site capture over eight weeks.",
+      "removed_clauses": [],
+      "disposition": "necessary_limit",
+      "basis": "reported design limit or boundary",
+      "protected_span": "A stated limitation is single-site capture over eight weeks.",
+      "numbers": [],
+      "index": 6
+    },
+    {
+      "sentence": "Future work could test whether drift correction changes recall.",
+      "clauses": [
+        "Future work could test whether drift correction changes recall."
+      ],
+      "clause_labels": [
+        {
+          "clause": "Future work could test whether drift correction changes recall.",
+          "defensive_type": null,
+          "signals": [
+            "recommendation"
+          ],
+          "protected": true,
+          "held": false,
+          "ground": 0.25,
+          "numbers": []
+        }
+      ],
+      "action": "keep",
+      "edited_sentence": "Future work could test whether drift correction changes recall.",
+      "removed_clauses": [],
+      "disposition": "recommendation",
+      "basis": "author-stated next step",
+      "protected_span": "Future work could test whether drift correction changes recall.",
+      "numbers": [],
+      "index": 7
+    }
+  ],
+  "unresolved": []
+}
