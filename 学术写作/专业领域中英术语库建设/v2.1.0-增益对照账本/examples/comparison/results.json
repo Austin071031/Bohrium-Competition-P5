@@ -1,0 +1,196 @@
+{
+  "protocol": {
+    "same_input": true,
+    "same_model": "no LLM in either arm; deterministic local scripts",
+    "same_tools": "python3 script, offline, one process per arm",
+    "same_budget": "no network, no external calls, one pass over the case directory",
+    "arms": {
+      "baseline": "scripts/baseline.py — same extractor, no gates",
+      "gated": "scripts/run.py — seven ordered gates + ledger"
+    }
+  },
+  "cases": {
+    "synthetic-build": {
+      "gated": {
+        "exit": 0,
+        "collected": 6,
+        "pending": 3,
+        "traceable_terms": 6,
+        "traceable_share": 1.0,
+        "ledger_balanced": null,
+        "duration_ms": 130,
+        "gates_blocked": {
+          "pair_complete": 0,
+          "evidence_present": 0,
+          "quote_verified": 0,
+          "locator_present": 0,
+          "scope_recorded": 1,
+          "support_typed": 0,
+          "concept_match": 2
+        }
+      },
+      "baseline": {
+        "exit": 0,
+        "collected": 10,
+        "accepted_valid_pairs": 6,
+        "accepted_wrong_or_unsupported": 4,
+        "traceable_terms": 0,
+        "traceable_share": 0.0,
+        "ledger_balanced": null,
+        "duration_ms": 90
+      },
+      "delta": {
+        "wrong_or_unsupported_kept_out": 4,
+        "verified_terms": 6,
+        "verified_term_share": 0.6
+      }
+    },
+    "synthetic-audit": {
+      "gated": {
+        "exit": 0,
+        "collected": 3,
+        "pending": 3,
+        "traceable_terms": 3,
+        "traceable_share": 1.0,
+        "ledger_balanced": null,
+        "duration_ms": 120,
+        "gates_blocked": {
+          "pair_complete": 0,
+          "evidence_present": 1,
+          "quote_verified": 0,
+          "locator_present": 0,
+          "scope_recorded": 1,
+          "support_typed": 0,
+          "concept_match": 1
+        }
+      },
+      "baseline": {
+        "exit": 0,
+        "collected": 5,
+        "accepted_valid_pairs": 3,
+        "accepted_wrong_or_unsupported": 2,
+        "traceable_terms": 0,
+        "traceable_share": 0.0,
+        "ledger_balanced": null,
+        "duration_ms": 92
+      },
+      "delta": {
+        "wrong_or_unsupported_kept_out": 2,
+        "verified_terms": 3,
+        "verified_term_share": 0.6
+      }
+    },
+    "synthetic-maintain": {
+      "gated": {
+        "exit": 0,
+        "collected": 3,
+        "pending": 3,
+        "traceable_terms": 3,
+        "traceable_share": 1.0,
+        "ledger_balanced": true,
+        "duration_ms": 118,
+        "gates_blocked": {
+          "pair_complete": 0,
+          "evidence_present": 1,
+          "quote_verified": 0,
+          "locator_present": 0,
+          "scope_recorded": 1,
+          "support_typed": 0,
+          "concept_match": 1
+        }
+      },
+      "baseline": {
+        "exit": 0,
+        "collected": 5,
+        "accepted_valid_pairs": 3,
+        "accepted_wrong_or_unsupported": 2,
+        "traceable_terms": 0,
+        "traceable_share": 0.0,
+        "ledger_balanced": null,
+        "duration_ms": 89
+      },
+      "delta": {
+        "wrong_or_unsupported_kept_out": 2,
+        "verified_terms": 3,
+        "verified_term_share": 0.6
+      }
+    },
+    "synthetic-hypothesis": {
+      "gated": {
+        "exit": 0,
+        "collected": 2,
+        "pending": 0,
+        "traceable_terms": 2,
+        "traceable_share": 1.0,
+        "ledger_balanced": true,
+        "duration_ms": 123,
+        "gates_blocked": {
+          "pair_complete": 0,
+          "evidence_present": 0,
+          "quote_verified": 0,
+          "locator_present": 0,
+          "scope_recorded": 1,
+          "support_typed": 0,
+          "concept_match": 0
+        }
+      },
+      "baseline": {
+        "exit": 0,
+        "collected": 3,
+        "accepted_valid_pairs": 2,
+        "accepted_wrong_or_unsupported": 1,
+        "traceable_terms": 0,
+        "traceable_share": 0.0,
+        "ledger_balanced": null,
+        "duration_ms": 86
+      },
+      "delta": {
+        "wrong_or_unsupported_kept_out": 1,
+        "verified_terms": 2,
+        "verified_term_share": 0.6667
+      }
+    },
+    "domain-materials": {
+      "gated": {
+        "exit": 0,
+        "collected": 8,
+        "pending": 0,
+        "traceable_terms": 8,
+        "traceable_share": 1.0,
+        "ledger_balanced": null,
+        "duration_ms": 125,
+        "gates_blocked": {
+          "pair_complete": 0,
+          "evidence_present": 0,
+          "quote_verified": 0,
+          "locator_present": 0,
+          "scope_recorded": 0,
+          "support_typed": 0,
+          "concept_match": 0
+        }
+      },
+      "baseline": {
+        "exit": 0,
+        "collected": 8,
+        "accepted_valid_pairs": 8,
+        "accepted_wrong_or_unsupported": 0,
+        "traceable_terms": 0,
+        "traceable_share": 0.0,
+        "ledger_balanced": null,
+        "duration_ms": 91
+      },
+      "delta": {
+        "wrong_or_unsupported_kept_out": 0,
+        "verified_terms": 8,
+        "verified_term_share": 1.0
+      }
+    }
+  },
+  "totals": {
+    "gated_verified_terms": 22,
+    "baseline_pairs": 31,
+    "baseline_valid": 22,
+    "baseline_wrong_or_unsupported": 9,
+    "baseline_traceable_terms": 0
+  }
+}

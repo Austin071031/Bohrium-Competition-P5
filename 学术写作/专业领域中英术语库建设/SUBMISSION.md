@@ -12,6 +12,7 @@
 | v1.1.0-证据闸门 | 学术写作/专业领域中英术语库建设/v1.1.0-证据闸门 | 162980 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 70（已出分） | A 方向·上游证据真实性：五道闸门（配对完整/引文逐字可查/定位符行内含引文/来源已读/概念对应）决定收录，抽取只产候选；30/30 自检 |
 | v1.2.0-维护账本 | 学术写作/专业领域中英术语库建设/v1.2.0-维护账本 | 162981 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 62（已出分） | B 方向·下游版本演进：上一版每行必须有且只有一个处置（retain/merge/revise/hold），合并记去向、修订不改 ID、请求三态记账；32/32 自检 |
 | v2.0.0-证据闸门账本 | 学术写作/专业领域中英术语库建设/v2.0.0-证据闸门账本 | 165899 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 73（已出分） | 承接 70 分上游方向，统一 build/audit/maintain：七道有序证据闸门 + 维护账本；四合成示例端到端退出 0、selfcheck 92/92 |
+| v2.1.0-增益对照账本 | 学术写作/专业领域中英术语库建设/v2.1.0-增益对照账本 | 166324 | submitted（已提交，排队中） | — | 承接 73 分 v2.0.0：补齐受控对照（baseline.py/compare.py，同输入离线双臂，基线 31 对中 9 对错配/未授权/不支持且 0 条可追溯 vs 闸门臂 22 条全部可追溯）、raw/ 原始输出与 manual-revisions.json、真实维基摘录领域示例（8 条达标）、捕获清洗与使用边界抽取；selfcheck 107/107 |
 
 ## 榜单
 

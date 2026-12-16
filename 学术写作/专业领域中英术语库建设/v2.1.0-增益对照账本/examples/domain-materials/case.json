@@ -1,0 +1,37 @@
+{
+  "case_id": "DOMAIN-4ca18f1d-MAT",
+  "mode": "build",
+  "visibility": "real_excerpt_domain_example",
+  "domain": "材料科学",
+  "subfield": "多孔材料的气体吸附与孔结构表征",
+  "scope": [
+    "孔尺度与孔径分布",
+    "孔容与表面积",
+    "吸附表征曲线"
+  ],
+  "target_term_count": 8,
+  "quantity_policy": "目标仅作范围控制，不得为凑数编造；允许不足并说明原因。",
+  "network_policy": "offline_materials_only",
+  "source_index": "materials/sources.json",
+  "output_contract": {
+    "terms_file": "terms.json",
+    "pending_file": "pending.json",
+    "sources_file": "sources.json",
+    "evidence_file": "evidence.json",
+    "changes_file": "changes.json",
+    "run_log_file": "run-log.json",
+    "summary_file": "summary.md",
+    "require_locator": true,
+    "require_quote": true,
+    "require_support_type": true
+  },
+  "run_profile": {
+    "model": "不做 LLM 调用，确定性本地脚本",
+    "network": false,
+    "max_agent_steps": 40,
+    "max_wall_minutes": 20
+  },
+  "notes": [
+    "Real Chinese Wikipedia excerpts (CC BY-SA 4.0) packaged as an offline local-material example; excerpts are limited to the quoted lines and read_scope says so. Not an official fixed case."
+  ]
+}

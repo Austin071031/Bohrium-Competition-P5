@@ -1,0 +1,32 @@
+{
+  "library_version": "1.0.0",
+  "note": "SYNTHETIC 2-row old table for pending-promotion testing.",
+  "terms": [
+    {
+      "term_id": "H-001",
+      "zh": "比表面积",
+      "en": "specific surface area",
+      "subfield": "孔结构表征",
+      "definition": "单位质量固体的总表面积",
+      "usage_boundary": "由吸附等温线低压段估算",
+      "aliases": [],
+      "evidence_ids": [
+        "H-E-001"
+      ],
+      "status": "collected"
+    },
+    {
+      "term_id": "H-002",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔结构表征",
+      "definition": "",
+      "usage_boundary": "",
+      "aliases": [],
+      "evidence_ids": [
+        "H-E-002"
+      ],
+      "status": "collected"
+    }
+  ]
+}

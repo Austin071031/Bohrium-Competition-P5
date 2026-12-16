@@ -1,0 +1,32 @@
+{
+  "case_id": "SYN-4ca18f1d-C02",
+  "mode": "build",
+  "visibility": "synthetic_example",
+  "domain": "合成材料表征（示例，非真实文献）",
+  "subfield": "气体吸附与孔结构表征（合成）",
+  "target_term_count": 5,
+  "quantity_policy": "目标仅作范围控制，不得凑数编造",
+  "network_policy": "offline_materials_only",
+  "source_index": "materials/sources.json",
+  "output_contract": {
+    "terms_file": "terms.json",
+    "pending_file": "pending.json",
+    "sources_file": "sources.json",
+    "evidence_file": "evidence.json",
+    "changes_file": "changes.json",
+    "run_log_file": "run-log.json",
+    "summary_file": "summary.md",
+    "require_locator": true,
+    "require_quote": true,
+    "require_support_type": true
+  },
+  "run_profile": {
+    "model": "合成示例：不调用模型，确定性脚本",
+    "network": false,
+    "max_agent_steps": 40,
+    "max_wall_minutes": 20
+  },
+  "notes": [
+    "SYNTHETIC example written to exercise the evidence gates locally. Not an official case; no cycle is quoted from real literature."
+  ]
+}
