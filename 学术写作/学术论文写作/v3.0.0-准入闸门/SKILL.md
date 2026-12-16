@@ -5,7 +5,8 @@ description: >
   is kept. Use when a case supplies notes, tables, a bibliography, or a draft
   and the manuscript must not gain numbers, causal claims, or citations that
   the materials do not already contain. Runs python3
-  /skills/weekly-skill/scripts/admit.py.
+  /skills/weekly-skill/scripts/admit.py (scripts/run.py is an equivalent
+  entrypoint).
 ---
 
 # source-admission-gate
@@ -25,7 +26,7 @@ python3 /skills/weekly-skill/scripts/admit.py \
   --input /input --work /app/work --output /app/output
 ```
 
-Defaults are `/input`, `/app/work`, and `/app/output`. The script always writes `/app/output/result.json`, `manuscript.md`, and `admission_ledger.json`. Stdlib only (Python 3.8+). PDF text uses `pdftotext` when it is on PATH; if it is missing, the PDF is recorded as unread and the rest of the case still runs.
+Defaults are `/input`, `/app/work`, and `/app/output`. The script always writes `/app/output/result.json`, `manuscript.md`, and `admission_ledger.json`. `scripts/run.py` accepts the same flags and forwards to `admit.py`. Stdlib only (Python 3.8+). PDF text uses `pdftotext` when it is on PATH; if it is missing, the PDF is recorded as unread and the rest of the case still runs.
 
 ## Decisions
 
@@ -40,6 +41,10 @@ Held text is omitted from the body and listed in `change_records` and `uncertain
 ## Inputs
 
 `/input/case.json` and `/input/task.md`. Materials are the files named by `materials`, plus `/input/materials/`. A file named `draft.md` is a candidate, not the manuscript. Images are not OCR-read. DOCX uses the OOXML text layer.
+
+## Inputs and exceptions
+
+Markdown `#` headings and plain-text section headings (for example `Methods` on its own line) both start a section. DOCX heading styles become Markdown headings. CSV delimiters `,`, `;` and tab are detected; multiple CSV files with different columns are rendered as separate tables. If `case.json` or `task.md` is unreadable, the run still writes `result.json` with `status: partial` and the reason in `uncertainty`.
 
 ## Example
 

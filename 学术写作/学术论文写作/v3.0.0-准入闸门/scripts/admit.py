@@ -18,17 +18,43 @@ from typing import Any
 from xml.etree import ElementTree
 
 UNIT_RE = re.compile(
-    r"(mAh/g|°C|wt%|%|mg|mL|mm|cm|nm|mV|kPa|MPa|rpm|Hz|\b[hCsVg]\b)",
+    r"(mAh/g|mAh\s*g-1|°C|wt%|%|mg|mL|mm|cm|nm|mV|kPa|MPa|rpm|Hz|mol|\bM\b|\b[hCsVg]\b)",
     re.I,
 )
 NUM_RE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])")
-CITE_RE = re.compile(
-    r"(?:\(([A-Z][A-Za-z\-]+)(?:\s+et\s+al\.)?,\s*((?:19|20)\d{2})\)|"
-    r"\b([A-Z][A-Za-z\-]+)\s+\(((?:19|20)\d{2})\))"
+PAREN_RE = re.compile(r"\(([^()]*?(?:19|20)\d{2}[^()]*?)\)")
+PAREN_ITEM_RE = re.compile(
+    r"([A-Z][A-Za-z\-']+)(?:\s+et\s+al\.|\s+and\s+[A-Z][A-Za-z\-']+)?,?\s*((?:19|20)\d{2})"
+)
+NARRATIVE_RE = re.compile(
+    r"\b([A-Z][A-Za-z\-']+)(?:\s+et\s+al\.|\s+and\s+[A-Z][A-Za-z\-']+)?\s*\(((?:19|20)\d{2})\)"
+)
+LATEX_CITE_RE = re.compile(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]+)\}")
+LABEL_RE = re.compile(
+    r"\b(table|fig(?:ure)?|eq(?:uation)?|section|sect|scheme|chart|ref|appendix)\.?\s*$",
+    re.I,
 )
 CAUSAL_RE = re.compile(r"\b(because|caused|causes|leads to|due to)\b|导致|因为", re.I)
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".tif", ".tiff", ".webp", ".bmp"}
+ALIASES = {
+    "method": "Methods",
+    "方法": "Methods",
+    "result": "Results",
+    "结果": "Results",
+    "discussion": "Discussion",
+    "讨论": "Discussion",
+    "abstract": "Abstract",
+    "摘要": "Abstract",
+    "introduction": "Introduction",
+    "引言": "Introduction",
+    "conclusion": "Conclusion",
+    "结论": "Conclusion",
+    "reference": "References",
+    "参考文献": "References",
+    "data availability": "Data Availability",
+    "数据": "Data Availability",
+}
 
 
 def read_text(path: Path) -> str:
@@ -77,7 +103,7 @@ def required_sections(case: dict[str, Any], task: str) -> list[str]:
     for line in task.splitlines():
         if "必需章节" in line or "required section" in line.lower():
             tail = line.split("：", 1)[-1].split(":", 1)[-1]
-            parts = [p.strip(" .") for p in re.split(r"[,，]", tail) if p.strip(" .")]
+            parts = [p.strip(" .") for p in re.split(r"[,，、]", tail) if p.strip(" .")]
             if len(parts) >= 2:
                 return parts
     return [
@@ -102,28 +128,25 @@ def match_section(heading: str, sections: list[str]) -> str:
         s = norm(sec)
         if h == s or s in h or h in s:
             return sec
-    aliases = {
-        "method": "Methods",
-        "方法": "Methods",
-        "result": "Results",
-        "结果": "Results",
-        "discussion": "Discussion",
-        "讨论": "Discussion",
-        "abstract": "Abstract",
-        "摘要": "Abstract",
-        "introduction": "Introduction",
-        "引言": "Introduction",
-        "conclusion": "Conclusion",
-        "结论": "Conclusion",
-        "reference": "References",
-        "参考文献": "References",
-        "data availability": "Data Availability",
-        "数据": "Data Availability",
-    }
-    for key, target in aliases.items():
+    for key, target in ALIASES.items():
         if key in h:
             for sec in sections:
                 if norm(sec) == norm(target) or key in norm(sec):
+                    return sec
+    return ""
+
+
+def exact_section(line: str, sections: list[str]) -> str:
+    h = norm(line).rstrip(":：").strip()
+    if not h or len(h) > 60:
+        return ""
+    for sec in sections:
+        if h == norm(sec):
+            return sec
+    for key, target in ALIASES.items():
+        if h == norm(key):
+            for sec in sections:
+                if norm(sec) == norm(target):
                     return sec
     return ""
 
@@ -166,13 +189,25 @@ def docx_text(path: Path) -> str:
     with zipfile.ZipFile(path) as zf:
         xml = zf.read("word/document.xml")
     root = ElementTree.fromstring(xml)
-    parts: list[str] = []
-    for node in root.iter():
-        if node.tag.endswith("}t") and node.text:
-            parts.append(node.text)
-        elif node.tag.endswith("}p"):
-            parts.append("\n")
-    return "".join(parts)
+    lines: list[str] = []
+    for para in root.iter():
+        if not para.tag.endswith("}p"):
+            continue
+        style = ""
+        for child in para:
+            if child.tag.endswith("}pPr"):
+                for sub in child:
+                    if sub.tag.endswith("}pStyle"):
+                        style = sub.attrib.get(
+                            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}val", ""
+                        )
+        text = "".join(node.text or "" for node in para.iter() if node.tag.endswith("}t"))
+        if style.lower().startswith("heading") or style.startswith("标题"):
+            level = re.sub(r"\D", "", style) or "1"
+            lines.append("#" * max(1, min(6, int(level or 1))) + " " + text.strip())
+        else:
+            lines.append(text)
+    return "\n".join(lines)
 
 
 def file_text(path: Path) -> tuple[str, str]:
@@ -186,49 +221,91 @@ def file_text(path: Path) -> tuple[str, str]:
     return read_text(path), ext.lstrip(".") or "text"
 
 
-def paragraphs(text: str) -> list[tuple[int, str]]:
-    blocks: list[tuple[int, str]] = []
+def section_blocks(text: str, sections: list[str]) -> list[tuple[int, str, str]]:
+    """Split text into (start_line, paragraph, section) blocks. Heading lines never swallow body text."""
+    blocks: list[tuple[int, str, str]] = []
     buf: list[str] = []
     start = 1
+    current = ""
+
+    def flush() -> None:
+        nonlocal buf
+        if buf:
+            blocks.append((start, "\n".join(buf).strip(), current))
+            buf = []
+
     for i, line in enumerate(text.splitlines(), 1):
-        if line.strip():
+        stripped = line.strip()
+        heading = HEADING_RE.match(stripped)
+        if heading:
+            flush()
+            current = match_section(heading.group(2), sections)
+            continue
+        plain = exact_section(stripped, sections) if stripped and not stripped.startswith("#") else ""
+        if plain:
+            flush()
+            current = plain
+            continue
+        if stripped:
             if not buf:
                 start = i
             buf.append(line)
-        elif buf:
-            blocks.append((start, "\n".join(buf).strip()))
-            buf = []
-    if buf:
-        blocks.append((start, "\n".join(buf).strip()))
+        else:
+            flush()
+    flush()
     return blocks
 
 
 def parse_bib(text: str) -> list[dict[str, str]]:
     entries: list[dict[str, str]] = []
-    for match in re.finditer(r"@\w+\s*\{\s*([^,]+),(.*?)\n\}", text, re.S):
-        body = match.group(2)
-        author = ""
-        year = ""
+    for match in re.finditer(r"@\w+\s*\{", text):
+        start = match.start()
+        open_at = text.find("{", start)
+        depth = 0
+        end = len(text)
+        for i in range(open_at, len(text)):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+        raw = text[start:end]
+        head = re.match(r"@\w+\s*\{\s*([^,]+),", raw)
+        if not head:
+            continue
+        key = head.group(1).strip()
+        body = raw[head.end():-1] if raw.endswith("}") else raw[head.end():]
         am = re.search(r"author\s*=\s*[{\"](.+?)[}\"]", body, re.I | re.S)
         ym = re.search(r"(?:year|date)\s*=\s*[{\"]?\s*((?:19|20)\d{2})", body, re.I)
-        if am:
-            author = am.group(1).replace("\n", " ")
-        if ym:
-            year = ym.group(1)
-        names = []
+        author = am.group(1).replace("\n", " ").strip() if am else ""
+        year = ym.group(1) if ym else ""
+        names: list[str] = []
         for person in re.split(r"\s+and\s+", author):
-            names.append(person.split(",")[0].strip())
-        entries.append({"key": match.group(1).strip(), "author": author, "year": year, "names": names, "raw": match.group(0).strip()})
+            person = person.strip()
+            if not person:
+                continue
+            names.append(person.split(",")[0].strip() if "," in person else (person.split()[-1] if person.split() else ""))
+        entries.append({"key": key, "author": author, "year": year, "names": names, "raw": raw.strip()})
     return entries
 
 
 def cite_ok(text: str, bibs: list[dict[str, str]]) -> tuple[bool, str]:
-    cites = CITE_RE.findall(text)
-    if not cites:
-        return True, ""
-    for a, y, b, z in cites:
-        name = a or b
-        year = y or z
+    keys = {entry["key"] for entry in bibs}
+    refs: list[tuple[str, str]] = []
+    for group in PAREN_RE.findall(text):
+        for part in re.split(r"[;；]", group):
+            match = PAREN_ITEM_RE.search(part.strip())
+            if match:
+                refs.append((match.group(1), match.group(2)))
+    refs.extend(NARRATIVE_RE.findall(text))
+    for key_list in LATEX_CITE_RE.findall(text):
+        for key in key_list.split(","):
+            key = key.strip()
+            if key and key not in keys:
+                return False, key
+    for name, year in refs:
         if any(name in (entry["names"] or []) and entry["year"] == year for entry in bibs):
             continue
         return False, f"{name} {year}"
@@ -239,8 +316,13 @@ def has_unit(sentence: str, token: str) -> bool:
     for match in NUM_RE.finditer(sentence):
         if match.group(0) != token:
             continue
-        window = sentence[max(0, match.start() - 12) : match.end() + 16]
+        start, end = match.start(), match.end()
+        window = sentence[max(0, start - 16) : end + 20]
         if UNIT_RE.search(window):
+            return True
+        if LABEL_RE.search(sentence[max(0, start - 14) : start]):
+            return True
+        if re.match(r"\s*:\s*\d", sentence[end:]) or re.search(r"\d\s*:\s*$", sentence[:start]):
             return True
     return False
 
@@ -248,7 +330,8 @@ def has_unit(sentence: str, token: str) -> bool:
 def csv_rows(path: Path, input_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     text = read_text(path)
     sample = text.splitlines()[0] if text.splitlines() else ""
-    delimiter = ";" if sample.count(";") > sample.count(",") else ","
+    counts = {sep: sample.count(sep) for sep in (",", ";", "\t")}
+    delimiter = max(counts, key=lambda sep: counts[sep]) if max(counts.values()) else ","
     rows = list(csv.DictReader(text.splitlines(), delimiter=delimiter))
     if not rows:
         return [], []
@@ -277,13 +360,22 @@ def csv_rows(path: Path, input_dir: Path) -> tuple[list[dict[str, Any]], list[di
 def build(input_dir: Path, work: Path, output: Path) -> dict[str, Any]:
     work.mkdir(parents=True, exist_ok=True)
     output.mkdir(parents=True, exist_ok=True)
-    case, case_path = load_case(input_dir)
-    task_path = input_dir / "task.md"
-    task = read_text(task_path) if task_path.is_file() and not task_path.is_symlink() else ""
-    sections = required_sections(case, task)
     gaps: list[str] = []
     exceptions: list[str] = []
-    if not case:
+    try:
+        case, case_path = load_case(input_dir)
+    except Exception as exc:
+        case, case_path = {}, ""
+        gaps.append(f"case.json could not be read ({exc})")
+        exceptions.append(f"case.json was not read ({exc})")
+    task_path = input_dir / "task.md"
+    try:
+        task = read_text(task_path) if task_path.is_file() and not task_path.is_symlink() else ""
+    except Exception as exc:
+        task = ""
+        exceptions.append(f"task.md was not read ({exc})")
+    sections = required_sections(case, task)
+    if not case and not exceptions:
         gaps.append("case.json is missing")
     if not task:
         gaps.append("task.md is missing or empty")
@@ -320,18 +412,13 @@ def build(input_dir: Path, work: Path, output: Path) -> dict[str, Any]:
             spans.extend(rows)
             conflicts.extend(found)
             continue
-        current = ""
-        for line_no, block in paragraphs(text):
-            heading = HEADING_RE.match(block.splitlines()[0]) if "\n" not in block else HEADING_RE.match(block)
-            if block.startswith("#") and HEADING_RE.match(block.splitlines()[0]):
-                current = match_section(HEADING_RE.match(block.splitlines()[0]).group(2), sections)
-                continue
+        for line_no, block, section_hint in section_blocks(text, sections):
             if path.name.lower() not in {"draft.md", "draft.txt"}:
                 source_sentences.append(block)
             spans.append(
                 {
                     "kind": "prose",
-                    "section_hint": current,
+                    "section_hint": section_hint,
                     "locator": rel_locator(input_dir, path, line_no),
                     "text": block,
                     "path": str(path),
@@ -429,8 +516,6 @@ def build(input_dir: Path, work: Path, output: Path) -> dict[str, Any]:
     lines = [
         f"# Manuscript ({case_id_of(case)})",
         "",
-        "Synthetic or evaluation materials are rendered only after an admit/hold decision. Held text is not copied into the body.",
-        "",
     ]
     present, missing = [], []
     for sec in sections:
@@ -440,15 +525,28 @@ def build(input_dir: Path, work: Path, output: Path) -> dict[str, Any]:
         if table_here:
             rows = [span for span in spans if span["kind"] == "table_row"]
             if rows:
-                header = list(rows[0]["row"])
-                lines.append("| " + " | ".join(header) + " |")
-                lines.append("| " + " | ".join("---" for _ in header) + " |")
+                groups: list[tuple[str, list[dict[str, Any]]]] = []
                 for span in rows:
-                    lines.append("| " + " | ".join(str(span["row"][col]) for col in header) + " |")
-                lines.append("")
-                for span in rows:
-                    lines.append(f"<!-- source: {span['locator']} -->")
-                lines.append("")
+                    for path_key, group in groups:
+                        if path_key == span["path"]:
+                            group.append(span)
+                            break
+                    else:
+                        groups.append((span["path"], [span]))
+                for _, group in groups:
+                    header: list[str] = []
+                    for span in group:
+                        for col in span["row"]:
+                            if col not in header:
+                                header.append(col)
+                    lines.append("| " + " | ".join(header) + " |")
+                    lines.append("| " + " | ".join("---" for _ in header) + " |")
+                    for span in group:
+                        lines.append("| " + " | ".join(str(span["row"].get(col, "")) for col in header) + " |")
+                    lines.append("")
+                    for span in group:
+                        lines.append(f"<!-- source: {span['locator']} -->")
+                    lines.append("")
             for conf in conflicts:
                 quoted = "; ".join(f"{item['value']} ({item['locator']})" for item in conf["items"])
                 lines.append(f"[CONFLICT] {conf['id']} {conf['column']}: {quoted}. Neither value was selected.")
