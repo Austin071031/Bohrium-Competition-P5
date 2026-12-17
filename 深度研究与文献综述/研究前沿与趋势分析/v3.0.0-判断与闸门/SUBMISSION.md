@@ -106,6 +106,25 @@ python3 "$SKILL/scripts/run.py"          # 2) 过闸门 + 独立复算 + 写 /ap
 | --- | --- | --- | --- |
 | `161952` | 已出分 | 60.3333 | v1.0.0 四类产物（离线抽取引擎） |
 | `163385` | evaluation_error（JudgeUnavailable） | 未出分 | v2.0.0 语料身份溯源 |
-| `166461` | 已提交（排队待出分） | 待出分 | v3.0.0 判断与闸门：Agent 语义标注 + 逐字/页码闸门 + 独立复算 + 拒收显式化 |
+| `166461` | 已出分（scored / final） | **59.3333** | v3.0.0 判断与闸门：Agent 语义标注 + 逐字/页码闸门 + 独立复算 + 拒收显式化 |
 
 - 提交包：`bundle_sha256=1e1c1f7ab2c7b0915e8d145d90bc7a7e30aa3fe286cca2ed64ecbd59462c9f84`，`bundle_bytes=243752`；提交时间 2026-12-16 17:52（北京时间）
+
+### 166461 查询与出分记录（北京时间 2026-12-17 15:16）
+
+```bash
+playground status --attempt-id 166461 --json
+```
+
+平台字段：`status=scored`、`resultsJson.harbor_status=scored`、`scoringState.scoreIsFinal=true`、`scoringState.state=final`、`score=59.3333`、`scoringDetails.total_score=59.333333`、`outcome=partial`、`parentAttemptId=null`。提交时间 2026-12-16 17:59:27（`createdAt=2026-12-16T09:59:27+00:00`），出分时间 2026-12-17 09:04:09（`updatedAt=2026-12-17T01:04:09+00:00`）。
+
+<!-- platform-verbatim attempt=166461 -->
+```
+scoringDetails.summary: Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.
+resultsJson: harbor_errors=0, harbor_reward=0.59333333, harbor_score=59.333333, harbor_status=scored, scored_by=playground-worker/harbor-lbg
+scorecard: harbor_replay_executed=1, harbor_reward=0.59333333, harbor_score=59.333333
+scoringState: scoreIsFinal=true, state=final, scoreMax=100, actionNeeded=false, overrideInEffect=false
+status=scored, outcome=partial, execStatus=completed, countsTowardQuota=false, authorId=a0516
+createdAt=2026-12-16T09:59:27+00:00, updatedAt=2026-12-17T01:04:09+00:00
+execLog: 无「未进入沙箱评测」「不扣次数」「unsupported Skill resource」「未收到提交包」「已被后续提交取代」任一记录；本题无 github_reason。
+```
