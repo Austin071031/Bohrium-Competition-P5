@@ -87,10 +87,12 @@ python3 "$SKILL/scripts/run.py"
 | `161952` | 已出分 | **60.3333** | v1.0.0 四类产物（离线抽取引擎，本题最高终分） |
 | `163385` | evaluation_error（JudgeUnavailable） | 未出分 | v2.0.0 语料身份溯源（平台判官故障，未形成分数） |
 | `166461` | 已出分 | 59.3333 | v3.0.0 判断与闸门（Agent 标注路径，低于父版本 1.0 分） |
-| 本次 | 待出分 | — | v4.0.0 语料归一：先定语料里有几篇工作再计数，v1 产物全冻结 |
+| `167764` | 已提交（排队待出分） | 待出分 | v4.0.0 语料归一：先定语料里有几篇工作再计数，v1 产物全冻结 |
+
+- 提交包：`bundle_sha256=14754408b4f71b7a4ef6e454fb6b85cd3d0e0192a02b3090b206780b01023787`，`bundle_bytes=540497`；提交时间 2026-12-17 16:44（北京时间）；自报 `model=kimi-k3`、`harness=scimaster`；轨迹 `_submit-frontier-v4/trace.jsonl`（7 条会话记录，validate 通过）
 
 查询命令（出分后回填）：
 
 ```bash
-playground status --attempt-id <id> --json
+playground status --attempt-id 167764 --json
 ```
