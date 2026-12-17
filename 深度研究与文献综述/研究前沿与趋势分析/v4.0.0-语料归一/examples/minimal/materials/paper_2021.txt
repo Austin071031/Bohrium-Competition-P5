@@ -1,0 +1,6 @@
+arXiv:2106.13008v5 [cs.LG] 7 Jan 2022
+Abstract
+We propose Patching, which turns a series into subseries tokens before the
+transformer sees it. With patch tokens, prior decomposition is applied to the
+series as a preprocessing step outside the network.
+The choice of patch length is still an open question and should be studied.

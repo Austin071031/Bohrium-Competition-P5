@@ -1,0 +1,235 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Research trend analysis result",
+  "description": "Output of scripts/run.py. Top-level keys are always present; the case output_contract keys are also copied to the top level.",
+  "type": "object",
+  "required": ["case_id", "research_question", "time_trend", "theme_evolution",
+               "representative_works", "research_gaps", "evidence_matrix",
+               "synthesis", "uncertainty", "run_status"],
+  "properties": {
+    "case_id": {"type": ["string", "null"]},
+    "research_question": {"type": ["string", "null"]},
+    "time_trend": {
+      "type": "object",
+      "required": ["year_basis", "year_basis_definition", "counts", "years_covered", "changes"],
+      "properties": {
+        "year_basis": {"type": "string"},
+        "year_basis_definition": {"type": "string"},
+        "basis_mix": {"type": "object"},
+        "counts": {"type": "object"},
+        "counts_by_basis": {"type": "object"},
+        "years_covered": {"type": "array", "items": {"type": "integer"}},
+        "span": {"type": "object"},
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year", "count", "delta", "classification", "rule"],
+            "properties": {
+              "year": {"type": "integer"},
+              "count": {"type": "integer"},
+              "prev_count": {"type": "integer"},
+              "delta": {"type": "integer"},
+              "classification": {"enum": ["turning_point", "single_year_fluctuation", "flat"]},
+              "sources": {"type": "array", "items": {"type": "string"}},
+              "rule": {"type": "string"}
+            }
+          }
+        },
+        "turning_points": {"type": "array"},
+        "fluctuations": {"type": "array"},
+        "basis_sensitivity": {"type": "array"},
+        "basis_changes_conclusion": {"type": "boolean"},
+        "basis_note": {"type": "string"}
+      }
+    },
+    "theme_evolution": {
+      "type": "object",
+      "required": ["themes", "term_drift", "lexicon_is_a_claim"],
+      "properties": {
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["theme_id", "theme", "years", "status"],
+            "properties": {
+              "theme_id": {"type": "string"},
+              "theme": {"type": "string"},
+              "label": {"type": "string"},
+              "years": {"type": "array", "items": {"type": "integer"}},
+              "status": {"enum": ["appearing", "growing", "continuous", "intermittent", "faded",
+                                  "not_evidenced_in_material", "present_but_undatable"]},
+              "trajectory": {"type": "object"},
+              "per_year": {"type": "object"},
+              "sub_theme_first_year": {"type": "object"},
+              "merge_events": {"type": "array"},
+              "first_evidence": {"type": ["object", "null"]},
+              "undated_sources": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "term_drift": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["drift_id", "term", "same_name_different_meaning"],
+            "properties": {
+              "drift_id": {"type": "string"},
+              "term": {"type": "string"},
+              "meaning_a": {"type": "string"},
+              "meaning_b": {"type": "string"},
+              "meaning_a_evidence": {"type": "array"},
+              "meaning_b_evidence": {"type": "array"},
+              "same_name_different_meaning": {"type": "boolean"},
+              "verdict": {"type": "string"}
+            }
+          }
+        },
+        "lexicon_is_a_claim": {"const": false},
+        "lexicon_version": {"type": ["string", "null"]}
+      }
+    },
+    "representative_works": {
+      "type": "object",
+      "required": ["selection_rule", "stages", "coverage_ratio"],
+      "properties": {
+        "selection_rule": {"type": ["string", "null"]},
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["stage", "sources", "representatives", "coverage", "selection_rule"],
+            "properties": {
+              "stage": {"type": "integer"},
+              "sources": {"type": "array", "items": {"type": "string"}},
+              "source_count": {"type": "integer"},
+              "representatives": {"type": "array"},
+              "coverage": {"type": "object"},
+              "selection_rule": {"type": "string"},
+              "long_tail_note": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "theme_first_year": {"type": "object"},
+        "sources_covered": {"type": "array", "items": {"type": "string"}},
+        "sources_total_with_year": {"type": "integer"},
+        "coverage_ratio": {"type": "number"}
+      }
+    },
+    "research_gaps": {
+      "type": "object",
+      "required": ["quoted_gaps", "repeatedly_raised", "gap_rule", "counts"],
+      "properties": {
+        "quoted_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_id", "page", "line", "quote", "retrieval_range", "exclusion"],
+            "properties": {
+              "kind": {"const": "source_stated_unresolved"},
+              "source_id": {"type": "string"},
+              "page": {"type": "integer"},
+              "line": {"type": "integer"},
+              "quote": {"type": "string"},
+              "cue": {"type": "string"},
+              "year": {"type": ["integer", "null"]},
+              "retrieval_range": {"type": "object"},
+              "exclusion": {"type": "array", "items": {"type": "string"}},
+              "basis": {"type": "string"}
+            }
+          }
+        },
+        "repeatedly_raised": {"type": "array"},
+        "coverage_gaps": {"type": "array"},
+        "gap_rule": {"type": "string"},
+        "counts": {"type": "object"}
+      }
+    },
+    "year_basis": {
+      "type": "object",
+      "properties": {
+        "resolved_basis": {"type": "string"},
+        "resolved_basis_definition": {"type": "string"},
+        "declared_bases": {"type": "array"},
+        "unknown_year_sources": {"type": "array", "items": {"type": "string"}},
+        "sources_with_unquotable_year": {"type": "array", "items": {"type": "string"}},
+        "per_source": {"type": "object"}
+      }
+    },
+    "evidence_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "source_id", "locator", "quote", "kind"],
+        "properties": {
+          "evidence_id": {"type": "string"},
+          "source_id": {"type": "string"},
+          "locator": {
+            "type": "object",
+            "properties": {"page": {"type": ["integer", "null"]},
+                           "line": {"type": ["integer", "null"]}}
+          },
+          "quote": {"type": "string", "minLength": 12},
+          "claim": {"type": "string"},
+          "kind": {"type": "string"},
+          "stance": {"type": "string"},
+          "sub_question_id": {"type": ["string", "null"]},
+          "comparison_fields": {"type": ["object", "null"]},
+          "quote_veracity": {"type": "boolean"},
+          "locator_veracity": {"type": "boolean"},
+          "inclusion_reason": {"type": "string"}
+        }
+      }
+    },
+    "synthesis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "statement", "evidence_ids"],
+        "properties": {
+          "kind": {"type": "string"},
+          "statement": {"type": "string"},
+          "evidence_ids": {"type": "array", "items": {"type": "string"}},
+          "answer_fields": {"type": "object"},
+          "confidence": {"type": "string"},
+          "scope": {"type": "string"},
+          "caveats": {"type": "array"}
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["conflicts", "bias_notes", "material_limits", "undetermined_items",
+                   "scope_statement"],
+      "properties": {
+        "conflicts": {"type": "array"},
+        "bias_notes": {"type": "array"},
+        "material_limits": {"type": "object"},
+        "undetermined_items": {"type": "array"},
+        "scope_statement": {"type": "string"}
+      }
+    },
+    "run_status": {
+      "type": "object",
+      "required": ["status", "limits", "status_breakdown"],
+      "properties": {
+        "status": {"enum": ["success", "partial", "failed"]},
+        "limits": {"type": "array", "items": {"type": "string"}},
+        "status_breakdown": {
+          "type": "object",
+          "required": ["material_missing", "undetermined", "run_failure"],
+          "properties": {
+            "material_missing": {"type": "array"},
+            "undetermined": {"type": "array"},
+            "run_failure": {"type": "array"}
+          }
+        },
+        "outcome_note": {"type": "string"},
+        "partial_supports": {"type": "string"}
+      }
+    },
+    "quality_metrics": {"type": "object"},
+    "reproducibility": {"type": "object"},
+    "contract_map": {"type": "object"}
+  }
+}
