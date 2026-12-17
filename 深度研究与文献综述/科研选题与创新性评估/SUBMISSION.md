@@ -37,11 +37,7 @@
 | rank | 17 |
 | 上一名差距 | 0.67（rank 16，白露霜，score 66.67，attempts 1） |
 | 下一名差距 | 0.33（rank 18，陈勇润，score 65.67，attempts 8） |
-| 查询时间（北京时间） | 2026-12-16 17:33 |
-
-- 榜单来源：`GET https://play.bohrium.com/api/leaderboard?challenge_id=challenge-041f89c5`，返回 38 行；本账号行 `userId a0516` / 显示名 `A0516`，rank 17，score 66.0，attempts 1。榜单分 66 与仓库最高终分 66 一致。
-- 附加分：平台未返回 `github_reason: not_found`；仓库保持私有，本题未领 GitHub 公开链接 5 分附加分。不改仓库可见性，也不据此重交。
-- attempt 列表：`playground attempt list --challenge-id challenge-041f89c5 --limit 100 --json` 返回 3 条（`163412`、`163408`、`161976`），`next_cursor` 为 null；三个号都已写在对应版本目录，无仓库外 attempt，未新建 `提交登记说明.md`。
+| 查询时间（北京时间） | 2026-12-17 15:25 |
 
 ## A/B 验证摘要（本地真实材料，不进提交包）
 

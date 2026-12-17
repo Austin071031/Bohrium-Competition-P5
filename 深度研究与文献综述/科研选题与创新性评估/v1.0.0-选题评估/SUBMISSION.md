@@ -110,7 +110,7 @@ python3 "$SKILL/scripts/run.py"
 ### 提交记录（北京时间 2026-12-14 17:39 提交，2026-12-15 00:43 更新）
 
 - 命令：`playground submit --challenge-id challenge-041f89c5 --bundle playground-arm-v1.0.0.zip --raw-messages native_trace.jsonl --model deepseek-v4.1-flash-1017 --harness "DeepSeek Harness"`
-- 查分命令：`playground status --attempt-id 161976 --json`（北京时间 2026-12-16 17:33 复核，只查一次；`status: pending_review`、`harbor_status: evaluation_error`、`non_scored_subtype: evaluation_error`、`scoreIsFinal: false`、`state: failed`，分类与得分不变：evaluation_error，得分无，外层 `score: 0` 不是 0 分）
+- 查分命令：`playground status --attempt-id 161976 --json`（北京时间 2026-12-17 15:25 复核，只查一次；`status: pending_review`、`harbor_status: evaluation_error`、`non_scored_subtype: evaluation_error`、`scoreIsFinal: false`、`state: failed`，分类与得分不变：evaluation_error，得分无，外层 `score: 0` 不是 0 分）
 - attempt_id：`161976`；attempt_url：https://play.bohrium.com/#challenge/challenge-041f89c5
 - 包：`bundle_sha256 d29b43ae700fe4f721df92b6e91821b39daf33998d2ee448e113831f9f461b59`，`bytes 1355045`，`entries 35`
 - 轨迹：`native_trace_sha256 26967e08f2b30ce70a7359574bec2205a420a0855ae97fecf3e845541c35513b`，`bytes 1200153`，380 个可用事件

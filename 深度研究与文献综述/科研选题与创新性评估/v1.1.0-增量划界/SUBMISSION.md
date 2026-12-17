@@ -65,7 +65,7 @@ DONE: /tmp/o/result.json  decision=revise  works=4  contributions=5
 
 ### 提交记录（北京时间 2026-12-15 10:15 提交，2026-12-15 17:54 更新）
 
-- 查分命令：`playground status --attempt-id 163412 --json`（北京时间 2026-12-16 17:33 查询，只查一次）
+- 查分命令：`playground status --attempt-id 163412 --json`（北京时间 2026-12-17 15:25 查询，只查一次）
 - attempt_id：`163412`；attempt_url：https://play.bohrium.com/#challenge/challenge-041f89c5
 - 包：`bundle_sha256 88661606b8b603d6116a35ad0b1a30f106af387c611749ea296056a1fcfb3495`，`bytes 41277`
 - 提交分支：`main`（题目目录 `v1.1.0-增量划界/`）
@@ -106,7 +106,7 @@ Standalone evaluation failed: JudgeUnavailable
 
 <!-- platform-verbatim-end attempt=163412 -->
 
-## 成绩回写（2026-12-16 17:33 北京时间）
+## 成绩回写（2026-12-17 15:25 北京时间）
 
 | Attempt ID | 状态 | 得分 | 查询命令 |
 | --- | --- | --- | --- |

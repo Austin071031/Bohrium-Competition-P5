@@ -66,7 +66,7 @@ DONE: /tmp/o/result.json  verdict=blocked  premises=14  supported=10
 ### 提交记录（北京时间 2026-12-15 10:13 提交，2026-12-15 16:00 出分）
 
 - 命令：`playground submit --challenge-id challenge-041f89c5 --bundle playground-arm.zip --trace trace.jsonl`
-- 查分命令：`playground status --attempt-id 163408 --json`（北京时间 2026-12-16 17:33 查询，只查一次）
+- 查分命令：`playground status --attempt-id 163408 --json`（北京时间 2026-12-17 15:25 查询，只查一次）
 - attempt_id：`163408`；attempt_url：https://play.bohrium.com/#challenge/challenge-041f89c5
 - 包：`bundle_sha256 76b841e04a9173bc32b0f684ca4ada757525b6cd24eb889cbf22b9ec0b1f3ed0`，`bytes 50237`
 - 提交分支：`main`（题目目录 `v1.1.0-前提闸门/`）
@@ -97,7 +97,7 @@ execLog 为空（无预检失败 / 缺包 / 被取代记录）。
 
 <!-- platform-verbatim-end attempt=163408 -->
 
-## 成绩回写（2026-12-16 17:33 北京时间）
+## 成绩回写（2026-12-17 15:25 北京时间）
 
 | Attempt ID | 状态 | 得分 | 查询命令 |
 | --- | --- | --- | --- |
