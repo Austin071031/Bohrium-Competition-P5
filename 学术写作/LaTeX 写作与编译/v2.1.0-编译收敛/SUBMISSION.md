@@ -31,7 +31,7 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
 | 得分 | 54.6667 / 100 |
 | 提交时间（北京时间） | 2026-12-15 14:35 |
 | 出分时间（北京时间） | 2026-12-16 01:00（`updatedAt` 2026-12-15T17:00:05Z） |
-| 查询时间（北京时间） | 2026-12-16 10:31 |
+| 查询时间（北京时间） | 2026-12-18 10:31 |
 | 查询命令 | `playground status --attempt-id 163899 --json` |
 | 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 包 | `bundle-clean.zip`，sha256 `670d019c67ee566ecebc470b8ac45b35a02476ec493f23023a29e7296952c83c`，47795 字节，27 条 |

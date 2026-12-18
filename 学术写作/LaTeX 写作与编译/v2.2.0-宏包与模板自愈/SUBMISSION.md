@@ -50,8 +50,11 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | `166011`（v2.2.0-宏包与模板自愈） |
-| 状态 | 已提交，排队中（`status: submitted`，`scoreIsFinal: false`，`scoringState.state: queued`，`score` 0 不是终分） |
+| 状态 | 预检失败（`status: pending_review`，`execStatus: failed`，`scoringState.state: failed`，`scoreIsFinal: false`）。`execLog` 含「未进入沙箱评测」「不扣次数」与 `unsupported Skill resource: synj.cls`。`score` 0 不是终分 |
+| 得分 | —（预检失败，不计 0 分） |
 | 提交时间（北京时间） | 2026-12-16 12:12（`createdAt` 2026-12-16T04:12:08Z） |
+| 状态更新（北京时间） | 2026-12-17 04:32（`updatedAt` 2026-12-16T20:32:14Z） |
+| 查询时间（北京时间） | 2026-12-18 10:31 |
 | 包 | `bundle-clean.zip`，sha256 `9d07dc707315de0654d0a376924441068e2cdd66e157f2000e6027cd1b72974c`，60155 字节，28 条目 |
 | 查询命令 | `playground status --attempt-id 166011 --json` |
 
@@ -67,14 +70,14 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
   "bundleStatus": null,
   "challengeId": "product-arena-07-865de7e4",
   "challengeOrigin": "community",
-  "changelog": null,
+  "changelog": "【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/examples/synthetic/synj.cls 属于不支持的文件类型（unsupported Skill resource: synj.cls）。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。",
   "computeRequest": null,
   "countsTowardQuota": false,
   "cpuHours": null,
   "createdAt": "2026-12-16T04:12:08+00:00",
   "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
-  "execLog": null,
-  "execStatus": null,
+  "execLog": "【未进入沙箱评测 · 格式不匹配（不扣次数）】提交格式不匹配（预检未通过）：outputs/examples/synthetic/synj.cls 属于不支持的文件类型（unsupported Skill resource: synj.cls）。本次未走完完整评测，不扣除您的提交次数，请修正格式后重新提交。",
+  "execStatus": "failed",
   "figures": [],
   "forkCount": 0,
   "harness": "cursor-agent",
@@ -91,23 +94,16 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
   "score": 0,
   "scorecard": null,
   "scoringDetails": null,
-  "scoringQueue": {
-    "notReceivedAfterMinutes": 30,
-    "queuePosition": 1055,
-    "stage": "queued",
-    "submittedAt": "2026-12-16T04:12:08+00:00",
-    "waitingSeconds": 21,
-    "workerReceivedAt": null
-  },
+  "scoringQueue": null,
   "scoringState": {
-    "actionNeeded": false,
+    "actionNeeded": null,
     "displayScore": null,
     "overrideInEffect": false,
     "provisionalScore": null,
     "scoreIsFinal": false,
     "scoreMax": 100,
-    "state": "queued",
-    "workerStatus": "queued",
+    "state": "failed",
+    "workerStatus": null,
     "zeroEvidence": {},
     "zeroReason": null
   },
@@ -115,11 +111,11 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
   "scriptPath": null,
   "seriesId": null,
   "skills": [],
-  "status": "submitted",
+  "status": "pending_review",
   "stuckAt": null,
   "traceCount": 0,
   "type": "agent",
-  "updatedAt": "2026-12-16T04:12:08+00:00",
+  "updatedAt": "2026-12-16T20:32:14+00:00",
   "upvotes": 0,
   "validatorResult": null,
   "version": null,
