@@ -16,16 +16,17 @@ check editability, style correspondence and geometry→data round-trip.
 ```bash
 SKILL=/skills/weekly-skill
 [ -d "$SKILL" ] || SKILL="$(cd "$(dirname "$0")" && pwd)"
-python3 "$SKILL/recover.py"
+python3 "$SKILL/digitize.py"
 ```
 
-The script auto-discovers the inputs under `/input` and writes the result to
-`/app/output`. The submission landing path is `/app/submission/SKILL.md`.
+`digitize.py` is the contest-fixed entry; it forwards to `recover.py`, the
+implementation. The script auto-discovers the inputs under `/input` and writes
+the result to `/app/output`. The submission landing path is `/app/submission/SKILL.md`.
 It also accepts three positional arguments — image path, `meta.json` path,
 output directory — for the contest-fixed CLI, e.g.:
 
 ```bash
-python3 "$SKILL/recover.py" /input/figure.png /input/meta.json /app/output
+python3 "$SKILL/digitize.py" /input/figure.png /input/meta.json /app/output
 ```
 
 ## Runtime contract

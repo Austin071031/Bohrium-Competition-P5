@@ -68,7 +68,7 @@ def main():
         render_fixture(spec, d)
         image = d / "figure.jpg" if (d / "figure.jpg").exists() else d / "figure.png"
         out = d / "out"
-        r = subprocess.run([sys.executable, str(SKILL / "recover.py"), str(image), str(d / "meta.json"), str(out)],
+        r = subprocess.run([sys.executable, str(SKILL / "digitize.py"), str(image), str(d / "meta.json"), str(out)],
                            capture_output=True, text=True)
         check(f"{name}:exit0", r.returncode == 0, r.stderr[-300:])
         res = json.loads((out / "result.json").read_text(encoding="utf-8"))
@@ -158,7 +158,7 @@ def main():
             zout = d / "zero_out"
             env = dict(os.environ, CURVE_INPUT_DIR=str(d), CURVE_OUTPUT_DIR=str(zout),
                        PYTHONDONTWRITEBYTECODE="1")
-            zr = subprocess.run([sys.executable, str(SKILL / "recover.py")], capture_output=True, text=True, env=env)
+            zr = subprocess.run([sys.executable, str(SKILL / "digitize.py")], capture_output=True, text=True, env=env)
             check(f"{name}:zero_arg_exit0", zr.returncode == 0, zr.stderr[-300:])
             check(f"{name}:zero_arg_outputs", (zout / "result.json").is_file() and (zout / "data.csv").is_file())
     print(f"\nRESULT: PASS {PASS} / FAIL {FAIL}")

@@ -12,7 +12,7 @@ python3 "$SKILL/scripts/make_fixtures.py" /app/work/examples
 Then, for example:
 
 ```bash
-python3 "$SKILL/recover.py" /app/work/examples/log_y/figure.png \
+python3 "$SKILL/digitize.py" /app/work/examples/log_y/figure.png \
   /app/work/examples/log_y/meta.json /app/work/examples/log_y/out
 ```
 

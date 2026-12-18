@@ -40,7 +40,7 @@ ElementTree and uses only the SVG, `data.csv` and `render_contract.json`. It
 checks E (no raster/base64/foreignObject, real text, vector series), S
 (ticks/labels/legend/colours/spines/grid/title) and R (geometry mapped back
 to data and compared point by point). A failed audit downgrades success to
-partial in `recover.py`.
+partial in `digitize.py`/`recover.py`.
 
 ## D. What is not claimed
 

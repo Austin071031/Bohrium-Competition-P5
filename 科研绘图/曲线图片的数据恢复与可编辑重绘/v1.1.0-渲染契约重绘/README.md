@@ -6,9 +6,10 @@ redraw a testable contract.
 ```bash
 SKILL=/skills/weekly-skill
 [ -d "$SKILL" ] || SKILL="$(cd "$(dirname "$0")" && pwd)"
-python3 "$SKILL/recover.py"
+python3 "$SKILL/digitize.py"
 ```
 
+`digitize.py` is the contest-fixed entry and forwards to `recover.py`.
 Inputs are auto-discovered under `/input`; outputs go to `/app/output`.
 
 ## Outputs

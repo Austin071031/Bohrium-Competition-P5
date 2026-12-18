@@ -19,6 +19,7 @@
   grouped/log/negative bars; JPG; markers/dashed.
 - Output contract handling: case.json case_id/output_contract first; every
   contract field at the top level of result.json with its declared value.
+- Added the contest-fixed `digitize.py` entry (forwards to `recover.py`), so both the fixed `digitize.py IMAGE META OUTDIR` call and the zero-argument form work.
 - SKILL.md first command is directly runnable (weekly-skill fallback, zero
   arguments); fixed three-argument CLI kept.
 - Added Pillow-only synthetic fixture generator and 163-check selftest.

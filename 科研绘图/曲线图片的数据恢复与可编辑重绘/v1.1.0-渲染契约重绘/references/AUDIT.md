@@ -48,6 +48,6 @@ mapping failure is an issue.
 ## Verdict
 
 `verdict` is `pass` only when the SVG is raster-free and there are no issues.
-`recover.py` sets final `status` to `success` only if the measurement status
+`digitize.py` (which forwards to `recover.py`) sets final `status` to `success` only if the measurement status
 was success **and** the audit verdict is pass; otherwise `partial`, with the
 audit issues in `uncertainty`.

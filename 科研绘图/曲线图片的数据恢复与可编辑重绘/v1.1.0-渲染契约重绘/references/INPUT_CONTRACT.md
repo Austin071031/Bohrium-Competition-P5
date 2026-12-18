@@ -60,7 +60,7 @@ nested `output_contract` mirrors the values. With no contract, use
   "audit": "audit.json",
   "summary": {"data_rows": 803, "series_names": ["control", "treated"]},
   "uncertainty": [],
-  "run": {"script": "recover.py", "exit_code": 0}
+  "run": {"script": "digitize.py", "exit_code": 0}
 }
 ```
 

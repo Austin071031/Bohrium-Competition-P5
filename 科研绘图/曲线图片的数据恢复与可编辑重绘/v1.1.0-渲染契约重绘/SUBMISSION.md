@@ -12,7 +12,7 @@
 
 ## 好作品
 
-- **一条命令**：`SKILL=/skills/weekly-skill; [ -d "$SKILL" ] || ...; python3 "$SKILL/recover.py"`。
+- **一条命令**：`SKILL=/skills/weekly-skill; [ -d "$SKILL" ] || ...; python3 "$SKILL/digitize.py"`。
   无参数自动发现 `/input`、写 `/app/output`；同时保留固定三参数 CLI。
 - **契约优先**：`case.json` 的 `case_id`/`output_contract` 优先；`result.json`
   每个契约字段都在**顶层**保留声明值（相对路径），嵌套 `output_contract`
@@ -30,7 +30,7 @@
 - **状态诚实**：只有测量 status 为 success 且 audit verdict 为 pass 才
   报 success；否则降为 partial，并把 audit issues 写入 uncertainty。
 - **独立文件**：B 的技能树与 A 方向零共享文件（独立模块名、独立
-  `recover.py`、独立契约/审计模块），不是 A 的打包副本。
+  `digitize.py`/`recover.py`、独立契约/审计模块），不是 A 的打包副本。
 - **可复现**：内置 Pillow 合成示例与 `scripts/audit_selftest.py`；不需要
   matplotlib/pandas/scipy，不需要网络。
 

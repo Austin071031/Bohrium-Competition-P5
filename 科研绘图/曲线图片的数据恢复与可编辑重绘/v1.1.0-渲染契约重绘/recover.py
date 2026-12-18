@@ -75,7 +75,7 @@ def _empty_outputs(outdir, case_id, contract, reason):
                              "render_contract.json": "render_contract.json",
                              "audit.json": "audit.json"}}
     write_result(outdir, case_id, "partial", contract, summary, [reason],
-                 {"script": "recover.py", "exit_code": 0, "python": sys.version.split()[0]},
+                 {"script": "digitize.py", "exit_code": 0, "python": sys.version.split()[0]},
                  extra={"render_contract": "render_contract.json", "audit": "audit.json"})
     rr = json.loads((outdir / "result.json").read_text(encoding="utf-8"))
     rr.setdefault("outputs", {})["render_contract.json"] = str(outdir / "render_contract.json")
@@ -216,7 +216,7 @@ def main(argv):
         }
         (outdir / "metrology.json").write_text(json.dumps(metrology, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         log.append(f"rows={data_rows} status={final_status} audit={audit.get('verdict')} reasons={reasons}")
-        run_info = {"script": "recover.py", "exit_code": 0, "python": sys.version.split()[0],
+        run_info = {"script": "digitize.py", "exit_code": 0, "python": sys.version.split()[0],
                     "numpy": np.__version__, "argv": argv}
         write_result(outdir, case_id, final_status, contract, summary, uncertainty, run_info,
                      extra={"render_contract": "render_contract.json", "audit": "audit.json"},
