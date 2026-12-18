@@ -87,12 +87,28 @@ python3 "$SKILL/scripts/run.py"
 | `161952` | 已出分 | **60.3333** | v1.0.0 四类产物（离线抽取引擎，本题最高终分） |
 | `163385` | evaluation_error（JudgeUnavailable） | 未出分 | v2.0.0 语料身份溯源（平台判官故障，未形成分数） |
 | `166461` | 已出分 | 59.3333 | v3.0.0 判断与闸门（Agent 标注路径，低于父版本 1.0 分） |
-| `167764` | 已提交（排队待出分） | 待出分 | v4.0.0 语料归一：先定语料里有几篇工作再计数，v1 产物全冻结 |
+| `167764` | evaluation_error（RuntimeError，未形成分数） | 无 | v4.0.0 语料归一：先定语料里有几篇工作再计数，v1 产物全冻结 |
 
 - 提交包：`bundle_sha256=14754408b4f71b7a4ef6e454fb6b85cd3d0e0192a02b3090b206780b01023787`，`bundle_bytes=540497`；提交时间 2026-12-17 16:44（北京时间）；自报 `model=kimi-k3`、`harness=scimaster`；轨迹 `_submit-frontier-v4/trace.jsonl`（7 条会话记录，validate 通过）
 
-查询命令（出分后回填）：
+### 167764 查询记录（北京时间 2026-12-18 08:53）
 
 ```bash
 playground status --attempt-id 167764 --json
 ```
+
+平台字段：`status=pending_review`、`execStatus=failed`、`resultsJson.harbor_status=evaluation_error`、`resultsJson.non_scored_subtype=evaluation_error`、`scoringState.scoreIsFinal=false`、`scoringState.state=failed`、`harbor_errors=0`、`countsTowardQuota=false`（未扣出分额度）。外层 `score=0` 是失败占位，**不算 0 分**。
+
+<!-- platform-verbatim attempt=167764 -->
+```
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["/app/submission", "[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": false, "credential_values_omitted": [redacted]], "submission_sha256": "8432a7be08afe6192d0d2c187e7fa9322e99576737919959dbac18d1492c91a8", "files": 22}
+Standalone evaluation failed: RuntimeError
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+```
+
+包已入站（22 文件齐全），评测从未形成分数；`execLog` 无 traceback。同一 standalone 评测机制此前以 `JudgeUnavailable` 终止过 `163385`，本次以 `RuntimeError` 终止，均为平台侧判官失败，不是包缺陷（selftest 58/58、真实语料守成均在本地通过，包结构与出分的 v1/v3 同型）。提交时间 2026-12-17 16:44:30，失败时间 2026-12-17 16:55:15（北京时间）。
