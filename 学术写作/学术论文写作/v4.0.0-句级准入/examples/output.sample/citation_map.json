@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "key": "Smith2020",
+      "type": "article",
+      "author": "Smith, Jane and Ortiz, M.",
+      "authors": [
+        "Smith, Jane",
+        "Ortiz, M."
+      ],
+      "surnames": [
+        "Smith",
+        "Ortiz"
+      ],
+      "first_author_surname": "Smith",
+      "year": "2020",
+      "title": "A fixture protocol for NCM811 half cells",
+      "journal": "Journal of Fixture Studies",
+      "volume": "12",
+      "number": "",
+      "pages": "45-52",
+      "doi": "10.0000/fixture.2020.001",
+      "url": "",
+      "publisher": "",
+      "locator": "materials/references.bib:L1",
+      "missing_fields": []
+    },
+    {
+      "key": "Lee2021",
+      "type": "article",
+      "author": "Lee, A. and Chen, B.",
+      "authors": [
+        "Lee, A.",
+        "Chen, B."
+      ],
+      "surnames": [
+        "Lee",
+        "Chen"
+      ],
+      "first_author_surname": "Lee",
+      "year": "2021",
+      "title": "Capacity fade in layered oxide cathodes",
+      "journal": "Example Energy Letters",
+      "volume": "3",
+      "number": "",
+      "pages": "10-18",
+      "doi": "10.0000/fixture.2021.010",
+      "url": "",
+      "publisher": "",
+      "locator": "materials/references.bib:L11",
+      "missing_fields": []
+    }
+  ],
+  "bindings": [
+    {
+      "sentence_id": "S4",
+      "locator": "materials/experiment_notes.md:L4",
+      "raw": "Smith (2020)",
+      "style": "narrative",
+      "bib_key": "Smith2020",
+      "author": "Smith",
+      "year": "2020",
+      "doi": "10.0000/fixture.2020.001"
+    }
+  ],
+  "cited_keys": [
+    "Smith2020"
+  ],
+  "orphan_keys": [
+    "Lee2021"
+  ],
+  "issues": [
+    {
+      "kind": "orphan_reference",
+      "detail": "Lee2021",
+      "locator": "materials/references.bib:L11"
+    }
+  ]
+}

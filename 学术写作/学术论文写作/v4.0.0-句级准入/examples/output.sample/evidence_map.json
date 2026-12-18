@@ -1,0 +1,94 @@
+[
+  {
+    "id": "S1",
+    "section": "Methods",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L4",
+    "reason": "source sentence admitted verbatim",
+    "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil.",
+    "citations": []
+  },
+  {
+    "id": "S2",
+    "section": "Methods",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L4",
+    "reason": "source sentence admitted verbatim",
+    "text": "The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume).",
+    "citations": []
+  },
+  {
+    "id": "S3",
+    "section": "Methods",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L4",
+    "reason": "source sentence admitted verbatim",
+    "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+    "citations": []
+  },
+  {
+    "id": "S4",
+    "section": "Methods",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L4",
+    "reason": "source sentence admitted verbatim",
+    "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+    "citations": [
+      "Smith2020"
+    ]
+  },
+  {
+    "id": "S5",
+    "section": "Results",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L7",
+    "reason": "source sentence admitted verbatim",
+    "text": "Table 1 lists discharge capacities measured on the same batch of cells.",
+    "citations": []
+  },
+  {
+    "id": "S6",
+    "section": "Results",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L7",
+    "reason": "source sentence admitted verbatim",
+    "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+    "citations": []
+  },
+  {
+    "id": "S7",
+    "section": "Results",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L7",
+    "reason": "source sentence admitted verbatim",
+    "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+    "citations": []
+  },
+  {
+    "id": "S8",
+    "section": "Results",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L7",
+    "reason": "source sentence admitted verbatim",
+    "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+    "citations": []
+  },
+  {
+    "id": "S9",
+    "section": "Data Availability",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L10",
+    "reason": "source sentence admitted verbatim",
+    "text": "Raw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102.",
+    "citations": []
+  },
+  {
+    "id": "S10",
+    "section": "Data Availability",
+    "action": "admit",
+    "locator": "materials/experiment_notes.md:L10",
+    "reason": "source sentence admitted verbatim",
+    "text": "No additional external dataset DOI is provided in these materials.",
+    "citations": []
+  }
+]

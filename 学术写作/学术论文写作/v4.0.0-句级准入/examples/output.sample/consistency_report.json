@@ -1,0 +1,497 @@
+{
+  "tables": [
+    {
+      "id": "Table 1",
+      "source": "materials/results.csv",
+      "rows": 4,
+      "columns": [
+        "cycle",
+        "capacity_mAh_g",
+        "std",
+        "n",
+        "C_rate"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "recomputed_statistics": [
+    {
+      "source": "materials/results.csv",
+      "column": "cycle",
+      "statistic": "n",
+      "value": 4,
+      "variants": [
+        "4",
+        "4.0",
+        "4.00",
+        "4.000",
+        "4.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "cycle",
+      "statistic": "mean",
+      "value": 39.0,
+      "variants": [
+        "39",
+        "39.0",
+        "39.00",
+        "39.000",
+        "39.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "cycle",
+      "statistic": "sd",
+      "value": 46.33932814935207,
+      "variants": [
+        "46",
+        "46.3",
+        "46.339",
+        "46.3393",
+        "46.33932814935207",
+        "46.34"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "cycle",
+      "statistic": "min",
+      "value": 1.0,
+      "variants": [
+        "1",
+        "1.0",
+        "1.00",
+        "1.000",
+        "1.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "cycle",
+      "statistic": "max",
+      "value": 100.0,
+      "variants": [
+        "100",
+        "100.0",
+        "100.00",
+        "100.000",
+        "100.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "capacity_mAh_g",
+      "statistic": "n",
+      "value": 4,
+      "variants": [
+        "4",
+        "4.0",
+        "4.00",
+        "4.000",
+        "4.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "capacity_mAh_g",
+      "statistic": "mean",
+      "value": 185.25,
+      "variants": [
+        "185",
+        "185.2",
+        "185.25",
+        "185.250",
+        "185.2500"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "capacity_mAh_g",
+      "statistic": "sd",
+      "value": 16.520189667999176,
+      "variants": [
+        "16.5",
+        "16.52",
+        "16.520",
+        "16.520189667999176",
+        "16.5202",
+        "17"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "capacity_mAh_g",
+      "statistic": "min",
+      "value": 168.0,
+      "variants": [
+        "168",
+        "168.0",
+        "168.00",
+        "168.000",
+        "168.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "capacity_mAh_g",
+      "statistic": "max",
+      "value": 205.0,
+      "variants": [
+        "205",
+        "205.0",
+        "205.00",
+        "205.000",
+        "205.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "std",
+      "statistic": "n",
+      "value": 4,
+      "variants": [
+        "4",
+        "4.0",
+        "4.00",
+        "4.000",
+        "4.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "std",
+      "statistic": "mean",
+      "value": 4.5,
+      "variants": [
+        "4",
+        "4.5",
+        "4.50",
+        "4.500",
+        "4.5000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "std",
+      "statistic": "sd",
+      "value": 1.2909944487358056,
+      "variants": [
+        "1",
+        "1.29",
+        "1.2909944487358056",
+        "1.291",
+        "1.2910",
+        "1.3"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "std",
+      "statistic": "min",
+      "value": 3.0,
+      "variants": [
+        "3",
+        "3.0",
+        "3.00",
+        "3.000",
+        "3.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "std",
+      "statistic": "max",
+      "value": 6.0,
+      "variants": [
+        "6",
+        "6.0",
+        "6.00",
+        "6.000",
+        "6.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "n",
+      "statistic": "n",
+      "value": 4,
+      "variants": [
+        "4",
+        "4.0",
+        "4.00",
+        "4.000",
+        "4.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "n",
+      "statistic": "mean",
+      "value": 3.0,
+      "variants": [
+        "3",
+        "3.0",
+        "3.00",
+        "3.000",
+        "3.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "n",
+      "statistic": "sd",
+      "value": 0.0,
+      "variants": [
+        ".0",
+        ".00",
+        ".000",
+        ".0000",
+        "0",
+        "0.0",
+        "0.00",
+        "0.000",
+        "0.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "n",
+      "statistic": "min",
+      "value": 3.0,
+      "variants": [
+        "3",
+        "3.0",
+        "3.00",
+        "3.000",
+        "3.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "n",
+      "statistic": "max",
+      "value": 3.0,
+      "variants": [
+        "3",
+        "3.0",
+        "3.00",
+        "3.000",
+        "3.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "C_rate",
+      "statistic": "n",
+      "value": 4,
+      "variants": [
+        "4",
+        "4.0",
+        "4.00",
+        "4.000",
+        "4.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "C_rate",
+      "statistic": "mean",
+      "value": 0.1,
+      "variants": [
+        ".1",
+        ".10",
+        ".100",
+        ".1000",
+        "0",
+        "0.1",
+        "0.10",
+        "0.100",
+        "0.1000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "C_rate",
+      "statistic": "sd",
+      "value": 0.0,
+      "variants": [
+        ".0",
+        ".00",
+        ".000",
+        ".0000",
+        "0",
+        "0.0",
+        "0.00",
+        "0.000",
+        "0.0000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "C_rate",
+      "statistic": "min",
+      "value": 0.1,
+      "variants": [
+        ".1",
+        ".10",
+        ".100",
+        ".1000",
+        "0",
+        "0.1",
+        "0.10",
+        "0.100",
+        "0.1000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "column": "C_rate",
+      "statistic": "max",
+      "value": 0.1,
+      "variants": [
+        ".1",
+        ".10",
+        ".100",
+        ".1000",
+        "0",
+        "0.1",
+        "0.10",
+        "0.100",
+        "0.1000"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "columns": [
+        "cycle",
+        "capacity_mAh_g"
+      ],
+      "statistic": "pearson_r",
+      "value": -0.9291982824007349,
+      "variants": [
+        "-0.9",
+        "-0.929",
+        "-0.9291982824007349",
+        "-0.9292",
+        "-0.93",
+        "-1",
+        "−0.9",
+        "−0.929",
+        "−0.9292",
+        "−0.93",
+        "−1"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "columns": [
+        "cycle",
+        "capacity_mAh_g"
+      ],
+      "statistic": "r_squared",
+      "value": 0.8634094480164758,
+      "variants": [
+        ".86",
+        ".863",
+        ".8634",
+        ".9",
+        "0.86",
+        "0.863",
+        "0.8634",
+        "0.8634094480164758",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "columns": [
+        "cycle",
+        "std"
+      ],
+      "statistic": "pearson_r",
+      "value": 0.9305101370654811,
+      "variants": [
+        ".9",
+        ".93",
+        ".9305",
+        ".931",
+        "0.9",
+        "0.93",
+        "0.9305",
+        "0.9305101370654811",
+        "0.931",
+        "1"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "columns": [
+        "cycle",
+        "std"
+      ],
+      "statistic": "r_squared",
+      "value": 0.8658491151816204,
+      "variants": [
+        ".8658",
+        ".866",
+        ".87",
+        ".9",
+        "0.8658",
+        "0.8658491151816204",
+        "0.866",
+        "0.87",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "columns": [
+        "capacity_mAh_g",
+        "std"
+      ],
+      "statistic": "pearson_r",
+      "value": -0.789279311816209,
+      "variants": [
+        "-0.789",
+        "-0.789279311816209",
+        "-0.7893",
+        "-0.79",
+        "-0.8",
+        "-1",
+        "−0.789",
+        "−0.7893",
+        "−0.79",
+        "−0.8",
+        "−1"
+      ]
+    },
+    {
+      "source": "materials/results.csv",
+      "columns": [
+        "capacity_mAh_g",
+        "std"
+      ],
+      "statistic": "r_squared",
+      "value": 0.6229618320610685,
+      "variants": [
+        ".6",
+        ".62",
+        ".623",
+        ".6230",
+        "0.6",
+        "0.62",
+        "0.6229618320610685",
+        "0.623",
+        "0.6230",
+        "1"
+      ]
+    }
+  ],
+  "dangling_references": [],
+  "incomplete_bibliography": []
+}

@@ -1,0 +1,1648 @@
+{
+  "case_id": "example-manuscript-01",
+  "output_contract": {
+    "case_id": "example-manuscript-01",
+    "target_product": {
+      "path": "manuscript.md",
+      "format": "markdown",
+      "sections_present": [
+        "Abstract",
+        "Introduction",
+        "Methods",
+        "Results",
+        "Discussion",
+        "Conclusion",
+        "References",
+        "Data Availability"
+      ],
+      "sections_missing": [],
+      "section_modes": {
+        "Abstract": "derived_extractive",
+        "Introduction": "derived_extractive",
+        "Methods": "admitted",
+        "Results": "admitted+table",
+        "Discussion": "derived_extractive",
+        "Conclusion": "derived_extractive",
+        "References": "rendered",
+        "Data Availability": "admitted"
+      },
+      "tables": [
+        {
+          "id": "Table 1",
+          "source": "materials/results.csv",
+          "rows": 4
+        }
+      ],
+      "figures": []
+    },
+    "fact_source_map": [
+      {
+        "claim_id": "S2",
+        "section": "Methods",
+        "locator": "materials/experiment_notes.md:L4",
+        "text": "The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume).",
+        "kind": "numeric",
+        "source": "materials/experiment_notes.md:L4",
+        "citations": [],
+        "reason": "source sentence admitted verbatim"
+      },
+      {
+        "claim_id": "S3",
+        "section": "Methods",
+        "locator": "materials/experiment_notes.md:L4",
+        "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+        "kind": "numeric",
+        "source": "materials/experiment_notes.md:L4",
+        "citations": [],
+        "reason": "source sentence admitted verbatim"
+      },
+      {
+        "claim_id": "S4",
+        "section": "Methods",
+        "locator": "materials/experiment_notes.md:L4",
+        "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+        "kind": "numeric",
+        "source": "materials/experiment_notes.md:L4",
+        "citations": [
+          "Smith2020"
+        ],
+        "reason": "source sentence admitted verbatim"
+      },
+      {
+        "claim_id": "S6",
+        "section": "Results",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "numeric",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "source sentence admitted verbatim"
+      },
+      {
+        "claim_id": "S7",
+        "section": "Results",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "numeric",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "source sentence admitted verbatim"
+      },
+      {
+        "claim_id": "S8",
+        "section": "Results",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+        "kind": "numeric",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "source sentence admitted verbatim"
+      },
+      {
+        "claim_id": "S9",
+        "section": "Data Availability",
+        "locator": "materials/experiment_notes.md:L10",
+        "text": "Raw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102.",
+        "kind": "numeric",
+        "source": "materials/experiment_notes.md:L10",
+        "citations": [],
+        "reason": "source sentence admitted verbatim"
+      },
+      {
+        "claim_id": "derived:Abstract",
+        "section": "Abstract",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "claim_id": "derived:Abstract",
+        "section": "Abstract",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "claim_id": "derived:Abstract",
+        "section": "Abstract",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "claim_id": "derived:Abstract",
+        "section": "Abstract",
+        "locator": "materials/experiment_notes.md:L4",
+        "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil.",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L4",
+        "citations": [],
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "claim_id": "derived:Introduction",
+        "section": "Introduction",
+        "locator": "materials/experiment_notes.md:L4",
+        "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L4",
+        "citations": [
+          {
+            "raw": "Smith (2020)",
+            "key": "",
+            "surname": "Smith",
+            "year": "2020",
+            "style": "narrative"
+          }
+        ],
+        "reason": "extractive introduction: admitted material sentences reused verbatim"
+      },
+      {
+        "claim_id": "derived:Introduction",
+        "section": "Introduction",
+        "locator": "materials/experiment_notes.md:L4",
+        "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L4",
+        "citations": [],
+        "reason": "extractive introduction: admitted material sentences reused verbatim"
+      },
+      {
+        "claim_id": "derived:Discussion",
+        "section": "Discussion",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+      },
+      {
+        "claim_id": "derived:Discussion",
+        "section": "Discussion",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+      },
+      {
+        "claim_id": "derived:Discussion",
+        "section": "Discussion",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+      },
+      {
+        "claim_id": "derived:Conclusion",
+        "section": "Conclusion",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive conclusion: admitted material sentences reused verbatim"
+      },
+      {
+        "claim_id": "derived:Conclusion",
+        "section": "Conclusion",
+        "locator": "materials/experiment_notes.md:L7",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+        "kind": "derived_extractive",
+        "source": "materials/experiment_notes.md:L7",
+        "citations": [],
+        "reason": "extractive conclusion: admitted material sentences reused verbatim"
+      }
+    ],
+    "version_boundary": {
+      "human_confirmation": [],
+      "material_gaps": [],
+      "exceptions": [],
+      "conflicts": [],
+      "held_count": 0
+    },
+    "status": "success",
+    "uncertainty": [
+      {
+        "type": "orphan_reference",
+        "detail": "Lee2021",
+        "locator": "materials/references.bib:L11"
+      }
+    ],
+    "sources": [
+      "examples/generate/task.md",
+      "examples/generate/case.json",
+      "/Users/austin/Desktop/玻尔竞赛/03 学术写作/sync-repo/学术写作/学术论文写作/v4.0.0-句级准入/examples/generate/materials/experiment_notes.md",
+      "/Users/austin/Desktop/玻尔竞赛/03 学术写作/sync-repo/学术写作/学术论文写作/v4.0.0-句级准入/examples/generate/materials/results.csv",
+      "/Users/austin/Desktop/玻尔竞赛/03 学术写作/sync-repo/学术写作/学术论文写作/v4.0.0-句级准入/examples/generate/materials/references.bib"
+    ],
+    "change_records": [
+      {
+        "id": "S1",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L4",
+        "section": "Methods",
+        "from_draft": false,
+        "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil."
+      },
+      {
+        "id": "S2",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L4",
+        "section": "Methods",
+        "from_draft": false,
+        "text": "The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume)."
+      },
+      {
+        "id": "S3",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L4",
+        "section": "Methods",
+        "from_draft": false,
+        "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C."
+      },
+      {
+        "id": "S4",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L4",
+        "section": "Methods",
+        "from_draft": false,
+        "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020)."
+      },
+      {
+        "id": "S5",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Results",
+        "from_draft": false,
+        "text": "Table 1 lists discharge capacities measured on the same batch of cells."
+      },
+      {
+        "id": "S6",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Results",
+        "from_draft": false,
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "id": "S7",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Results",
+        "from_draft": false,
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "id": "S8",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Results",
+        "from_draft": false,
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+      },
+      {
+        "id": "S9",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L10",
+        "section": "Data Availability",
+        "from_draft": false,
+        "text": "Raw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102."
+      },
+      {
+        "id": "S10",
+        "action": "admit",
+        "reason": "source sentence admitted verbatim",
+        "locator": "materials/experiment_notes.md:L10",
+        "section": "Data Availability",
+        "from_draft": false,
+        "text": "No additional external dataset DOI is provided in these materials."
+      },
+      {
+        "id": "derived:Abstract",
+        "action": "derived_extractive",
+        "reason": "extractive abstract: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Abstract",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "id": "derived:Abstract",
+        "action": "derived_extractive",
+        "reason": "extractive abstract: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Abstract",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "id": "derived:Abstract",
+        "action": "derived_extractive",
+        "reason": "extractive abstract: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Abstract",
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+      },
+      {
+        "id": "derived:Abstract",
+        "action": "derived_extractive",
+        "reason": "extractive abstract: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L4",
+        "section": "Abstract",
+        "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil."
+      },
+      {
+        "id": "derived:Introduction",
+        "action": "derived_extractive",
+        "reason": "extractive introduction: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L4",
+        "section": "Introduction",
+        "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020)."
+      },
+      {
+        "id": "derived:Introduction",
+        "action": "derived_extractive",
+        "reason": "extractive introduction: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L4",
+        "section": "Introduction",
+        "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C."
+      },
+      {
+        "id": "derived:Discussion",
+        "action": "derived_extractive",
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Discussion",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "id": "derived:Discussion",
+        "action": "derived_extractive",
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Discussion",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "id": "derived:Discussion",
+        "action": "derived_extractive",
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Discussion",
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+      },
+      {
+        "id": "derived:Conclusion",
+        "action": "derived_extractive",
+        "reason": "extractive conclusion: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Conclusion",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+      },
+      {
+        "id": "derived:Conclusion",
+        "action": "derived_extractive",
+        "reason": "extractive conclusion: admitted material sentences reused verbatim",
+        "locator": "materials/experiment_notes.md:L7",
+        "section": "Conclusion",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+      }
+    ],
+    "outcome": "success"
+  },
+  "status": "success",
+  "outcome": "success",
+  "status_reason": "Sentence-level admission gate wrote an editable manuscript; every admitted sentence has a source locator; held sentences and conflicts stay out of the chosen wording.",
+  "sources": [
+    "examples/generate/task.md",
+    "examples/generate/case.json",
+    "/Users/austin/Desktop/玻尔竞赛/03 学术写作/sync-repo/学术写作/学术论文写作/v4.0.0-句级准入/examples/generate/materials/experiment_notes.md",
+    "/Users/austin/Desktop/玻尔竞赛/03 学术写作/sync-repo/学术写作/学术论文写作/v4.0.0-句级准入/examples/generate/materials/results.csv",
+    "/Users/austin/Desktop/玻尔竞赛/03 学术写作/sync-repo/学术写作/学术论文写作/v4.0.0-句级准入/examples/generate/materials/references.bib"
+  ],
+  "uncertainty": [
+    {
+      "type": "orphan_reference",
+      "detail": "Lee2021",
+      "locator": "materials/references.bib:L11"
+    }
+  ],
+  "change_records": [
+    {
+      "id": "S1",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L4",
+      "section": "Methods",
+      "from_draft": false,
+      "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil."
+    },
+    {
+      "id": "S2",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L4",
+      "section": "Methods",
+      "from_draft": false,
+      "text": "The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume)."
+    },
+    {
+      "id": "S3",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L4",
+      "section": "Methods",
+      "from_draft": false,
+      "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C."
+    },
+    {
+      "id": "S4",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L4",
+      "section": "Methods",
+      "from_draft": false,
+      "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020)."
+    },
+    {
+      "id": "S5",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Results",
+      "from_draft": false,
+      "text": "Table 1 lists discharge capacities measured on the same batch of cells."
+    },
+    {
+      "id": "S6",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Results",
+      "from_draft": false,
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "id": "S7",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Results",
+      "from_draft": false,
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "id": "S8",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Results",
+      "from_draft": false,
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+    },
+    {
+      "id": "S9",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L10",
+      "section": "Data Availability",
+      "from_draft": false,
+      "text": "Raw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102."
+    },
+    {
+      "id": "S10",
+      "action": "admit",
+      "reason": "source sentence admitted verbatim",
+      "locator": "materials/experiment_notes.md:L10",
+      "section": "Data Availability",
+      "from_draft": false,
+      "text": "No additional external dataset DOI is provided in these materials."
+    },
+    {
+      "id": "derived:Abstract",
+      "action": "derived_extractive",
+      "reason": "extractive abstract: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Abstract",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "id": "derived:Abstract",
+      "action": "derived_extractive",
+      "reason": "extractive abstract: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Abstract",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "id": "derived:Abstract",
+      "action": "derived_extractive",
+      "reason": "extractive abstract: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Abstract",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+    },
+    {
+      "id": "derived:Abstract",
+      "action": "derived_extractive",
+      "reason": "extractive abstract: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L4",
+      "section": "Abstract",
+      "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil."
+    },
+    {
+      "id": "derived:Introduction",
+      "action": "derived_extractive",
+      "reason": "extractive introduction: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L4",
+      "section": "Introduction",
+      "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020)."
+    },
+    {
+      "id": "derived:Introduction",
+      "action": "derived_extractive",
+      "reason": "extractive introduction: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L4",
+      "section": "Introduction",
+      "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C."
+    },
+    {
+      "id": "derived:Discussion",
+      "action": "derived_extractive",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Discussion",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "id": "derived:Discussion",
+      "action": "derived_extractive",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Discussion",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "id": "derived:Discussion",
+      "action": "derived_extractive",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Discussion",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%."
+    },
+    {
+      "id": "derived:Conclusion",
+      "action": "derived_extractive",
+      "reason": "extractive conclusion: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Conclusion",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3)."
+    },
+    {
+      "id": "derived:Conclusion",
+      "action": "derived_extractive",
+      "reason": "extractive conclusion: admitted material sentences reused verbatim",
+      "locator": "materials/experiment_notes.md:L7",
+      "section": "Conclusion",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3)."
+    }
+  ],
+  "limits": [],
+  "target_product": {
+    "path": "manuscript.md",
+    "format": "markdown",
+    "sections_present": [
+      "Abstract",
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "References",
+      "Data Availability"
+    ],
+    "sections_missing": [],
+    "section_modes": {
+      "Abstract": "derived_extractive",
+      "Introduction": "derived_extractive",
+      "Methods": "admitted",
+      "Results": "admitted+table",
+      "Discussion": "derived_extractive",
+      "Conclusion": "derived_extractive",
+      "References": "rendered",
+      "Data Availability": "admitted"
+    },
+    "tables": [
+      {
+        "id": "Table 1",
+        "source": "materials/results.csv",
+        "rows": 4
+      }
+    ],
+    "figures": []
+  },
+  "fact_source_map": [
+    {
+      "claim_id": "S2",
+      "section": "Methods",
+      "locator": "materials/experiment_notes.md:L4",
+      "text": "The electrolyte was 1.0 M LiPF6 in EC/DMC (1:1 by volume).",
+      "kind": "numeric",
+      "source": "materials/experiment_notes.md:L4",
+      "citations": [],
+      "reason": "source sentence admitted verbatim"
+    },
+    {
+      "claim_id": "S3",
+      "section": "Methods",
+      "locator": "materials/experiment_notes.md:L4",
+      "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+      "kind": "numeric",
+      "source": "materials/experiment_notes.md:L4",
+      "citations": [],
+      "reason": "source sentence admitted verbatim"
+    },
+    {
+      "claim_id": "S4",
+      "section": "Methods",
+      "locator": "materials/experiment_notes.md:L4",
+      "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+      "kind": "numeric",
+      "source": "materials/experiment_notes.md:L4",
+      "citations": [
+        "Smith2020"
+      ],
+      "reason": "source sentence admitted verbatim"
+    },
+    {
+      "claim_id": "S6",
+      "section": "Results",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "numeric",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "source sentence admitted verbatim"
+    },
+    {
+      "claim_id": "S7",
+      "section": "Results",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "numeric",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "source sentence admitted verbatim"
+    },
+    {
+      "claim_id": "S8",
+      "section": "Results",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "kind": "numeric",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "source sentence admitted verbatim"
+    },
+    {
+      "claim_id": "S9",
+      "section": "Data Availability",
+      "locator": "materials/experiment_notes.md:L10",
+      "text": "Raw cycling files for this fixture batch are stored with the laboratory notebook entry LN-2026-1102.",
+      "kind": "numeric",
+      "source": "materials/experiment_notes.md:L10",
+      "citations": [],
+      "reason": "source sentence admitted verbatim"
+    },
+    {
+      "claim_id": "derived:Abstract",
+      "section": "Abstract",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "claim_id": "derived:Abstract",
+      "section": "Abstract",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "claim_id": "derived:Abstract",
+      "section": "Abstract",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "claim_id": "derived:Abstract",
+      "section": "Abstract",
+      "locator": "materials/experiment_notes.md:L4",
+      "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil.",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L4",
+      "citations": [],
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "claim_id": "derived:Introduction",
+      "section": "Introduction",
+      "locator": "materials/experiment_notes.md:L4",
+      "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L4",
+      "citations": [
+        {
+          "raw": "Smith (2020)",
+          "key": "",
+          "surname": "Smith",
+          "year": "2020",
+          "style": "narrative"
+        }
+      ],
+      "reason": "extractive introduction: admitted material sentences reused verbatim"
+    },
+    {
+      "claim_id": "derived:Introduction",
+      "section": "Introduction",
+      "locator": "materials/experiment_notes.md:L4",
+      "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L4",
+      "citations": [],
+      "reason": "extractive introduction: admitted material sentences reused verbatim"
+    },
+    {
+      "claim_id": "derived:Discussion",
+      "section": "Discussion",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "claim_id": "derived:Discussion",
+      "section": "Discussion",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "claim_id": "derived:Discussion",
+      "section": "Discussion",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "claim_id": "derived:Conclusion",
+      "section": "Conclusion",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive conclusion: admitted material sentences reused verbatim"
+    },
+    {
+      "claim_id": "derived:Conclusion",
+      "section": "Conclusion",
+      "locator": "materials/experiment_notes.md:L7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "kind": "derived_extractive",
+      "source": "materials/experiment_notes.md:L7",
+      "citations": [],
+      "reason": "extractive conclusion: admitted material sentences reused verbatim"
+    }
+  ],
+  "version_boundary": {
+    "human_confirmation": [],
+    "material_gaps": [],
+    "exceptions": [],
+    "conflicts": [],
+    "held_count": 0
+  },
+  "citation_map": {
+    "entries": [
+      {
+        "key": "Smith2020",
+        "type": "article",
+        "author": "Smith, Jane and Ortiz, M.",
+        "authors": [
+          "Smith, Jane",
+          "Ortiz, M."
+        ],
+        "surnames": [
+          "Smith",
+          "Ortiz"
+        ],
+        "first_author_surname": "Smith",
+        "year": "2020",
+        "title": "A fixture protocol for NCM811 half cells",
+        "journal": "Journal of Fixture Studies",
+        "volume": "12",
+        "number": "",
+        "pages": "45-52",
+        "doi": "10.0000/fixture.2020.001",
+        "url": "",
+        "publisher": "",
+        "locator": "materials/references.bib:L1",
+        "missing_fields": []
+      },
+      {
+        "key": "Lee2021",
+        "type": "article",
+        "author": "Lee, A. and Chen, B.",
+        "authors": [
+          "Lee, A.",
+          "Chen, B."
+        ],
+        "surnames": [
+          "Lee",
+          "Chen"
+        ],
+        "first_author_surname": "Lee",
+        "year": "2021",
+        "title": "Capacity fade in layered oxide cathodes",
+        "journal": "Example Energy Letters",
+        "volume": "3",
+        "number": "",
+        "pages": "10-18",
+        "doi": "10.0000/fixture.2021.010",
+        "url": "",
+        "publisher": "",
+        "locator": "materials/references.bib:L11",
+        "missing_fields": []
+      }
+    ],
+    "bindings": [
+      {
+        "sentence_id": "S4",
+        "locator": "materials/experiment_notes.md:L4",
+        "raw": "Smith (2020)",
+        "style": "narrative",
+        "bib_key": "Smith2020",
+        "author": "Smith",
+        "year": "2020",
+        "doi": "10.0000/fixture.2020.001"
+      }
+    ],
+    "cited_keys": [
+      "Smith2020"
+    ],
+    "orphan_keys": [
+      "Lee2021"
+    ],
+    "issues": [
+      {
+        "kind": "orphan_reference",
+        "detail": "Lee2021",
+        "locator": "materials/references.bib:L11"
+      }
+    ]
+  },
+  "completeness": {
+    "required_sections": [
+      "Abstract",
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "References",
+      "Data Availability"
+    ],
+    "sections_present": [
+      "Abstract",
+      "Introduction",
+      "Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "References",
+      "Data Availability"
+    ],
+    "sections_missing": [],
+    "section_modes": {
+      "Abstract": "derived_extractive",
+      "Introduction": "derived_extractive",
+      "Methods": "admitted",
+      "Results": "admitted+table",
+      "Discussion": "derived_extractive",
+      "Conclusion": "derived_extractive",
+      "References": "rendered",
+      "Data Availability": "admitted"
+    },
+    "tables": [
+      {
+        "id": "Table 1",
+        "source": "materials/results.csv",
+        "columns": [
+          "cycle",
+          "capacity_mAh_g",
+          "std",
+          "n",
+          "C_rate"
+        ],
+        "rows": 4
+      }
+    ],
+    "figures": [],
+    "bibliography_entries": 2,
+    "cited_references": 1,
+    "derived_sentences": [
+      {
+        "section": "Abstract",
+        "sentence_id": "S6",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "section": "Abstract",
+        "sentence_id": "S7",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "section": "Abstract",
+        "sentence_id": "S8",
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "section": "Abstract",
+        "sentence_id": "S1",
+        "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil.",
+        "locator": "materials/experiment_notes.md:L4",
+        "reason": "extractive abstract: admitted material sentences reused verbatim"
+      },
+      {
+        "section": "Introduction",
+        "sentence_id": "S4",
+        "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+        "locator": "materials/experiment_notes.md:L4",
+        "reason": "extractive introduction: admitted material sentences reused verbatim"
+      },
+      {
+        "section": "Introduction",
+        "sentence_id": "S3",
+        "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+        "locator": "materials/experiment_notes.md:L4",
+        "reason": "extractive introduction: admitted material sentences reused verbatim"
+      },
+      {
+        "section": "Discussion",
+        "sentence_id": "S6",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+      },
+      {
+        "section": "Discussion",
+        "sentence_id": "S7",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+      },
+      {
+        "section": "Discussion",
+        "sentence_id": "S8",
+        "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+      },
+      {
+        "section": "Conclusion",
+        "sentence_id": "S6",
+        "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive conclusion: admitted material sentences reused verbatim"
+      },
+      {
+        "section": "Conclusion",
+        "sentence_id": "S7",
+        "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+        "locator": "materials/experiment_notes.md:L7",
+        "reason": "extractive conclusion: admitted material sentences reused verbatim"
+      }
+    ]
+  },
+  "consistency_report": {
+    "tables": [
+      {
+        "id": "Table 1",
+        "source": "materials/results.csv",
+        "rows": 4,
+        "columns": [
+          "cycle",
+          "capacity_mAh_g",
+          "std",
+          "n",
+          "C_rate"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "recomputed_statistics": [
+      {
+        "source": "materials/results.csv",
+        "column": "cycle",
+        "statistic": "n",
+        "value": 4,
+        "variants": [
+          "4",
+          "4.0",
+          "4.00",
+          "4.000",
+          "4.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "cycle",
+        "statistic": "mean",
+        "value": 39.0,
+        "variants": [
+          "39",
+          "39.0",
+          "39.00",
+          "39.000",
+          "39.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "cycle",
+        "statistic": "sd",
+        "value": 46.33932814935207,
+        "variants": [
+          "46",
+          "46.3",
+          "46.339",
+          "46.3393",
+          "46.33932814935207",
+          "46.34"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "cycle",
+        "statistic": "min",
+        "value": 1.0,
+        "variants": [
+          "1",
+          "1.0",
+          "1.00",
+          "1.000",
+          "1.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "cycle",
+        "statistic": "max",
+        "value": 100.0,
+        "variants": [
+          "100",
+          "100.0",
+          "100.00",
+          "100.000",
+          "100.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "capacity_mAh_g",
+        "statistic": "n",
+        "value": 4,
+        "variants": [
+          "4",
+          "4.0",
+          "4.00",
+          "4.000",
+          "4.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "capacity_mAh_g",
+        "statistic": "mean",
+        "value": 185.25,
+        "variants": [
+          "185",
+          "185.2",
+          "185.25",
+          "185.250",
+          "185.2500"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "capacity_mAh_g",
+        "statistic": "sd",
+        "value": 16.520189667999176,
+        "variants": [
+          "16.5",
+          "16.52",
+          "16.520",
+          "16.520189667999176",
+          "16.5202",
+          "17"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "capacity_mAh_g",
+        "statistic": "min",
+        "value": 168.0,
+        "variants": [
+          "168",
+          "168.0",
+          "168.00",
+          "168.000",
+          "168.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "capacity_mAh_g",
+        "statistic": "max",
+        "value": 205.0,
+        "variants": [
+          "205",
+          "205.0",
+          "205.00",
+          "205.000",
+          "205.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "std",
+        "statistic": "n",
+        "value": 4,
+        "variants": [
+          "4",
+          "4.0",
+          "4.00",
+          "4.000",
+          "4.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "std",
+        "statistic": "mean",
+        "value": 4.5,
+        "variants": [
+          "4",
+          "4.5",
+          "4.50",
+          "4.500",
+          "4.5000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "std",
+        "statistic": "sd",
+        "value": 1.2909944487358056,
+        "variants": [
+          "1",
+          "1.29",
+          "1.2909944487358056",
+          "1.291",
+          "1.2910",
+          "1.3"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "std",
+        "statistic": "min",
+        "value": 3.0,
+        "variants": [
+          "3",
+          "3.0",
+          "3.00",
+          "3.000",
+          "3.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "std",
+        "statistic": "max",
+        "value": 6.0,
+        "variants": [
+          "6",
+          "6.0",
+          "6.00",
+          "6.000",
+          "6.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "n",
+        "statistic": "n",
+        "value": 4,
+        "variants": [
+          "4",
+          "4.0",
+          "4.00",
+          "4.000",
+          "4.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "n",
+        "statistic": "mean",
+        "value": 3.0,
+        "variants": [
+          "3",
+          "3.0",
+          "3.00",
+          "3.000",
+          "3.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "n",
+        "statistic": "sd",
+        "value": 0.0,
+        "variants": [
+          ".0",
+          ".00",
+          ".000",
+          ".0000",
+          "0",
+          "0.0",
+          "0.00",
+          "0.000",
+          "0.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "n",
+        "statistic": "min",
+        "value": 3.0,
+        "variants": [
+          "3",
+          "3.0",
+          "3.00",
+          "3.000",
+          "3.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "n",
+        "statistic": "max",
+        "value": 3.0,
+        "variants": [
+          "3",
+          "3.0",
+          "3.00",
+          "3.000",
+          "3.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "C_rate",
+        "statistic": "n",
+        "value": 4,
+        "variants": [
+          "4",
+          "4.0",
+          "4.00",
+          "4.000",
+          "4.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "C_rate",
+        "statistic": "mean",
+        "value": 0.1,
+        "variants": [
+          ".1",
+          ".10",
+          ".100",
+          ".1000",
+          "0",
+          "0.1",
+          "0.10",
+          "0.100",
+          "0.1000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "C_rate",
+        "statistic": "sd",
+        "value": 0.0,
+        "variants": [
+          ".0",
+          ".00",
+          ".000",
+          ".0000",
+          "0",
+          "0.0",
+          "0.00",
+          "0.000",
+          "0.0000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "C_rate",
+        "statistic": "min",
+        "value": 0.1,
+        "variants": [
+          ".1",
+          ".10",
+          ".100",
+          ".1000",
+          "0",
+          "0.1",
+          "0.10",
+          "0.100",
+          "0.1000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "column": "C_rate",
+        "statistic": "max",
+        "value": 0.1,
+        "variants": [
+          ".1",
+          ".10",
+          ".100",
+          ".1000",
+          "0",
+          "0.1",
+          "0.10",
+          "0.100",
+          "0.1000"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "columns": [
+          "cycle",
+          "capacity_mAh_g"
+        ],
+        "statistic": "pearson_r",
+        "value": -0.9291982824007349,
+        "variants": [
+          "-0.9",
+          "-0.929",
+          "-0.9291982824007349",
+          "-0.9292",
+          "-0.93",
+          "-1",
+          "−0.9",
+          "−0.929",
+          "−0.9292",
+          "−0.93",
+          "−1"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "columns": [
+          "cycle",
+          "capacity_mAh_g"
+        ],
+        "statistic": "r_squared",
+        "value": 0.8634094480164758,
+        "variants": [
+          ".86",
+          ".863",
+          ".8634",
+          ".9",
+          "0.86",
+          "0.863",
+          "0.8634",
+          "0.8634094480164758",
+          "0.9",
+          "1"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "columns": [
+          "cycle",
+          "std"
+        ],
+        "statistic": "pearson_r",
+        "value": 0.9305101370654811,
+        "variants": [
+          ".9",
+          ".93",
+          ".9305",
+          ".931",
+          "0.9",
+          "0.93",
+          "0.9305",
+          "0.9305101370654811",
+          "0.931",
+          "1"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "columns": [
+          "cycle",
+          "std"
+        ],
+        "statistic": "r_squared",
+        "value": 0.8658491151816204,
+        "variants": [
+          ".8658",
+          ".866",
+          ".87",
+          ".9",
+          "0.8658",
+          "0.8658491151816204",
+          "0.866",
+          "0.87",
+          "0.9",
+          "1"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "columns": [
+          "capacity_mAh_g",
+          "std"
+        ],
+        "statistic": "pearson_r",
+        "value": -0.789279311816209,
+        "variants": [
+          "-0.789",
+          "-0.789279311816209",
+          "-0.7893",
+          "-0.79",
+          "-0.8",
+          "-1",
+          "−0.789",
+          "−0.7893",
+          "−0.79",
+          "−0.8",
+          "−1"
+        ]
+      },
+      {
+        "source": "materials/results.csv",
+        "columns": [
+          "capacity_mAh_g",
+          "std"
+        ],
+        "statistic": "r_squared",
+        "value": 0.6229618320610685,
+        "variants": [
+          ".6",
+          ".62",
+          ".623",
+          ".6230",
+          "0.6",
+          "0.62",
+          "0.6229618320610685",
+          "0.623",
+          "0.6230",
+          "1"
+        ]
+      }
+    ],
+    "dangling_references": [],
+    "incomplete_bibliography": []
+  },
+  "derived_sections": [
+    {
+      "section": "Abstract",
+      "sentence_id": "S6",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Abstract",
+      "sentence_id": "S7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Abstract",
+      "sentence_id": "S8",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Abstract",
+      "sentence_id": "S1",
+      "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil.",
+      "locator": "materials/experiment_notes.md:L4",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Introduction",
+      "sentence_id": "S4",
+      "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+      "locator": "materials/experiment_notes.md:L4",
+      "reason": "extractive introduction: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Introduction",
+      "sentence_id": "S3",
+      "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+      "locator": "materials/experiment_notes.md:L4",
+      "reason": "extractive introduction: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Discussion",
+      "sentence_id": "S6",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "section": "Discussion",
+      "sentence_id": "S7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "section": "Discussion",
+      "sentence_id": "S8",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "section": "Conclusion",
+      "sentence_id": "S6",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive conclusion: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Conclusion",
+      "sentence_id": "S7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive conclusion: admitted material sentences reused verbatim"
+    }
+  ]
+}

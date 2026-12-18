@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checked_sections_present": [
+    "Abstract",
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion",
+    "Conclusion",
+    "References",
+    "Data Availability"
+  ],
+  "checked_sections_missing": [],
+  "issue_counts": {},
+  "issues": []
+}

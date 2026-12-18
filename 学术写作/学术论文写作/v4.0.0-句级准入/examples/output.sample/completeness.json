@@ -1,0 +1,129 @@
+{
+  "required_sections": [
+    "Abstract",
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion",
+    "Conclusion",
+    "References",
+    "Data Availability"
+  ],
+  "sections_present": [
+    "Abstract",
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion",
+    "Conclusion",
+    "References",
+    "Data Availability"
+  ],
+  "sections_missing": [],
+  "section_modes": {
+    "Abstract": "derived_extractive",
+    "Introduction": "derived_extractive",
+    "Methods": "admitted",
+    "Results": "admitted+table",
+    "Discussion": "derived_extractive",
+    "Conclusion": "derived_extractive",
+    "References": "rendered",
+    "Data Availability": "admitted"
+  },
+  "tables": [
+    {
+      "id": "Table 1",
+      "source": "materials/results.csv",
+      "columns": [
+        "cycle",
+        "capacity_mAh_g",
+        "std",
+        "n",
+        "C_rate"
+      ],
+      "rows": 4
+    }
+  ],
+  "figures": [],
+  "bibliography_entries": 2,
+  "cited_references": 1,
+  "derived_sentences": [
+    {
+      "section": "Abstract",
+      "sentence_id": "S6",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Abstract",
+      "sentence_id": "S7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Abstract",
+      "sentence_id": "S8",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Abstract",
+      "sentence_id": "S1",
+      "text": "The NCM811 cathode electrodes were prepared by mixing active material, carbon black, and PVDF in a 8:1:1 mass ratio and coating onto aluminum foil.",
+      "locator": "materials/experiment_notes.md:L4",
+      "reason": "extractive abstract: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Introduction",
+      "sentence_id": "S4",
+      "text": "Formation consisted of 5 cycles at 0.1 C, following the protocol described by Smith (2020).",
+      "locator": "materials/experiment_notes.md:L4",
+      "reason": "extractive introduction: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Introduction",
+      "sentence_id": "S3",
+      "text": "Cells were assembled in an argon-filled glovebox and cycled at 25 °C.",
+      "locator": "materials/experiment_notes.md:L4",
+      "reason": "extractive introduction: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Discussion",
+      "sentence_id": "S6",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "section": "Discussion",
+      "sentence_id": "S7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "section": "Discussion",
+      "sentence_id": "S8",
+      "text": "Capacity retention from cycle 5 to cycle 100 was 87.5%.",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive discussion: admitted material sentences reused verbatim; no causal claim added"
+    },
+    {
+      "section": "Conclusion",
+      "sentence_id": "S6",
+      "text": "After 5 formation cycles the mean discharge capacity was 192 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive conclusion: admitted material sentences reused verbatim"
+    },
+    {
+      "section": "Conclusion",
+      "sentence_id": "S7",
+      "text": "After 100 cycles the mean discharge capacity was 168 mAh g-1 at 0.1 C (n = 3).",
+      "locator": "materials/experiment_notes.md:L7",
+      "reason": "extractive conclusion: admitted material sentences reused verbatim"
+    }
+  ]
+}
