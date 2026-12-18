@@ -2,11 +2,23 @@
 
 ## 提交
 
-| Attempt ID | 挑战 ID | 提交时间（北京时间） | 状态（提交时） | 得分 | 查询命令 |
+| Attempt ID | 挑战 ID | 提交时间（北京时间） | 状态（查询时） | 得分 | 查询命令 |
 | --- | --- | --- | --- | --- | --- |
-| 166317 | `challenge-f2630d48` | 2026-12-16 15:45 | submitted；scoringState=queued；scoreIsFinal=false | —（排队中） | `playground status --attempt-id 166317 --json` |
+| 166317 | `challenge-f2630d48` | 2026-12-16 15:45 | 已出分（scored / final） | 90 | `playground status --attempt-id 166317 --json` |
 
 本版本目录已写入 Attempt ID；后续成绩同步按此对应。
+
+<!-- platform-verbatim attempt=166317 -->
+status：scored
+score：90
+outcome：partial
+resultsJson.harbor_status：scored
+scoringState.state：final
+scoringState.scoreIsFinal：true
+scoringDetails.summary：Received and graded in full. Strong submission.
+execLog：无
+<!-- /platform-verbatim attempt=166317 -->
+
 
 ## 好任务
 
@@ -35,7 +47,7 @@
 
 ## 好效果
 
-**父版平台成绩**：v1.0.0 在本账号的平台终分为 **97/100**；v1.1.0 是据此补齐语言/OCR、双语行栈、字号规则、标题断行和误伤控制后的新版本，新版本平台终分尚待平台评测。
+**平台成绩**：父版 v1.0.0 在本账号的平台终分为 **97/100**；v1.1.0 平台终分为 **90/100**（scored / final），低于父版。v1.1.0 是据此补齐语言/OCR、双语行栈、字号规则、标题断行和误伤控制后的新版本。
 
 **本地真实跑过的验证（全部为自建合成数据，不是官方隐藏案例）**：
 
