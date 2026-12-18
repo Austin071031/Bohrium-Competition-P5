@@ -88,6 +88,9 @@ python3 "$SKILL/scripts/run.py"
 | `163385` | evaluation_error（JudgeUnavailable） | 未出分 | v2.0.0 语料身份溯源（平台判官故障，未形成分数） |
 | `166461` | 已出分 | 59.3333 | v3.0.0 判断与闸门（Agent 标注路径，低于父版本 1.0 分） |
 | `167764` | evaluation_error（RuntimeError，未形成分数） | 无 | v4.0.0 语料归一：先定语料里有几篇工作再计数，v1 产物全冻结 |
+| `168431` | 已提交（排队待出分） | 待出分 | 167764 的原包重试（bundle sha256 逐字节相同），针对平台侧 verifier 失败 |
+
+- 重试提交：2026-12-18 08:57（北京时间），`bundle_sha256=14754408b4f71b7a4ef6e454fb6b85cd3d0e0192a02b3090b206780b01023787`（与 167764 同一包，未换版本号、未改内容）
 
 - 提交包：`bundle_sha256=14754408b4f71b7a4ef6e454fb6b85cd3d0e0192a02b3090b206780b01023787`，`bundle_bytes=540497`；提交时间 2026-12-17 16:44（北京时间）；自报 `model=kimi-k3`、`harness=scimaster`；轨迹 `_submit-frontier-v4/trace.jsonl`（7 条会话记录，validate 通过）
 
