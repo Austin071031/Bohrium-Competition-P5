@@ -1,0 +1,15 @@
+{
+  "case_id": "SYNTHETIC-TEMPLATE-HEAL-01",
+  "task_type": "compile_and_repair",
+  "journal": "Synthetic Journal of Template Healing",
+  "materials": {
+    "main": "main.tex",
+    "sections_dir": "sections",
+    "bibliography": "refs.bib",
+    "template_class": "article"
+  },
+  "output_contract": {
+    "required": ["target_artifact", "fact_source_map", "version_boundary", "evidence", "limits"],
+    "status_values": ["success", "partial", "undetermined", "refused"]
+  }
+}
