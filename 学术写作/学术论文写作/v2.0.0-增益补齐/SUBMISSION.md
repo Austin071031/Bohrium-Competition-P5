@@ -4,13 +4,13 @@
 | --- | --- |
 | 挑战 ID | `challenge-308a6fdc` |
 | Attempt ID | `162493`（已出分）；`162395`（evaluation_error，不计 0 分） |
-| 状态 | 162493：scored（`scoreIsFinal: true`，`state: final`，`harbor_status: scored`）；162395：evaluation_error（`harbor_status` 与 `non_scored_subtype` 均为 evaluation_error，`scoreIsFinal: false`） |
+| 状态 | 162493：scored（`scoreIsFinal: true`，`state: final`，`harbor_status: scored`）；162395：evaluation_error（`status: pending_review`，`harbor_status` 与 `non_scored_subtype` 均为 evaluation_error，`scoreIsFinal: false`，`state: failed`） |
 | 得分 | 162493：58.6667 / 100；162395：—（外层 score 0，不计 0 分） |
 | 方向 | 增益补齐：证据与校验 |
 | 父版本 | `v1.0.0-探针`（attempt 138086，55.6667 / 100） |
 | 提交时间（北京时间） | 2026-12-14 20:32 |
 | 出分时间（北京时间，162493） | 2026-12-15 05:33 |
-| 查询时间（北京时间） | 2026-12-16 09:48 |
+| 查询时间（北京时间） | 2026-12-18 09:58 |
 | 查询命令 | `playground status --attempt-id 162493 --json`；`playground status --attempt-id 162395 --json` |
 | 评语（162493） | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 提交命令 | `playground submit --challenge-id challenge-308a6fdc --bundle work\pkg2\final.zip --raw-messages work\armcheck\raw_messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
