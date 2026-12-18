@@ -1,5 +1,40 @@
 # 来源准入闸门
 
+| 项 | 内容 |
+| --- | --- |
+| 挑战 ID | `challenge-308a6fdc` |
+| Attempt ID | `165919`（已出分）；`163863`（evaluation_error，不计 0 分） |
+| 状态 | 165919：scored（`status: scored`，`harbor_status: scored`，`scoreIsFinal: true`，`state: final`）；163863：evaluation_error（`status: pending_review`，`harbor_status` 与 `non_scored_subtype` 均为 evaluation_error，`scoreIsFinal: false`，`state: failed`） |
+| 得分 | 165919：65 / 100；163863：—（外层 score 0，不计 0 分） |
+| 提交时间（北京时间） | 165919：2026-12-16 10:36；163863：2026-12-15 14:06 |
+| 状态更新时间（北京时间） | 165919：2026-12-17 04:25；163863：2026-12-16 00:30 |
+| 查询时间（北京时间） | 2026-12-18 10:21 |
+| 查询命令 | `playground status --attempt-id 165919 --json`；`playground status --attempt-id 163863 --json` |
+| 评语（165919） | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
+| 评语（163863） | （无） |
+
+`163863` 的 execLog 为 `Standalone evaluation failed: JudgeUnavailable`，不含「未进入沙箱评测」「未收到提交包」「已被后续提交取代」。`165919` 的 execLog 为空。两号都是本版本 12 月月赛提交；此前版本目录被技能说明覆盖后丢掉 Attempt 表，本次按原绑定写回。
+
+<!-- platform-verbatim attempt=165919 -->
+```
+评语：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：（空）
+```
+
+<!-- platform-verbatim attempt=163863 -->
+```
+评语：（无）
+execLog:
+[Harbor Verifier Failure]
+[verifier test-stdout]
+STANDALONE_INGRESS {"kind": "standalone_submission_ingress", "candidate_roots": ["[internal-path]", "[internal-path]", "/app/outputs", "/workspace/outputs"], "valid_roots": ["/app/submission", "[internal-path]", "/app/outputs", "/workspace/outputs"], "canonical_path": "/app/submission", "copied": false, "credential_values_omitted": [redacted]], "submission_sha256": "c3e172d5ff22c5565d4db9946401b2717650e95a5387c8c0171033f5b2af5b69", "files": 13}
+Standalone evaluation failed: JudgeUnavailable
+
+[verifier test-stderr]
+[harbor] verifier return_code=1
+[harbor] verifier timed_out=False
+```
+
 ## 好任务
 
 学术写作里，基础 Agent 会在初稿里补上材料没有的数字和因果。这道题要的是一份还能改的章节稿，同时每个数字和引用都能回到给定材料。本题只做准入：没通过的句子不进正文。

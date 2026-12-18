@@ -10,7 +10,7 @@
 | 父版本 | `v1.0.0-探针`（attempt 138086，55.6667 / 100） |
 | 提交时间（北京时间） | 2026-12-14 20:32 |
 | 出分时间（北京时间，162493） | 2026-12-15 05:33 |
-| 查询时间（北京时间） | 2026-12-18 09:58 |
+| 查询时间（北京时间） | 2026-12-18 10:21 |
 | 查询命令 | `playground status --attempt-id 162493 --json`；`playground status --attempt-id 162395 --json` |
 | 评语（162493） | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 提交命令 | `playground submit --challenge-id challenge-308a6fdc --bundle work\pkg2\final.zip --raw-messages work\armcheck\raw_messages.jsonl --model deepseek-v4.1-flash-1017 --harness playground-cli` |
