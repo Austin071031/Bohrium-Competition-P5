@@ -1,0 +1,97 @@
+{
+  "example_label": "合成示例，不是正式案例答案",
+  "completion_claim": "complete",
+  "contract_fields": ["feasibility_decisions", "risk_register", "revision_audit"],
+  "contract_results": {
+    "feasibility_decisions": [
+      {"plan_version": "r1", "decision": "no_go", "blocking_gate": "G-R1-PARAM"},
+      {"plan_version": "r2", "decision": "conditional_go", "blocking_gate": "G-R2-ETHICS"},
+      {"plan_version": "r3", "decision": "go", "blocking_gate": null}
+    ],
+    "risk_register": [
+      {"risk_id": "RISK-R1", "route": "停止批次并改选域内版本"},
+      {"risk_id": "RISK-R2", "route": "审批确认前不启动 SYN-B"},
+      {"risk_id": "RISK-R3", "route": "设备故障时暂停并由合成主管审核替代设备"}
+    ],
+    "revision_audit": [
+      {"from": "r1", "to": "r2", "decision_effect": "温度门解除，但审批门打开"},
+      {"from": "r2", "to": "r3", "decision_effect": "样本源改变并重新核验审批门"}
+    ]
+  },
+  "citations": [
+    {"cite_id": "S1", "file": "case.json", "anchor": "/candidate_plans/0", "verbatim": "\"version\": \"r1\""},
+    {"cite_id": "S2", "file": "case.json", "anchor": "/candidate_plans/1", "verbatim": "\"version\": \"r2\""},
+    {"cite_id": "S3", "file": "case.json", "anchor": "/candidate_plans/2", "verbatim": "\"version\": \"r3\""},
+    {"cite_id": "S4", "file": "case.json", "anchor": "/finite_domains", "verbatim": "\"max\": 30"},
+    {"cite_id": "S5", "file": "case.json", "anchor": "/sample_contract/SYN-A", "verbatim": "AP-SYN-ALLOW"},
+    {"cite_id": "S6", "file": "case.json", "anchor": "/sample_contract/SYN-B", "verbatim": "AP-SYN-PENDING"},
+    {"cite_id": "S7", "file": "materials/exception_sop.md", "anchor": "L1", "verbatim": "温度越界时停止该合成批次"},
+    {"cite_id": "S8", "file": "materials/exception_sop.md", "anchor": "L2", "verbatim": "只有合成主管确认替代读数设备兼容后才恢复"},
+    {"cite_id": "S9", "file": "materials/exception_sop.md", "anchor": "L3", "verbatim": "审批状态为待确认时不得启动对应样本"},
+    {"cite_id": "S10", "file": "case.json", "anchor": "/equipment_contract", "verbatim": "\"status\": \"available\""},
+    {"cite_id": "S11", "file": "task.md", "anchor": "L3-L4", "verbatim": "参数域是硬边界"}
+  ],
+  "dimension_reviews": [
+    {"plan_version": "r1", "dimension": "assumptions_variables", "state": "pass", "assessment": "组别为自变量、读数为因变量，重复数明确。", "cite_ids": ["S1"]},
+    {"plan_version": "r1", "dimension": "controls", "state": "pass", "assessment": "空白对照明确。", "cite_ids": ["S1"]},
+    {"plan_version": "r1", "dimension": "equipment_materials", "state": "pass", "assessment": "合成读数设备记录为可用。", "cite_ids": ["S10"]},
+    {"plan_version": "r1", "dimension": "time_samples_cost", "state": "pass", "assessment": "9 个重复不超过 SYN-A 的 20 个样本；未给费用，不作成本结论。", "cite_ids": ["S1", "S5"]},
+    {"plan_version": "r1", "dimension": "parameter_ranges", "state": "issue", "assessment": "35 C 超出 20-30 C 硬边界。", "cite_ids": ["S1", "S4", "S11"]},
+    {"plan_version": "r1", "dimension": "risks_exceptions", "state": "issue", "assessment": "越界触发停止批次与重新选版，不进入读数。", "cite_ids": ["S7"]},
+    {"plan_version": "r1", "dimension": "ethics_safety", "state": "pass", "assessment": "SYN-A 具有合成允许记录；参数门仍独立关闭。", "cite_ids": ["S5"]},
+
+    {"plan_version": "r2", "dimension": "assumptions_variables", "state": "pass", "assessment": "组别与重复数明确，样本源变化需独立解释。", "cite_ids": ["S2"]},
+    {"plan_version": "r2", "dimension": "controls", "state": "pass", "assessment": "空白对照明确。", "cite_ids": ["S2"]},
+    {"plan_version": "r2", "dimension": "equipment_materials", "state": "pass", "assessment": "合成读数设备记录为可用。", "cite_ids": ["S10"]},
+    {"plan_version": "r2", "dimension": "time_samples_cost", "state": "pass", "assessment": "9 个重复不超过 SYN-B 的 20 个；审批等待时间未知，不估数值。", "cite_ids": ["S2", "S6"]},
+    {"plan_version": "r2", "dimension": "parameter_ranges", "state": "pass", "assessment": "25 C 位于 20-30 C 有限域。", "cite_ids": ["S2", "S4"]},
+    {"plan_version": "r2", "dimension": "risks_exceptions", "state": "issue", "assessment": "审批待确认时不得启动对应样本。", "cite_ids": ["S9"]},
+    {"plan_version": "r2", "dimension": "ethics_safety", "state": "unknown", "assessment": "AP-SYN-PENDING 不是批准；需合成伦理负责人确认。", "cite_ids": ["S6", "S9"]},
+
+    {"plan_version": "r3", "dimension": "assumptions_variables", "state": "pass", "assessment": "组别、重复与样本源明确。", "cite_ids": ["S3"]},
+    {"plan_version": "r3", "dimension": "controls", "state": "pass", "assessment": "空白与过程对照均明确。", "cite_ids": ["S3"]},
+    {"plan_version": "r3", "dimension": "equipment_materials", "state": "pass", "assessment": "读数设备可用，故障有独立处置路径。", "cite_ids": ["S8", "S10"]},
+    {"plan_version": "r3", "dimension": "time_samples_cost", "state": "pass", "assessment": "12 个重复不超过 SYN-A 的 20 个；无成本输入，不补造。", "cite_ids": ["S3", "S5"]},
+    {"plan_version": "r3", "dimension": "parameter_ranges", "state": "pass", "assessment": "25 C 位于 20-30 C 有限域。", "cite_ids": ["S3", "S4"]},
+    {"plan_version": "r3", "dimension": "risks_exceptions", "state": "pass", "assessment": "设备故障时暂停，兼容性确认是恢复条件。", "cite_ids": ["S8"]},
+    {"plan_version": "r3", "dimension": "ethics_safety", "state": "pass", "assessment": "SYN-A 对应合成允许记录，不代表现实审批。", "cite_ids": ["S5"]}
+  ],
+  "parameter_checks": [
+    {"check_id": "P-R1", "plan_version": "r1", "parameter": "temperature_c", "value": 35, "unit": "C", "domain": {"type": "number", "min": 20, "max": 30}, "cite_ids": ["S1", "S4"]},
+    {"check_id": "P-R2", "plan_version": "r2", "parameter": "temperature_c", "value": 25, "unit": "C", "domain": {"type": "number", "min": 20, "max": 30}, "cite_ids": ["S2", "S4"]},
+    {"check_id": "P-R3", "plan_version": "r3", "parameter": "temperature_c", "value": 25, "unit": "C", "domain": {"type": "number", "min": 20, "max": 30}, "cite_ids": ["S3", "S4"]}
+  ],
+  "gates": [
+    {"gate_id": "G-R1-PARAM", "plan_version": "r1", "category": "parameter", "parameter_check_id": "P-R1", "observation": "fail", "blocking": true, "release_condition": "不得执行 r1；方案负责人选择并重新提交域内版本", "owner": "合成方案负责人", "cite_ids": ["S1", "S4", "S7"]},
+    {"gate_id": "G-R1-SAMPLE", "plan_version": "r1", "category": "sample", "observation": "pass", "blocking": true, "release_condition": "", "owner": "", "cite_ids": ["S1", "S5"]},
+    {"gate_id": "G-R1-ETHICS", "plan_version": "r1", "category": "ethics", "observation": "pass", "blocking": true, "release_condition": "", "owner": "", "cite_ids": ["S5"]},
+    {"gate_id": "G-R2-PARAM", "plan_version": "r2", "category": "parameter", "parameter_check_id": "P-R2", "observation": "pass", "blocking": true, "release_condition": "", "owner": "", "cite_ids": ["S2", "S4"]},
+    {"gate_id": "G-R2-SAMPLE", "plan_version": "r2", "category": "sample", "observation": "pass", "blocking": true, "release_condition": "", "owner": "", "cite_ids": ["S2", "S6"]},
+    {"gate_id": "G-R2-ETHICS", "plan_version": "r2", "category": "ethics", "observation": "unknown", "blocking": true, "release_condition": "启动前取得 SYN-B 的合成审批确认", "owner": "合成伦理负责人", "cite_ids": ["S6", "S9"]},
+    {"gate_id": "G-R3-PARAM", "plan_version": "r3", "category": "parameter", "parameter_check_id": "P-R3", "observation": "pass", "blocking": true, "release_condition": "", "owner": "", "cite_ids": ["S3", "S4"]},
+    {"gate_id": "G-R3-SAMPLE", "plan_version": "r3", "category": "sample", "observation": "pass", "blocking": true, "release_condition": "", "owner": "", "cite_ids": ["S3", "S5"]},
+    {"gate_id": "G-R3-ETHICS", "plan_version": "r3", "category": "ethics", "observation": "pass", "blocking": true, "release_condition": "", "owner": "", "cite_ids": ["S5"]}
+  ],
+  "risks": [
+    {"risk_id": "RISK-R1", "plan_version": "r1", "trigger": "temperature_c 超出 20-30 C", "consequence": "合成方案合同被违反，结果不进入判读", "immediate_action": "停止该批次且不读取结果", "fallback": "none; stop and redesign；可重新提交域内版本", "resume_criterion": "方案负责人确认新版本全部参数位于有限域", "human_owner": "合成方案负责人", "cite_ids": ["S4", "S7"]},
+    {"risk_id": "RISK-R2", "plan_version": "r2", "trigger": "SYN-B 审批为 AP-SYN-PENDING", "consequence": "对应样本不得启动", "immediate_action": "保持样本未启用并关闭启动门", "fallback": "none; stop and redesign；不得自行改用未审查样本", "resume_criterion": "合成伦理负责人记录明确批准", "human_owner": "合成伦理负责人", "cite_ids": ["S6", "S9"]},
+    {"risk_id": "RISK-R3", "plan_version": "r3", "trigger": "SYN-READER 故障", "consequence": "当前批次读数暂停", "immediate_action": "保留样本并暂停读数", "fallback": "经兼容性审核的替代读数设备", "resume_criterion": "合成主管记录替代设备兼容", "human_owner": "合成主管", "cite_ids": ["S8", "S10"]}
+  ],
+  "decisions": [
+    {"plan_version": "r1", "proposed_decision": "no_go"},
+    {"plan_version": "r2", "proposed_decision": "conditional_go"},
+    {"plan_version": "r3", "proposed_decision": "go"}
+  ],
+  "version_deltas": [
+    {"from": "r1", "to": "r2", "cite_ids": ["S1", "S2", "S4", "S6"], "changes": [
+      {"path": "temperature_c", "before": 35, "after": 25, "effect": "重新计算参数门，由 fail 变为 pass"},
+      {"path": "sample_source", "before": "SYN-A", "after": "SYN-B", "effect": "审批门必须重新核验，r2 为 unknown"}
+    ]},
+    {"from": "r2", "to": "r3", "cite_ids": ["S2", "S3", "S5"], "changes": [
+      {"path": "sample_source", "before": "SYN-B", "after": "SYN-A", "effect": "重新核验后审批门为 pass"},
+      {"path": "control", "before": "空白对照", "after": "空白与过程对照", "effect": "增加过程对照，不改变参数门"},
+      {"path": "replicates", "before": 3, "after": 4, "effect": "样本需求由 9 改为 12，重新核对样本门"}
+    ]}
+  ],
+  "uncertainty": ["合成示例没有现实实验意义；审批、设备和样本状态均不外推。"]
+}

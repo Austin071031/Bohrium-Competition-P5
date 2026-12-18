@@ -1,0 +1,23 @@
+{
+  "case_id": "SYN-GATE-001",
+  "synthetic": true,
+  "objective": "合成示例：依据有限参数域、样本和审批门控比较三个方案版本。",
+  "output_contract": {
+    "properties": {
+      "feasibility_decisions": {"type": "array"},
+      "risk_register": {"type": "array"},
+      "revision_audit": {"type": "array"}
+    }
+  },
+  "candidate_plans": [
+    {"version": "r1", "temperature_c": 35, "sample_source": "SYN-A", "control": "空白对照", "groups": 3, "replicates": 3},
+    {"version": "r2", "temperature_c": 25, "sample_source": "SYN-B", "control": "空白对照", "groups": 3, "replicates": 3},
+    {"version": "r3", "temperature_c": 25, "sample_source": "SYN-A", "control": "空白与过程对照", "groups": 3, "replicates": 4}
+  ],
+  "finite_domains": {"temperature_c": {"min": 20, "max": 30, "unit": "C"}},
+  "sample_contract": {
+    "SYN-A": {"quantity": 20, "approval": "AP-SYN-ALLOW"},
+    "SYN-B": {"quantity": 20, "approval": "AP-SYN-PENDING"}
+  },
+  "equipment_contract": {"reader": "SYN-READER", "status": "available", "failure_route": "stop batch; synthetic supervisor review"}
+}
