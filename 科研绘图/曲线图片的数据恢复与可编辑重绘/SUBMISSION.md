@@ -3,8 +3,10 @@
 - 赛道：科研绘图
 - 挑战 ID：`challenge-c429b75d`
 - 题目链接：https://play.bohrium.com/challenge/challenge-c429b75d
-- 作品链接（方向 A）：https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/科研绘图/曲线图片的数据恢复与可编辑重绘/v1.0.0-数据计量恢复
-- 作品链接（方向 B）：https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/科研绘图/曲线图片的数据恢复与可编辑重绘/v1.0.0-渲染契约重绘
+- 作品链接（方向 A，v1.0.0）：https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/科研绘图/曲线图片的数据恢复与可编辑重绘/v1.0.0-数据计量恢复
+- 作品链接（方向 B，v1.0.0）：https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/科研绘图/曲线图片的数据恢复与可编辑重绘/v1.0.0-渲染契约重绘
+- 作品链接（方向 A，v1.1.0）：https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/科研绘图/曲线图片的数据恢复与可编辑重绘/v1.1.0-数据计量恢复
+- 作品链接（方向 B，v1.1.0）：https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/科研绘图/曲线图片的数据恢复与可编辑重绘/v1.1.0-渲染契约重绘
 
 ## 题目要点（取自题面 task.md / challenge.json content）
 
@@ -20,25 +22,48 @@
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-数据计量恢复 | `v1.0.0-数据计量恢复/` | 163894 | scored（已出分，scoreIsFinal=true） | 0 | 方向 A·上游数据真实性：框边缘=轴极限主标定+刻度验证（线性/对数/比例轴）、颜色分离系列、亚像素提取、逐点不确定度、重投影保真度核验；selftest 74/74 |
 | v1.0.0-渲染契约重绘 | `v1.0.0-渲染契约重绘/` | 163895 | scored（已出分，scoreIsFinal=true） | 0 | 方向 B·下游渲染工程：meta→渲染契约→结构化可编辑 SVG→编辑性/风格/数据↔矢量往返审计闸门（篡改必拒）；selftest 101/101 |
+| v1.1.0-数据计量恢复 | `v1.1.0-数据计量恢复/` | 168477 | submitted / queued（待出分） | 待出分 | 方向 A·修复真实图根因：中性 ink 长游程边框、颜色 alpha+白→色残差、黑灰紧核心、legend swatch+文字、无 range/开放边框/log/fraction/内向刻度/竖棒/JPG；case_id+顶层契约；固定入口 digitize.py；本地 22/22、selftest 114/114 |
+| v1.1.0-渲染契约重绘 | `v1.1.0-渲染契约重绘/` | 168479 | submitted / queued（待出分） | 待出分 | 方向 B·在同样稳健测量上新增 render_contract.json + 独立 E/S/R SVG 审计（editability/style/几何→数据往返）；失败降级 partial；固定入口 digitize.py（转发 recover.py）；本地 22/22 audit pass、selftest 163/163 |
 
-两个方向相互独立、零共享文件（逐文件 sha256 交集为空）：A 的重心是「每个恢复值的计量证据与不确定度」，B 的重心是「可编辑性与渲染契约的客观审计」；脚本模块、references、合成示例（不同几何/数据/配色）均不重叠。
+**B 初版说明**：168478 是 v1.1.0 B 的初次提交（包根只有 `recover.py`，缺题面固定的 `digitize.py` 入口）。发现后已用同版修复包重交为 **168479**（新增 `digitize.py` 固定入口并同步文档/自检）；168478 仍留在平台记录中，如出分则以 168479 的修复版为准。账号该题额度已用 5/5。
+
+两个方向相互独立、零共享文件（v1.1.0 逐文件 sha256 交集为空）：A 的重心是「每个恢复值的计量证据与不确定度」，B 的重心是「可编辑性与渲染契约的客观审计」；脚本模块、references、合成示例均不重叠。
+
+## v1.1.0 修复要点（针对 v1.0.0 的 0 分根因）
+
+- 轴掩膜不再吞黑色/灰色数据线：框/刻度只用中性深色 ink；数据用颜色 alpha + 白→色残差；黑/灰系列用紧核心 + 深色边缘抑制。
+- 图内 legend swatch 不再被当数据：小横条/矩形 + 文字证据识别 legend（含单字母标签），按 swatch 面积优先，移除后再跟踪。
+- 开放边框/无 range/log/fraction/内向刻度/次刻度/宽 limits/隐藏边缘刻度/分组·对数·负基线竖棒/JPG/marker/虚线 均可处理。
+- 输出契约：优先读 case.json 的 case_id/output_contract；result.json **每个契约字段在顶层**保留声明值（相对路径），同时保留嵌套 output_contract。
+- SKILL.md 第一条命令直接可跑：`SKILL=/skills/weekly-skill; [ -d "$SKILL" ] || SKILL="$(cd "$(dirname "$0")" && pwd)"; python3 "$SKILL/digitize.py"`。
+- 打包卫生：无 results/、无 logs/、无占位 src/reproduce.py、无二进制/缓存；native_trace 恰好一份；真实 src/reproduce.py wrapper 已实际运行验证。
+- B 额外：render_contract.json + audit.json（E 编辑性 / S 风格 / R 几何→数据往返），audit 失败自动降级 partial。
+
+## 本地证据（全部为标注为合成的自备样例，不是官方隐藏题分数）
+
+- 22 个 Matplotlib 风格合成回归：A 22/22 通过，最坏 series NRMSE 0.00559（约 0.56% 轴跨度）；SVG 审计 22/22 通过。
+- 7 个 Pillow 合成示例：A selftest 114/114 通过，最坏 NRMSE 0.0114。
+- B：22/22 通过，audit verdict pass 22/22、0 issue；最坏 roundtrip nrmse 5.84e-6；Pillow audit selftest 163/163 通过，最坏 NRMSE 0.0114。
+- 详见各版本 `references/VALIDATION.md` / `SUBMISSION.md`。未把本地测试当作官方隐藏题分数。
 
 ## 榜单
 
 | 项 | 值 |
 | --- | --- |
-| 已出分次数（含 0 分） | 2 |
+| 已出分次数（含 0 分） | 2（旧版 v1.0.0） |
 | evaluation_error 次数 | 0 |
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 0 |
-| 最高终分 | 0 |
+| 待出分次数 | 3（168477、168478、168479） |
+| 最高终分 | 0（旧版；新提交待出分） |
 | 榜单分 | 0.0 |
-| rank | 27 |
-| 上一名差距 | 0（第 26 名 Kevin，score 0.0，attempts 3） |
-| 下一名差距 | 0（第 28 名 henry，score 0.0，attempts 2） |
-| 查询时间（北京时间） | 2026-12-16 15:29 |
+| rank | 34 |
+| 上一名差距 | 0（第 33 名 Kevin，score 0.0，attempts 3） |
+| 下一名差距 | 0（第 35 名 henry，score 0.0，attempts 2） |
+| 查询时间（北京时间） | 2026-12-18 10:54 |
+
+当前单题榜前三：1 施云翔 100.0；2 比尔摩斯 83.3；3 张家鑫 66.7。新提交 168477/168478/168479 均为 submitted/queued，尚未出分。
 
 ## 提交事实（2026-12-15 北京时间）
 
@@ -51,4 +76,16 @@
 | trace | 本会话真实 DSH trace，validate 通过，native_trace 恰好一份 | 同左 |
 | 查询命令 | `playground status --attempt-id 163894 --json` | `playground status --attempt-id 163895 --json` |
 
-GitHub 附加分：仓库已公开（两个版本目录匿名 API/页面 200），两包根均含 GITHUB_URL.txt 指向各自版本目录。官方数据集仅随包提供 public-manifest，无官方测试图；本地证据全部来自标注为合成的自备样例。
+## 提交事实（2026-12-18 北京时间）
+
+| 项 | A v1.1.0（168477） | B 初版（168478） | B 修复版（168479） |
+| --- | --- | --- | --- |
+| 入口 | `digitize.py` | `recover.py`（缺固定入口） | `digitize.py` → `recover.py` |
+| bundle sha256 | 2a7979b55c08f52949d971b776ed264a4644f865bb6b455ecbe088fa2c73e87d | 573b19d8a2b8cbd2c2da8ddb42c2a4bdd1824fa258d39557780f9a3e5e20e790 | 9a24b6d8213588cf8273592cd221c3f57f078ca81aea965906aa1f9f63be9cb0 |
+| bundle bytes | 1,424,037 | 1,435,415 | 1,486,155 |
+| 技能载荷 | 22 文件 / 160,430 B | 24 文件 / 177,771 B | 25 文件 / 178,662 B |
+| trace | 当前会话 d1cae898 真实 DSH trace，validate 通过，756 usable events | 同左，768 usable events | 同左，809 usable events |
+| 状态 | submitted / queued | submitted / queued（初版） | submitted / queued（修复版） |
+| 查询命令 | `playground status --attempt-id 168477 --json` | `playground status --attempt-id 168478 --json` | `playground status --attempt-id 168479 --json` |
+
+GitHub 附加分：仓库已公开，v1.1.0 两个版本目录匿名页面/API 200；两包根均含 GITHUB_URL.txt 指向各自版本目录。官方数据集仅随包提供 public-manifest，无官方测试图；本地证据全部来自标注为合成的自备样例。
