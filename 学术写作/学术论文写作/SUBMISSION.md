@@ -13,13 +13,15 @@
 | v2.0.0-增益补齐 | 学术写作/学术论文写作/v2.0.0-增益补齐 | 162395 | evaluation_error | — | 首版 v2：`--verify` 审计模式，但审计对自身输出过度报警 |
 | v3.0.0-准入闸门 | 学术写作/学术论文写作/v3.0.0-准入闸门 | 165919 | scored（已出分，final） | 65 | 上游准入修复后重交：标题逐行起章，单位/比例与多引用校验，多 CSV 分表 |
 | v3.0.0-准入闸门 | 学术写作/学术论文写作/v3.0.0-准入闸门 | 163863 | evaluation_error | — | 上游准入首交：JudgeUnavailable，未出分 |
+| v4.0.0-句级准入 | 学术写作/学术论文写作/v4.0.0-句级准入 | 168470 | 待出分（queued，`scoreIsFinal: false`） | — | 句级准入：逐句 admit/hold、抽取式补齐、参考文献渲染、`--verify` 闭环 |
 
 ## 提交总表
 
-本表只回写 12 月月赛期间、且对上技能版本目录的提交（2026-12-18 10:21 北京时间各查一次）。`138086`、`162493`、`162395`、`165919`、`163863` 写在版本目录。11 月的 14 条仍在 `提交登记说明.md`，本次不重查、不改分。
+本表只回写 12 月月赛期间、且对上技能版本目录的提交（2026-12-18 10:38 北京时间各查一次）。`138086`、`162493`、`162395`、`165919`、`163863`、`168470` 写在版本目录。11 月的 14 条仍在 `提交登记说明.md`，本次不重查、不改分。
 
 | Attempt | 版本 | 状态 | 得分 |
 | --- | --- | --- | --- |
+| 168470 | v4.0.0-句级准入 | 待出分（queued，`scoreIsFinal: false`） | — |
 | 165919 | v3.0.0-准入闸门 | scored（已出分，final） | 65 |
 | 163863 | v3.0.0-准入闸门 | evaluation_error | — |
 | 162493 | v2.0.0-增益补齐 | scored（已出分，final） | 58.6667 |
@@ -40,21 +42,21 @@
 | 71602 | 待人工确认 | scored（已出分，final） | 58.6667 |
 | 71227 | 待人工确认 | evaluation_error | — |
 
-12 月技能版本 5 条按字段判定：已出分 3（138086 为 55.6667，162493 为 58.6667，165919 为 65；`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`）；evaluation_error 2（162395、163863；`harbor_status` 与 `non_scored_subtype` 均为 evaluation_error，`scoreIsFinal: false`，外层 score 0 不计 0 分）。预检失败、缺包、被取代、待出分均为 0。163863 与 162395 的 execLog 不含「已被后续提交取代」或 superseded。状态字段里没有 `github_reason: not_found`。
+12 月技能版本 6 条按字段判定：已出分 3（138086 为 55.6667，162493 为 58.6667，165919 为 65；`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`）；evaluation_error 2（162395、163863；`harbor_status` 与 `non_scored_subtype` 均为 evaluation_error，`scoreIsFinal: false`，外层 score 0 不计 0 分）；待出分 1（168470，`status=submitted`，`scoreIsFinal: false`，`state=queued`）。预检失败、缺包、被取代均为 0。163863 与 162395 的 execLog 不含「已被后续提交取代」或 superseded。状态字段里没有 `github_reason: not_found`。
 
 ## 榜单
 
-计数只含 12 月月赛技能版本（138086、162493、165919、162395、163863）。11 月提交不计入这组次数。
+计数只含 12 月月赛技能版本（138086、162493、165919、162395、163863、168470）。11 月提交不计入这组次数。
 
 - 已出分次数（含 0 分）：3
 - evaluation_error 次数：2
 - 预检失败次数：0
 - 缺包次数：0
 - 被取代次数：0
-- 待出分次数：0
+- 待出分次数：1
 - 最高终分：65（12 月技能版本，attempt 165919）
 - 榜单分：67.0（平台单题榜，含未入版本目录的 11 月 106696）
 - rank：23
 - 上一名差距：0.33（rank 22，name wo，score 67.33，attempts 7；按榜单分 67.0 计算）
 - 下一名差距：0（rank 24，name NIUXUDONG，score 67.0，attempts 4）
-- 查询时间（北京时间）：2026-12-18 10:21
+- 查询时间（北京时间）：2026-12-18 10:38

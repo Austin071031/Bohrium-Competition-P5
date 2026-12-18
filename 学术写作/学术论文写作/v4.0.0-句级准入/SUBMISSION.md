@@ -3,8 +3,13 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | `challenge-308a6fdc` |
+| Attempt ID | `168470` |
 | 父版本 | `v3.0.0-准入闸门`（attempt 165919，65 / 100，scored/final） |
-| 状态 | 待提交 |
+| 状态 | 待出分（`status: submitted`，`scoringState.state: queued`，`scoreIsFinal: false`） |
+| 得分 | —（待出分） |
+| 提交时间（北京时间） | 2026-12-18 10:38 |
+| 查询命令 | `playground status --attempt-id 168470 --json` |
+| 评语 | （暂无） |
 | 方向 | 句级来源准入：逐句 admit/hold、抽取式补齐、参考文献渲染、`--verify` 闭环 |
 
 ## 好任务
