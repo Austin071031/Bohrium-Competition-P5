@@ -65,5 +65,7 @@ Python 标准库；PDF 读取使用运行环境已有工具。
 - 本次模型与 Harness：SciMaster / SciMaster；认证邮箱：austin0710@163.com。
 - 包自检：24 个 UTF-8 文本文件；JSON、Python 编译、轨迹、压缩包完整性通过；无符号链接。
   清洗包移除重复 `results/` 与 `logs/`，native/raw 轨迹一致；`src/reproduce.py` 实际回归退出 0。
-- 已推送版本内容 commit：`8a24b8829757b0290ea4abf9668d02b08e6f9550`；本登记行随后单独提交。
+- 提交前版本 commit：`efc0e07d6da4695bdc488bdc7fb73c2206df2cde`，已推送且公开目录匿名访问为 HTTP 200。
+- Playground attempt：174120；首次提交返回 `submitted/queued`，未重复提交、未轮询成绩。
+- 清洗 bundle：72,435 字节，SHA-256 `d599319a407db611cc8603e5461a26fbfd78ee367a0793ad537afa29f789b359`。
 - 本地合成测试不代表隐藏案例表现；正式结果由平台三案例、三次重复运行产生。
