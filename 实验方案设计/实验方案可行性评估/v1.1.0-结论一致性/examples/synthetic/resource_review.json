@@ -1,0 +1,95 @@
+{
+  "example_label": "合成示例，不是正式案例答案",
+  "completion_claim": "complete",
+  "contract_fields": ["feasibility_summary", "plan_reviews", "resource_ledger"],
+  "contract_results": {
+    "feasibility_summary": {
+      "scope": "仅审查给定合成资源合同",
+      "preferred_version": "v3",
+      "reason": "v3 的温度与样本来源符合合成合同；v2 存在样本缺口和审批范围问题"
+    },
+    "plan_reviews": [
+      {"version": "v1", "decision": "conditional_go", "conditions": ["确认第 2 天设备窗口"]},
+      {"version": "v2", "decision": "no_go", "conditions": []},
+      {"version": "v3", "decision": "go", "conditions": []}
+    ],
+    "resource_ledger": [
+      {"version": "v1", "samples_required": 18, "samples_available": 30},
+      {"version": "v2", "samples_required": 14, "samples_available": 10},
+      {"version": "v3", "samples_required": 20, "samples_available": 30, "prospective_cost_cny": 280}
+    ]
+  },
+  "sources": [
+    {"evidence_id": "E1", "path": "case.json", "locator": "/plans/0", "quote": "\"version\": \"v1\""},
+    {"evidence_id": "E2", "path": "case.json", "locator": "/resources/0", "quote": "\"resource_id\": \"BAL-01\""},
+    {"evidence_id": "E3", "path": "task.md", "locator": "L2-L4", "quote": "逐项覆盖七类约束"},
+    {"evidence_id": "E4", "path": "materials/notes.md", "locator": "L1", "quote": "要求空白对照并记录温度"},
+    {"evidence_id": "E5", "path": "case.json", "locator": "/plans/1", "quote": "\"version\": \"v2\""},
+    {"evidence_id": "E6", "path": "case.json", "locator": "/plans/2", "quote": "\"version\": \"v3\""},
+    {"evidence_id": "E7", "path": "case.json", "locator": "/resources/2", "quote": "\"quantity\": 30"},
+    {"evidence_id": "E8", "path": "case.json", "locator": "/resources/3", "quote": "\"quantity\": 10"},
+    {"evidence_id": "E9", "path": "case.json", "locator": "/parameter_contract", "quote": "\"maximum\": 28"},
+    {"evidence_id": "E10", "path": "case.json", "locator": "/approval_contract", "quote": "AP-SYN-01"},
+    {"evidence_id": "E11", "path": "materials/notes.md", "locator": "L3", "quote": "仅覆盖 SAMPLE-SYN-A"},
+    {"evidence_id": "E12", "path": "case.json", "locator": "/resources/1", "quote": "\"prospective_unit_price_cny\": 12.5"}
+  ],
+  "plan_reviews": [
+    {
+      "version": "v1", "overall": "conditional_go", "conditions": ["设备管理员确认第 2 天 BAL-01 可用窗口"], "owner": "合成设备管理员",
+      "dimensions": {
+        "assumptions_variables": {"status": "pass", "finding": "处理为自变量、读数为因变量；其他步骤需固定。", "evidence_ids": ["E1"]},
+        "controls": {"status": "pass", "finding": "含空白对照，符合合成 SOP。", "evidence_ids": ["E1", "E4"]},
+        "equipment_materials": {"status": "issue", "finding": "BAL-01 能力匹配，但第 2 天窗口需确认。", "evidence_ids": ["E1", "E2"]},
+        "time_samples_cost": {"status": "pass", "finding": "18 个样本不超过 SAMPLE-SYN-A 的 30 个；串行耗时复算为 32.5 h。", "evidence_ids": ["E1", "E2", "E7"]},
+        "parameter_ranges": {"status": "pass", "finding": "25 C 位于 20-28 C 合成有限域。", "evidence_ids": ["E1", "E9"]},
+        "risks_exceptions": {"status": "pass", "finding": "异常批次暂停并交合成审核员复核。", "evidence_ids": ["E4"]},
+        "ethics_safety": {"status": "pass", "finding": "使用 SAMPLE-SYN-A，位于合成审批范围内。", "evidence_ids": ["E1", "E11"]}
+      }
+    },
+    {
+      "version": "v2", "overall": "no_go", "conditions": [],
+      "dimensions": {
+        "assumptions_variables": {"status": "issue", "finding": "缩短等待的等效假设没有合成材料支持。", "evidence_ids": ["E5"]},
+        "controls": {"status": "pass", "finding": "保留空白对照。", "evidence_ids": ["E5", "E4"]},
+        "equipment_materials": {"status": "issue", "finding": "试剂采购只具有合成预期价格，不证明到货。", "evidence_ids": ["E12"]},
+        "time_samples_cost": {"status": "issue", "finding": "需要 14 个 SAMPLE-SYN-B，仅有 10 个，缺口 4 个。", "evidence_ids": ["E5", "E8"]},
+        "parameter_ranges": {"status": "issue", "finding": "30 C 超出 20-28 C 合成有限域。", "evidence_ids": ["E5", "E9"]},
+        "risks_exceptions": {"status": "issue", "finding": "参数越界时不能沿用正常读数异常处置。", "evidence_ids": ["E5", "E9"]},
+        "ethics_safety": {"status": "issue", "finding": "SAMPLE-SYN-B 不在 AP-SYN-01 的合成覆盖范围内。", "evidence_ids": ["E5", "E11"]}
+      }
+    },
+    {
+      "version": "v3", "overall": "go", "conditions": [],
+      "dimensions": {
+        "assumptions_variables": {"status": "pass", "finding": "温度与重复读数对应可检验的合成假设。", "evidence_ids": ["E6"]},
+        "controls": {"status": "pass", "finding": "空白与过程对照均明确。", "evidence_ids": ["E6", "E4"]},
+        "equipment_materials": {"status": "pass", "finding": "BAL-01 与 20 kit 的 REAG-01 记录可对应。", "evidence_ids": ["E2", "E12"]},
+        "time_samples_cost": {"status": "pass", "finding": "20 个样本不超过 30 个；预期成本复算为 280 CNY。", "evidence_ids": ["E6", "E7", "E12"]},
+        "parameter_ranges": {"status": "pass", "finding": "25 C 位于 20-28 C 合成有限域。", "evidence_ids": ["E6", "E9"]},
+        "risks_exceptions": {"status": "pass", "finding": "沿用异常批次暂停和人工复核路径。", "evidence_ids": ["E4"]},
+        "ethics_safety": {"status": "pass", "finding": "样本来源属于合成审批范围；不代表现实批准。", "evidence_ids": ["E6", "E10", "E11"]}
+      }
+    }
+  ],
+  "resource_matches": [
+    {"plan_version": "v1", "requirement": "0.01 g 分度与附件 A", "state": "available", "resource_ref": "BAL-01", "basis": "合成资源记录逐项一致", "evidence_ids": ["E2"]},
+    {"plan_version": "v1", "requirement": "18 个 SAMPLE-SYN-A", "state": "available", "resource_ref": "SAMPLE-SYN-A", "basis": "18<=30，保存条件已记录", "evidence_ids": ["E1", "E7"]},
+    {"plan_version": "v2", "requirement": "14 个 SAMPLE-SYN-B", "state": "unavailable", "resource_ref": "SAMPLE-SYN-B", "basis": "14>10，缺口 4", "evidence_ids": ["E5", "E8"]},
+    {"plan_version": "v2", "requirement": "REAG-01", "state": "purchase", "resource_ref": "REAG-01", "basis": "仅有合成预期价格与固定费用，未给到货证明", "evidence_ids": ["E12"]},
+    {"plan_version": "v3", "requirement": "20 个 SAMPLE-SYN-A", "state": "available", "resource_ref": "SAMPLE-SYN-A", "basis": "20<=30", "evidence_ids": ["E6", "E7"]},
+    {"plan_version": "v3", "requirement": "BAL-01", "state": "available", "resource_ref": "BAL-01", "basis": "设备能力与合成排期记录可核对", "evidence_ids": ["E2"]}
+  ],
+  "calculations": [
+    {"calculation_id": "C1", "plan_version": "v1", "operation": "product", "operands": [6, 3], "expected": 18, "formula": "6 组×3 重复", "unit": "samples", "evidence_ids": ["E1"]},
+    {"calculation_id": "C2", "plan_version": "v2", "operation": "multiply_add", "operands": [4, 3, 2], "expected": 14, "formula": "4 组×3 重复+2 备用", "unit": "samples", "evidence_ids": ["E5"]},
+    {"calculation_id": "C3", "plan_version": "v2", "operation": "difference", "operands": [10, 14], "expected": -4, "formula": "现有 10-需求 14", "unit": "samples", "evidence_ids": ["E5", "E8"]},
+    {"calculation_id": "C4", "plan_version": "v3", "operation": "product", "operands": [5, 4], "expected": 20, "formula": "5 组×4 重复", "unit": "samples", "evidence_ids": ["E6"]},
+    {"calculation_id": "C5", "plan_version": "v3", "operation": "cost", "operands": [12.5, 20, 30], "expected": 280, "formula": "12.5 CNY/kit×20 kit+30 CNY", "unit": "CNY", "evidence_ids": ["E12"]},
+    {"calculation_id": "C6", "plan_version": "v1", "operation": "elapsed", "operands": [0.5, 8, 24], "expected": 32.5, "formula": "人工 0.5+等待 8+周转 24", "unit": "h", "evidence_ids": ["E2"]}
+  ],
+  "change_records": [
+    {"from": "v1", "to": "v2", "change": "组数、样本源和温度改变", "reason": "合成候选版本修订", "impact": "引入样本缺口、参数越界和审批范围问题", "evidence_ids": ["E1", "E5", "E8", "E9", "E11"]},
+    {"from": "v2", "to": "v3", "change": "恢复 25 C 与 SAMPLE-SYN-A，改为 5 组×4 重复", "reason": "回到合成合同边界", "impact": "重新计算样本数与成本后解除 v2 的硬阻塞", "evidence_ids": ["E5", "E6", "E7", "E9"]}
+  ],
+  "uncertainty": ["全部输入均为合成示例；不据此推断真实实验室、供应商或审批状态。"]
+}
