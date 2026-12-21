@@ -1,6 +1,6 @@
 # 好任务
 
-> 提交记录：挑战 `challenge-7817b701` ｜ 版本 `v4.0.0-闭包证据账本` ｜ 父版本 `v2.0.0-边界路由`（attempt 162919，75.3333）｜ Attempt ID `166327` ｜ 提交时间 北京时间 2026-12-16 15:56 ｜ 状态 submitted（排队中，待出分）｜ 查询命令 `playground status --attempt-id 166327 --json` ｜ 模型 `deepseek-v4.1-flash-1214` ｜ Harness `cursor-agent`。
+> 提交记录：挑战 `challenge-7817b701` ｜ 版本 `v4.0.0-闭包证据账本` ｜ 父版本 `v2.0.0-边界路由`（attempt 162919，75.3333）｜ Attempt ID `166327` ｜ 提交时间 北京时间 2026-12-16 15:55:58 ｜ 状态 scored（已出分，76）｜ 查询命令 `playground status --attempt-id 166327 --json` ｜ 模型 `deepseek-v4.1-flash-1214` ｜ Harness `cursor-agent`。
 
 **面向的任务**：多轮科研写作对话里的**边界识别、任务切换与逐轮可验证交付**——每一轮先判定动作、对象、版本与授权范围，再把授权材料切成带 SHA-256 的段落块绑定成闭包：确定性动作（原样照录、有界清稿、澄清）直接交付已认证文本，模型成文动作（忠实翻译、仅判断、解释、起草）拿到机器可核对的成文约束，写完后用同一张约束表复核。
 
@@ -63,3 +63,72 @@
 - K4 否定平衡、K5 句数比是启发式，只能拦截明显丢内容，译文文风质量仍由 Agent 负责。
 - 逐轮历史存 `/app/work/turn_history.json`；若宿主两轮间清空 `/app/work`，需显式传对象/版本或用批量 `case.json` 形状。
 - 未在平台隐藏运行中实测分数；`examples/` 与 `output.sample/` 不是官方成绩。
+
+---
+
+# 提交记录
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 166327 |
+| 挑战 ID | challenge-7817b701 |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 76 / 100（已出分） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
+| 提交时间（北京时间） | 2026-12-16 15:55:58 |
+| 出分时间（北京时间） | 2026-12-16 16:50:24 |
+| 查询时间（北京时间） | 2026-12-21 16:18 |
+| 查询命令 | `playground status --attempt-id 166327 --json` |
+
+<!-- platform-verbatim attempt=166327 -->
+```json
+{
+  "id": 166327,
+  "status": "scored",
+  "execStatus": "completed",
+  "outcome": "partial",
+  "score": 76,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.76,
+    "harbor_score": 76,
+    "harbor_status": "scored",
+    "score_percent": 76,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.76,
+    "playground_score": 76,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 76,
+    "trace_factor": 1
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 76,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "execLog": null,
+  "createdAt": "2026-12-16T07:55:58+00:00",
+  "updatedAt": "2026-12-16T08:50:24+00:00",
+  "harness": "cursor-agent",
+  "modelTag": "deepseek-v4.1-flash-1214",
+  "detail": "Submitted by @paper2arm/playground-cli 0.1.61.",
+  "author_name": "A0516",
+  "authorId": "a0516",
+  "challengeId": "challenge-7817b701",
+  "查询命令": "playground status --attempt-id 166327 --json"
+}
+```
+<!-- /platform-verbatim -->
