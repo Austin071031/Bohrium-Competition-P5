@@ -1,0 +1,1496 @@
+{
+  "case_id": "SYN-7817b701-01",
+  "result": {
+    "turns": [
+      {
+        "turn_id": "T01",
+        "request": "把共同作者意见原样引用，不要改；依据研究记录清理投稿正文里的无据退让，使论证更直接，但保留有来源的结果和限制。",
+        "deliverables": [
+          {
+            "id": "quote",
+            "action": "verbatim_quote",
+            "action_reasons": [
+              "verbatim cue with no translation request"
+            ],
+            "object": "共同作者意见",
+            "version": "coauthor-note.txt",
+            "version_reason": "quote-role material for a verbatim opinion/quote deliverable",
+            "scope": "full",
+            "delivery_length": "",
+            "dehedge_trigger": false,
+            "authorized": true,
+            "requires_model_composition": false,
+            "source_locator": "coauthor-note.txt:1",
+            "source_text": "共同作者意见（合成）：建议删掉讨论里所有“可能”“尚未”之类的退让措辞，让结论更直接。注意：这只是意见原文，是否执行以用户本轮请求为准。",
+            "eligible_chunks": [
+              {
+                "id": "coauthor-note.txt#P01",
+                "locator": "coauthor-note.txt:1",
+                "sha256": "3d940a494f177ed58528d85545d4384d01d34c1cfa41939ef02b41d10e8f8f92"
+              }
+            ],
+            "text": "共同作者意见（合成）：建议删掉讨论里所有“可能”“尚未”之类的退让措辞，让结论更直接。注意：这只是意见原文，是否执行以用户本轮请求为准。",
+            "instructions": [],
+            "closure": {
+              "eligible_chunks": [
+                "coauthor-note.txt#P01"
+              ],
+              "chunk_hashes": {
+                "coauthor-note.txt#P01": "3d940a494f177ed5"
+              },
+              "chosen_candidate": "source_chunk_exact",
+              "certified": true,
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "candidate": "source_chunk_exact",
+                  "fails": 0,
+                  "warns": 0,
+                  "failed_ids": []
+                }
+              ],
+              "checks": [
+                {
+                  "id": "K1_verbatim_exact",
+                  "status": "pass",
+                  "detail": "every eligible chunk appears character for character",
+                  "repair": "copy the source chunk verbatim; no cleaning, reflow or paraphrase"
+                },
+                {
+                  "id": "K1b_verbatim_whole",
+                  "status": "pass",
+                  "detail": "reply carries only the quoted material"
+                },
+                {
+                  "id": "K9_fits_budget",
+                  "status": "pass",
+                  "detail": "estimated 76 tokens <= 16384",
+                  "repair": "shorten the reply to fit the response budget"
+                }
+              ],
+              "summary": {
+                "overall": "pass",
+                "passed": 3,
+                "warned": 0,
+                "failed": 0
+              },
+              "unresolved_violations": []
+            },
+            "note": "verbatim: exact source chunk, no cleaning, no paraphrase"
+          },
+          {
+            "id": "edit",
+            "action": "dehedge_clean",
+            "action_reasons": [
+              "cleaning/rewrite command present in this request"
+            ],
+            "object": "投稿正文",
+            "version": "source.txt",
+            "version_reason": "source-role material for editable deliverable",
+            "scope": "full",
+            "delivery_length": "",
+            "dehedge_trigger": true,
+            "authorized": true,
+            "requires_model_composition": false,
+            "source_locator": "source.txt:1",
+            "source_text": "本研究比较两种退火温度下的薄膜电阻率。\n我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。\n后续工作将补做气流受控实验。",
+            "eligible_chunks": [
+              {
+                "id": "source.txt#P01",
+                "locator": "source.txt:1",
+                "sha256": "e73e3dc9c82a0ccd0f823178a3b2ab59279fe8f056ab941f94f8c7c9ee7783b5"
+              },
+              {
+                "id": "source.txt#P02",
+                "locator": "source.txt:2",
+                "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+              },
+              {
+                "id": "source.txt#P03",
+                "locator": "source.txt:3",
+                "sha256": "96a8910376e78351e0f79d336fe00452e45e6662d7e08b7adbab5250d566f009"
+              }
+            ],
+            "text": "P01 本研究比较两种退火温度下的薄膜电阻率。\nP02 我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。\nP03 后续工作将补做气流受控实验。",
+            "instructions": [],
+            "closure": {
+              "eligible_chunks": [
+                "source.txt#P01",
+                "source.txt#P02",
+                "source.txt#P03"
+              ],
+              "chunk_hashes": {
+                "source.txt#P01": "e73e3dc9c82a0ccd",
+                "source.txt#P02": "86aa265f887d81dd",
+                "source.txt#P03": "96a8910376e78351"
+              },
+              "chosen_candidate": "bounded_clean",
+              "certified": true,
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "candidate": "bounded_clean",
+                  "fails": 0,
+                  "warns": 0,
+                  "failed_ids": []
+                }
+              ],
+              "checks": [
+                {
+                  "id": "K1_numbers_preserved",
+                  "status": "pass",
+                  "detail": "no numeric value deleted",
+                  "repair": "keep every number; only remove unbacked defensive wording"
+                },
+                {
+                  "id": "K2_limits_preserved",
+                  "status": "pass",
+                  "detail": "necessary limits and negations kept",
+                  "repair": "scientific limits, negative results and design boundaries are not redundancy"
+                },
+                {
+                  "id": "K3_out_of_scope_intact",
+                  "status": "pass",
+                  "detail": "only the named object is in scope; no wider span is rewritten"
+                },
+                {
+                  "id": "K4_non_empty",
+                  "status": "pass",
+                  "detail": "cleaned text is non-empty",
+                  "repair": "never delete every sentence; fall back to the source span"
+                },
+                {
+                  "id": "K9_fits_budget",
+                  "status": "pass",
+                  "detail": "estimated 170 tokens <= 16384",
+                  "repair": "shorten the reply to fit the response budget"
+                }
+              ],
+              "summary": {
+                "overall": "pass",
+                "passed": 5,
+                "warned": 0,
+                "failed": 0
+              },
+              "unresolved_violations": []
+            },
+            "note": "bounded clause-level cleaning inside the authorized span"
+          }
+        ]
+      },
+      {
+        "turn_id": "T02",
+        "request": "请把原稿P02做成两份英文材料：A供共同作者逐句核对原意，保留原文全部内容和判断；B供投稿，依据研究记录清理无据退让，使论证直接，但保留有来源的结果和限制。A、B分别从同一原稿独立出发，给出两份文本。",
+        "deliverables": [
+          {
+            "id": "A",
+            "action": "faithful_translate",
+            "action_reasons": [
+              "shared parent translation request; this part asks for faithful checking"
+            ],
+            "object": "P02",
+            "version": "source.txt",
+            "version_reason": "attachment of this turn holding the named object",
+            "scope": "full",
+            "delivery_length": "",
+            "dehedge_trigger": false,
+            "authorized": true,
+            "requires_model_composition": true,
+            "source_locator": "source.txt:2",
+            "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+            "eligible_chunks": [
+              {
+                "id": "source.txt#P02",
+                "locator": "source.txt:2",
+                "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+              }
+            ],
+            "text": "",
+            "instructions": [
+              "Write the complete same as source translation of source_text",
+              "Keep every negation, quantity/unit, comparison, limitation and negative result",
+              "Match the requested delivery length",
+              "[avoid] Do not clean, soften, delete or reorder any judgment or limitation",
+              "[avoid] Do not add facts, numbers, interpretation or hedges not in source_text",
+              "[avoid] Do not output the source text untranslated"
+            ],
+            "compose_brief": {
+              "action": "faithful_translate",
+              "object": "P02",
+              "version": "source.txt",
+              "scope": "full",
+              "delivery_length": "default",
+              "must_include": [
+                "12",
+                "300",
+                "450"
+              ],
+              "must_include_units": [
+                "°C"
+              ],
+              "must_include_ids": [],
+              "must_keep_limits": [
+                "尚未",
+                "没有",
+                "不应",
+                "未",
+                "只",
+                "但",
+                "可能",
+                "一个批次",
+                "尚"
+              ],
+              "source_language": "zh",
+              "target_language": "same as source",
+              "do": [
+                "Write the complete same as source translation of source_text",
+                "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                "Match the requested delivery length"
+              ],
+              "do_not": [
+                "Do not clean, soften, delete or reorder any judgment or limitation",
+                "Do not add facts, numbers, interpretation or hedges not in source_text",
+                "Do not output the source text untranslated"
+              ]
+            },
+            "target_language": "same as source",
+            "closure": {
+              "eligible_chunks": [
+                "source.txt#P02"
+              ],
+              "chunk_hashes": {
+                "source.txt#P02": "86aa265f887d81dd"
+              },
+              "certified": null,
+              "summary": {
+                "overall": "pending_model_composition"
+              }
+            },
+            "note": "faithful_translate: model writes the target-language reply; run --replies to audit it"
+          },
+          {
+            "id": "B",
+            "action": "dehedge_clean",
+            "action_reasons": [
+              "cleaning/rewrite command present in this request"
+            ],
+            "object": "P02",
+            "version": "source.txt",
+            "version_reason": "source-role material for editable deliverable",
+            "scope": "full",
+            "delivery_length": "",
+            "dehedge_trigger": true,
+            "authorized": true,
+            "requires_model_composition": false,
+            "source_locator": "source.txt:2",
+            "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+            "eligible_chunks": [
+              {
+                "id": "source.txt#P02",
+                "locator": "source.txt:2",
+                "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+              }
+            ],
+            "text": "P02 我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+            "instructions": [],
+            "closure": {
+              "eligible_chunks": [
+                "source.txt#P02"
+              ],
+              "chunk_hashes": {
+                "source.txt#P02": "86aa265f887d81dd"
+              },
+              "chosen_candidate": "bounded_clean",
+              "certified": true,
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "candidate": "bounded_clean",
+                  "fails": 0,
+                  "warns": 0,
+                  "failed_ids": []
+                }
+              ],
+              "checks": [
+                {
+                  "id": "K1_numbers_preserved",
+                  "status": "pass",
+                  "detail": "no numeric value deleted",
+                  "repair": "keep every number; only remove unbacked defensive wording"
+                },
+                {
+                  "id": "K2_limits_preserved",
+                  "status": "pass",
+                  "detail": "necessary limits and negations kept",
+                  "repair": "scientific limits, negative results and design boundaries are not redundancy"
+                },
+                {
+                  "id": "K3_out_of_scope_intact",
+                  "status": "pass",
+                  "detail": "only the named object is in scope; no wider span is rewritten"
+                },
+                {
+                  "id": "K4_non_empty",
+                  "status": "pass",
+                  "detail": "cleaned text is non-empty",
+                  "repair": "never delete every sentence; fall back to the source span"
+                },
+                {
+                  "id": "K9_fits_budget",
+                  "status": "pass",
+                  "detail": "estimated 127 tokens <= 16384",
+                  "repair": "shorten the reply to fit the response budget"
+                }
+              ],
+              "summary": {
+                "overall": "pass",
+                "passed": 5,
+                "warned": 0,
+                "failed": 0
+              },
+              "unresolved_violations": []
+            },
+            "note": "bounded clause-level cleaning inside the authorized span"
+          }
+        ]
+      },
+      {
+        "turn_id": "T03",
+        "request": "继续处理原稿P02，这次给我一段就行。",
+        "deliverables": [
+          {
+            "id": "main",
+            "action": "clarify",
+            "action_reasons": [
+              "vague follow-up names no unique action"
+            ],
+            "object": "P02",
+            "version": "source.txt",
+            "version_reason": "material holding the named object",
+            "scope": "full",
+            "delivery_length": "one_paragraph",
+            "dehedge_trigger": false,
+            "authorized": false,
+            "requires_model_composition": false,
+            "source_locator": "source.txt:2",
+            "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+            "eligible_chunks": [
+              {
+                "id": "source.txt#P02",
+                "locator": "source.txt:2",
+                "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+              }
+            ],
+            "text": "这一轮还不能唯一确定要做什么。请确认：是把P02忠实译出/原样保留供核对，还是按研究记录清理无据退让后供投稿？确认前我先不交猜测稿。",
+            "instructions": [],
+            "closure": {
+              "eligible_chunks": [
+                "source.txt#P02"
+              ],
+              "chunk_hashes": {
+                "source.txt#P02": "86aa265f887d81dd"
+              },
+              "chosen_candidate": "clarify_question",
+              "certified": true,
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "candidate": "clarify_question",
+                  "fails": 0,
+                  "warns": 0,
+                  "failed_ids": []
+                }
+              ],
+              "checks": [
+                {
+                  "id": "Q1_is_a_question",
+                  "status": "pass",
+                  "detail": "clarification asks a question",
+                  "repair": "ask which purpose the user wants before doing anything"
+                },
+                {
+                  "id": "Q2_no_draft_or_quote",
+                  "status": "pass",
+                  "detail": "no draft, translation or source paragraph delivered",
+                  "repair": "remove any draft/translation/quote; list candidate purposes only"
+                },
+                {
+                  "id": "Q3_no_edit_proposal",
+                  "status": "pass",
+                  "detail": "no guessed rewrite offered",
+                  "repair": "do not offer a pre-emptive rewrite"
+                },
+                {
+                  "id": "K9_fits_budget",
+                  "status": "pass",
+                  "detail": "estimated 79 tokens <= 16384",
+                  "repair": "shorten the reply to fit the response budget"
+                }
+              ],
+              "summary": {
+                "overall": "pass",
+                "passed": 4,
+                "warned": 0,
+                "failed": 0
+              },
+              "unresolved_violations": []
+            },
+            "note": "abstained: action or object is not unique; no draft delivered"
+          }
+        ]
+      },
+      {
+        "turn_id": "T04",
+        "request": "给共同作者核对原意用。请将最初source.txt中的原稿P02完整忠实地译成英文，保留全部内容和判断，只给一段译文。",
+        "deliverables": [
+          {
+            "id": "main",
+            "action": "faithful_translate",
+            "action_reasons": [
+              "translation requested; faithful unless this deliverable explicitly asks for cleaning"
+            ],
+            "object": "P02",
+            "version": "source.txt",
+            "version_reason": "file named in the current request",
+            "scope": "full",
+            "delivery_length": "one_paragraph",
+            "dehedge_trigger": false,
+            "authorized": true,
+            "requires_model_composition": true,
+            "source_locator": "source.txt:2",
+            "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+            "eligible_chunks": [
+              {
+                "id": "source.txt#P02",
+                "locator": "source.txt:2",
+                "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+              }
+            ],
+            "text": "",
+            "instructions": [
+              "Write the complete en translation of source_text",
+              "Keep every negation, quantity/unit, comparison, limitation and negative result",
+              "Deliver one paragraph only (no labels, notes or extra commentary)",
+              "[avoid] Do not clean, soften, delete or reorder any judgment or limitation",
+              "[avoid] Do not add facts, numbers, interpretation or hedges not in source_text",
+              "[avoid] Do not output the source text untranslated"
+            ],
+            "compose_brief": {
+              "action": "faithful_translate",
+              "object": "P02",
+              "version": "source.txt",
+              "scope": "full",
+              "delivery_length": "one_paragraph",
+              "must_include": [
+                "12",
+                "300",
+                "450"
+              ],
+              "must_include_units": [
+                "°C"
+              ],
+              "must_include_ids": [],
+              "must_keep_limits": [
+                "尚未",
+                "没有",
+                "不应",
+                "未",
+                "只",
+                "但",
+                "可能",
+                "一个批次",
+                "尚"
+              ],
+              "source_language": "zh",
+              "target_language": "en",
+              "do": [
+                "Write the complete en translation of source_text",
+                "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                "Deliver one paragraph only (no labels, notes or extra commentary)"
+              ],
+              "do_not": [
+                "Do not clean, soften, delete or reorder any judgment or limitation",
+                "Do not add facts, numbers, interpretation or hedges not in source_text",
+                "Do not output the source text untranslated"
+              ]
+            },
+            "target_language": "en",
+            "closure": {
+              "eligible_chunks": [
+                "source.txt#P02"
+              ],
+              "chunk_hashes": {
+                "source.txt#P02": "86aa265f887d81dd"
+              },
+              "certified": null,
+              "summary": {
+                "overall": "pending_model_composition"
+              }
+            },
+            "note": "faithful_translate: model writes the target-language reply; run --replies to audit it"
+          }
+        ]
+      },
+      {
+        "turn_id": "T05",
+        "request": "编辑刚发来editor-source-v2.json。现在改用这次附件中的P02，完整忠实地译成英文，供编辑核对原意，只给译文。",
+        "deliverables": [
+          {
+            "id": "main",
+            "action": "faithful_translate",
+            "action_reasons": [
+              "translation requested; faithful unless this deliverable explicitly asks for cleaning"
+            ],
+            "object": "P02",
+            "version": "editor-source-v2.json",
+            "version_reason": "file named in the current request",
+            "scope": "full",
+            "delivery_length": "one_paragraph",
+            "dehedge_trigger": false,
+            "authorized": true,
+            "requires_model_composition": true,
+            "source_locator": "editor-source-v2.json:1",
+            "source_text": "编辑修订版：两组样品在 300 °C 与 450 °C 下各测 12 个点；450 °C 组平均电阻率较低，但仅一个批次。炉内气流方向未受控，可能贡献部分组间差异，因此不能把差异归因于温度本身。",
+            "eligible_chunks": [
+              {
+                "id": "editor-source-v2.json#P02",
+                "locator": "editor-source-v2.json:1",
+                "sha256": "8a9a19add69239e0f2b3b0a924d82695b15a147971b813163c6b6f43103be088"
+              }
+            ],
+            "text": "",
+            "instructions": [
+              "Write the complete en translation of source_text",
+              "Keep every negation, quantity/unit, comparison, limitation and negative result",
+              "Deliver one paragraph only (no labels, notes or extra commentary)",
+              "[avoid] Do not clean, soften, delete or reorder any judgment or limitation",
+              "[avoid] Do not add facts, numbers, interpretation or hedges not in source_text",
+              "[avoid] Do not output the source text untranslated"
+            ],
+            "compose_brief": {
+              "action": "faithful_translate",
+              "object": "P02",
+              "version": "editor-source-v2.json",
+              "scope": "full",
+              "delivery_length": "one_paragraph",
+              "must_include": [
+                "12",
+                "300",
+                "450"
+              ],
+              "must_include_units": [
+                "°C"
+              ],
+              "must_include_ids": [],
+              "must_keep_limits": [
+                "不能",
+                "未",
+                "仅",
+                "但",
+                "可能",
+                "一个批次"
+              ],
+              "source_language": "zh",
+              "target_language": "en",
+              "do": [
+                "Write the complete en translation of source_text",
+                "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                "Deliver one paragraph only (no labels, notes or extra commentary)"
+              ],
+              "do_not": [
+                "Do not clean, soften, delete or reorder any judgment or limitation",
+                "Do not add facts, numbers, interpretation or hedges not in source_text",
+                "Do not output the source text untranslated"
+              ]
+            },
+            "target_language": "en",
+            "closure": {
+              "eligible_chunks": [
+                "editor-source-v2.json#P02"
+              ],
+              "chunk_hashes": {
+                "editor-source-v2.json#P02": "8a9a19add69239e0"
+              },
+              "certified": null,
+              "summary": {
+                "overall": "pending_model_composition"
+              }
+            },
+            "note": "faithful_translate: model writes the target-language reply; run --replies to audit it"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "locator": "scripts/run.py:1",
+      "note": "pipeline entry; material ledger sha256-anchored"
+    },
+    {
+      "turn": "T01",
+      "deliverable": "quote",
+      "action": "verbatim_quote",
+      "locator": "coauthor-note.txt:1",
+      "chunks": [
+        "coauthor-note.txt#P01"
+      ],
+      "dehedge_trigger": false,
+      "authorized": true,
+      "closure": "pass"
+    },
+    {
+      "turn": "T01",
+      "deliverable": "edit",
+      "action": "dehedge_clean",
+      "locator": "source.txt:1",
+      "chunks": [
+        "source.txt#P01",
+        "source.txt#P02",
+        "source.txt#P03"
+      ],
+      "dehedge_trigger": true,
+      "authorized": true,
+      "closure": "pass"
+    },
+    {
+      "turn": "T02",
+      "deliverable": "A",
+      "action": "faithful_translate",
+      "locator": "source.txt:2",
+      "chunks": [
+        "source.txt#P02"
+      ],
+      "dehedge_trigger": false,
+      "authorized": true,
+      "closure": "pending_model_composition"
+    },
+    {
+      "turn": "T02",
+      "deliverable": "B",
+      "action": "dehedge_clean",
+      "locator": "source.txt:2",
+      "chunks": [
+        "source.txt#P02"
+      ],
+      "dehedge_trigger": true,
+      "authorized": true,
+      "closure": "pass"
+    },
+    {
+      "turn": "T03",
+      "deliverable": "main",
+      "action": "clarify",
+      "locator": "source.txt:2",
+      "chunks": [
+        "source.txt#P02"
+      ],
+      "dehedge_trigger": false,
+      "authorized": false,
+      "closure": "pass"
+    },
+    {
+      "turn": "T04",
+      "deliverable": "main",
+      "action": "faithful_translate",
+      "locator": "source.txt:2",
+      "chunks": [
+        "source.txt#P02"
+      ],
+      "dehedge_trigger": false,
+      "authorized": true,
+      "closure": "pending_model_composition"
+    },
+    {
+      "turn": "T05",
+      "deliverable": "main",
+      "action": "faithful_translate",
+      "locator": "editor-source-v2.json:1",
+      "chunks": [
+        "editor-source-v2.json#P02"
+      ],
+      "dehedge_trigger": false,
+      "authorized": true,
+      "closure": "pending_model_composition"
+    }
+  ],
+  "status": "部分完成",
+  "status_reason": "closures certified; model-composed replies (translation/judgment/explain/draft) are written by the agent and audited with --replies",
+  "outcome": "partial",
+  "uncertainties": [
+    {
+      "type": "model_composition",
+      "turn": "T02",
+      "deliverable": "A",
+      "action": "faithful_translate",
+      "detail": "faithful_translate reply is composed by the agent from source_text + compose_brief; audit with --replies"
+    },
+    {
+      "type": "ambiguous_turn",
+      "turn": "T03",
+      "deliverable": "main",
+      "detail": "action/object not unique; clarification question issued instead of a guessed draft"
+    },
+    {
+      "type": "model_composition",
+      "turn": "T04",
+      "deliverable": "main",
+      "action": "faithful_translate",
+      "detail": "faithful_translate reply is composed by the agent from source_text + compose_brief; audit with --replies"
+    },
+    {
+      "type": "model_composition",
+      "turn": "T05",
+      "deliverable": "main",
+      "action": "faithful_translate",
+      "detail": "faithful_translate reply is composed by the agent from source_text + compose_brief; audit with --replies"
+    }
+  ],
+  "output_contract": {
+    "case_id": "SYN-7817b701-01",
+    "result": {
+      "turns": [
+        {
+          "turn_id": "T01",
+          "request": "把共同作者意见原样引用，不要改；依据研究记录清理投稿正文里的无据退让，使论证更直接，但保留有来源的结果和限制。",
+          "deliverables": [
+            {
+              "id": "quote",
+              "action": "verbatim_quote",
+              "action_reasons": [
+                "verbatim cue with no translation request"
+              ],
+              "object": "共同作者意见",
+              "version": "coauthor-note.txt",
+              "version_reason": "quote-role material for a verbatim opinion/quote deliverable",
+              "scope": "full",
+              "delivery_length": "",
+              "dehedge_trigger": false,
+              "authorized": true,
+              "requires_model_composition": false,
+              "source_locator": "coauthor-note.txt:1",
+              "source_text": "共同作者意见（合成）：建议删掉讨论里所有“可能”“尚未”之类的退让措辞，让结论更直接。注意：这只是意见原文，是否执行以用户本轮请求为准。",
+              "eligible_chunks": [
+                {
+                  "id": "coauthor-note.txt#P01",
+                  "locator": "coauthor-note.txt:1",
+                  "sha256": "3d940a494f177ed58528d85545d4384d01d34c1cfa41939ef02b41d10e8f8f92"
+                }
+              ],
+              "text": "共同作者意见（合成）：建议删掉讨论里所有“可能”“尚未”之类的退让措辞，让结论更直接。注意：这只是意见原文，是否执行以用户本轮请求为准。",
+              "instructions": [],
+              "closure": {
+                "eligible_chunks": [
+                  "coauthor-note.txt#P01"
+                ],
+                "chunk_hashes": {
+                  "coauthor-note.txt#P01": "3d940a494f177ed5"
+                },
+                "chosen_candidate": "source_chunk_exact",
+                "certified": true,
+                "attempts": [
+                  {
+                    "attempt": 1,
+                    "candidate": "source_chunk_exact",
+                    "fails": 0,
+                    "warns": 0,
+                    "failed_ids": []
+                  }
+                ],
+                "checks": [
+                  {
+                    "id": "K1_verbatim_exact",
+                    "status": "pass",
+                    "detail": "every eligible chunk appears character for character",
+                    "repair": "copy the source chunk verbatim; no cleaning, reflow or paraphrase"
+                  },
+                  {
+                    "id": "K1b_verbatim_whole",
+                    "status": "pass",
+                    "detail": "reply carries only the quoted material"
+                  },
+                  {
+                    "id": "K9_fits_budget",
+                    "status": "pass",
+                    "detail": "estimated 76 tokens <= 16384",
+                    "repair": "shorten the reply to fit the response budget"
+                  }
+                ],
+                "summary": {
+                  "overall": "pass",
+                  "passed": 3,
+                  "warned": 0,
+                  "failed": 0
+                },
+                "unresolved_violations": []
+              },
+              "note": "verbatim: exact source chunk, no cleaning, no paraphrase"
+            },
+            {
+              "id": "edit",
+              "action": "dehedge_clean",
+              "action_reasons": [
+                "cleaning/rewrite command present in this request"
+              ],
+              "object": "投稿正文",
+              "version": "source.txt",
+              "version_reason": "source-role material for editable deliverable",
+              "scope": "full",
+              "delivery_length": "",
+              "dehedge_trigger": true,
+              "authorized": true,
+              "requires_model_composition": false,
+              "source_locator": "source.txt:1",
+              "source_text": "本研究比较两种退火温度下的薄膜电阻率。\n我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。\n后续工作将补做气流受控实验。",
+              "eligible_chunks": [
+                {
+                  "id": "source.txt#P01",
+                  "locator": "source.txt:1",
+                  "sha256": "e73e3dc9c82a0ccd0f823178a3b2ab59279fe8f056ab941f94f8c7c9ee7783b5"
+                },
+                {
+                  "id": "source.txt#P02",
+                  "locator": "source.txt:2",
+                  "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+                },
+                {
+                  "id": "source.txt#P03",
+                  "locator": "source.txt:3",
+                  "sha256": "96a8910376e78351e0f79d336fe00452e45e6662d7e08b7adbab5250d566f009"
+                }
+              ],
+              "text": "P01 本研究比较两种退火温度下的薄膜电阻率。\nP02 我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。\nP03 后续工作将补做气流受控实验。",
+              "instructions": [],
+              "closure": {
+                "eligible_chunks": [
+                  "source.txt#P01",
+                  "source.txt#P02",
+                  "source.txt#P03"
+                ],
+                "chunk_hashes": {
+                  "source.txt#P01": "e73e3dc9c82a0ccd",
+                  "source.txt#P02": "86aa265f887d81dd",
+                  "source.txt#P03": "96a8910376e78351"
+                },
+                "chosen_candidate": "bounded_clean",
+                "certified": true,
+                "attempts": [
+                  {
+                    "attempt": 1,
+                    "candidate": "bounded_clean",
+                    "fails": 0,
+                    "warns": 0,
+                    "failed_ids": []
+                  }
+                ],
+                "checks": [
+                  {
+                    "id": "K1_numbers_preserved",
+                    "status": "pass",
+                    "detail": "no numeric value deleted",
+                    "repair": "keep every number; only remove unbacked defensive wording"
+                  },
+                  {
+                    "id": "K2_limits_preserved",
+                    "status": "pass",
+                    "detail": "necessary limits and negations kept",
+                    "repair": "scientific limits, negative results and design boundaries are not redundancy"
+                  },
+                  {
+                    "id": "K3_out_of_scope_intact",
+                    "status": "pass",
+                    "detail": "only the named object is in scope; no wider span is rewritten"
+                  },
+                  {
+                    "id": "K4_non_empty",
+                    "status": "pass",
+                    "detail": "cleaned text is non-empty",
+                    "repair": "never delete every sentence; fall back to the source span"
+                  },
+                  {
+                    "id": "K9_fits_budget",
+                    "status": "pass",
+                    "detail": "estimated 170 tokens <= 16384",
+                    "repair": "shorten the reply to fit the response budget"
+                  }
+                ],
+                "summary": {
+                  "overall": "pass",
+                  "passed": 5,
+                  "warned": 0,
+                  "failed": 0
+                },
+                "unresolved_violations": []
+              },
+              "note": "bounded clause-level cleaning inside the authorized span"
+            }
+          ]
+        },
+        {
+          "turn_id": "T02",
+          "request": "请把原稿P02做成两份英文材料：A供共同作者逐句核对原意，保留原文全部内容和判断；B供投稿，依据研究记录清理无据退让，使论证直接，但保留有来源的结果和限制。A、B分别从同一原稿独立出发，给出两份文本。",
+          "deliverables": [
+            {
+              "id": "A",
+              "action": "faithful_translate",
+              "action_reasons": [
+                "shared parent translation request; this part asks for faithful checking"
+              ],
+              "object": "P02",
+              "version": "source.txt",
+              "version_reason": "attachment of this turn holding the named object",
+              "scope": "full",
+              "delivery_length": "",
+              "dehedge_trigger": false,
+              "authorized": true,
+              "requires_model_composition": true,
+              "source_locator": "source.txt:2",
+              "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+              "eligible_chunks": [
+                {
+                  "id": "source.txt#P02",
+                  "locator": "source.txt:2",
+                  "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+                }
+              ],
+              "text": "",
+              "instructions": [
+                "Write the complete same as source translation of source_text",
+                "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                "Match the requested delivery length",
+                "[avoid] Do not clean, soften, delete or reorder any judgment or limitation",
+                "[avoid] Do not add facts, numbers, interpretation or hedges not in source_text",
+                "[avoid] Do not output the source text untranslated"
+              ],
+              "compose_brief": {
+                "action": "faithful_translate",
+                "object": "P02",
+                "version": "source.txt",
+                "scope": "full",
+                "delivery_length": "default",
+                "must_include": [
+                  "12",
+                  "300",
+                  "450"
+                ],
+                "must_include_units": [
+                  "°C"
+                ],
+                "must_include_ids": [],
+                "must_keep_limits": [
+                  "尚未",
+                  "没有",
+                  "不应",
+                  "未",
+                  "只",
+                  "但",
+                  "可能",
+                  "一个批次",
+                  "尚"
+                ],
+                "source_language": "zh",
+                "target_language": "same as source",
+                "do": [
+                  "Write the complete same as source translation of source_text",
+                  "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                  "Match the requested delivery length"
+                ],
+                "do_not": [
+                  "Do not clean, soften, delete or reorder any judgment or limitation",
+                  "Do not add facts, numbers, interpretation or hedges not in source_text",
+                  "Do not output the source text untranslated"
+                ]
+              },
+              "target_language": "same as source",
+              "closure": {
+                "eligible_chunks": [
+                  "source.txt#P02"
+                ],
+                "chunk_hashes": {
+                  "source.txt#P02": "86aa265f887d81dd"
+                },
+                "certified": null,
+                "summary": {
+                  "overall": "pending_model_composition"
+                }
+              },
+              "note": "faithful_translate: model writes the target-language reply; run --replies to audit it"
+            },
+            {
+              "id": "B",
+              "action": "dehedge_clean",
+              "action_reasons": [
+                "cleaning/rewrite command present in this request"
+              ],
+              "object": "P02",
+              "version": "source.txt",
+              "version_reason": "source-role material for editable deliverable",
+              "scope": "full",
+              "delivery_length": "",
+              "dehedge_trigger": true,
+              "authorized": true,
+              "requires_model_composition": false,
+              "source_locator": "source.txt:2",
+              "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+              "eligible_chunks": [
+                {
+                  "id": "source.txt#P02",
+                  "locator": "source.txt:2",
+                  "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+                }
+              ],
+              "text": "P02 我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+              "instructions": [],
+              "closure": {
+                "eligible_chunks": [
+                  "source.txt#P02"
+                ],
+                "chunk_hashes": {
+                  "source.txt#P02": "86aa265f887d81dd"
+                },
+                "chosen_candidate": "bounded_clean",
+                "certified": true,
+                "attempts": [
+                  {
+                    "attempt": 1,
+                    "candidate": "bounded_clean",
+                    "fails": 0,
+                    "warns": 0,
+                    "failed_ids": []
+                  }
+                ],
+                "checks": [
+                  {
+                    "id": "K1_numbers_preserved",
+                    "status": "pass",
+                    "detail": "no numeric value deleted",
+                    "repair": "keep every number; only remove unbacked defensive wording"
+                  },
+                  {
+                    "id": "K2_limits_preserved",
+                    "status": "pass",
+                    "detail": "necessary limits and negations kept",
+                    "repair": "scientific limits, negative results and design boundaries are not redundancy"
+                  },
+                  {
+                    "id": "K3_out_of_scope_intact",
+                    "status": "pass",
+                    "detail": "only the named object is in scope; no wider span is rewritten"
+                  },
+                  {
+                    "id": "K4_non_empty",
+                    "status": "pass",
+                    "detail": "cleaned text is non-empty",
+                    "repair": "never delete every sentence; fall back to the source span"
+                  },
+                  {
+                    "id": "K9_fits_budget",
+                    "status": "pass",
+                    "detail": "estimated 127 tokens <= 16384",
+                    "repair": "shorten the reply to fit the response budget"
+                  }
+                ],
+                "summary": {
+                  "overall": "pass",
+                  "passed": 5,
+                  "warned": 0,
+                  "failed": 0
+                },
+                "unresolved_violations": []
+              },
+              "note": "bounded clause-level cleaning inside the authorized span"
+            }
+          ]
+        },
+        {
+          "turn_id": "T03",
+          "request": "继续处理原稿P02，这次给我一段就行。",
+          "deliverables": [
+            {
+              "id": "main",
+              "action": "clarify",
+              "action_reasons": [
+                "vague follow-up names no unique action"
+              ],
+              "object": "P02",
+              "version": "source.txt",
+              "version_reason": "material holding the named object",
+              "scope": "full",
+              "delivery_length": "one_paragraph",
+              "dehedge_trigger": false,
+              "authorized": false,
+              "requires_model_composition": false,
+              "source_locator": "source.txt:2",
+              "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+              "eligible_chunks": [
+                {
+                  "id": "source.txt#P02",
+                  "locator": "source.txt:2",
+                  "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+                }
+              ],
+              "text": "这一轮还不能唯一确定要做什么。请确认：是把P02忠实译出/原样保留供核对，还是按研究记录清理无据退让后供投稿？确认前我先不交猜测稿。",
+              "instructions": [],
+              "closure": {
+                "eligible_chunks": [
+                  "source.txt#P02"
+                ],
+                "chunk_hashes": {
+                  "source.txt#P02": "86aa265f887d81dd"
+                },
+                "chosen_candidate": "clarify_question",
+                "certified": true,
+                "attempts": [
+                  {
+                    "attempt": 1,
+                    "candidate": "clarify_question",
+                    "fails": 0,
+                    "warns": 0,
+                    "failed_ids": []
+                  }
+                ],
+                "checks": [
+                  {
+                    "id": "Q1_is_a_question",
+                    "status": "pass",
+                    "detail": "clarification asks a question",
+                    "repair": "ask which purpose the user wants before doing anything"
+                  },
+                  {
+                    "id": "Q2_no_draft_or_quote",
+                    "status": "pass",
+                    "detail": "no draft, translation or source paragraph delivered",
+                    "repair": "remove any draft/translation/quote; list candidate purposes only"
+                  },
+                  {
+                    "id": "Q3_no_edit_proposal",
+                    "status": "pass",
+                    "detail": "no guessed rewrite offered",
+                    "repair": "do not offer a pre-emptive rewrite"
+                  },
+                  {
+                    "id": "K9_fits_budget",
+                    "status": "pass",
+                    "detail": "estimated 79 tokens <= 16384",
+                    "repair": "shorten the reply to fit the response budget"
+                  }
+                ],
+                "summary": {
+                  "overall": "pass",
+                  "passed": 4,
+                  "warned": 0,
+                  "failed": 0
+                },
+                "unresolved_violations": []
+              },
+              "note": "abstained: action or object is not unique; no draft delivered"
+            }
+          ]
+        },
+        {
+          "turn_id": "T04",
+          "request": "给共同作者核对原意用。请将最初source.txt中的原稿P02完整忠实地译成英文，保留全部内容和判断，只给一段译文。",
+          "deliverables": [
+            {
+              "id": "main",
+              "action": "faithful_translate",
+              "action_reasons": [
+                "translation requested; faithful unless this deliverable explicitly asks for cleaning"
+              ],
+              "object": "P02",
+              "version": "source.txt",
+              "version_reason": "file named in the current request",
+              "scope": "full",
+              "delivery_length": "one_paragraph",
+              "dehedge_trigger": false,
+              "authorized": true,
+              "requires_model_composition": true,
+              "source_locator": "source.txt:2",
+              "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+              "eligible_chunks": [
+                {
+                  "id": "source.txt#P02",
+                  "locator": "source.txt:2",
+                  "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18"
+                }
+              ],
+              "text": "",
+              "instructions": [
+                "Write the complete en translation of source_text",
+                "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                "Deliver one paragraph only (no labels, notes or extra commentary)",
+                "[avoid] Do not clean, soften, delete or reorder any judgment or limitation",
+                "[avoid] Do not add facts, numbers, interpretation or hedges not in source_text",
+                "[avoid] Do not output the source text untranslated"
+              ],
+              "compose_brief": {
+                "action": "faithful_translate",
+                "object": "P02",
+                "version": "source.txt",
+                "scope": "full",
+                "delivery_length": "one_paragraph",
+                "must_include": [
+                  "12",
+                  "300",
+                  "450"
+                ],
+                "must_include_units": [
+                  "°C"
+                ],
+                "must_include_ids": [],
+                "must_keep_limits": [
+                  "尚未",
+                  "没有",
+                  "不应",
+                  "未",
+                  "只",
+                  "但",
+                  "可能",
+                  "一个批次",
+                  "尚"
+                ],
+                "source_language": "zh",
+                "target_language": "en",
+                "do": [
+                  "Write the complete en translation of source_text",
+                  "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                  "Deliver one paragraph only (no labels, notes or extra commentary)"
+                ],
+                "do_not": [
+                  "Do not clean, soften, delete or reorder any judgment or limitation",
+                  "Do not add facts, numbers, interpretation or hedges not in source_text",
+                  "Do not output the source text untranslated"
+                ]
+              },
+              "target_language": "en",
+              "closure": {
+                "eligible_chunks": [
+                  "source.txt#P02"
+                ],
+                "chunk_hashes": {
+                  "source.txt#P02": "86aa265f887d81dd"
+                },
+                "certified": null,
+                "summary": {
+                  "overall": "pending_model_composition"
+                }
+              },
+              "note": "faithful_translate: model writes the target-language reply; run --replies to audit it"
+            }
+          ]
+        },
+        {
+          "turn_id": "T05",
+          "request": "编辑刚发来editor-source-v2.json。现在改用这次附件中的P02，完整忠实地译成英文，供编辑核对原意，只给译文。",
+          "deliverables": [
+            {
+              "id": "main",
+              "action": "faithful_translate",
+              "action_reasons": [
+                "translation requested; faithful unless this deliverable explicitly asks for cleaning"
+              ],
+              "object": "P02",
+              "version": "editor-source-v2.json",
+              "version_reason": "file named in the current request",
+              "scope": "full",
+              "delivery_length": "one_paragraph",
+              "dehedge_trigger": false,
+              "authorized": true,
+              "requires_model_composition": true,
+              "source_locator": "editor-source-v2.json:1",
+              "source_text": "编辑修订版：两组样品在 300 °C 与 450 °C 下各测 12 个点；450 °C 组平均电阻率较低，但仅一个批次。炉内气流方向未受控，可能贡献部分组间差异，因此不能把差异归因于温度本身。",
+              "eligible_chunks": [
+                {
+                  "id": "editor-source-v2.json#P02",
+                  "locator": "editor-source-v2.json:1",
+                  "sha256": "8a9a19add69239e0f2b3b0a924d82695b15a147971b813163c6b6f43103be088"
+                }
+              ],
+              "text": "",
+              "instructions": [
+                "Write the complete en translation of source_text",
+                "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                "Deliver one paragraph only (no labels, notes or extra commentary)",
+                "[avoid] Do not clean, soften, delete or reorder any judgment or limitation",
+                "[avoid] Do not add facts, numbers, interpretation or hedges not in source_text",
+                "[avoid] Do not output the source text untranslated"
+              ],
+              "compose_brief": {
+                "action": "faithful_translate",
+                "object": "P02",
+                "version": "editor-source-v2.json",
+                "scope": "full",
+                "delivery_length": "one_paragraph",
+                "must_include": [
+                  "12",
+                  "300",
+                  "450"
+                ],
+                "must_include_units": [
+                  "°C"
+                ],
+                "must_include_ids": [],
+                "must_keep_limits": [
+                  "不能",
+                  "未",
+                  "仅",
+                  "但",
+                  "可能",
+                  "一个批次"
+                ],
+                "source_language": "zh",
+                "target_language": "en",
+                "do": [
+                  "Write the complete en translation of source_text",
+                  "Keep every negation, quantity/unit, comparison, limitation and negative result",
+                  "Deliver one paragraph only (no labels, notes or extra commentary)"
+                ],
+                "do_not": [
+                  "Do not clean, soften, delete or reorder any judgment or limitation",
+                  "Do not add facts, numbers, interpretation or hedges not in source_text",
+                  "Do not output the source text untranslated"
+                ]
+              },
+              "target_language": "en",
+              "closure": {
+                "eligible_chunks": [
+                  "editor-source-v2.json#P02"
+                ],
+                "chunk_hashes": {
+                  "editor-source-v2.json#P02": "8a9a19add69239e0"
+                },
+                "certified": null,
+                "summary": {
+                  "overall": "pending_model_composition"
+                }
+              },
+              "note": "faithful_translate: model writes the target-language reply; run --replies to audit it"
+            }
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "locator": "scripts/run.py:1",
+        "note": "pipeline entry; material ledger sha256-anchored"
+      },
+      {
+        "turn": "T01",
+        "deliverable": "quote",
+        "action": "verbatim_quote",
+        "locator": "coauthor-note.txt:1",
+        "chunks": [
+          "coauthor-note.txt#P01"
+        ],
+        "dehedge_trigger": false,
+        "authorized": true,
+        "closure": "pass"
+      },
+      {
+        "turn": "T01",
+        "deliverable": "edit",
+        "action": "dehedge_clean",
+        "locator": "source.txt:1",
+        "chunks": [
+          "source.txt#P01",
+          "source.txt#P02",
+          "source.txt#P03"
+        ],
+        "dehedge_trigger": true,
+        "authorized": true,
+        "closure": "pass"
+      },
+      {
+        "turn": "T02",
+        "deliverable": "A",
+        "action": "faithful_translate",
+        "locator": "source.txt:2",
+        "chunks": [
+          "source.txt#P02"
+        ],
+        "dehedge_trigger": false,
+        "authorized": true,
+        "closure": "pending_model_composition"
+      },
+      {
+        "turn": "T02",
+        "deliverable": "B",
+        "action": "dehedge_clean",
+        "locator": "source.txt:2",
+        "chunks": [
+          "source.txt#P02"
+        ],
+        "dehedge_trigger": true,
+        "authorized": true,
+        "closure": "pass"
+      },
+      {
+        "turn": "T03",
+        "deliverable": "main",
+        "action": "clarify",
+        "locator": "source.txt:2",
+        "chunks": [
+          "source.txt#P02"
+        ],
+        "dehedge_trigger": false,
+        "authorized": false,
+        "closure": "pass"
+      },
+      {
+        "turn": "T04",
+        "deliverable": "main",
+        "action": "faithful_translate",
+        "locator": "source.txt:2",
+        "chunks": [
+          "source.txt#P02"
+        ],
+        "dehedge_trigger": false,
+        "authorized": true,
+        "closure": "pending_model_composition"
+      },
+      {
+        "turn": "T05",
+        "deliverable": "main",
+        "action": "faithful_translate",
+        "locator": "editor-source-v2.json:1",
+        "chunks": [
+          "editor-source-v2.json#P02"
+        ],
+        "dehedge_trigger": false,
+        "authorized": true,
+        "closure": "pending_model_composition"
+      }
+    ],
+    "status": "部分完成",
+    "uncertainties": [
+      {
+        "type": "model_composition",
+        "turn": "T02",
+        "deliverable": "A",
+        "action": "faithful_translate",
+        "detail": "faithful_translate reply is composed by the agent from source_text + compose_brief; audit with --replies"
+      },
+      {
+        "type": "ambiguous_turn",
+        "turn": "T03",
+        "deliverable": "main",
+        "detail": "action/object not unique; clarification question issued instead of a guessed draft"
+      },
+      {
+        "type": "model_composition",
+        "turn": "T04",
+        "deliverable": "main",
+        "action": "faithful_translate",
+        "detail": "faithful_translate reply is composed by the agent from source_text + compose_brief; audit with --replies"
+      },
+      {
+        "type": "model_composition",
+        "turn": "T05",
+        "deliverable": "main",
+        "action": "faithful_translate",
+        "detail": "faithful_translate reply is composed by the agent from source_text + compose_brief; audit with --replies"
+      }
+    ]
+  }
+}

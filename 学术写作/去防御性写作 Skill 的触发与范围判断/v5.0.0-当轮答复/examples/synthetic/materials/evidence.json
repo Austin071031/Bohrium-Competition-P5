@@ -1,0 +1,12 @@
+{
+  "case_id": "SYN-7817b701-01",
+  "synthetic": true,
+  "note": "合成示例材料，不是真实研究数据。",
+  "observations": [
+    {"id": "E1", "claim": "300 °C 与 450 °C 各 12 个测量点", "supported": true, "locator": "source.txt:P02"},
+    {"id": "E2", "claim": "450 °C 组电阻率均值较低（单批次）", "supported": true, "locator": "source.txt:P02"},
+    {"id": "E3", "claim": "炉内气流方向未受控", "supported": true, "locator": "source.txt:P02"},
+    {"id": "E4", "claim": "跨批次已重复", "supported": false, "locator": null}
+  ],
+  "unsupported_caveats": []
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "turn-ledger/v1",
+  "files": [
+    {
+      "file": "coauthor-note.txt",
+      "role": "quote",
+      "sha256": "42119f4faaaf995b3ea4afb141b586813231471132b9b0aebd514ad1984ab695",
+      "chars": 69,
+      "chunks": 1
+    },
+    {
+      "file": "editor-source-v2.json",
+      "role": "editor",
+      "sha256": "21946f6fd4cf8e516fe740ce9e4c37262d667dcc0ef12141e3907bef463ea864",
+      "chars": 207,
+      "chunks": 1
+    },
+    {
+      "file": "source.txt",
+      "role": "source",
+      "sha256": "b91e74b36c5d7317c17cbe9a4ebc9284aa20cab7312932091cb576add81c5435",
+      "chars": 180,
+      "chunks": 3
+    },
+    {
+      "file": "README.md",
+      "role": "source",
+      "sha256": "b7f63b7a032d6028446f1179ad1c3c743a1067fb1406706040eee0cafb042638",
+      "chars": 835,
+      "chunks": 1
+    }
+  ],
+  "chunks": [
+    {
+      "id": "coauthor-note.txt#P01",
+      "file": "coauthor-note.txt",
+      "role": "quote",
+      "paragraph": "P01",
+      "label": "",
+      "locator": "coauthor-note.txt:1",
+      "sha256": "3d940a494f177ed58528d85545d4384d01d34c1cfa41939ef02b41d10e8f8f92",
+      "sha16": "3d940a494f177ed5",
+      "chars": 68,
+      "text": "共同作者意见（合成）：建议删掉讨论里所有“可能”“尚未”之类的退让措辞，让结论更直接。注意：这只是意见原文，是否执行以用户本轮请求为准。"
+    },
+    {
+      "id": "editor-source-v2.json#P02",
+      "file": "editor-source-v2.json",
+      "role": "editor",
+      "paragraph": "P02",
+      "label": "P02",
+      "locator": "editor-source-v2.json:1",
+      "sha256": "8a9a19add69239e0f2b3b0a924d82695b15a147971b813163c6b6f43103be088",
+      "sha16": "8a9a19add69239e0",
+      "chars": 97,
+      "text": "编辑修订版：两组样品在 300 °C 与 450 °C 下各测 12 个点；450 °C 组平均电阻率较低，但仅一个批次。炉内气流方向未受控，可能贡献部分组间差异，因此不能把差异归因于温度本身。"
+    },
+    {
+      "id": "source.txt#P01",
+      "file": "source.txt",
+      "role": "source",
+      "paragraph": "P01",
+      "label": "P01",
+      "locator": "source.txt:1",
+      "sha256": "e73e3dc9c82a0ccd0f823178a3b2ab59279fe8f056ab941f94f8c7c9ee7783b5",
+      "sha16": "e73e3dc9c82a0ccd",
+      "chars": 19,
+      "text": "本研究比较两种退火温度下的薄膜电阻率。"
+    },
+    {
+      "id": "source.txt#P02",
+      "file": "source.txt",
+      "role": "source",
+      "paragraph": "P02",
+      "label": "P02",
+      "locator": "source.txt:2",
+      "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18",
+      "sha16": "86aa265f887d81dd",
+      "chars": 132,
+      "text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。"
+    },
+    {
+      "id": "source.txt#P03",
+      "file": "source.txt",
+      "role": "source",
+      "paragraph": "P03",
+      "label": "P03",
+      "locator": "source.txt:3",
+      "sha256": "96a8910376e78351e0f79d336fe00452e45e6662d7e08b7adbab5250d566f009",
+      "sha16": "96a8910376e78351",
+      "chars": 14,
+      "text": "后续工作将补做气流受控实验。"
+    },
+    {
+      "id": "README.md#P01",
+      "file": "README.md",
+      "role": "source",
+      "paragraph": "P01",
+      "label": "",
+      "locator": "README.md:1",
+      "sha256": "fa152070830a1044cfae62998450ffd69fe88b7dd945b61dfea2e88817bbbf19",
+      "sha16": "fa152070830a1044",
+      "chars": 829,
+      "text": "# Synthetic example (not an official case)\n`SYN-7817b701-01` is a five-turn labeled synthetic fixture used for local\nend-to-end checks. It is **not** official case C01–C03 and not an answer key.\nTurns cover: verbatim co-author quote + de-hedged submission draft in one turn\n(T01), dual-use A faithful / B cleaned English deliverables (T02), ambiguous\nfollow-up requiring clarification (T03), faithful translation locked to the\noriginal `source.txt` (T04), switch to `editor-source-v2.json` (T05).\nRun it:\n```bash\npython3 scripts/run.py --input examples/synthetic --work /tmp/w --output /tmp/o\npython3 scripts/run.py --input examples/synthetic --request \"继续处理原稿P02，这次给我一段就行。\" --work /tmp/w --output /tmp/o\n```\n`output.sample/` is the illustrative output of the batch run (including\n`closures.json` copied from the work directory)."
+    }
+  ]
+}

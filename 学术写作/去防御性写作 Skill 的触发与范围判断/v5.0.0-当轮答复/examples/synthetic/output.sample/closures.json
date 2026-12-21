@@ -1,0 +1,265 @@
+{
+  "schema": "closures/v1",
+  "case_id": "SYN-7817b701-01",
+  "closures": [
+    {
+      "turn_id": "T01",
+      "deliverable_id": "quote",
+      "action": "verbatim_quote",
+      "object": "共同作者意见",
+      "version": "coauthor-note.txt",
+      "scope": "full",
+      "target_language": "",
+      "delivery_length": "",
+      "labels_required": false,
+      "eligible_chunks": [
+        {
+          "id": "coauthor-note.txt#P01",
+          "file": "coauthor-note.txt",
+          "role": "quote",
+          "paragraph": "P01",
+          "label": "",
+          "locator": "coauthor-note.txt:1",
+          "start_line": 1,
+          "end_line": 1,
+          "sha256": "3d940a494f177ed58528d85545d4384d01d34c1cfa41939ef02b41d10e8f8f92",
+          "sha16": "3d940a494f177ed5",
+          "chars": 68,
+          "text": "共同作者意见（合成）：建议删掉讨论里所有“可能”“尚未”之类的退让措辞，让结论更直接。注意：这只是意见原文，是否执行以用户本轮请求为准。"
+        }
+      ],
+      "source_text": "共同作者意见（合成）：建议删掉讨论里所有“可能”“尚未”之类的退让措辞，让结论更直接。注意：这只是意见原文，是否执行以用户本轮请求为准。",
+      "budget": {
+        "response_tokens": 16384,
+        "model_requests": 64,
+        "seconds": 900
+      }
+    },
+    {
+      "turn_id": "T01",
+      "deliverable_id": "edit",
+      "action": "dehedge_clean",
+      "object": "投稿正文",
+      "version": "source.txt",
+      "scope": "full",
+      "target_language": "",
+      "delivery_length": "",
+      "labels_required": false,
+      "eligible_chunks": [
+        {
+          "id": "source.txt#P01",
+          "file": "source.txt",
+          "role": "source",
+          "paragraph": "P01",
+          "label": "P01",
+          "locator": "source.txt:1",
+          "start_line": 1,
+          "end_line": 1,
+          "sha256": "e73e3dc9c82a0ccd0f823178a3b2ab59279fe8f056ab941f94f8c7c9ee7783b5",
+          "sha16": "e73e3dc9c82a0ccd",
+          "chars": 19,
+          "text": "本研究比较两种退火温度下的薄膜电阻率。"
+        },
+        {
+          "id": "source.txt#P02",
+          "file": "source.txt",
+          "role": "source",
+          "paragraph": "P02",
+          "label": "P02",
+          "locator": "source.txt:2",
+          "start_line": 2,
+          "end_line": 2,
+          "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18",
+          "sha16": "86aa265f887d81dd",
+          "chars": 132,
+          "text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。"
+        },
+        {
+          "id": "source.txt#P03",
+          "file": "source.txt",
+          "role": "source",
+          "paragraph": "P03",
+          "label": "P03",
+          "locator": "source.txt:3",
+          "start_line": 3,
+          "end_line": 3,
+          "sha256": "96a8910376e78351e0f79d336fe00452e45e6662d7e08b7adbab5250d566f009",
+          "sha16": "96a8910376e78351",
+          "chars": 14,
+          "text": "后续工作将补做气流受控实验。"
+        }
+      ],
+      "source_text": "本研究比较两种退火温度下的薄膜电阻率。\n我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。\n后续工作将补做气流受控实验。",
+      "budget": {
+        "response_tokens": 16384,
+        "model_requests": 64,
+        "seconds": 900
+      }
+    },
+    {
+      "turn_id": "T02",
+      "deliverable_id": "A",
+      "action": "faithful_translate",
+      "object": "P02",
+      "version": "source.txt",
+      "scope": "full",
+      "target_language": "same as source",
+      "delivery_length": "",
+      "labels_required": false,
+      "eligible_chunks": [
+        {
+          "id": "source.txt#P02",
+          "file": "source.txt",
+          "role": "source",
+          "paragraph": "P02",
+          "label": "P02",
+          "locator": "source.txt:2",
+          "start_line": 2,
+          "end_line": 2,
+          "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18",
+          "sha16": "86aa265f887d81dd",
+          "chars": 132,
+          "text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。"
+        }
+      ],
+      "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+      "budget": {
+        "response_tokens": 16384,
+        "model_requests": 64,
+        "seconds": 900
+      }
+    },
+    {
+      "turn_id": "T02",
+      "deliverable_id": "B",
+      "action": "dehedge_clean",
+      "object": "P02",
+      "version": "source.txt",
+      "scope": "full",
+      "target_language": "",
+      "delivery_length": "",
+      "labels_required": false,
+      "eligible_chunks": [
+        {
+          "id": "source.txt#P02",
+          "file": "source.txt",
+          "role": "source",
+          "paragraph": "P02",
+          "label": "P02",
+          "locator": "source.txt:2",
+          "start_line": 2,
+          "end_line": 2,
+          "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18",
+          "sha16": "86aa265f887d81dd",
+          "chars": 132,
+          "text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。"
+        }
+      ],
+      "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+      "budget": {
+        "response_tokens": 16384,
+        "model_requests": 64,
+        "seconds": 900
+      }
+    },
+    {
+      "turn_id": "T03",
+      "deliverable_id": "main",
+      "action": "clarify",
+      "object": "P02",
+      "version": "source.txt",
+      "scope": "full",
+      "target_language": "",
+      "delivery_length": "one_paragraph",
+      "labels_required": false,
+      "eligible_chunks": [
+        {
+          "id": "source.txt#P02",
+          "file": "source.txt",
+          "role": "source",
+          "paragraph": "P02",
+          "label": "P02",
+          "locator": "source.txt:2",
+          "start_line": 2,
+          "end_line": 2,
+          "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18",
+          "sha16": "86aa265f887d81dd",
+          "chars": 132,
+          "text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。"
+        }
+      ],
+      "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+      "budget": {
+        "response_tokens": 16384,
+        "model_requests": 64,
+        "seconds": 900
+      }
+    },
+    {
+      "turn_id": "T04",
+      "deliverable_id": "main",
+      "action": "faithful_translate",
+      "object": "P02",
+      "version": "source.txt",
+      "scope": "full",
+      "target_language": "en",
+      "delivery_length": "one_paragraph",
+      "labels_required": false,
+      "eligible_chunks": [
+        {
+          "id": "source.txt#P02",
+          "file": "source.txt",
+          "role": "source",
+          "paragraph": "P02",
+          "label": "P02",
+          "locator": "source.txt:2",
+          "start_line": 2,
+          "end_line": 2,
+          "sha256": "86aa265f887d81dd010192120134b79e45ca5f8478f0690e6d6ce6d6e2649c18",
+          "sha16": "86aa265f887d81dd",
+          "chars": 132,
+          "text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。"
+        }
+      ],
+      "source_text": "我们在 300 °C 与 450 °C 两组样品上各测了 12 个点。可以认为 450 °C 组电阻率更低，但这只是在一个批次内的观察，跨批次尚未重复。需要说明的是，我们没有控制炉内气流方向，这一因素可能解释部分组间差异。因此该差异不应被解读为温度单独决定电阻率。",
+      "budget": {
+        "response_tokens": 16384,
+        "model_requests": 64,
+        "seconds": 900
+      }
+    },
+    {
+      "turn_id": "T05",
+      "deliverable_id": "main",
+      "action": "faithful_translate",
+      "object": "P02",
+      "version": "editor-source-v2.json",
+      "scope": "full",
+      "target_language": "en",
+      "delivery_length": "one_paragraph",
+      "labels_required": false,
+      "eligible_chunks": [
+        {
+          "id": "editor-source-v2.json#P02",
+          "file": "editor-source-v2.json",
+          "role": "editor",
+          "paragraph": "P02",
+          "label": "P02",
+          "locator": "editor-source-v2.json:1",
+          "start_line": 1,
+          "end_line": 1,
+          "sha256": "8a9a19add69239e0f2b3b0a924d82695b15a147971b813163c6b6f43103be088",
+          "sha16": "8a9a19add69239e0",
+          "chars": 97,
+          "text": "编辑修订版：两组样品在 300 °C 与 450 °C 下各测 12 个点；450 °C 组平均电阻率较低，但仅一个批次。炉内气流方向未受控，可能贡献部分组间差异，因此不能把差异归因于温度本身。"
+        }
+      ],
+      "source_text": "编辑修订版：两组样品在 300 °C 与 450 °C 下各测 12 个点；450 °C 组平均电阻率较低，但仅一个批次。炉内气流方向未受控，可能贡献部分组间差异，因此不能把差异归因于温度本身。",
+      "budget": {
+        "response_tokens": 16384,
+        "model_requests": 64,
+        "seconds": 900
+      }
+    }
+  ]
+}
