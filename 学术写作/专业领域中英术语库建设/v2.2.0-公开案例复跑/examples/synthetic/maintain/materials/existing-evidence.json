@@ -1,0 +1,45 @@
+{
+  "note": "SYNTHETIC evidence records for maintain testing.",
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "term_id": "A-001",
+      "source_id": "S01",
+      "quote": "比表面积（specific surface area）是指单位质量固体所拥有的总表面积。",
+      "locator": "materials/sources/S01.md:5",
+      "read_scope": "whole card, 5 lines"
+    },
+    {
+      "evidence_id": "E-002",
+      "term_id": "A-002",
+      "source_id": "S01",
+      "quote": "孔容（pore volume）是指单位质量固体内部孔道的体积。",
+      "locator": "materials/sources/S01.md:6",
+      "read_scope": "whole card, 5 lines"
+    },
+    {
+      "evidence_id": "E-003",
+      "term_id": "A-003",
+      "source_id": "S02",
+      "quote": "Adsorption (吸附) refers to the enrichment of gas molecules on a solid surface.",
+      "locator": "materials/sources/S02.md:4",
+      "read_scope": "whole card, 4 lines"
+    },
+    {
+      "evidence_id": "E-004",
+      "term_id": "A-004",
+      "source_id": "S03",
+      "quote": "孔容（specific surface area）是旧笔记里写错的对应。",
+      "locator": "materials/sources/S03.md:5",
+      "read_scope": "whole card, 5 lines"
+    },
+    {
+      "evidence_id": "E-005",
+      "term_id": "A-005",
+      "source_id": "S04",
+      "quote": "微孔（micropore）这一条没有可用的全文依据。",
+      "locator": "materials/sources/S04.md:5",
+      "read_scope": ""
+    }
+  ]
+}

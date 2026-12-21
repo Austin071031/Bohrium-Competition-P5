@@ -1,0 +1,60 @@
+{
+  "note": "Real Chinese Wikipedia article excerpts (CC BY-SA 4.0), retrieved 2026-12-16. Local cards contain only the quoted lines; read_scope states the excerpt range, not the full article.",
+  "sources": [
+    {
+      "id": "S01",
+      "work_id": "WIKI-ZH-比表面积",
+      "path": "materials/sources/S01.md",
+      "title": "比表面积",
+      "language": "zh",
+      "link": "https://zh.wikipedia.org/wiki/%E6%AF%94%E8%A1%A8%E9%9D%A2%E7%A7%AF",
+      "status": "read",
+      "read_scope": "3 excerpted lines from the article lead, local card 7 lines",
+      "kind": "wikipedia_excerpt"
+    },
+    {
+      "id": "S02",
+      "work_id": "WIKI-ZH-吸附与吸收",
+      "path": "materials/sources/S02.md",
+      "title": "吸附 / 吸收 (化学)",
+      "language": "zh",
+      "link": "https://zh.wikipedia.org/wiki/%E5%90%B8%E9%99%84",
+      "status": "read",
+      "read_scope": "6 excerpted lines from two articles, local card 10 lines",
+      "kind": "wikipedia_excerpt"
+    },
+    {
+      "id": "S04",
+      "work_id": "WIKI-ZH-分子筛",
+      "path": "materials/sources/S04.md",
+      "title": "分子筛",
+      "language": "zh",
+      "link": "https://zh.wikipedia.org/wiki/%E5%88%86%E5%AD%90%E7%AD%9B",
+      "status": "read",
+      "read_scope": "3 excerpted lines from the article lead, local card 7 lines",
+      "kind": "wikipedia_excerpt"
+    },
+    {
+      "id": "S05",
+      "work_id": "WIKI-ZH-沸石",
+      "path": "materials/sources/S05.md",
+      "title": "沸石",
+      "language": "zh",
+      "link": "https://zh.wikipedia.org/wiki/%E6%B2%B8%E7%9F%B3",
+      "status": "read",
+      "read_scope": "3 excerpted lines from the article lead, local card 7 lines",
+      "kind": "wikipedia_excerpt"
+    },
+    {
+      "id": "S06",
+      "work_id": "WIKI-ZH-金属有机框架",
+      "path": "materials/sources/S06.md",
+      "title": "金属有机框架 / 朗缪尔方程",
+      "language": "zh",
+      "link": "https://zh.wikipedia.org/wiki/%E9%87%91%E5%B1%9E%E6%9C%89%E6%9C%BA%E6%A1%86%E6%9E%B6",
+      "status": "read",
+      "read_scope": "4 excerpted lines from two articles, local card 8 lines",
+      "kind": "wikipedia_excerpt"
+    }
+  ]
+}

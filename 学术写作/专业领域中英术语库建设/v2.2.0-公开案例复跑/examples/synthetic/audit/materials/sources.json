@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "work_id": "SYN-A-01",
+      "path": "materials/source-cards/S01.md",
+      "language": "zh",
+      "link": "synthetic://audit/S01",
+      "status": "read"
+    },
+    {
+      "id": "S02",
+      "work_id": "SYN-A-02",
+      "path": "materials/source-cards/S02.md",
+      "language": "en",
+      "link": "synthetic://audit/S02",
+      "status": "read"
+    },
+    {
+      "id": "S03",
+      "work_id": "SYN-A-03",
+      "path": "materials/source-cards/S03.md",
+      "language": "zh",
+      "link": "synthetic://audit/S03",
+      "status": "read"
+    },
+    {
+      "id": "S04",
+      "work_id": "SYN-A-04",
+      "path": "materials/source-cards/S04.md",
+      "language": "zh",
+      "link": "synthetic://audit/S04",
+      "status": "access_failed",
+      "read_scope": ""
+    }
+  ]
+}

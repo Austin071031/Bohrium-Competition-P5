@@ -1,0 +1,11 @@
+{
+  "note": "SYNTHETIC change request: add 微孔 micropore, which has a verified local quote in S02 but an unrelated old evidence record.",
+  "change_requests": [
+    {
+      "id": "R01",
+      "term_ids": [],
+      "expect": "add",
+      "text": "尝试新增微孔 micropore"
+    }
+  ]
+}
