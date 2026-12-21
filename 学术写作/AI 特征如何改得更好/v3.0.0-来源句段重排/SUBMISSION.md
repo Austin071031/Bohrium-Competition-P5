@@ -13,12 +13,12 @@
 | 挑战 ID | ai-e194e609 |
 | 方向 | 来源句段重排 |
 | 父版本 | 无 |
-| 状态 | evaluation_error（`non_scored_subtype: evaluation_error`；`status: scored`、`harbor_status: scored`、`state: final`、`scoreIsFinal: true`，按字段口径不算已出分） |
-| 得分 | —（外层 `score: 47` 不记为终分） |
+| 状态 | scored（已出分，`harbor_status: scored`，`state: final`，`scoreIsFinal: true`） |
+| 得分 | 47 / 100 |
 | 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 提交时间（北京时间） | 2026-12-15 14:55 |
 | 出分时间（北京时间） | 2026-12-15 16:02 |
-| 查询时间（北京时间） | 2026-12-16 10:50 |
+| 查询时间（北京时间） | 2026-12-21 14:47 |
 | 查询命令 | `playground status --attempt-id 163947 --json` |
 
 ## 好任务
@@ -59,7 +59,7 @@
 status: scored
 execStatus: completed
 resultsJson.harbor_status: scored
-resultsJson.non_scored_subtype: evaluation_error
+resultsJson.non_scored_subtype: null
 resultsJson.harbor_reward: 0.47
 resultsJson.harbor_score: 47
 scoringState.state: final
