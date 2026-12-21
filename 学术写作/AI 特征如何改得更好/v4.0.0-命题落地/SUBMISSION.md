@@ -5,7 +5,18 @@
 - 挑战 ID：`ai-e194e609`
 - 方向：命题落地（抽象表态落到同一编号段已有的具体命题）
 - 父版本：`v2.0.0-增益补齐`（attempt 162669，终分 56.3333）
-- Attempt ID：待提交
+- Attempt ID：174074
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 174074 |
+| 状态 | 待出分（`submitted`，`scoreIsFinal: false`，`state: queued`） |
+| 得分 | 未出分（返回里的 `score: 0` 是排队占位） |
+| 提交时间（北京时间） | 2026-12-21 15:01 |
+| 查询时间（北京时间） | 2026-12-21 15:01 |
+| 查询命令 | `playground status --attempt-id 174074 --json` |
+| 提交命令 | `playground submit --challenge-id ai-e194e609 --bundle bundle-clean.zip --raw-messages trace.jsonl --model grok-4.7 --harness cursor-agent` |
+| 包 | `bundle_sha256: c6c3d36a95de28982b96a79eb11a34160d09bed4198977a3fbd17603dfe97b36` |
 
 # SUBMISSION — proposition-land
 
