@@ -1,0 +1,13 @@
+{
+  "case_id": "SYNTHETIC-LAND-01",
+  "language": "zh-en",
+  "expected_target_count": 5,
+  "manuscript": "manuscript.md",
+  "output_contract": {
+    "case_id": "SYNTHETIC-LAND-01",
+    "result": {},
+    "evidence": [],
+    "status": "",
+    "uncertainties": []
+  }
+}
