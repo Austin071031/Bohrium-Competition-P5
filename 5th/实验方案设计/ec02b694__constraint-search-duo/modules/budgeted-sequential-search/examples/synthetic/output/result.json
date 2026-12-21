@@ -1,0 +1,569 @@
+{
+  "case_id": "synthetic-coating-drying-001",
+  "change_records": [
+    {
+      "change": "Read actual case.json and task.md; wrote partial result before validation.",
+      "sequence": 1
+    },
+    {
+      "change": "Verified domains, observations, response units, costs, normalization, evidence locators, and candidate cap.",
+      "sequence": 2
+    },
+    {
+      "change": "Scored 9 remaining candidates; excluded 3 evaluated settings; selected 2 runs.",
+      "sequence": 3
+    },
+    {
+      "change": "Preserved measured observations separately from predictions and appended the current round after previous_rounds.",
+      "sequence": 4
+    }
+  ],
+  "confirmation_items": [
+    "SYNTHETIC: a coating scientist must confirm formulation compatibility, thermal safety, measurement suitability, and the declared normalization bounds before any real experiment.",
+    "SYNTHETIC: a laboratory responsible person must confirm equipment calibration, operator authorization, ventilation, waste handling, and actual resource availability.",
+    "SYNTHETIC: replication is not requested; an expert must explicitly request it before an already evaluated setting can be repeated."
+  ],
+  "contract_results": {
+    "confirmation_items": [
+      "SYNTHETIC: a coating scientist must confirm formulation compatibility, thermal safety, measurement suitability, and the declared normalization bounds before any real experiment.",
+      "SYNTHETIC: a laboratory responsible person must confirm equipment calibration, operator authorization, ventilation, waste handling, and actual resource availability.",
+      "SYNTHETIC: replication is not requested; an expert must explicitly request it before an already evaluated setting can be repeated."
+    ],
+    "evidence_and_risks": {
+      "evidence": [
+        {
+          "file": "search_plan.json",
+          "id": "synthetic-domains",
+          "json_pointer": "/parameters",
+          "note": "Synthetic finite parameter domains embedded in the example input."
+        },
+        {
+          "file": "search_plan.json",
+          "id": "synthetic-history",
+          "json_pointer": "/observations",
+          "note": "Three explicitly fictional measured observations."
+        },
+        {
+          "file": "task.md",
+          "id": "synthetic-task",
+          "line_end": 12,
+          "line_start": 1,
+          "note": "Synthetic task objective and required output contract."
+        }
+      ],
+      "exceptions": [
+        "SYNTHETIC: on unit mismatch, out-of-domain observation, normalization reversal, missing response, or excessive Cartesian product, return nonzero and preserve partial outputs.",
+        "SYNTHETIC: on instrument fault or an abnormal control, quarantine the affected record, mark it for expert review, and do not silently impute a response.",
+        "SYNTHETIC: if no affordable candidate remains, finish with a stop decision and an empty next_batch rather than exceeding budget."
+      ],
+      "historical_observations": [
+        {
+          "cost": 10,
+          "evidence_ids": [
+            "synthetic-history"
+          ],
+          "id": "SYN-H1",
+          "measured_utility": 0.448,
+          "minutes": 30,
+          "parameters": {
+            "airflow_m_s": 0.5,
+            "temperature_c": 40
+          },
+          "record_type": "historical_measured_observation",
+          "responses": {
+            "adhesion_mpa": {
+              "unit": "MPa",
+              "value": 4.4
+            },
+            "residual_solvent_pct": {
+              "unit": "% w/w",
+              "value": 8.2
+            }
+          },
+          "round": 0
+        },
+        {
+          "cost": 10,
+          "evidence_ids": [
+            "synthetic-history"
+          ],
+          "id": "SYN-H2",
+          "measured_utility": 0.664,
+          "minutes": 30,
+          "parameters": {
+            "airflow_m_s": 1,
+            "temperature_c": 60
+          },
+          "record_type": "historical_measured_observation",
+          "responses": {
+            "adhesion_mpa": {
+              "unit": "MPa",
+              "value": 3.5
+            },
+            "residual_solvent_pct": {
+              "unit": "% w/w",
+              "value": 3.1
+            }
+          },
+          "round": 0
+        },
+        {
+          "cost": 10,
+          "evidence_ids": [
+            "synthetic-history"
+          ],
+          "id": "SYN-H3",
+          "measured_utility": 0.62,
+          "minutes": 30,
+          "parameters": {
+            "airflow_m_s": 1.5,
+            "temperature_c": 70
+          },
+          "record_type": "historical_measured_observation",
+          "responses": {
+            "adhesion_mpa": {
+              "unit": "MPa",
+              "value": 2.4
+            },
+            "residual_solvent_pct": {
+              "unit": "% w/w",
+              "value": 2
+            }
+          },
+          "round": 0
+        }
+      ],
+      "per_round_trace": "search_trace.json",
+      "prediction_method": "Deterministic inverse-distance-weighted interpolation; see acquisition-method.md.",
+      "risks": [
+        "SYNTHETIC: high temperature may reduce adhesion while lowering residual solvent; the opposite response directions make this trade-off explicit.",
+        "SYNTHETIC: sparse observations can make interpolation misleading, especially far from measured points; nearest-distance exploration does not quantify statistical uncertainty.",
+        "SYNTHETIC: gravimetric loss may include non-solvent volatiles and pull-off adhesion has coupon-to-coupon variation."
+      ]
+    },
+    "experiment_plan": {
+      "assumptions": [
+        "SYNTHETIC: the three historical records are measured, comparable, and use the same coating and methods; all values are fictional.",
+        "SYNTHETIC: one future run has the same declared cost and duration as a historical run; IDW is only a local ranking surrogate.",
+        "SYNTHETIC: response normalization bounds are decision scales, not safety limits or confidence bounds."
+      ],
+      "controls": [
+        "SYNTHETIC: include an uncoated coupon blank for gravimetric correction and a fixed 40 degC, 0.5 m/s reference coupon in each round.",
+        "SYNTHETIC: hold wet film thickness, coating formulation, substrate, coupon area, drying duration, and conditioning duration constant."
+      ],
+      "judgement_criteria": {
+        "acquisition_threshold": 0.2,
+        "stop_decision": {
+          "best_measured_utility": 0.664,
+          "reasons": [],
+          "should_stop": false,
+          "target_reached": false
+        },
+        "target_utility": 0.98
+      },
+      "next_batch": [
+        {
+          "airflow_m_s": 1,
+          "temperature_c": 70
+        },
+        {
+          "airflow_m_s": 1.5,
+          "temperature_c": 40
+        }
+      ],
+      "note": "Predicted responses require measurement; they are not historical observations.",
+      "objective": "SYNTHETIC: choose two affordable fictional coating-drying settings that reduce residual solvent while preserving adhesion.",
+      "resources": [
+        "SYNTHETIC: one programmable convection oven with calibrated temperature and airflow readouts, analytical balance, desiccator, pull-off tester, matched coupons, and timer.",
+        "SYNTHETIC: two additional runs fit the remaining 20 cost units and 60 min; no vendor quote or real equipment availability is claimed."
+      ],
+      "response_measurements": [
+        {
+          "direction": "minimize",
+          "measurement": "SYNTHETIC: dry a coated coupon for 20 min, cool it in a desiccator for 10 min, then measure solvent mass by the declared gravimetric loss-on-drying procedure; report percent of dry coating mass.",
+          "name": "residual_solvent_pct",
+          "normalization": {
+            "max": 10,
+            "min": 0
+          },
+          "unit": "% w/w",
+          "weight": 0.6
+        },
+        {
+          "direction": "maximize",
+          "measurement": "SYNTHETIC: after 24 h conditioning at 23 degC, perform a pull-off adhesion test on three coupon locations and report their arithmetic mean in MPa.",
+          "name": "adhesion_mpa",
+          "normalization": {
+            "max": 5,
+            "min": 1
+          },
+          "unit": "MPa",
+          "weight": 0.4
+        }
+      ],
+      "steps": [
+        "SYNTHETIC: confirm the oven and airflow setpoints, prepare identical coupons, and run the reference control alongside each selected setting.",
+        "SYNTHETIC: measure both responses exactly as specified, append actual units/cost/minutes to observations, and only then prepare the next round.",
+        "SYNTHETIC: stop without a new batch when any declared stopping reason is active; do not substitute predictions for measurements."
+      ],
+      "variables": [
+        {
+          "allowed_values": [
+            40,
+            50,
+            60,
+            70
+          ],
+          "name": "temperature_c",
+          "type": "number",
+          "unit": "degC"
+        },
+        {
+          "allowed_values": [
+            0.5,
+            1,
+            1.5
+          ],
+          "name": "airflow_m_s",
+          "type": "number",
+          "unit": "m/s"
+        }
+      ]
+    }
+  },
+  "evidence_and_risks": {
+    "evidence": [
+      {
+        "file": "search_plan.json",
+        "id": "synthetic-domains",
+        "json_pointer": "/parameters",
+        "note": "Synthetic finite parameter domains embedded in the example input."
+      },
+      {
+        "file": "search_plan.json",
+        "id": "synthetic-history",
+        "json_pointer": "/observations",
+        "note": "Three explicitly fictional measured observations."
+      },
+      {
+        "file": "task.md",
+        "id": "synthetic-task",
+        "line_end": 12,
+        "line_start": 1,
+        "note": "Synthetic task objective and required output contract."
+      }
+    ],
+    "exceptions": [
+      "SYNTHETIC: on unit mismatch, out-of-domain observation, normalization reversal, missing response, or excessive Cartesian product, return nonzero and preserve partial outputs.",
+      "SYNTHETIC: on instrument fault or an abnormal control, quarantine the affected record, mark it for expert review, and do not silently impute a response.",
+      "SYNTHETIC: if no affordable candidate remains, finish with a stop decision and an empty next_batch rather than exceeding budget."
+    ],
+    "historical_observations": [
+      {
+        "cost": 10,
+        "evidence_ids": [
+          "synthetic-history"
+        ],
+        "id": "SYN-H1",
+        "measured_utility": 0.448,
+        "minutes": 30,
+        "parameters": {
+          "airflow_m_s": 0.5,
+          "temperature_c": 40
+        },
+        "record_type": "historical_measured_observation",
+        "responses": {
+          "adhesion_mpa": {
+            "unit": "MPa",
+            "value": 4.4
+          },
+          "residual_solvent_pct": {
+            "unit": "% w/w",
+            "value": 8.2
+          }
+        },
+        "round": 0
+      },
+      {
+        "cost": 10,
+        "evidence_ids": [
+          "synthetic-history"
+        ],
+        "id": "SYN-H2",
+        "measured_utility": 0.664,
+        "minutes": 30,
+        "parameters": {
+          "airflow_m_s": 1,
+          "temperature_c": 60
+        },
+        "record_type": "historical_measured_observation",
+        "responses": {
+          "adhesion_mpa": {
+            "unit": "MPa",
+            "value": 3.5
+          },
+          "residual_solvent_pct": {
+            "unit": "% w/w",
+            "value": 3.1
+          }
+        },
+        "round": 0
+      },
+      {
+        "cost": 10,
+        "evidence_ids": [
+          "synthetic-history"
+        ],
+        "id": "SYN-H3",
+        "measured_utility": 0.62,
+        "minutes": 30,
+        "parameters": {
+          "airflow_m_s": 1.5,
+          "temperature_c": 70
+        },
+        "record_type": "historical_measured_observation",
+        "responses": {
+          "adhesion_mpa": {
+            "unit": "MPa",
+            "value": 2.4
+          },
+          "residual_solvent_pct": {
+            "unit": "% w/w",
+            "value": 2
+          }
+        },
+        "round": 0
+      }
+    ],
+    "per_round_trace": "search_trace.json",
+    "prediction_method": "Deterministic inverse-distance-weighted interpolation; see acquisition-method.md.",
+    "risks": [
+      "SYNTHETIC: high temperature may reduce adhesion while lowering residual solvent; the opposite response directions make this trade-off explicit.",
+      "SYNTHETIC: sparse observations can make interpolation misleading, especially far from measured points; nearest-distance exploration does not quantify statistical uncertainty.",
+      "SYNTHETIC: gravimetric loss may include non-solvent volatiles and pull-off adhesion has coupon-to-coupon variation."
+    ]
+  },
+  "experiment_plan": {
+    "assumptions": [
+      "SYNTHETIC: the three historical records are measured, comparable, and use the same coating and methods; all values are fictional.",
+      "SYNTHETIC: one future run has the same declared cost and duration as a historical run; IDW is only a local ranking surrogate.",
+      "SYNTHETIC: response normalization bounds are decision scales, not safety limits or confidence bounds."
+    ],
+    "controls": [
+      "SYNTHETIC: include an uncoated coupon blank for gravimetric correction and a fixed 40 degC, 0.5 m/s reference coupon in each round.",
+      "SYNTHETIC: hold wet film thickness, coating formulation, substrate, coupon area, drying duration, and conditioning duration constant."
+    ],
+    "judgement_criteria": {
+      "acquisition_threshold": 0.2,
+      "stop_decision": {
+        "best_measured_utility": 0.664,
+        "reasons": [],
+        "should_stop": false,
+        "target_reached": false
+      },
+      "target_utility": 0.98
+    },
+    "next_batch": [
+      {
+        "airflow_m_s": 1,
+        "temperature_c": 70
+      },
+      {
+        "airflow_m_s": 1.5,
+        "temperature_c": 40
+      }
+    ],
+    "note": "Predicted responses require measurement; they are not historical observations.",
+    "objective": "SYNTHETIC: choose two affordable fictional coating-drying settings that reduce residual solvent while preserving adhesion.",
+    "resources": [
+      "SYNTHETIC: one programmable convection oven with calibrated temperature and airflow readouts, analytical balance, desiccator, pull-off tester, matched coupons, and timer.",
+      "SYNTHETIC: two additional runs fit the remaining 20 cost units and 60 min; no vendor quote or real equipment availability is claimed."
+    ],
+    "response_measurements": [
+      {
+        "direction": "minimize",
+        "measurement": "SYNTHETIC: dry a coated coupon for 20 min, cool it in a desiccator for 10 min, then measure solvent mass by the declared gravimetric loss-on-drying procedure; report percent of dry coating mass.",
+        "name": "residual_solvent_pct",
+        "normalization": {
+          "max": 10,
+          "min": 0
+        },
+        "unit": "% w/w",
+        "weight": 0.6
+      },
+      {
+        "direction": "maximize",
+        "measurement": "SYNTHETIC: after 24 h conditioning at 23 degC, perform a pull-off adhesion test on three coupon locations and report their arithmetic mean in MPa.",
+        "name": "adhesion_mpa",
+        "normalization": {
+          "max": 5,
+          "min": 1
+        },
+        "unit": "MPa",
+        "weight": 0.4
+      }
+    ],
+    "steps": [
+      "SYNTHETIC: confirm the oven and airflow setpoints, prepare identical coupons, and run the reference control alongside each selected setting.",
+      "SYNTHETIC: measure both responses exactly as specified, append actual units/cost/minutes to observations, and only then prepare the next round.",
+      "SYNTHETIC: stop without a new batch when any declared stopping reason is active; do not substitute predictions for measurements."
+    ],
+    "variables": [
+      {
+        "allowed_values": [
+          40,
+          50,
+          60,
+          70
+        ],
+        "name": "temperature_c",
+        "type": "number",
+        "unit": "degC"
+      },
+      {
+        "allowed_values": [
+          0.5,
+          1,
+          1.5
+        ],
+        "name": "airflow_m_s",
+        "type": "number",
+        "unit": "m/s"
+      }
+    ]
+  },
+  "search_summary": {
+    "budget": {
+      "batch_committed_cost": 20,
+      "batch_committed_minutes": 60,
+      "max_cost": 50,
+      "max_minutes": 150,
+      "max_rounds": 3,
+      "per_run_cost": 10,
+      "per_run_minutes": 30,
+      "remaining_cost_after_batch": 0,
+      "remaining_cost_before_batch": 20,
+      "remaining_minutes_after_batch": 0,
+      "remaining_minutes_before_batch": 60,
+      "rounds_run": 1,
+      "spent_cost": 30,
+      "spent_minutes": 90
+    },
+    "candidate_count": 12,
+    "excluded_evaluated": 3,
+    "next_batch": [
+      {
+        "base_acquisition": 0.651008908929,
+        "candidate_key": "{\"airflow_m_s\":1,\"temperature_c\":70}",
+        "diversity_adjusted_acquisition": 0.651008908929,
+        "estimated_cost": 10,
+        "estimated_minutes": 30,
+        "parameters": {
+          "airflow_m_s": 1,
+          "temperature_c": 70
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.233333333333
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 3.076811594203
+          }
+        },
+        "predicted_utility": 0.638724637681,
+        "record_type": "planned_prediction_requires_measurement"
+      },
+      {
+        "base_acquisition": 0.64312928277,
+        "candidate_key": "{\"airflow_m_s\":1.5,\"temperature_c\":40}",
+        "diversity_adjusted_acquisition": 0.622186224274,
+        "estimated_cost": 10,
+        "estimated_minutes": 30,
+        "parameters": {
+          "airflow_m_s": 1.5,
+          "temperature_c": 40
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.441860465116
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 4.262790697674
+          }
+        },
+        "predicted_utility": 0.588418604651,
+        "record_type": "planned_prediction_requires_measurement"
+      }
+    ],
+    "remaining_candidate_count": 9,
+    "stop_decision": {
+      "best_measured_utility": 0.664,
+      "reasons": [],
+      "should_stop": false,
+      "target_reached": false
+    }
+  },
+  "sources": [
+    {
+      "file": "case.json",
+      "sha256": "28869ac84ff7b114575829cb4c0e35f0e72fba74688944dce845c6809cf44355"
+    },
+    {
+      "file": "task.md",
+      "sha256": "adc9d2d24f0b6bc7f196fff624ff2f3a626103bff57a34360e8fe1fa8bb015d2"
+    },
+    {
+      "file": "search_plan.json",
+      "id": "synthetic-domains",
+      "json_pointer": "/parameters",
+      "note": "Synthetic finite parameter domains embedded in the example input.",
+      "sha256": "3e81b330abccad8340e363336b2fbd6bf30a9ba5a93b526afb69b9983f8d627a",
+      "verified_locator": {
+        "json_pointer": "/parameters"
+      }
+    },
+    {
+      "file": "search_plan.json",
+      "id": "synthetic-history",
+      "json_pointer": "/observations",
+      "note": "Three explicitly fictional measured observations.",
+      "sha256": "3e81b330abccad8340e363336b2fbd6bf30a9ba5a93b526afb69b9983f8d627a",
+      "verified_locator": {
+        "json_pointer": "/observations"
+      }
+    },
+    {
+      "file": "task.md",
+      "id": "synthetic-task",
+      "line_end": 12,
+      "line_start": 1,
+      "note": "Synthetic task objective and required output contract.",
+      "sha256": "adc9d2d24f0b6bc7f196fff624ff2f3a626103bff57a34360e8fe1fa8bb015d2",
+      "verified_locator": {
+        "line_end": 12,
+        "line_start": 1
+      }
+    },
+    {
+      "file": "normalized_search_plan:search_plan.json",
+      "sha256": "3e81b330abccad8340e363336b2fbd6bf30a9ba5a93b526afb69b9983f8d627a"
+    }
+  ],
+  "status": "complete",
+  "synthetic": true,
+  "uncertainty": [
+    "IDW outputs are deterministic surrogate predictions, not measured responses.",
+    "Nearest-distance exploration is a heuristic diversity score, not statistical uncertainty or a confidence interval.",
+    "No model convergence is claimed; stopping reflects only budget, round cap, acquisition threshold, candidate exhaustion, and measured target utility.",
+    "SYNTHETIC: fictional measurements demonstrate arithmetic only and provide no evidence about a real coating.",
+    "SYNTHETIC: no variance estimate, confidence interval, statistical model convergence, or future response guarantee is available."
+  ]
+}

@@ -1,0 +1,10 @@
+synthetic,case_id,plan_id,version,parameter_id,unit,declared_value,scalar_status,reason,proposed_repair,repair_distance,repair_scalar_certified,separate_cross_recheck
+true,synthetic-ec02b694-feasibility-001,v1,1.0,temperature_C,degC,70,fail,above inclusive maximum 65,65,5,True,infeasible
+true,synthetic-ec02b694-feasibility-001,v1,1.0,flow_mL_min,mL/min,10,pass,within certified scalar domain,,,,
+true,synthetic-ec02b694-feasibility-001,v1,1.0,mixer_head,1,A,pass,allowed value,,,,
+true,synthetic-ec02b694-feasibility-001,v2,2.0,temperature_C,degC,62,pass,within certified scalar domain,,,,
+true,synthetic-ec02b694-feasibility-001,v2,2.0,flow_mL_min,mL/min,10,pass,within certified scalar domain,,,,
+true,synthetic-ec02b694-feasibility-001,v2,2.0,mixer_head,1,A,pass,allowed value,,,,
+true,synthetic-ec02b694-feasibility-001,v3,3.0,temperature_C,degC,62,pass,within certified scalar domain,,,,
+true,synthetic-ec02b694-feasibility-001,v3,3.0,flow_mL_min,mL/min,8,pass,within certified scalar domain,,,,
+true,synthetic-ec02b694-feasibility-001,v3,3.0,mixer_head,1,B,pass,allowed value,,,,
