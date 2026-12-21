@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Independently verify a rendered plan delivery and byte-level determinism."""
+
+import argparse
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+ARTIFACTS = (
+    "result.json",
+    "experiment-plan.md",
+    "schedule.csv",
+    "budget.csv",
+    "parameter-register.csv",
+    "risk-register.csv",
+    "validation-report.json",
+    "manifest.json",
+)
+CSV_HEADERS = {
+    "schedule.csv": [
+        "step_id", "title", "depends_on", "duration_minutes",
+        "earliest_start_minutes", "earliest_end_minutes", "schedule_status",
+    ],
+    "budget.csv": [
+        "row_type", "resource_id", "name", "quantity", "unit", "unit_price",
+        "currency", "line_total", "status", "notes",
+    ],
+    "parameter-register.csv": [
+        "category", "item_id", "name", "role", "value", "unit", "step_id", "notes",
+    ],
+    "risk-register.csv": [
+        "risk_id", "description", "trigger", "likelihood", "impact", "mitigation",
+        "stop_criterion", "diagnostic", "contingency", "owner", "status",
+    ],
+}
+ALLOWED_SOURCE_STATUSES = {"verified", "unverified", "inaccessible", "not_applicable"}
+
+
+class Verification:
+    def __init__(self):
+        self.errors = []
+        self.checks = []
+
+    def error(self, code, message):
+        self.errors.append({"code": code, "message": message})
+
+    def passed(self, name):
+        self.checks.append(name)
+
+
+def reject_constant(value):
+    raise ValueError("non-finite JSON number: " + value)
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key: " + key)
+        result[key] = value
+    return result
+
+
+def read_json(path, label, verification):
+    try:
+        raw = path.read_text(encoding="utf-8")
+        value = json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+        verification.error("JSON_READ", "%s is unreadable or invalid: %s" % (label, exc))
+        return None
+    if not isinstance(value, dict):
+        verification.error("JSON_ROOT", label + " must contain a JSON object.")
+        return None
+    return value
+
+
+def select_source_contract(case, plan, verification):
+    case_contract = case.get("output_contract") if isinstance(case, dict) and "output_contract" in case else None
+    deliverable = plan.get("deliverable") if isinstance(plan, dict) else None
+    plan_contract = deliverable.get("output_contract") if isinstance(deliverable, dict) else None
+    if case_contract is not None and plan_contract is not None and case_contract != plan_contract:
+        verification.error("CONTRACT_MISMATCH", "case and plan output_contract copies differ.")
+    if case_contract is None:
+        verification.error("CONTRACT_MISSING", "The original case output_contract is unavailable.")
+    return case_contract if case_contract is not None else plan_contract
+
+
+def contract_fields(contract):
+    names = []
+
+    def collect(value):
+        if isinstance(value, list):
+            for item in value:
+                if isinstance(item, str) and item.strip():
+                    names.append(item.strip())
+                elif isinstance(item, dict):
+                    found = next((item.get(key) for key in ("name", "field", "key", "id") if isinstance(item.get(key), str) and item.get(key).strip()), None)
+                    if found:
+                        names.append(found.strip())
+                    elif len(item) == 1:
+                        names.append(str(next(iter(item))))
+        elif isinstance(value, dict):
+            names.extend(str(key) for key in value)
+
+    if isinstance(contract, dict) and "fields" in contract:
+        collect(contract["fields"])
+    elif isinstance(contract, dict) and "properties" in contract:
+        collect(contract["properties"])
+    else:
+        collect(contract)
+    return list(dict.fromkeys(names))
+
+
+def verify_csv(output, verification):
+    for name, expected_header in CSV_HEADERS.items():
+        path = output / name
+        try:
+            with path.open("r", encoding="utf-8", newline="") as handle:
+                reader = csv.DictReader(handle)
+                if reader.fieldnames != expected_header:
+                    verification.error("CSV_HEADER", name + " header differs from the delivery schema.")
+                    continue
+                for line_number, row in enumerate(reader, 2):
+                    if None in row or any(value is None for value in row.values()):
+                        verification.error("CSV_ROW", "%s has an inconsistent row at line %d." % (name, line_number))
+        except (OSError, UnicodeError, csv.Error) as exc:
+            verification.error("CSV_READ", "%s cannot be parsed as UTF-8 CSV: %s" % (name, exc))
+    verification.passed("csv_parse_and_headers")
+
+
+def verify_manifest(output, manifest, verification):
+    if not isinstance(manifest, dict):
+        return
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        verification.error("MANIFEST_FILES", "manifest.files must be a list.")
+        return
+    expected = set(ARTIFACTS) - {"manifest.json"}
+    seen = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            verification.error("MANIFEST_ENTRY", "Every manifest file entry must be an object.")
+            continue
+        name = entry.get("path")
+        digest = entry.get("sha256")
+        size = entry.get("bytes")
+        if not isinstance(name, str) or name in seen or name not in expected:
+            verification.error("MANIFEST_PATH", "Manifest path is duplicate or unexpected: " + str(name))
+            continue
+        seen.add(name)
+        if not isinstance(digest, str) or len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+            verification.error("MANIFEST_DIGEST", "Invalid SHA-256 digest for " + name + ".")
+            continue
+        try:
+            data = (output / name).read_bytes()
+        except OSError as exc:
+            verification.error("MANIFEST_READ", "Cannot read %s: %s" % (name, exc))
+            continue
+        if hashlib.sha256(data).hexdigest() != digest:
+            verification.error("MANIFEST_HASH", "SHA-256 mismatch for " + name + ".")
+        if not isinstance(size, int) or isinstance(size, bool) or size != len(data):
+            verification.error("MANIFEST_SIZE", "Byte count mismatch for " + name + ".")
+    missing = sorted(expected - seen)
+    if missing:
+        verification.error("MANIFEST_MISSING", "Manifest omits: " + ", ".join(missing))
+    if manifest.get("hash_algorithm") != "SHA-256":
+        verification.error("MANIFEST_ALGORITHM", "hash_algorithm must be SHA-256.")
+    if manifest.get("manifest_excludes") != ["manifest.json"]:
+        verification.error("MANIFEST_SELF", "manifest_excludes must list only manifest.json.")
+    verification.passed("manifest_sha256_and_sizes")
+
+
+def verify_source_fidelity(case, plan, result, verification):
+    if not isinstance(result, dict) or not isinstance(case, dict) or not isinstance(plan, dict):
+        return
+    expected_case_id = case.get("case_id")
+    if result.get("case_id") != expected_case_id or not isinstance(expected_case_id, str) or not expected_case_id.strip():
+        verification.error("CASE_ID", "result.case_id does not match a valid case.case_id.")
+    contract = select_source_contract(case, plan, verification)
+    if result.get("output_contract") != contract:
+        verification.error("CONTRACT_PRESERVATION", "result.output_contract does not deeply equal the source contract.")
+    fields = contract_fields(contract)
+    if not fields:
+        verification.error("CONTRACT_FIELDS", "No result fields were discoverable from the original contract.")
+    for field in fields:
+        if field not in result:
+            verification.error("CONTRACT_RESULT_FIELD", "result.json lacks original contract field: " + field)
+    deliverable = result.get("deliverable")
+    if not isinstance(deliverable, dict) or deliverable.get("output_contract") != contract:
+        verification.error("CONTRACT_DELIVERABLE", "result.deliverable.output_contract does not preserve the source contract.")
+    for field in ("uncertainty", "change_records"):
+        expected = plan.get(field) if isinstance(plan.get(field), list) else []
+        if result.get(field) != expected:
+            verification.error("FIELD_FIDELITY", "result.%s differs from the plan records." % field)
+    raw_sources = plan.get("sources") if isinstance(plan.get("sources"), list) else []
+    rendered_sources = result.get("sources")
+    if not isinstance(rendered_sources, list) or len(rendered_sources) != len(raw_sources):
+        verification.error("SOURCE_COUNT", "result.sources does not retain one entry per plan source.")
+    else:
+        for index, raw in enumerate(raw_sources):
+            rendered = rendered_sources[index]
+            if not isinstance(rendered, dict):
+                verification.error("SOURCE_ENTRY", "Rendered source %d is not an object." % index)
+                continue
+            if isinstance(raw, dict):
+                original = raw.get("verification_status", "unverified")
+                expected_status = original if isinstance(original, str) and original in ALLOWED_SOURCE_STATUSES else "unverified"
+            else:
+                expected_status = "unverified"
+            if rendered.get("verification_status") != expected_status:
+                verification.error("SOURCE_STATUS", "Source %d was upgraded or altered unexpectedly." % index)
+    verification.passed("case_contract_and_record_fidelity")
+
+
+def verify_determinism(case_path, plan_path, output, result, verification):
+    renderer = Path(__file__).resolve().with_name("render_plan.py")
+    if not renderer.is_file():
+        verification.error("RENDERER_MISSING", "Sibling render_plan.py is required for determinism checking.")
+        return
+    with tempfile.TemporaryDirectory(prefix="plan-delivery-verify-") as temporary:
+        rerun = Path(temporary)
+        command = [
+            sys.executable,
+            str(renderer),
+            "--case", str(Path(case_path).resolve()),
+            "--plan", str(Path(plan_path).resolve()),
+            "--output-dir", str(rerun),
+        ]
+        completed = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
+        expected_status = result.get("status") if isinstance(result, dict) else None
+        if expected_status == "success" and completed.returncode != 0:
+            verification.error("DETERMINISM_RERUN", "Renderer rerun failed for a successful result: " + completed.stderr.strip())
+        if expected_status == "partial" and completed.returncode != 1:
+            verification.error("DETERMINISM_RERUN", "Renderer rerun for a partial result must exit 1.")
+        for name in ARTIFACTS:
+            try:
+                original = (output / name).read_bytes()
+                repeated = (rerun / name).read_bytes()
+            except OSError as exc:
+                verification.error("DETERMINISM_READ", "Cannot compare %s: %s" % (name, exc))
+                continue
+            if original != repeated:
+                verification.error("DETERMINISM_BYTES", "Byte-level rerun mismatch for " + name + ".")
+    verification.passed("clean_room_byte_determinism")
+
+
+def verify(case_path, plan_path, output_dir):
+    verification = Verification()
+    output = Path(output_dir)
+    case = read_json(Path(case_path), "case", verification)
+    plan = read_json(Path(plan_path), "plan", verification)
+    loaded = {name: read_json(output / name, name, verification) for name in ("result.json", "validation-report.json", "manifest.json")}
+    result = loaded["result.json"]
+    report = loaded["validation-report.json"]
+    manifest = loaded["manifest.json"]
+
+    for name in ARTIFACTS:
+        if not (output / name).is_file():
+            verification.error("ARTIFACT_MISSING", "Required artifact is missing: " + name)
+    if isinstance(result, dict):
+        status = result.get("status")
+        if status != "success":
+            verification.error("DELIVERY_STATUS", "result.status must be success for verification success; got " + str(status) + ".")
+        if result.get("validation_summary", {}).get("scientific_truth_validated") is not False:
+            verification.error("VALIDATION_SCOPE", "Result must not claim scientific truth validation.")
+    if isinstance(report, dict):
+        if report.get("status") != (result.get("status") if isinstance(result, dict) else None):
+            verification.error("REPORT_STATUS", "validation-report.status differs from result.status.")
+        if report.get("scope") != "delivery_structure_only" or report.get("scientific_truth_validated") is not False:
+            verification.error("REPORT_SCOPE", "Validation report must be limited to delivery structure.")
+        if report.get("errors"):
+            verification.error("REPORT_ERRORS", "validation-report.json contains renderer errors.")
+    if isinstance(manifest, dict) and isinstance(result, dict):
+        if manifest.get("case_id") != result.get("case_id") or manifest.get("status") != result.get("status"):
+            verification.error("MANIFEST_IDENTITY", "Manifest case_id/status differs from result.json.")
+
+    verify_source_fidelity(case, plan, result, verification)
+    verify_csv(output, verification)
+    verify_manifest(output, manifest, verification)
+    verify_determinism(case_path, plan_path, output, result, verification)
+
+    print("verification status=%s errors=%d checks=%s" % (
+        "ok" if not verification.errors else "failed",
+        len(verification.errors),
+        ",".join(verification.checks),
+    ))
+    for error in verification.errors:
+        print("%s: %s" % (error["code"], error["message"]), file=sys.stderr)
+    return 0 if not verification.errors else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", required=True, help="original UTF-8 case.json")
+    parser.add_argument("--plan", required=True, help="original UTF-8 plan.json")
+    parser.add_argument("--output-dir", required=True, help="rendered delivery directory")
+    args = parser.parse_args()
+    try:
+        return verify(args.case, args.plan, args.output_dir)
+    except OSError as exc:
+        print("verification I/O failure: %s" % exc, file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
