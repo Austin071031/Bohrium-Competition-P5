@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "mode": "audit",
+  "outcome": "passed",
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "skipped": 0,
+    "pass": 19
+  },
+  "checks": [
+    {
+      "check": "load_case",
+      "status": "pass",
+      "message": "Loaded a top-level JSON object.",
+      "details": {
+        "file": "case.json"
+      }
+    },
+    {
+      "check": "load_result",
+      "status": "pass",
+      "message": "Loaded a top-level JSON object.",
+      "details": {
+        "file": "result.json"
+      }
+    },
+    {
+      "check": "load_ledger",
+      "status": "pass",
+      "message": "Loaded a top-level JSON object.",
+      "details": {
+        "file": "ledger.json"
+      }
+    },
+    {
+      "check": "case_id_comparison",
+      "status": "pass",
+      "message": "case_id exactly matches the original case.",
+      "details": {
+        "target": "result"
+      }
+    },
+    {
+      "check": "case_id_comparison",
+      "status": "pass",
+      "message": "case_id exactly matches the original case.",
+      "details": {
+        "target": "ledger"
+      }
+    },
+    {
+      "check": "output_contract",
+      "status": "pass",
+      "message": "All discoverable contract fields were examined; see any field-level issues.",
+      "details": {
+        "discovered_fields": [
+          "evidence",
+          "experiment_plan",
+          "risk_register",
+          "validation"
+        ]
+      }
+    },
+    {
+      "check": "source_records",
+      "status": "pass",
+      "message": "Source record IDs and read-flag shapes were examined.",
+      "details": {
+        "record_count": 1
+      }
+    },
+    {
+      "check": "claims",
+      "status": "pass",
+      "message": "Claim IDs, statements, references, and source_fact requirements were examined.",
+      "details": {
+        "claim_count": 2,
+        "source_fact_count": 1
+      }
+    },
+    {
+      "check": "parameters",
+      "status": "pass",
+      "message": "Parameter IDs, units, finite values, bounds, and allowed values were examined.",
+      "details": {
+        "parameter_count": 3
+      }
+    },
+    {
+      "check": "calculation_arithmetic",
+      "status": "pass",
+      "message": "reported matches safe recomputation within absolute tolerance.",
+      "details": {
+        "calculation_id": "N-WELLS",
+        "computed": 9,
+        "absolute_difference": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "check": "calculation_arithmetic",
+      "status": "pass",
+      "message": "reported matches safe recomputation within absolute tolerance.",
+      "details": {
+        "calculation_id": "N-COST",
+        "computed": 40,
+        "absolute_difference": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "check": "calculations",
+      "status": "pass",
+      "message": "Calculation IDs, variables, safe syntax, reported values, and tolerances were examined.",
+      "details": {
+        "calculation_count": 2
+      }
+    },
+    {
+      "check": "candidate_discovery",
+      "status": "pass",
+      "message": "Candidate plan IDs were discovered from declared candidate lists.",
+      "details": {
+        "candidate_ids": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "origins": {
+          "p1": "case:$.candidate_plans",
+          "p2": "case:$.candidate_plans",
+          "p3": "case:$.candidate_plans"
+        }
+      }
+    },
+    {
+      "check": "candidate_revisions",
+      "status": "pass",
+      "message": "Every discovered candidate was checked for one reasoned disposition; see any issues.",
+      "details": {
+        "candidate_count": 3
+      }
+    },
+    {
+      "check": "open_questions",
+      "status": "pass",
+      "message": "Open-question IDs, text, and references were examined.",
+      "details": {
+        "question_count": 0,
+        "unresolved_count": 0
+      }
+    },
+    {
+      "check": "result.status",
+      "status": "pass",
+      "message": "A non-empty result status is present.",
+      "details": {
+        "result_status": "success"
+      }
+    },
+    {
+      "check": "result.sources",
+      "status": "pass",
+      "message": "Result source IDs were checked against source_records."
+    },
+    {
+      "check": "result.uncertainty",
+      "status": "pass",
+      "message": "Residual uncertainty is explicitly recorded."
+    },
+    {
+      "check": "result.change_records",
+      "status": "pass",
+      "message": "Change-record shapes, reasons, and source references were examined.",
+      "details": {
+        "change_count": 1
+      }
+    }
+  ],
+  "exit_meaning": "0=no errors; 2=one or more errors"
+}

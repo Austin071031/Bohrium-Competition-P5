@@ -1,0 +1,82 @@
+{
+  "case_id": "SYN-EVIDENCE-001",
+  "source_records": [
+    {
+      "id": "S-TASK",
+      "path": "input/task.md",
+      "read": true,
+      "locator": "task.md lines 3-13, synthetic constraints and analysis rule",
+      "version": "synthetic-v1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-CONSTRAINTS",
+      "kind": "source_fact",
+      "statement": "The synthetic task permits 20-30 °C, 2-4 aliquots, 50-200 µL, and one 40 CNY plate.",
+      "evidence_ids": ["S-TASK"]
+    },
+    {
+      "id": "P-RANDOMIZATION",
+      "kind": "proposal",
+      "statement": "Randomized well positions are proposed to limit allocation by plate position."
+    }
+  ],
+  "parameters": [
+    {
+      "id": "P-TEMP-LOW",
+      "name": "low storage temperature",
+      "value": 20,
+      "unit": "°C",
+      "min": 20,
+      "max": 30,
+      "sources": ["S-TASK"],
+      "basis": "Lower specified level."
+    },
+    {
+      "id": "P-REPLICATES",
+      "name": "aliquots per temperature",
+      "value": 3,
+      "unit": "dimensionless",
+      "allowed_values": [2, 3, 4],
+      "sources": ["S-TASK"],
+      "basis": "Specified synthetic design."
+    },
+    {
+      "id": "P-VOLUME",
+      "name": "volume per well",
+      "value": 100,
+      "unit": "µL",
+      "min": 50,
+      "max": 200,
+      "sources": ["S-TASK"],
+      "basis": "Specified synthetic volume."
+    }
+  ],
+  "calculations": [
+    {
+      "id": "N-WELLS",
+      "expression": "temperatures * aliquots + blanks",
+      "variables": {"temperatures": 2, "aliquots": 3, "blanks": 3},
+      "reported": 9,
+      "tolerance": 0,
+      "unit": "wells",
+      "sources": ["S-TASK"]
+    },
+    {
+      "id": "N-COST",
+      "expression": "plates * plate_price",
+      "variables": {"plates": 1, "plate_price": 40},
+      "reported": 40,
+      "tolerance": 0,
+      "unit": "CNY",
+      "sources": ["S-TASK"]
+    }
+  ],
+  "candidate_revisions": [
+    {"candidate_id": "p1", "disposition": "reject", "reason": "One well per condition cannot represent the specified aliquot-level dispersion and omits blanks.", "evidence_ids": ["S-TASK"]},
+    {"candidate_id": "p2", "disposition": "revise", "reason": "Three aliquots match the task, but background estimation requires the three specified blanks.", "evidence_ids": ["S-TASK"]},
+    {"candidate_id": "p3", "disposition": "revise", "reason": "The design matches the constraints; explicit randomization and a blank-corrected decision rule are retained in the final plan.", "evidence_ids": ["S-TASK"]}
+  ],
+  "open_questions": []
+}

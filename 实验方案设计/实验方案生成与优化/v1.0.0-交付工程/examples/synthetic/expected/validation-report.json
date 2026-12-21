@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "SYN-DELIVERY-001",
+  "status": "success",
+  "scope": "delivery_structure_only",
+  "scientific_truth_validated": false,
+  "errors": [],
+  "warnings": [],
+  "checks": {
+    "case_id": "checked",
+    "required_plan_sections": "checked",
+    "output_contract_preserved": "checked",
+    "dependency_dag": "checked",
+    "decimal_budget": "checked",
+    "source_status_upgrade": "not_performed",
+    "deterministic_timestamps": "none"
+  },
+  "expected_artifacts": [
+    "result.json",
+    "experiment-plan.md",
+    "schedule.csv",
+    "budget.csv",
+    "parameter-register.csv",
+    "risk-register.csv",
+    "validation-report.json",
+    "manifest.json"
+  ]
+}

@@ -1,0 +1,4 @@
+step_id,title,depends_on,duration_minutes,earliest_start_minutes,earliest_end_minutes,schedule_status
+S-PREP,Prepare and baseline,,20,0,20,scheduled
+S-EXPOSE,Expose strips,S-PREP,30,20,50,scheduled
+S-MEASURE,Measure and summarize,S-EXPOSE,15,50,65,scheduled

@@ -1,0 +1,46 @@
+{
+  "manifest_version": "1.0",
+  "case_id": "SYN-DELIVERY-001",
+  "status": "success",
+  "hash_algorithm": "SHA-256",
+  "manifest_excludes": [
+    "manifest.json"
+  ],
+  "files": [
+    {
+      "path": "budget.csv",
+      "sha256": "42549d2b6b4a58051bba28c3d903fa66db07087cf176ae76954e1a4bf8b11482",
+      "bytes": 381
+    },
+    {
+      "path": "experiment-plan.md",
+      "sha256": "705718e755bd6e858a86ad7e4326783c36bf9a81f10eed8f173ceec7b6e24f9d",
+      "bytes": 5121
+    },
+    {
+      "path": "parameter-register.csv",
+      "sha256": "0c4c57414f46cdec0ddd4126ecaeab9f7c1683af7f6b02f38e711132e0b381de",
+      "bytes": 729
+    },
+    {
+      "path": "result.json",
+      "sha256": "67aa36a6f4a153f3d651848a74d9932585dce807b9cec31d679ffa64fba243a6",
+      "bytes": 7172
+    },
+    {
+      "path": "risk-register.csv",
+      "sha256": "064aa63d48d417a481801e0727b5b6caa905318c9eef45987b74670067c3d341",
+      "bytes": 809
+    },
+    {
+      "path": "schedule.csv",
+      "sha256": "38b455d6edb50f1057897601ac857fbb2c01aaa622188be8d149526eb004103b",
+      "bytes": 258
+    },
+    {
+      "path": "validation-report.json",
+      "sha256": "cd134674b7f05e77fe99de3dad505d453ff0e8ba33e7838e4b286853b76383f4",
+      "bytes": 697
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+https://github.com/Austin071031/Bohrium-Competition-P5/tree/main/实验方案设计/实验方案生成与优化/v1.0.0-交付工程
+SKILL.md

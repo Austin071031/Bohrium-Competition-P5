@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "mode": "inventory",
+  "outcome": "passed",
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "skipped": 0,
+    "pass": 4
+  },
+  "checks": [
+    {
+      "check": "load_case",
+      "status": "pass",
+      "message": "Loaded a top-level JSON object.",
+      "details": {
+        "file": "case.json"
+      }
+    },
+    {
+      "check": "case_id",
+      "status": "pass",
+      "message": "Discovered the actual top-level case_id.",
+      "details": {
+        "case_id": "SYN-EVIDENCE-001"
+      }
+    },
+    {
+      "check": "output_contract",
+      "status": "pass",
+      "message": "Recorded the original output_contract without filling missing content.",
+      "details": {
+        "discovered_fields": [
+          "experiment_plan",
+          "evidence",
+          "risk_register",
+          "validation"
+        ]
+      }
+    },
+    {
+      "check": "input_inventory",
+      "status": "pass",
+      "message": "Recursively hashed every readable input file; binary files are fingerprinted but not parsed.",
+      "details": {
+        "file_count": 2,
+        "non_text_file_count": 0,
+        "skipped_file_count": 0
+      }
+    }
+  ],
+  "exit_meaning": "0=no errors; 2=one or more errors",
+  "case_id_found": true,
+  "case_id": "SYN-EVIDENCE-001",
+  "output_contract_found": true,
+  "output_contract": {
+    "fields": {
+      "experiment_plan": {
+        "type": "object"
+      },
+      "evidence": {
+        "type": "array"
+      },
+      "risk_register": {
+        "type": "array"
+      },
+      "validation": {
+        "type": "object"
+      }
+    }
+  },
+  "output_contract_fields": [
+    "experiment_plan",
+    "evidence",
+    "risk_register",
+    "validation"
+  ],
+  "input_root": ".",
+  "files": [
+    {
+      "path": "case.json",
+      "bytes": 1064,
+      "sha256": "896159b7925e8ff60900569977c014d8d3b61e662a6a7be8cfa8b5d70d6a9fa4",
+      "utf8_text": true
+    },
+    {
+      "path": "task.md",
+      "bytes": 856,
+      "sha256": "e793e99ae1bd234dcc12b711e3de1a7c978c03f1dc96038828622e4588e9c77b",
+      "utf8_text": true
+    }
+  ],
+  "non_text_files": [],
+  "skipped_files": []
+}

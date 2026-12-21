@@ -1,0 +1,8 @@
+category,item_id,name,role,value,unit,step_id,notes
+variable,V-PASSES,abrasion passes,independent,1 and 3,passes,,Two explicit levels.
+variable,V-MASS,conditioned strip mass change,dependent,post-pre mass difference,mg,,No empirical values supplied.
+variable,V-LOAD,applied mass,controlled,100,g,,Exact synthetic scenario input.
+control,C-BASE,unabraded baseline strips,,0,passes,,Separates conditioning and handling change from abrasion exposure.
+step_parameter,P-N,strips per exposed level,parameter,3,strips,S-PREP,Synthetic task input.
+step_parameter,P-PASSES,abrasion levels,parameter,1;3,passes,S-EXPOSE,Do not add levels.
+step_parameter,P-OUTCOME,outcome,parameter,post-pre,mg,S-MEASURE,Blank values are not measurements.

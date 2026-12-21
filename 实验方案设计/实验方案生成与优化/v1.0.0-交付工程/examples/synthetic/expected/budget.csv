@@ -1,0 +1,4 @@
+row_type,resource_id,name,quantity,unit,unit_price,currency,line_total,status,notes
+item,R-STRIPS,synthetic test strip pack,2,pack,7.5,CNY,15,priced,"Prospective synthetic scenario price, not a vendor quote."
+item,R-TIMER,supplied timer,1,item,0,CNY,0,priced,Zero incremental cost is explicitly supplied.
+currency_total,,Currency subtotal,,,,CNY,15,complete,No currency conversion
