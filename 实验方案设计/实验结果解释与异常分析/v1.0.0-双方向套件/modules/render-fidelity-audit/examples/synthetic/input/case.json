@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-absorbance-kinetics-001",
+  "requested_status": "complete",
+  "output_contract": {
+    "figure_svg": "vector figure",
+    "figure_png": "raster figure",
+    "figure_pdf": "printable figure",
+    "figure_data": "source-linked data",
+    "source_map": "source mapping",
+    "audit": "render audit",
+    "manifest": "hash manifest",
+    "review": "five-section review"
+  }
+}

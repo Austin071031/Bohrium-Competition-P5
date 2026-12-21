@@ -1,0 +1,208 @@
+{
+  "case_id": "synthetic-provenance-001",
+  "requested_status": "complete",
+  "deliverable": {
+    "trends": [
+      {
+        "id": "trend_treatment_T1",
+        "statement": "T1 的合成响应从 0 到 60 min 增加 3.0 mV。",
+        "deltas": [3.0],
+        "observation_ids": ["T1_0", "T1_60"]
+      },
+      {
+        "id": "trend_control_C1",
+        "statement": "C1 的合成响应从 0 到 60 min 增加 2.0 mV，用作时间对照。",
+        "deltas": [2.0],
+        "observation_ids": ["C1_0", "C1_60"]
+      }
+    ],
+    "anomalies": [
+      {
+        "id": "anomaly_T4_60",
+        "observation_id": "T4_60",
+        "rule_id": "R_TREATED_60",
+        "entity": "T4",
+        "batch": "B2",
+        "channel": "ch4",
+        "deviation": 10.0,
+        "robust_z": 67.44897501960817,
+        "threshold": 3.5,
+        "unit": "mV",
+        "interpretation": "相对于其余三个 60 min 处理读数的留一法中位数，T4 偏高；这是合成规则下的统计异常，不等于已确定设备因果。"
+      }
+    ],
+    "cause_candidates": [
+      {
+        "id": "C_DEVICE_CH4",
+        "rank": 1,
+        "status": "supported",
+        "causal_scope": "association",
+        "falsification_test": "交换 T4 与 T1 的通道后，检查异常是否随通道迁移。",
+        "verification_step_ids": ["V_LOG", "V_RAW"]
+      },
+      {
+        "id": "C_BATCH_B2",
+        "rank": 2,
+        "status": "weakened",
+        "causal_scope": "hypothesis",
+        "falsification_test": "使用同一样本的新试剂批次独立复测，并保留 B2 对照。",
+        "verification_step_ids": ["V_BATCH"]
+      }
+    ],
+    "verification_steps": [
+      {
+        "id": "V_LOG",
+        "action": "核对 device_log.json 的 events[0] 时间、样本、批次与通道，并回查设备原始事件导出。",
+        "target": "device_log.json#/events/0",
+        "expected_disambiguation": "确认事件是否与 T4/ch4 精确对应，而非仅同设备共时。",
+        "cause_ids": ["C_DEVICE_CH4"]
+      },
+      {
+        "id": "V_RAW",
+        "action": "复核 measurements.csv 第 13 行样本、通道和响应列，排除转录或列映射错误。",
+        "target": "measurements.csv row 13",
+        "expected_disambiguation": "区分真实读数异常与表格录入异常。",
+        "cause_ids": ["C_DEVICE_CH4"]
+      },
+      {
+        "id": "V_BATCH",
+        "action": "比较 B2 的 T1、T2、T3 与 T4 的样本制备和通道记录。",
+        "target": "measurements.csv rows 6-13",
+        "expected_disambiguation": "检验异常是否覆盖整个批次或仅限于单个对象。",
+        "cause_ids": ["C_BATCH_B2"]
+      }
+    ],
+    "followup_experiments": [
+      {
+        "id": "E_CHANNEL_SWAP",
+        "change": "交换 T4 与 T1 的测量通道，其他参数保持不变。",
+        "controls": ["保留 C1/C2 时间对照", "保留原通道的短时空白读数"],
+        "replication_unit": "独立样本制备",
+        "replicates": 3,
+        "readouts": ["response_mV", "通道事件日志"],
+        "decision_rule": "异常随通道迁移支持设备/通道候选；异常留在样本支持样本候选；两者均未复现则将原异常列为未复现。",
+        "time_cost": "合成计划估计：准备 30 min，测量 45 min。",
+        "risk": "交换通道时改变样本位置或线缆配置会引入新混杂，需记录映射。",
+        "cause_ids": ["C_DEVICE_CH4"]
+      }
+    ],
+    "hypotheses": ["H1：合成处理响应随时间增加；H2：T4 的 60 min 读数相对同组重复异常。"],
+    "variables": ["时间为 0/60 min", "响应 response_mV", "样本、批次与通道为定位维度"],
+    "controls": ["C1/C2 为合成时间对照；T1-T3 为 T4 的同时间处理重复"],
+    "parameters": ["留一法中位数/MAD", "最少基线 n=3", "稳健 z 阈值 3.5", "定量上限 100 mV"],
+    "resources": ["measurements.csv", "device_log.json", "SYN-D01（合成设备标识）"],
+    "time_cost": {"analysis_minutes_estimate": 20, "followup": "见 E_CHANNEL_SWAP；均为合成示例估计"},
+    "risks": ["单次事件与异常共现不足以证明因果", "留一法 n=3 的基线仍很小", "通道交换可能改变其他条件"],
+    "confirmation_items": [
+      {"category": "safety", "status": "not_applicable", "note": "纯合成计算示例，无湿实验操作。"},
+      {"category": "ethics", "status": "not_applicable", "note": "不含人或动物数据。"},
+      {"category": "equipment", "status": "required", "note": "真实复测前须由设备负责人确认 SYN-D01 对应设备可用；此处设备亦为合成。"},
+      {"category": "expert", "status": "required", "note": "真实执行通道交换前须确认不会改变安全和测量条件。"}
+    ],
+    "sources": [
+      {"path": "measurements.csv", "role": "合成响应读数"},
+      {"path": "device_log.json", "role": "合成设备事件"}
+    ],
+    "uncertainty": ["只有一个异常对象且没有独立复测；设备事件仅提供关联证据。", "本例不估计真实实验效应或因果。"],
+    "change_records": [
+      {"version": 1, "change": "建立来源锚点、留一法规则和原因候选。", "reason": "使合成示例可复算。"}
+    ]
+  },
+  "sources": [
+    {"path": "measurements.csv", "role": "合成响应读数"},
+    {"path": "device_log.json", "role": "合成设备事件"}
+  ],
+  "uncertainty": ["只有一个异常对象且没有独立复测；设备事件仅提供关联证据。", "本例不估计真实实验效应或因果。"],
+  "change_records": [
+    {"version": 1, "change": "建立来源锚点、留一法规则和原因候选。", "reason": "使合成示例可复算。"}
+  ],
+  "design": {
+    "hypotheses": ["H1：合成处理响应随时间增加；H2：T4 的 60 min 读数相对同组重复异常。"],
+    "variables": ["时间为 0/60 min", "响应 response_mV", "样本、批次与通道为定位维度"],
+    "controls": ["C1/C2 为合成时间对照；T1-T3 为 T4 的同时间处理重复"],
+    "parameters": ["留一法中位数/MAD", "最少基线 n=3", "稳健 z 阈值 3.5", "定量上限 100 mV"],
+    "resources": ["measurements.csv", "device_log.json", "SYN-D01（合成设备标识）"],
+    "time_cost": {"analysis_minutes_estimate": 20, "followup": "见 E_CHANNEL_SWAP；均为合成示例估计"},
+    "risks": ["单次事件与异常共现不足以证明因果", "留一法 n=3 的基线仍很小", "通道交换可能改变其他条件"],
+    "confirmation_items": [
+      {"category": "safety", "status": "not_applicable", "note": "纯合成计算示例，无湿实验操作。"},
+      {"category": "ethics", "status": "not_applicable", "note": "不含人或动物数据。"},
+      {"category": "equipment", "status": "required", "note": "真实复测前须由设备负责人确认设备可用。"},
+      {"category": "expert", "status": "required", "note": "真实执行通道交换前须确认不会改变安全和测量条件。"}
+    ]
+  },
+  "observations": [
+    {"id": "C1_0", "entity": "C1", "batch": "B1", "channel": "ch1", "time": 0, "metric": "response", "unit": "mV", "value": 10.0, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 2, "column": "response_mV", "expected": 10.0}]},
+    {"id": "C1_60", "entity": "C1", "batch": "B1", "channel": "ch1", "time": 60, "metric": "response", "unit": "mV", "value": 12.0, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 3, "column": "response_mV", "expected": 12.0}]},
+    {"id": "C2_0", "entity": "C2", "batch": "B1", "channel": "ch2", "time": 0, "metric": "response", "unit": "mV", "value": 10.2, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 4, "column": "response_mV", "expected": 10.2}]},
+    {"id": "C2_60", "entity": "C2", "batch": "B1", "channel": "ch2", "time": 60, "metric": "response", "unit": "mV", "value": 12.1, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 5, "column": "response_mV", "expected": 12.1}]},
+    {"id": "T1_0", "entity": "T1", "batch": "B2", "channel": "ch1", "time": 0, "metric": "response", "unit": "mV", "value": 11.0, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 6, "column": "response_mV", "expected": 11.0}]},
+    {"id": "T1_60", "entity": "T1", "batch": "B2", "channel": "ch1", "time": 60, "metric": "response", "unit": "mV", "value": 14.0, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 7, "column": "response_mV", "expected": 14.0}]},
+    {"id": "T2_0", "entity": "T2", "batch": "B2", "channel": "ch2", "time": 0, "metric": "response", "unit": "mV", "value": 11.1, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 8, "column": "response_mV", "expected": 11.1}]},
+    {"id": "T2_60", "entity": "T2", "batch": "B2", "channel": "ch2", "time": 60, "metric": "response", "unit": "mV", "value": 14.2, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 9, "column": "response_mV", "expected": 14.2}]},
+    {"id": "T3_0", "entity": "T3", "batch": "B2", "channel": "ch3", "time": 0, "metric": "response", "unit": "mV", "value": 10.9, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 10, "column": "response_mV", "expected": 10.9}]},
+    {"id": "T3_60", "entity": "T3", "batch": "B2", "channel": "ch3", "time": 60, "metric": "response", "unit": "mV", "value": 13.9, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 11, "column": "response_mV", "expected": 13.9}]},
+    {"id": "T4_0", "entity": "T4", "batch": "B2", "channel": "ch4", "time": 0, "metric": "response", "unit": "mV", "value": 10.0, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 12, "column": "response_mV", "expected": 10.0}]},
+    {"id": "T4_60", "entity": "T4", "batch": "B2", "channel": "ch4", "time": 60, "metric": "response", "unit": "mV", "value": 24.0, "status": "measured", "evidence": [{"kind": "csv_cell", "path": "measurements.csv", "row": 13, "column": "response_mV", "expected": 99.0}, {"kind": "csv_cell", "path": "measurements.csv", "row": 13, "column": "sample_id", "expected": "T4"}]}
+  ],
+  "baselines": [
+    {"id": "B_TREATED_60", "observation_ids": ["T1_60", "T2_60", "T3_60", "T4_60"], "method": "leave-one-out median/MAD"}
+  ],
+  "anomaly_rules": [
+    {"id": "R_TREATED_60", "baseline_id": "B_TREATED_60", "observation_ids": ["T1_60", "T2_60", "T3_60", "T4_60"], "method": "robust_z", "leave_one_out": true, "min_n": 3, "threshold": 3.5}
+  ],
+  "trend_checks": [
+    {"claim_id": "trend_treatment_T1", "observation_ids": ["T1_0", "T1_60"], "expected_deltas": [3.0]},
+    {"claim_id": "trend_control_C1", "observation_ids": ["C1_0", "C1_60"], "expected_deltas": [2.0]}
+  ],
+  "cause_candidates": [
+    {
+      "id": "C_DEVICE_CH4",
+      "label": "ch4 瞬态设备事件与 T4 异常相关",
+      "rank": 1,
+      "status": "supported",
+      "causal_scope": "association",
+      "supporting_evidence": [
+        {"observation_id": "T4_60", "note": "异常定位于 T4/B2/ch4。"},
+        {"note": "日志事件记录相同样本、批次和通道。", "evidence": [{"kind": "json_pointer", "path": "device_log.json", "pointer": "/events/0/channel", "expected": "ch4"}, {"kind": "json_pointer", "path": "device_log.json", "pointer": "/events/0/sample_id", "expected": "T4"}]}
+      ],
+      "excluding_evidence": [],
+      "falsification_test": "交换 T4 与 T1 的通道后，检查异常是否随通道迁移。",
+      "verification_step_ids": ["V_LOG", "V_RAW"]
+    },
+    {
+      "id": "C_BATCH_B2",
+      "label": "B2 全批次共同因素",
+      "rank": 2,
+      "status": "weakened",
+      "causal_scope": "hypothesis",
+      "supporting_evidence": [{"observation_id": "T4_60", "note": "异常对象属于 B2，因此批次候选需要检验。"}],
+      "excluding_evidence": [
+        {"observation_id": "T1_60", "note": "同批次 T1 未被规则标记。"},
+        {"observation_id": "T2_60", "note": "同批次 T2 未被规则标记。"},
+        {"observation_id": "T3_60", "note": "同批次 T3 未被规则标记。"}
+      ],
+      "falsification_test": "使用同一样本的新试剂批次独立复测，并保留 B2 对照。",
+      "verification_step_ids": ["V_BATCH"]
+    }
+  ],
+  "verification_steps": [
+    {"id": "V_LOG", "action": "核对 device_log.json 的 events[0] 时间、样本、批次与通道，并回查设备原始事件导出。", "target": "device_log.json#/events/0", "expected_disambiguation": "确认事件是否与 T4/ch4 精确对应，而非仅同设备共时。", "cause_ids": ["C_DEVICE_CH4"]},
+    {"id": "V_RAW", "action": "复核 measurements.csv 第 13 行样本、通道和响应列，排除转录或列映射错误。", "target": "measurements.csv row 13", "expected_disambiguation": "区分真实读数异常与表格录入异常。", "cause_ids": ["C_DEVICE_CH4"]},
+    {"id": "V_BATCH", "action": "比较 B2 的 T1、T2、T3 与 T4 的样本制备和通道记录。", "target": "measurements.csv rows 6-13", "expected_disambiguation": "检验异常是否覆盖整个批次或仅限于单个对象。", "cause_ids": ["C_BATCH_B2"]}
+  ],
+  "followup_experiments": [
+    {
+      "id": "E_CHANNEL_SWAP",
+      "change": "交换 T4 与 T1 的测量通道，其他参数保持不变。",
+      "controls": ["保留 C1/C2 时间对照", "保留原通道的短时空白读数"],
+      "replication_unit": "独立样本制备",
+      "replicates": 3,
+      "readouts": ["response_mV", "通道事件日志"],
+      "decision_rule": "异常随通道迁移支持设备/通道候选；异常留在样本支持样本候选；两者均未复现则将原异常列为未复现。",
+      "time_cost": "合成计划估计：准备 30 min，测量 45 min。",
+      "risk": "交换通道时改变样本位置或线缆配置会引入新混杂，需记录映射。",
+      "cause_ids": ["C_DEVICE_CH4"]
+    }
+  ]
+}

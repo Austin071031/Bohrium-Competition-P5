@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "title": "Synthetic absorbance kinetics",
+  "sources": {
+    "kinetics": {
+      "path": "absorbance_kinetics.csv",
+      "format": "csv"
+    }
+  },
+  "panels": [
+    {
+      "id": "kinetics",
+      "title": "Samples A and B",
+      "x": {"label": "Time", "unit": "s"},
+      "y": {"label": "Absorbance", "unit": "AU"},
+      "legend": {"show": true, "location": "best"},
+      "series": [
+        {
+          "id": "sample_a",
+          "label": "Sample A",
+          "source": "kinetics",
+          "filter": {"column": "sample_id", "equals": "A"},
+          "x_column": "time_s",
+          "y_column": "absorbance_au",
+          "y_error_column": "sd_au",
+          "error_type": "standard deviation",
+          "status_column": "qc_status",
+          "censor_direction_column": "censor_direction",
+          "linestyle": "-",
+          "marker": "o",
+          "color": "#0072B2"
+        },
+        {
+          "id": "sample_b",
+          "label": "Sample B",
+          "source": "kinetics",
+          "filter": {"column": "sample_id", "equals": "B"},
+          "x_column": "time_s",
+          "y_column": "absorbance_au",
+          "y_error_column": "sd_au",
+          "error_type": "standard deviation",
+          "status_column": "qc_status",
+          "censor_direction_column": "censor_direction",
+          "linestyle": "--",
+          "marker": "s",
+          "color": "#D55E00"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a_upper_limit",
+          "text": "upper-limit reading; not exact",
+          "target": {"series": "sample_a", "source_row": 8},
+          "offset_points": [-150, -45]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Reference B (filtered view)",
+      "x": {"label": "Time", "unit": "s"},
+      "y": {"label": "Absorbance", "unit": "AU"},
+      "legend": {"show": true, "location": "best"},
+      "series": [
+        {
+          "id": "reference_b",
+          "label": "Reference B",
+          "source": "kinetics",
+          "filter": {"column": "sample_id", "equals": "B"},
+          "x_column": "time_s",
+          "y_column": "absorbance_au",
+          "y_error_column": "sd_au",
+          "error_type": "standard deviation",
+          "status_column": "qc_status",
+          "censor_direction_column": "censor_direction",
+          "linestyle": "-.",
+          "marker": "D",
+          "color": "#009E73"
+        }
+      ],
+      "annotations": []
+    }
+  ],
+  "result_projection": {
+    "figure_svg": "figure.svg",
+    "figure_png": "figure.png",
+    "figure_pdf": "figure.pdf",
+    "figure_data": "figure-data.csv",
+    "source_map": "source-map.json",
+    "audit": "render_audit.json",
+    "manifest": "render_manifest.json",
+    "review": "review.md"
+  },
+  "report_sections": {
+    "trend": [
+      "样本 A 与样本 B 的精确定量读数在已测时间点总体上升；第二面板仅复述经过过滤的 B 系列。"
+    ],
+    "anomalies": [
+      "样本 A 在 90 s 缺失读数，曲线在该处断开且未插值。",
+      "样本 A 在 180 s 为上限饱和读数，仅表示检测限位置，不作为精确定量点。"
+    ],
+    "cause_candidates": [
+      "180 s 读数可能超过检测线性范围；这是待验证候选，不是既定原因。",
+      "90 s 缺失可能来自采集或记录环节；当前合成数据不支持归因。"
+    ],
+    "verification_steps": [
+      "回查 absorbance_kinetics.csv 第 5 行的缺失状态与第 8 行的饱和状态。",
+      "核对 figure-data.csv 和 source-map.json 中的源行、列名及 quantitative 标记。",
+      "在干净目录执行 verify，确认源映射、清单哈希和文本产物一致。"
+    ],
+    "followup_experiments": [
+      "对 180 s 样本进行适当稀释后复测，使响应回到已校准范围。",
+      "重新采集 90 s 时间点，并保留原始质控状态。"
+    ]
+  }
+}

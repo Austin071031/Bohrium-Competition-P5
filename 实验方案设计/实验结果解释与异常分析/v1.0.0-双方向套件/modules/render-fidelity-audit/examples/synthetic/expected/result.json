@@ -1,0 +1,24 @@
+{
+  "audit": "render_audit.json",
+  "audit_status": "pass",
+  "case_id": "synthetic-absorbance-kinetics-001",
+  "change_records": [],
+  "errors": [],
+  "figure_data": "figure-data.csv",
+  "figure_pdf": "figure.pdf",
+  "figure_png": "figure.png",
+  "figure_svg": "figure.svg",
+  "manifest": "render_manifest.json",
+  "review": "review.md",
+  "source_map": "source-map.json",
+  "sources": [
+    {
+      "path": "absorbance_kinetics.csv",
+      "source_id": "kinetics"
+    }
+  ],
+  "status": "complete",
+  "uncertainty": [
+    "Rendering checks do not establish scientific truth or causation."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "artifacts": [
+    {
+      "bytes": 42134,
+      "path": "figure.svg",
+      "sha256": "07bf99e08fbbcf1387d76d5c7840e378e87713c8b8eb682264f32abe52fafab0"
+    },
+    {
+      "bytes": 125267,
+      "path": "figure.png",
+      "sha256": "3928202980a9966b569579575ad96fbf7d84aa7435c16cefa791266e8cb055ce"
+    },
+    {
+      "bytes": 23073,
+      "path": "figure.pdf",
+      "sha256": "5055f61fc400216a1c590e22ad27834d0d11884aea42685c711152f6d8696c4d"
+    },
+    {
+      "bytes": 3110,
+      "path": "figure-data.csv",
+      "sha256": "3474acdee40a4f6aacdb38e07444af361f43b559fa65fd3edf68ba2f30b24143"
+    },
+    {
+      "bytes": 13367,
+      "path": "source-map.json",
+      "sha256": "c51517e358e07c0eb4b1df6c58019542c2e0e3a4cdbcb8eafbb25d073040bf88"
+    },
+    {
+      "bytes": 2955,
+      "path": "render_audit.json",
+      "sha256": "febb65230476c165ce2243a62a1ed7f351afa1d22119844878f0fe4897933f46"
+    },
+    {
+      "bytes": 597,
+      "path": "result.json",
+      "sha256": "5f4e7bae7ab8bd2205722fa7c8f4415c0b3867cca2a65f2e5802b16400d1845d"
+    },
+    {
+      "bytes": 995,
+      "path": "review.md",
+      "sha256": "c97ae2d0d5c1896dbfc5124b816197feaf6d6faa33225935da55165412c9c5af"
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 369,
+      "path": "absorbance_kinetics.csv",
+      "sha256": "f66a82236fbb537bdc3f84c384b4121fd5fc7d7797ae0b5379fc462d82eb4a86"
+    },
+    {
+      "bytes": 398,
+      "path": "case.json",
+      "sha256": "f568ddf4d2436cfee4fe01137577d2b3fcfc50d304747e4f6fba5ef763b58c75"
+    },
+    {
+      "bytes": 3916,
+      "path": "visual_spec.json",
+      "sha256": "6067fd8b4b1ec4e5c46fa72f69cb3825321369c1a53e95a1f7fedad59995fc54"
+    }
+  ],
+  "metadata": {
+    "creator": "render-fidelity-audit",
+    "matplotlib": "3.11.2",
+    "python": "3.12.14",
+    "source_date_epoch": "0",
+    "svg_hashsalt": "render-fidelity-audit"
+  },
+  "schema_version": "1.0",
+  "text_reproducibility": [
+    "figure.svg",
+    "figure-data.csv",
+    "source-map.json",
+    "render_audit.json",
+    "result.json",
+    "review.md"
+  ]
+}

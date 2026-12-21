@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "detail": "Every figure-data row retains source path, sheet, row, and x/y column locators.",
+      "id": "source_mapping",
+      "status": "pass"
+    },
+    {
+      "detail": "Every panel has non-empty x/y labels and explicit units.",
+      "id": "axes_and_units",
+      "status": "pass"
+    },
+    {
+      "detail": "Labels are unique within panels and linestyle/marker pairs differ; triangles are reserved for censoring.",
+      "encodings": [
+        {
+          "panel_id": "kinetics",
+          "series": [
+            {
+              "color": "#0072B2",
+              "label": "Sample A",
+              "linestyle": "-",
+              "marker": "o",
+              "series_id": "sample_a"
+            },
+            {
+              "color": "#D55E00",
+              "label": "Sample B",
+              "linestyle": "--",
+              "marker": "s",
+              "series_id": "sample_b"
+            }
+          ]
+        },
+        {
+          "panel_id": "reference",
+          "series": [
+            {
+              "color": "#009E73",
+              "label": "Reference B",
+              "linestyle": "-.",
+              "marker": "D",
+              "series_id": "reference_b"
+            }
+          ]
+        }
+      ],
+      "id": "legend_and_encoding",
+      "status": "pass"
+    },
+    {
+      "detail": "Error columns require an explicit error_type and finite non-negative values for exact points.",
+      "id": "error_bars",
+      "status": "pass"
+    },
+    {
+      "count": 1,
+      "detail": "Every annotation resolves to one plottable series/source-row target.",
+      "id": "annotations",
+      "status": "pass"
+    },
+    {
+      "count": 1,
+      "detail": "Missing values are non-quantitative and break line segments; no interpolation is applied.",
+      "id": "missing_values",
+      "status": "pass"
+    },
+    {
+      "count": 1,
+      "detail": "Saturated values are non-quantitative limits drawn as open triangles and excluded from exact-value lines/error bars.",
+      "id": "saturation_censoring",
+      "lower": 0,
+      "status": "pass",
+      "upper": 1
+    },
+    {
+      "detail": "Every output_contract field is projected by visual_spec to an existing or pending supported deliverable.",
+      "id": "output_projection",
+      "status": "pass"
+    }
+  ],
+  "counts": {
+    "per_series": {
+      "reference_b": {
+        "lower": 0,
+        "missing": 0,
+        "normal": 7,
+        "saturated": 0,
+        "upper": 0
+      },
+      "sample_a": {
+        "lower": 0,
+        "missing": 1,
+        "normal": 5,
+        "saturated": 1,
+        "upper": 1
+      },
+      "sample_b": {
+        "lower": 0,
+        "missing": 0,
+        "normal": 7,
+        "saturated": 0,
+        "upper": 0
+      }
+    },
+    "totals": {
+      "lower": 0,
+      "missing": 1,
+      "normal": 19,
+      "saturated": 1,
+      "upper": 1
+    }
+  },
+  "errors": [],
+  "schema_version": "1.0",
+  "status": "pass"
+}
