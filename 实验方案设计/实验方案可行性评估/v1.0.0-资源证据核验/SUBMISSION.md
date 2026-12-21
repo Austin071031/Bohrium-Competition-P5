@@ -31,3 +31,13 @@
 ## 使用边界
 
 本作品审查规划场景，不执行实验、不做统计分析、不认证真实伦理或安全审批，也不把预期价格、排期或资源记录改写为现实供应状态。无法读取的材料、缺失合同字段和校验失败均保留为具体限制。
+
+## 平台终分
+
+- Attempt：168661
+- 状态：`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`
+- 终分：85.6667
+
+<!-- platform-verbatim attempt=168661 -->
+> Received and graded in full. Strong submission.
+<!-- /platform-verbatim -->
