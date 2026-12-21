@@ -58,3 +58,14 @@ Agent 仍先运行 `prepare` 保存原始契约完整的 `partial`，再阅读 `
 - 已推送版本内容 commit：`117418f9a546603ae6b86fd96c09716b30945dc9`；本登记行随后单独提交。
 - Playground attempt：174158；首次提交返回 `submitted/queued`，本题额度 3/5；未重复提交、未轮询成绩。
 - 本地合成测试不代表隐藏案例表现；正式结果由平台三案例、三次重复运行产生。
+
+## 平台终分
+
+- Attempt：174158
+- 状态：`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`
+- 终分：78.3333
+- 查询命令：`playground status --attempt-id 174158 --json`
+
+<!-- platform-verbatim attempt=174158 -->
+> Received and graded in full. Solid — refine for a more complete and rigorous solution.
+<!-- /platform-verbatim -->

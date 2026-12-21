@@ -39,6 +39,7 @@
 - Attempt：168662
 - 状态：`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`
 - 终分：83
+- 查询命令：`playground status --attempt-id 168662 --json`
 
 <!-- platform-verbatim attempt=168662 -->
 > Received and graded in full. Solid — refine for a more complete and rigorous solution.

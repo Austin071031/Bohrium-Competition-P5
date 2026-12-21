@@ -10,21 +10,21 @@
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-资源证据核验 | v1.0.0-资源证据核验 | 168661 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 85.6667 | 上游证据真实性、资源合同匹配、样本/成本/时间复算与版本链 |
 | v1.0.0-风险门控修订 | v1.0.0-风险门控修订 | 168662 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 83 | 下游有限参数域、风险门控、异常恢复与相邻版本重评 |
-| v1.1.0-结论一致性 | v1.1.0-结论一致性 | 174158 | submitted；queued；scoreIsFinal=false | 待出分 | 单点结果正确性：未解决维度/资源禁止 go，契约投影与审查决定一致 |
+| v1.1.0-结论一致性 | v1.1.0-结论一致性 | 174158 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 78.3333 | 单点结果正确性：未解决维度/资源禁止 go，契约投影与审查决定一致 |
 
 ## 榜单
 
 | 指标 | 值 |
 | --- | --- |
-| 已出分次数（含 0 分） | 2 |
+| 已出分次数（含 0 分） | 3 |
 | evaluation_error 次数 | 0 |
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 1 |
+| 待出分次数 | 0 |
 | 最高终分 | 85.6667 |
 | 榜单分 | 85.67 |
 | rank | 3 |
 | 上一名差距 | 0.33（rank 2，name 张成威，score 86.0，attempts 4） |
 | 下一名差距 | 0（rank 4，name lvjun，score 85.67，attempts 1） |
-| 查询时间（北京时间） | 2026-12-21 15:32:06 CST |
+| 查询时间（北京时间） | 2026-12-21 17:46:46 CST |
