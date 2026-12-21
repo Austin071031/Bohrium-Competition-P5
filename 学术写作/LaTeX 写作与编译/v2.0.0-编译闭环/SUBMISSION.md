@@ -79,7 +79,7 @@ README.md / CHANGELOG.md    用法与版本变更
 | 得分 | 63.6667 / 100 |
 | 提交时间（北京时间） | 2026-12-14 22:14（`createdAt` 2026-12-14T14:14:24Z） |
 | 出分时间（北京时间） | 2026-12-15 08:44（`updatedAt` 2026-12-15T00:44:26Z） |
-| 查询时间（北京时间） | 2026-12-18 10:31 |
+| 查询时间（北京时间） | 2026-12-21 14:36 |
 | 查询命令 | `playground status --attempt-id 162721 --json` |
 | 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 包目录 | `dist-outputs/`（21 个文本文件，165,337 字节） |

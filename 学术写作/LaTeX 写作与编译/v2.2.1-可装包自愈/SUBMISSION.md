@@ -50,9 +50,12 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | `168480`（v2.2.1-可装包自愈） |
-| 状态 | 已提交，排队中（`status: submitted`，`scoreIsFinal: false`，`scoringState.state: queued`，`score` 0 不是终分） |
+| 状态 | scored（已出分，`scoreIsFinal: true`，`scoringState.state: final`，`resultsJson.harbor_status: scored`） |
+| 得分 | 56.6667 / 100 |
 | 提交时间（北京时间） | 2026-12-18 10:55（`createdAt` 2026-12-18T02:55:20Z） |
-| 查询时间（北京时间） | 2026-12-18 10:55 |
+| 出分时间（北京时间） | 2026-12-21 14:35（`updatedAt` 2026-12-21T06:35:33+00:00） |
+| 查询时间（北京时间） | 2026-12-21 14:36 |
+| 评语 | Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution. |
 | 包 | `bundle-clean.zip`，sha256 `192b15c1e82f80738971217774eae4ddd572399c35b8546f934687b9c9a778f8`，58471 字节，27 条目，无 `.cls` |
 | 查询命令 | `playground status --attempt-id 168480 --json` |
 

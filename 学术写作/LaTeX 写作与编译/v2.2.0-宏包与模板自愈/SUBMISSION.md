@@ -54,7 +54,7 @@ python3 /skills/weekly-skill/scripts/run.py --input /input --work /app/work --ou
 | 得分 | —（预检失败，不计 0 分） |
 | 提交时间（北京时间） | 2026-12-16 12:12（`createdAt` 2026-12-16T04:12:08Z） |
 | 状态更新（北京时间） | 2026-12-17 04:32（`updatedAt` 2026-12-16T20:32:14Z） |
-| 查询时间（北京时间） | 2026-12-18 10:31 |
+| 查询时间（北京时间） | 2026-12-21 14:36 |
 | 包 | `bundle-clean.zip`，sha256 `9d07dc707315de0654d0a376924441068e2cdd66e157f2000e6027cd1b72974c`，60155 字节，28 条目 |
 | 查询命令 | `playground status --attempt-id 166011 --json` |
 
