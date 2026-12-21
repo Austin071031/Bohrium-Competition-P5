@@ -63,4 +63,7 @@ Python 标准库；PDF 读取使用运行环境已有工具。
 - 检查前后退出码：错误引文夹具父版 0、新版 2；正确文本与 JSON 锚点夹具新版均为 0。
 - 真实轨迹：`bohrium/cf1995b5-v1.1.0/trace.jsonl`，记录本次实际分析、修改和测试。
 - 本次模型与 Harness：SciMaster / SciMaster；认证邮箱：austin0710@163.com。
+- 包自检：24 个 UTF-8 文本文件；JSON、Python 编译、轨迹、压缩包完整性通过；无符号链接。
+  清洗包移除重复 `results/` 与 `logs/`，native/raw 轨迹一致；`src/reproduce.py` 实际回归退出 0。
+- 已推送版本内容 commit：`8a24b8829757b0290ea4abf9668d02b08e6f9550`；本登记行随后单独提交。
 - 本地合成测试不代表隐藏案例表现；正式结果由平台三案例、三次重复运行产生。
