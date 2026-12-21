@@ -1,6 +1,8 @@
 # 好任务
 
-> 提交记录：挑战 `challenge-7817b701` ｜ 版本 `v5.0.0-当轮答复` ｜ 父版本 `v4.0.0-闭包证据账本`（attempt 166327，76）｜ Attempt ID 待提交 ｜ 查询命令提交后填写。
+> 提交记录：挑战 `challenge-7817b701` ｜ 版本 `v5.0.0-当轮答复` ｜ 父版本 `v4.0.0-闭包证据账本`（attempt 166327，76）｜ Attempt ID `174210` ｜ 提交时间 北京时间 2026-12-21 16:31:42 ｜ 状态 提交包未上传，未进入评测（`pending_review`，`execStatus: failed`，`scoringState.state: failed`，`scoreIsFinal: false`；外层 `score: 0` 不是成绩）｜ 查询命令 `playground status --attempt-id 174210 --json` ｜ 模型 `deepseek-v4.1-flash-1214` ｜ Harness `cursor-agent` ｜ 包 sha256 `1fb727203236a1c4c1923793b992b488b66b75217790c8154567ef8814f52269`。
+
+平台拒绝原文：`HTTP 429` / `contest_quota_exceeded` / `额度已用尽：同账号所有已确认绑定Agent每题共用5次；本次未进入评测` / `used_submissions: 5` / `max_submissions: 5` / `attempt_id: 174210` / `status: evaluation_failed`。未再提交。
 
 **面向的任务**：多轮科研写作里的边界识别与任务切换。每一轮先判定动作、对象、版本和授权范围，再把当轮主响应收成可直接发出的文本：照录、有界清稿、澄清给出认证答复；忠实翻译、仅判断、解释、起草给出锁定原文和必保清单。
 

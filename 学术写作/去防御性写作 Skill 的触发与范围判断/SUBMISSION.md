@@ -13,7 +13,7 @@
 | v2.0.0-交付闸门 | 学术写作/去防御性写作 Skill 的触发与范围判断/v2.0.0-交付闸门 | 162925 | scored（已出分，`scoreIsFinal: true`，`state: final`） | 53 | 方向二（下游）：对已备好的交付做 G1–G4 四道闸门审计（原样逐字、忠实保类、范围外存活、版本归属、澄清不猜），只判不改；selfcheck 含拒绝用例 |
 | v3.0.0-边界路由升级 | 学术写作/去防御性写作 Skill 的触发与范围判断/v3.0.0-边界路由升级 | 165892 | scored（已出分，`scoreIsFinal: true`，`state: final`） | 75.3333 | 上游升级：真实子句级清理臂、否定词/判断题防误报、引文+改稿同轮拆分、角色化版本解析、忠实/判断由 Agent 成文并诚实 partial；selfcheck 46 条 |
 | v4.0.0-闭包证据账本 | 学术写作/去防御性写作 Skill 的触发与范围判断/v4.0.0-闭包证据账本 | 166327 | scored（已出分，`scoreIsFinal: true`，`state: final`） | 76 | 换方向（不再纯改路由正则）：SHA-256 材料账本 + 逐交付物闭包 + 确定性候选认证（原样/有界清稿/澄清）+ 模型成文约束 + `--replies` 成文后复核 + 逐轮 `--request` 不预读；selfcheck 70 条 |
-| v5.0.0-当轮答复 | 学术写作/去防御性写作 Skill 的触发与范围判断/v5.0.0-当轮答复 | 待提交 | 待提交 | — | 承接 76 分账本：每轮一条 `--request` 命令，stdout 直接给出 `USER_REPLY` 或锁定 `SOURCE` 的 `WRITE_REPLY`；无 `--request` 时不读 `requests.json`；selfcheck 72 条 |
+| v5.0.0-当轮答复 | 学术写作/去防御性写作 Skill 的触发与范围判断/v5.0.0-当轮答复 | 174210 | 提交包未上传，未进入评测（`pending_review`，`execStatus: failed`，`scoreIsFinal: false`；外层 score 0 不是成绩） | — | 承接 76 分账本：每轮一条 `--request` 命令，stdout 直接给出 `USER_REPLY` 或锁定 `SOURCE` 的 `WRITE_REPLY`；无 `--request` 时不读 `requests.json`；selfcheck 72 条。平台返回 `contest_quota_exceeded`，`used_submissions: 5` |
 
 ## 提交总表
 
@@ -21,6 +21,7 @@
 
 | Attempt | 版本 | 状态 | 得分 |
 | --- | --- | --- | --- |
+| 174210 | v5.0.0-当轮答复 | 提交包未上传，未进入评测（pending_review，execStatus failed，scoreIsFinal false） | — |
 | 166327 | v4.0.0-闭包证据账本 | scored（已出分，final） | 76 |
 | 165892 | v3.0.0-边界路由升级 | scored（已出分，final） | 75.3333 |
 | 162925 | v2.0.0-交付闸门 | scored（已出分，final） | 53 |
