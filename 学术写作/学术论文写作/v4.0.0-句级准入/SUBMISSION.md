@@ -5,12 +5,21 @@
 | 挑战 ID | `challenge-308a6fdc` |
 | Attempt ID | `168470` |
 | 父版本 | `v3.0.0-准入闸门`（attempt 165919，65 / 100，scored/final） |
-| 状态 | 待出分（`status: submitted`，`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | —（待出分） |
+| 状态 | scored（已出分，`harbor_status: scored`，`scoreIsFinal: true`，`state: final`，`outcome: partial`） |
+| 得分 | 69.6667 / 100 |
 | 提交时间（北京时间） | 2026-12-18 10:38 |
 | 查询命令 | `playground status --attempt-id 168470 --json` |
-| 评语 | （暂无） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 方向 | 句级来源准入：逐句 admit/hold、抽取式补齐、参考文献渲染、`--verify` 闭环 |
+| 查询时间（北京时间） | 2026-12-21 14:35 |
+| 出分时间（北京时间） | 2026-12-21 14:33 |
+
+<!-- platform-verbatim attempt=168470 -->
+```
+评语：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog：（空）
+```
+
 
 ## 好任务
 
