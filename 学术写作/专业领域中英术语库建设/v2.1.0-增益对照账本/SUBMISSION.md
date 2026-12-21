@@ -1,5 +1,58 @@
 # SUBMISSION — term-evidence-gate v2.1.0（专业领域中英术语库建设）
 
+- 赛道：学术写作
+- 题目：专业领域中英术语库建设
+- 挑战 ID：`challenge-4ca18f1d`
+- 题目链接：https://play.bohrium.com/challenge/challenge-4ca18f1d
+- 账号：`a0516`（A0516）
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 166324 |
+| 挑战 ID | challenge-4ca18f1d |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 78 / 100（已出分） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
+| 提交时间（北京时间） | 2026-12-16 15:53:31 |
+| 出分时间（北京时间） | 2026-12-16 16:33:56 |
+| 查询时间（北京时间） | 2026-12-21 16:24 |
+| 查询命令 | `playground status --attempt-id 166324 --json` |
+
+<!-- platform-verbatim attempt=166324 -->
+```json
+{
+  "id": 166324,
+  "challengeId": "challenge-4ca18f1d",
+  "authorId": "a0516",
+  "author_name": "A0516",
+  "status": "scored",
+  "score": 78,
+  "outcome": "partial",
+  "createdAt": "2026-12-16T07:53:31+00:00",
+  "updatedAt": "2026-12-16T08:33:56+00:00",
+  "execLog": null,
+  "resultsJson": {
+    "harbor_status": "scored",
+    "harbor_score": 78,
+    "harbor_reward": 0.78,
+    "score_percent": 78
+  },
+  "scoringState": {
+    "state": "final",
+    "scoreIsFinal": true,
+    "displayScore": 78,
+    "scoreMax": 100
+  },
+  "scoringDetails": {
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 78,
+    "playground_score": 78
+  },
+  "查询命令": "playground status --attempt-id 166324 --json"
+}
+```
+<!-- /platform-verbatim attempt=166324 -->
+
 ## 好任务
 
 面向「从本地文献材料积累可回查的专业中英术语库」的任务：适用对象是需要双语术语表的科研写作者与领域资料整理者；场景是给定领域/子方向、阅读范围、数量目标和离线来源卡，要求建新表、核对旧表或按公开请求维护旧表。典型输入是 `case.json`/`input.json` 加 `sources.json` 与来源卡文件，维护任务另附 `existing-library.json`、`existing-evidence.json`、`change-requests.json`。期望产出是 `terms.json`、`pending.json`、`sources.json`、`evidence.json`、`changes.json`、`run-log.json`、`summary.md` 与 `result.json` 八件契约产物。明确不处理：联网补检新文献、裁决术语在领域内是否主流、代替人工做学术对错裁决、为凑足数量目标编造条目。这项任务值得做，因为术语库最常见的失效不是条数少，而是条目无法回查到原文和具体位置；把核验放在收录之前，比事后补证可靠。
