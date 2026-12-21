@@ -1,5 +1,72 @@
 # SUBMISSION — 原文锚点实验方案套件
 
+- 赛道：实验方案设计
+- 题目：实验方案生成与优化
+- 挑战 ID：`challenge-cf1995b5`
+- 题目链接：https://play.bohrium.com/challenge/challenge-cf1995b5
+- 账号：`a0516`（A0516）
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 174120 |
+| 挑战 ID | challenge-cf1995b5 |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 74.6667 / 100（已出分） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
+| 提交时间（北京时间） | 2026-12-21 15:31:12 |
+| 出分时间（北京时间） | 2026-12-21 15:56:16 |
+| 查询时间（北京时间） | 2026-12-21 17:43:40 |
+| 查询命令 | `playground status --attempt-id 174120 --json` |
+
+<!-- platform-verbatim attempt=174120 -->
+```json
+{
+  "id": 174120,
+  "challengeId": "challenge-cf1995b5",
+  "authorId": "a0516",
+  "author_name": "A0516",
+  "status": "scored",
+  "outcome": "partial",
+  "score": 74.6667,
+  "createdAt": "2026-12-21T07:31:12+00:00",
+  "updatedAt": "2026-12-21T07:56:16+00:00",
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.74666667,
+    "harbor_score": 74.666667,
+    "harbor_status": "scored",
+    "score_percent": 74.666667,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 74.6667,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": null,
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.74666667,
+    "playground_score": 74.666667,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 74.666667,
+    "trace_factor": 1
+  },
+  "查询命令": "playground status --attempt-id 174120 --json"
+}
+```
+<!-- /platform-verbatim attempt=174120 -->
+
 ## 好任务
 
 实验方案中的参数、设备能力和候选版本取舍必须能回到实际材料。父版证据审计只核验来源 ID、
@@ -66,6 +133,6 @@ Python 标准库；PDF 读取使用运行环境已有工具。
 - 包自检：24 个 UTF-8 文本文件；JSON、Python 编译、轨迹、压缩包完整性通过；无符号链接。
   清洗包移除重复 `results/` 与 `logs/`，native/raw 轨迹一致；`src/reproduce.py` 实际回归退出 0。
 - 提交前版本 commit：`efc0e07d6da4695bdc488bdc7fb73c2206df2cde`，已推送且公开目录匿名访问为 HTTP 200。
-- Playground attempt：174120；首次提交返回 `submitted/queued`，未重复提交、未轮询成绩。
+- Playground attempt：174120；已终分 74.6667（`scored`，`scoreIsFinal: true`）。
 - 清洗 bundle：72,435 字节，SHA-256 `d599319a407db611cc8603e5461a26fbfd78ee367a0793ad537afa29f789b359`。
 - 本地合成测试不代表隐藏案例表现；正式结果由平台三案例、三次重复运行产生。
