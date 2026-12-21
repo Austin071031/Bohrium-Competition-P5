@@ -22,10 +22,10 @@
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-数据计量恢复 | `v1.0.0-数据计量恢复/` | 163894 | scored（已出分，scoreIsFinal=true） | 0 | 方向 A·上游数据真实性：框边缘=轴极限主标定+刻度验证（线性/对数/比例轴）、颜色分离系列、亚像素提取、逐点不确定度、重投影保真度核验；selftest 74/74 |
 | v1.0.0-渲染契约重绘 | `v1.0.0-渲染契约重绘/` | 163895 | scored（已出分，scoreIsFinal=true） | 0 | 方向 B·下游渲染工程：meta→渲染契约→结构化可编辑 SVG→编辑性/风格/数据↔矢量往返审计闸门（篡改必拒）；selftest 101/101 |
-| v1.1.0-数据计量恢复 | `v1.1.0-数据计量恢复/` | 168477 | submitted / queued（待出分） | 待出分 | 方向 A·修复真实图根因：中性 ink 长游程边框、颜色 alpha+白→色残差、黑灰紧核心、legend swatch+文字、无 range/开放边框/log/fraction/内向刻度/竖棒/JPG；case_id+顶层契约；固定入口 digitize.py；本地 22/22、selftest 114/114 |
-| v1.1.0-渲染契约重绘 | `v1.1.0-渲染契约重绘/` | 168479 | submitted / queued（待出分） | 待出分 | 方向 B·在同样稳健测量上新增 render_contract.json + 独立 E/S/R SVG 审计（editability/style/几何→数据往返）；失败降级 partial；固定入口 digitize.py（转发 recover.py）；本地 22/22 audit pass、selftest 163/163 |
+| v1.1.0-数据计量恢复 | `v1.1.0-数据计量恢复/` | 168477 | scored（已出分，scoreIsFinal=true） | 0 | 方向 A·修复真实图根因：中性 ink 长游程边框、颜色 alpha+白→色残差、黑灰紧核心、legend swatch+文字、无 range/开放边框/log/fraction/内向刻度/竖棒/JPG；case_id+顶层契约；固定入口 digitize.py；本地 22/22、selftest 114/114 |
+| v1.1.0-渲染契约重绘 | `v1.1.0-渲染契约重绘/` | 168479 | scored（已出分，scoreIsFinal=true） | 0 | 方向 B·在同样稳健测量上新增 render_contract.json + 独立 E/S/R SVG 审计（editability/style/几何→数据往返）；失败降级 partial；固定入口 digitize.py（转发 recover.py）；本地 22/22 audit pass、selftest 163/163 |
 
-**B 初版说明**：168478 是 v1.1.0 B 的初次提交（包根只有 `recover.py`，缺题面固定的 `digitize.py` 入口）。发现后已用同版修复包重交为 **168479**（新增 `digitize.py` 固定入口并同步文档/自检）；168478 仍留在平台记录中，如出分则以 168479 的修复版为准。账号该题额度已用 5/5。
+**B 初版说明**：168478 是 v1.1.0 B 的初次提交（包根只有 `recover.py`，缺题面固定的 `digitize.py` 入口）。发现后已用同版修复包重交为 **168479**（新增 `digitize.py` 固定入口并同步文档/自检）。**最终 168478 与 168479 均 scored 0（已出分，scoreIsFinal=true）**，固定入口修复未改变分数。账号该题额度已用 5/5。
 
 两个方向相互独立、零共享文件（v1.1.0 逐文件 sha256 交集为空）：A 的重心是「每个恢复值的计量证据与不确定度」，B 的重心是「可编辑性与渲染契约的客观审计」；脚本模块、references、合成示例均不重叠。
 
@@ -50,20 +50,20 @@
 
 | 项 | 值 |
 | --- | --- |
-| 已出分次数（含 0 分） | 2（旧版 v1.0.0） |
+| 已出分次数（含 0 分） | 5（旧版 2 + v1.1.0 3） |
 | evaluation_error 次数 | 0 |
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 3（168477、168478、168479） |
-| 最高终分 | 0（旧版；新提交待出分） |
+| 待出分次数 | 0 |
+| 最高终分 | 0 |
 | 榜单分 | 0.0 |
-| rank | 34 |
-| 上一名差距 | 0（第 33 名 Kevin，score 0.0，attempts 3） |
-| 下一名差距 | 0（第 35 名 henry，score 0.0，attempts 2） |
-| 查询时间（北京时间） | 2026-12-18 10:54 |
+| rank | 46 |
+| 上一名差距 | 0（第 45 名 Kevin，score 0.0，attempts 3） |
+| 下一名差距 | 0（第 47 名 henry，score 0.0，attempts 2） |
+| 查询时间（北京时间） | 2026-12-21 09:01 |
 
-当前单题榜前三：1 施云翔 100.0；2 比尔摩斯 83.3；3 张家鑫 66.7。新提交 168477/168478/168479 均为 submitted/queued，尚未出分。
+当前单题榜前三：1 施云翔 100.0；2 比尔摩斯 83.3；3 张家鑫 66.7。本账号三次 v1.1.0 attempt（168477、168478、168479）均 scored 0、scoreIsFinal=true，未进入前三；该题提交额度已用 5/5，无法再提交。
 
 ## 提交事实（2026-12-15 北京时间）
 
@@ -85,7 +85,14 @@
 | bundle bytes | 1,424,037 | 1,435,415 | 1,486,155 |
 | 技能载荷 | 22 文件 / 160,430 B | 24 文件 / 177,771 B | 25 文件 / 178,662 B |
 | trace | 当前会话 d1cae898 真实 DSH trace，validate 通过，756 usable events | 同左，768 usable events | 同左，809 usable events |
-| 状态 | submitted / queued | submitted / queued（初版） | submitted / queued（修复版） |
+| 状态 | scored 0（已出分，scoreIsFinal=true） | scored 0（已出分，scoreIsFinal=true） | scored 0（已出分，scoreIsFinal=true） |
 | 查询命令 | `playground status --attempt-id 168477 --json` | `playground status --attempt-id 168478 --json` | `playground status --attempt-id 168479 --json` |
+
+## 最终结果（2026-12-21 09:01 北京时间查询）
+
+- 168477（A v1.1.0）、168478（B 初版）、168479（B 修复版）全部 **scored 0**，`scoreIsFinal=true`，`outcome=failed`，`harbor_reward=0`；三轮均未进入前三。
+- 平台 `scoringDetails.summary` 三次一致："Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting." 没有更细的失败样例/日志；`resultsJson` 只有 `harbor_status=scored`、`score_percent=0` 等汇总。
+- 本账号该题提交额度 **5/5 已用尽**（旧版 2 + 新版 3）；无法继续用提交验证新假设。当前 rank **46**，score **0.0**；前三仍为 100.0 / 83.3 / 66.7。
+- 已做的修复是真实的：v1.1.0 在本地 22 个 Matplotlib 风格合成回归、7 个 Pillow 合成示例、A 114/114 与 B 163/163 自检均通过，并修复了上一轮查到的黑/灰轴掩膜、legend swatch、开放边框、契约层级等根因；但**隐藏评测没有因此提分**。在没有失败样例、详细评分或新额度的情况下，只能如实记录为未达成目标，不能把本地证据当作提分成功。
 
 GitHub 附加分：仓库已公开，v1.1.0 两个版本目录匿名页面/API 200；两包根均含 GITHUB_URL.txt 指向各自版本目录。官方数据集仅随包提供 public-manifest，无官方测试图；本地证据全部来自标注为合成的自备样例。
