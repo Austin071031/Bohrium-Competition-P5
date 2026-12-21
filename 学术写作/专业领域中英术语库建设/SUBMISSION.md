@@ -13,7 +13,7 @@
 | v1.2.0-维护账本 | 学术写作/专业领域中英术语库建设/v1.2.0-维护账本 | 162981 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 62（已出分） | B 方向·下游版本演进：上一版每行必须有且只有一个处置（retain/merge/revise/hold），合并记去向、修订不改 ID、请求三态记账；32/32 自检 |
 | v2.0.0-证据闸门账本 | 学术写作/专业领域中英术语库建设/v2.0.0-证据闸门账本 | 165899 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 73（已出分） | 承接 70 分上游方向，统一 build/audit/maintain：七道有序证据闸门 + 维护账本；四合成示例端到端退出 0、selfcheck 92/92 |
 | v2.1.0-增益对照账本 | 学术写作/专业领域中英术语库建设/v2.1.0-增益对照账本 | 166324 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） | 78（已出分） | 承接 73 分 v2.0.0：补齐受控对照（baseline.py/compare.py，同输入离线双臂，基线 31 对中 9 对错配/未授权/不支持且 0 条可追溯 vs 闸门臂 22 条全部可追溯）、raw/ 原始输出与 manual-revisions.json、真实维基摘录领域示例（8 条达标）、捕获清洗与使用边界抽取；selfcheck 107/107 |
-| v2.2.0-公开案例复跑 | 学术写作/专业领域中英术语库建设/v2.2.0-公开案例复跑 | 待提交 | 待提交 | — | 承接 78 分 v2.1.0：多案例根目录分案写出、来源卡缺失时用 sources.json 摘录、非 file:line 定位仅在引文唯一行时回填、scope 未覆盖入 pending、同论文不同入口请求记账；selfcheck 121/121 |
+| v2.2.0-公开案例复跑 | 学术写作/专业领域中英术语库建设/v2.2.0-公开案例复跑 | 174349 | 提交包未上传（`pending_review`，`execStatus: failed`，`scoreIsFinal: false`；平台返回额度已用尽，本次未进入评测；外层 score 0 不是成绩） | — | 承接 78 分 v2.1.0：多案例根目录分案写出、来源卡缺失时用 sources.json 摘录、非 file:line 定位仅在引文唯一行时回填、scope 未覆盖入 pending、同论文不同入口请求记账；selfcheck 121/121 |
 
 ## 榜单
 
