@@ -18,7 +18,7 @@
 | 提交时间（北京时间） | 2026-12-15 16:11 |
 | 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 出分时间（北京时间） | 2026-12-15 17:04:21 |
-| 查询时间（北京时间） | 2026-12-16 10:58 |
+| 查询时间（北京时间） | 2026-12-21 15:55 |
 | 查询命令 | `playground status --attempt-id 164105 --json` |
 
 ## 好任务
