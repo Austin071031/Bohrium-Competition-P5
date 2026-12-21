@@ -17,7 +17,7 @@
 | 得分 | 71.3333（已出分） |
 | 提交时间（北京时间） | 2026-12-15 17:26 |
 | 查询命令 | `playground status --attempt-id 164275 --json` |
-| 最近查询（北京时间） | 2026-12-16 14:04 |
+| 最近查询（北京时间） | 2026-12-21 16:10 |
 
 <!-- platform-verbatim attempt=164275 -->
 `playground status --attempt-id 164275 --json`（2026-12-16 14:04 北京时间）

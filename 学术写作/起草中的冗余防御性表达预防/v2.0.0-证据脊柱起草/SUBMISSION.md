@@ -13,10 +13,23 @@
 | 挑战 ID | challenge-b54a152b |
 | 方向 | 综合优先证据脊柱分层起草（evidence-spine-discussion v2.0.0） |
 | 父版本 | v1.0.0-预防闸门（attempt 162839，73.6667） |
-| 状态 | submitted（`scoringState.state: queued`，`scoreIsFinal: false`） |
-| 得分 | 待出分（外层 `score: 0` 是排队占位，不是成绩） |
+| 状态 | scored / final（`scoreIsFinal: true`，`harbor_status: scored`，`scoringState.state: final`） |
+| 得分 | 65（已出分） |
 | 提交时间（北京时间） | 2026-12-16 14:57 |
 | 查询命令 | `playground status --attempt-id 166251 --json` |
+| 最近查询（北京时间） | 2026-12-21 16:10 |
+
+<!-- platform-verbatim attempt=166251 -->
+`playground status --attempt-id 166251 --json`（2026-12-21 16:10 北京时间）
+
+- status：scored；score：65
+- resultsJson.harbor_status：scored；resultsJson.harbor_score：65；resultsJson.harbor_errors：0
+- scoringState.scoreIsFinal：true；scoringState.state：final；scoringState.zeroReason：null
+- scoringDetails.summary：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- execLog：无
+- outcome：partial
+- 查询命令：`playground status --attempt-id 166251 --json`
+<!-- /platform-verbatim attempt=166251 -->
 
 ## 好任务
 
