@@ -1,0 +1,22 @@
+{
+  "rejected_definitions": [],
+  "verification": {
+    "attempted": true,
+    "expr": "((1)/(2))*m*v**2",
+    "assignments": {
+      "m": 2.0,
+      "v": 3.0
+    },
+    "computed": 9.0,
+    "stated": 9.0,
+    "match": true,
+    "reason": "recomputed from source numbers",
+    "source_id": "eq-synth-ke"
+  },
+  "metrics_seen": [],
+  "gates": [
+    "source-quote",
+    "no-zero-fill",
+    "closed-form-only"
+  ]
+}

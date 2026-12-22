@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formulas>
+  <formula source-id="eq-synth-ke">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <mi>E</mi>
+      <mo>=</mo>
+      <mfrac><mn>1</mn><mn>2</mn></mfrac>
+      <mi>m</mi>
+      <msup><mi>v</mi><mn>2</mn></msup>
+    </math>
+  </formula>
+</formulas>

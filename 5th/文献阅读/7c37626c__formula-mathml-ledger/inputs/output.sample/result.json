@@ -1,0 +1,142 @@
+{
+  "case_id": "synthetic-mathml-ledger-001",
+  "status": "partial",
+  "status_reason": "MathML structure ledger written",
+  "formulas": [
+    {
+      "source_id": "eq-synth-cv",
+      "latex": "C_{V}=(\\frac{\\partialU}{\\partialT})_{V}",
+      "structural_latex": "C_{V}=(\\frac{\\partialU}{\\partialT})_{V}",
+      "annotation_tex": null,
+      "annotation_differs": false,
+      "identifiers": [
+        "C_{V}",
+        "C",
+        "V",
+        "U",
+        "T"
+      ],
+      "kind": "formula",
+      "evidence": "source-formulas.xml:3",
+      "file": "source-formulas.xml"
+    },
+    {
+      "source_id": "eq-synth-energy",
+      "latex": "E=\\frac{1}{2}mv^{2}",
+      "structural_latex": "E=\\frac{1}{2}mv^{2}",
+      "annotation_tex": "E = 0.5 m v^2",
+      "annotation_differs": true,
+      "identifiers": [
+        "v^{2}",
+        "E",
+        "m",
+        "v"
+      ],
+      "kind": "formula",
+      "evidence": "source-formulas.xml:20",
+      "file": "source-formulas.xml"
+    }
+  ],
+  "variable_table": [
+    {
+      "symbol": "C_{V}",
+      "definition": null,
+      "definition_kind": "not_found",
+      "unit": null,
+      "evidence": null
+    },
+    {
+      "symbol": "C",
+      "definition": "not defined here as a lone letter",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:4"
+    },
+    {
+      "symbol": "V",
+      "definition": "the volume",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:5"
+    },
+    {
+      "symbol": "U",
+      "definition": "the internal energy",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:5"
+    },
+    {
+      "symbol": "T",
+      "definition": "the temperature",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:5"
+    },
+    {
+      "symbol": "v^{2}",
+      "definition": null,
+      "definition_kind": "not_found",
+      "unit": null,
+      "evidence": null
+    },
+    {
+      "symbol": "E",
+      "definition": "the kinetic energy",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:6"
+    },
+    {
+      "symbol": "m",
+      "definition": "the mass",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:6"
+    },
+    {
+      "symbol": "v",
+      "definition": "the speed",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:6"
+    }
+  ],
+  "derivation_steps": [
+    {
+      "step": 1,
+      "text": "Derivation was not reconstructed from formula structure alone.",
+      "status": "not_in_scope",
+      "evidence": null
+    }
+  ],
+  "verification": {
+    "attempted": false,
+    "reason": "This ledger skill records structure only. Numeric substitution is out of scope.",
+    "value": null
+  },
+  "sources": [
+    {
+      "file": "source-formulas.xml",
+      "role": "formula-xml"
+    },
+    {
+      "file": "publisher-source.xml",
+      "role": "formula-xml"
+    },
+    {
+      "file": "task.md",
+      "role": "task"
+    }
+  ],
+  "uncertainty": [
+    "eq-synth-energy: TeX annotation differs from structural conversion; structure kept."
+  ],
+  "change_records": [
+    {
+      "action": "ledger",
+      "detail": "2 formula rows"
+    }
+  ],
+  "limits": "Structure ledger only. No invented formulas, no zero-fill."
+}

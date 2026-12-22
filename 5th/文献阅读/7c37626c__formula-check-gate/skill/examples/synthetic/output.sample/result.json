@@ -1,0 +1,90 @@
+{
+  "case_id": "synthetic-check-gate-001",
+  "status": "success",
+  "status_reason": "gated explanation and check",
+  "formulas": [
+    {
+      "source_id": "eq-synth-ke",
+      "latex": "E=\\frac{1}{2}mv^{2}",
+      "identifiers": [
+        "E",
+        "m",
+        "v"
+      ],
+      "evidence": "source-formulas.xml:3"
+    }
+  ],
+  "variable_table": [
+    {
+      "symbol": "E",
+      "definition": "the kinetic energy in J",
+      "definition_kind": "original",
+      "unit": "J",
+      "evidence": "publisher-source.xml:4",
+      "quote": "E is the kinetic energy in J",
+      "gate": "admit"
+    },
+    {
+      "symbol": "m",
+      "definition": "the mass in kg",
+      "definition_kind": "original",
+      "unit": "kg",
+      "evidence": "publisher-source.xml:4",
+      "quote": "m is the mass in kg",
+      "gate": "admit"
+    },
+    {
+      "symbol": "v",
+      "definition": "the speed in m/s",
+      "definition_kind": "original",
+      "unit": "m/s",
+      "evidence": "publisher-source.xml:4",
+      "quote": "v is the speed in m/s",
+      "gate": "admit"
+    }
+  ],
+  "derivation_steps": [
+    {
+      "step": 1,
+      "text": "Assuming the mass is constant, substituting the source numbers gives the stated energy.",
+      "status": "quoted",
+      "assumptions": [
+        "Assuming the mass is constant, substituting the source numbers gives the stated energy."
+      ],
+      "evidence": "publisher-source.xml:6"
+    }
+  ],
+  "verification": {
+    "attempted": true,
+    "expr": "((1)/(2))*m*v**2",
+    "assignments": {
+      "m": 2.0,
+      "v": 3.0
+    },
+    "computed": 9.0,
+    "stated": 9.0,
+    "match": true,
+    "reason": "recomputed from source numbers",
+    "source_id": "eq-synth-ke"
+  },
+  "sources": [
+    {
+      "file": "publisher-source.xml"
+    },
+    {
+      "file": "source-formulas.xml"
+    },
+    {
+      "file": "task.md"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "action": "gate",
+      "rejected": 0
+    }
+  ],
+  "metrics": [],
+  "limits": "Definitions without a source quote are held. Unknown numbers are not filled with 0."
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article>
+  <body>
+    <p>U is the internal energy. T is the temperature. V is the volume.</p>
+    <p>E is the kinetic energy in J. m is the mass in kg. v is the speed in m/s.</p>
+    <p>Assuming the mass is constant, substituting the source numbers gives the stated energy.</p>
+    <p>When m = 2 and v = 3, the source states E = 9.</p>
+  </body>
+</article>

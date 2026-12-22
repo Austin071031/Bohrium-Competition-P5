@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-mathml-ledger-001",
+  "synthetic": true,
+  "output_contract": {
+    "formulas": "structured MathML ledger",
+    "variable_table": "identifiers with source definitions when present",
+    "derivation_steps": "not reconstructed from structure",
+    "verification": "out of scope for this ledger",
+    "sources": "file locators",
+    "uncertainty": "annotation differences and missing objects",
+    "status": "success|partial|insufficient_evidence|input_error",
+    "change_records": "ledger actions"
+  }
+}

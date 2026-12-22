@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-parse-audit-001",
+  "synthetic": true,
+  "output_contract": {
+    "formulas": "structure ledger",
+    "variable_table": "gated definitions",
+    "derivation_steps": "quoted steps",
+    "verification": "numeric check",
+    "sources": "locators",
+    "uncertainty": "annotation differences and held symbols",
+    "status": "success|partial|insufficient_evidence|input_error",
+    "change_records": "ledger and audit actions"
+  }
+}

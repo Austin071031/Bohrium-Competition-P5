@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-check-gate-001",
+  "synthetic": true,
+  "output_contract": {
+    "formulas": "formula list",
+    "variable_table": "source-quoted definitions",
+    "derivation_steps": "quoted derivation sentences",
+    "verification": "numeric check from source numbers",
+    "sources": "locators",
+    "uncertainty": "held symbols and failed checks",
+    "status": "success|partial|insufficient_evidence|input_error",
+    "change_records": "gate actions"
+  }
+}

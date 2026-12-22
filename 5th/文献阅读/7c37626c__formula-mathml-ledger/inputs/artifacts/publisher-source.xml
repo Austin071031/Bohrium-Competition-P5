@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article>
+  <body>
+    <p>C is not defined here as a lone letter. C_V is the heat capacity at constant volume.</p>
+    <p>U is the internal energy. T is the temperature. V is the volume.</p>
+    <p>m is the mass. v is the speed. E is the kinetic energy.</p>
+    <disp-formula id="eq-synth-cv">
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+        <msub><mi>C</mi><mi>V</mi></msub>
+        <mo>=</mo>
+        <msub>
+          <mrow>
+            <mo>(</mo>
+            <mfrac>
+              <mrow><mo>∂</mo><mi>U</mi></mrow>
+              <mrow><mo>∂</mo><mi>T</mi></mrow>
+            </mfrac>
+            <mo>)</mo>
+          </mrow>
+          <mi>V</mi>
+        </msub>
+      </math>
+    </disp-formula>
+  </body>
+</article>

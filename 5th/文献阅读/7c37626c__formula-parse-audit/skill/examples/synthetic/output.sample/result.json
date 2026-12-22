@@ -1,0 +1,178 @@
+{
+  "case_id": "synthetic-parse-audit-001",
+  "status": "partial",
+  "status_reason": "ledger then source audit",
+  "formulas": [
+    {
+      "source_id": "eq-synth-cv",
+      "latex": "C_{V}=(\\frac{\\partial U}{\\partial T})_{V}",
+      "structural_latex": "C_{V}=(\\frac{\\partial U}{\\partial T})_{V}",
+      "annotation_tex": null,
+      "annotation_differs": false,
+      "identifiers": [
+        "C_{V}",
+        "C",
+        "V",
+        "U",
+        "T"
+      ],
+      "evidence": "source-formulas.xml:3",
+      "file": "source-formulas.xml"
+    },
+    {
+      "source_id": "eq-synth-ke",
+      "latex": "E=\\frac{1}{2}mv^{2}",
+      "structural_latex": "E=\\frac{1}{2}mv^{2}",
+      "annotation_tex": "E = 0.5 m v^2",
+      "annotation_differs": true,
+      "identifiers": [
+        "v^{2}",
+        "E",
+        "m",
+        "v"
+      ],
+      "evidence": "source-formulas.xml:20",
+      "file": "source-formulas.xml"
+    }
+  ],
+  "variable_table": [
+    {
+      "symbol": "CV",
+      "definition": null,
+      "definition_kind": "not_found",
+      "unit": null,
+      "evidence": null,
+      "gate": "hold"
+    },
+    {
+      "symbol": "C_{V}",
+      "definition": null,
+      "definition_kind": "not_found",
+      "unit": null,
+      "evidence": null,
+      "gate": "hold"
+    },
+    {
+      "symbol": "C",
+      "definition": null,
+      "definition_kind": "not_found",
+      "unit": null,
+      "evidence": null,
+      "gate": "hold"
+    },
+    {
+      "symbol": "V",
+      "definition": "the volume",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:4",
+      "quote": "V is the volume",
+      "gate": "admit"
+    },
+    {
+      "symbol": "U",
+      "definition": "the internal energy",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:4",
+      "quote": "U is the internal energy",
+      "gate": "admit"
+    },
+    {
+      "symbol": "T",
+      "definition": "the temperature",
+      "definition_kind": "original",
+      "unit": null,
+      "evidence": "publisher-source.xml:4",
+      "quote": "T is the temperature",
+      "gate": "admit"
+    },
+    {
+      "symbol": "v2",
+      "definition": null,
+      "definition_kind": "not_found",
+      "unit": null,
+      "evidence": null,
+      "gate": "hold"
+    },
+    {
+      "symbol": "v^{2}",
+      "definition": null,
+      "definition_kind": "not_found",
+      "unit": null,
+      "evidence": null,
+      "gate": "hold"
+    },
+    {
+      "symbol": "E",
+      "definition": "the kinetic energy in J",
+      "definition_kind": "original",
+      "unit": "J",
+      "evidence": "publisher-source.xml:5",
+      "quote": "E is the kinetic energy in J",
+      "gate": "admit"
+    },
+    {
+      "symbol": "m",
+      "definition": "the mass in kg",
+      "definition_kind": "original",
+      "unit": "kg",
+      "evidence": "publisher-source.xml:5",
+      "quote": "m is the mass in kg",
+      "gate": "admit"
+    },
+    {
+      "symbol": "v",
+      "definition": "the speed in m/s",
+      "definition_kind": "original",
+      "unit": "m/s",
+      "evidence": "publisher-source.xml:5",
+      "quote": "v is the speed in m/s",
+      "gate": "admit"
+    }
+  ],
+  "derivation_steps": [
+    {
+      "step": 1,
+      "text": "Assuming the mass is constant, substituting the source numbers gives the stated energy.",
+      "status": "quoted",
+      "assumptions": [
+        "Assuming the mass is constant, substituting the source numbers gives the stated energy."
+      ],
+      "evidence": "publisher-source.xml:6"
+    }
+  ],
+  "verification": {
+    "attempted": true,
+    "expr": "((1)/(2))*m*v**2",
+    "assignments": {
+      "m": 2.0,
+      "v": 3.0
+    },
+    "computed": 9.0,
+    "stated": 9.0,
+    "match": true,
+    "source_id": "eq-synth-ke",
+    "reason": "matched source statement"
+  },
+  "sources": [
+    {
+      "file": "publisher-source.xml"
+    },
+    {
+      "file": "source-formulas.xml"
+    }
+  ],
+  "uncertainty": [
+    "eq-synth-ke: annotation differs from structure; structure kept.",
+    "Some symbols have no source definition."
+  ],
+  "change_records": [
+    {
+      "action": "ledger+audit",
+      "formulas": 2,
+      "rejected": 0
+    }
+  ],
+  "limits": "Structure first, then source gates. No invented formulas or zero fill."
+}

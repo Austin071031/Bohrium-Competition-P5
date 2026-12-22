@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formulas>
+  <formula source-id="eq-synth-cv">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <msub><mi>C</mi><mi>V</mi></msub>
+      <mo>=</mo>
+      <msub>
+        <mrow>
+          <mo>(</mo>
+          <mfrac>
+            <mrow><mo>∂</mo><mi>U</mi></mrow>
+            <mrow><mo>∂</mo><mi>T</mi></mrow>
+          </mfrac>
+          <mo>)</mo>
+        </mrow>
+        <mi>V</mi>
+      </msub>
+    </math>
+  </formula>
+  <formula source-id="eq-synth-ke">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <semantics>
+        <mrow>
+          <mi>E</mi><mo>=</mo>
+          <mfrac><mn>1</mn><mn>2</mn></mfrac>
+          <mi>m</mi>
+          <msup><mi>v</mi><mn>2</mn></msup>
+        </mrow>
+        <annotation encoding="application/x-tex">E = 0.5 m v^2</annotation>
+      </semantics>
+    </math>
+  </formula>
+</formulas>
