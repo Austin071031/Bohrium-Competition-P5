@@ -1,0 +1,14 @@
+Synthetic integrated paper A2
+
+Research object: methylene blue removal
+Data source: flask series B
+Method: batch adsorption
+Conditions: pH 7 and 25 C
+Task: dye removal from water
+Metric: removal efficiency
+Units: percent
+Material: activated carbon
+Pollutant: methylene blue
+Budget: 24 flasks
+Main conclusion: Carbon removed 86% of methylene blue.
+Limitations: Natural water was not tested.

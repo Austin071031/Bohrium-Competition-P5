@@ -1,0 +1,9 @@
+{
+  "case_id": "synthetic-comparability-gate-001",
+  "documents": [
+    {"source_document_id": "P1", "path": "corpus/P1.txt"},
+    {"source_document_id": "P2", "path": "corpus/P2.txt"},
+    {"source_document_id": "P3", "path": "corpus/P3.txt"}
+  ],
+  "comparability_axes": ["task", "metric", "units", "material", "pollutant", "budget"]
+}

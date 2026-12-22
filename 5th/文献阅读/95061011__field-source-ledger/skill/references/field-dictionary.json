@@ -1,0 +1,16 @@
+{
+  "fields": {
+    "research_object": {"labels": ["Research object", "研究对象", "Study object"]},
+    "data_source": {"labels": ["Data source", "数据来源", "Dataset"]},
+    "method": {"labels": ["Method", "方法", "Method setting"]},
+    "conditions": {"labels": ["Conditions", "实验条件", "Experimental conditions"]},
+    "task": {"labels": ["Task", "任务", "Research question"]},
+    "metric": {"labels": ["Metric", "指标", "Evaluation metric"]},
+    "units": {"labels": ["Units", "单位", "Unit"]},
+    "material": {"labels": ["Material", "材料", "Adsorbent"]},
+    "pollutant": {"labels": ["Pollutant", "污染物", "Dye"]},
+    "budget": {"labels": ["Budget", "预算"]},
+    "main_conclusion": {"labels": ["Main conclusion", "主要结论", "Conclusion"]},
+    "limitations": {"labels": ["Limitations", "局限性", "Limitation"]}
+  }
+}

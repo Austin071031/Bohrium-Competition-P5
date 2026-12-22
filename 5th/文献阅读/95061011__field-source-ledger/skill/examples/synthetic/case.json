@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-field-ledger-001",
+  "synthetic": true,
+  "output_contract": {
+    "required": [
+      "comparison_matrix",
+      "reading_result",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

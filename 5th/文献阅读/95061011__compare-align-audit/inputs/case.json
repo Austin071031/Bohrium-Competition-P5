@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-compare-align-001",
+  "synthetic": true,
+  "output_contract": {
+    "required": [
+      "comparison_matrix",
+      "comparability",
+      "evidence_cards",
+      "conflicts",
+      "synthesis",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

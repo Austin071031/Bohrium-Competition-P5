@@ -1,0 +1,8 @@
+{
+  "case_id": "synthetic-compare-align-001",
+  "documents": [
+    {"source_document_id": "A1", "path": "docs/A1.txt"},
+    {"source_document_id": "A2", "path": "docs/A2.txt"},
+    {"source_document_id": "B1", "path": "docs/B1.txt"}
+  ]
+}

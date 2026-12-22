@@ -1,0 +1,17 @@
+{
+  "fields": [
+    "research_object",
+    "data_source",
+    "method",
+    "conditions",
+    "task",
+    "metric",
+    "units",
+    "material",
+    "pollutant",
+    "budget",
+    "main_conclusion",
+    "limitations"
+  ],
+  "axes": ["task", "metric", "units", "material", "pollutant", "budget"]
+}

@@ -140,6 +140,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 文献翻译 | term-lock-ledger | 5th/文献阅读/5a9928c1__term-lock-ledger/skill | 175825 | 上游术语真实性：从原文建术语账本并全篇锁定同一译名（待出分） |
 | 文献阅读 | 文献翻译 | bilingual-align-render | 5th/文献阅读/5a9928c1__bilingual-align-render/skill | 175826 | 下游渲染工程：段号对齐并输出双语 Markdown/HTML（待出分） |
 | 文献阅读 | 文献翻译 | translation-verify-ledger | 5th/文献阅读/5a9928c1__translation-verify-ledger/skill | 175827 | 整合方向：术语锁定 + 段落对齐 + 数字引用公式否定核验（待出分） |
+| 文献阅读 | 多文档比较与整合 | field-source-ledger | 5th/文献阅读/95061011__field-source-ledger/skill | 175846 | 上游数据真实性：共同字段逐字账本，单元格绑定 source_document_id 与 paragraph_id（待出分） |
+| 文献阅读 | 多文档比较与整合 | comparability-gate | 5th/文献阅读/95061011__comparability-gate/skill | 175847 | 过程质量控制：六轴可比闸门，不可比条件保留且不合并（待出分） |
+| 文献阅读 | 多文档比较与整合 | compare-align-audit | 5th/文献阅读/95061011__compare-align-audit/skill | 175848 | 整合方向：字段账本 + 可比分组 + 证据卡审计（待出分） |
 
 | 文献阅读 | 文献数据清洗与标准化 | v1.0.0-探针 | `文献阅读/文献数据清洗与标准化/v1.0.0-探针` | 137669 | 能跑通的最小清洗骨架，不加方向检查 |
 | 文献检索 | 最新文献发现与追踪 | v1.0.0-探针 | 文献检索/最新文献发现与追踪/v1.0.0-探针 | 137632 | 本地快照比对与去重，不加方向检查（得分 68，已出分） |

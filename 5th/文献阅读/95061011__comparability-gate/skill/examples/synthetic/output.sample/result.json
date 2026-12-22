@@ -1,0 +1,1082 @@
+{
+  "case_id": "synthetic-comparability-gate-001",
+  "status": "partial",
+  "status_reason": "some pairs are noncomparable or unreported; synthesis was not run on the full set",
+  "comparability": {
+    "task": {
+      "verdict": "noncomparable",
+      "groups": [
+        {
+          "value": "dye removal from water",
+          "source_document_ids": [
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "value": "dye uptake from water",
+          "source_document_ids": [
+            "P3"
+          ]
+        }
+      ],
+      "unreported_source_document_ids": []
+    },
+    "metric": {
+      "verdict": "noncomparable",
+      "groups": [
+        {
+          "value": "removal efficiency",
+          "source_document_ids": [
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "value": "adsorption capacity",
+          "source_document_ids": [
+            "P3"
+          ]
+        }
+      ],
+      "unreported_source_document_ids": []
+    },
+    "units": {
+      "verdict": "noncomparable",
+      "groups": [
+        {
+          "value": "percent",
+          "source_document_ids": [
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "value": "mg/g",
+          "source_document_ids": [
+            "P3"
+          ]
+        }
+      ],
+      "unreported_source_document_ids": []
+    },
+    "material": {
+      "verdict": "noncomparable",
+      "groups": [
+        {
+          "value": "activated carbon",
+          "source_document_ids": [
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "value": "biochar",
+          "source_document_ids": [
+            "P3"
+          ]
+        }
+      ],
+      "unreported_source_document_ids": []
+    },
+    "pollutant": {
+      "verdict": "noncomparable",
+      "groups": [
+        {
+          "value": "methylene blue",
+          "source_document_ids": [
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "value": "rhodamine b",
+          "source_document_ids": [
+            "P3"
+          ]
+        }
+      ],
+      "unreported_source_document_ids": []
+    },
+    "budget": {
+      "verdict": "comparable_subset",
+      "groups": [
+        {
+          "value": "40 flasks",
+          "source_document_ids": [
+            "P1",
+            "P2"
+          ]
+        }
+      ],
+      "unreported_source_document_ids": [
+        "P3"
+      ]
+    }
+  },
+  "pair_gates": [
+    {
+      "left": "P1",
+      "right": "P2",
+      "verdict": "comparable",
+      "differing_axes": [],
+      "unreported_axes": []
+    },
+    {
+      "left": "P1",
+      "right": "P3",
+      "verdict": "noncomparable",
+      "differing_axes": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "unreported_axes": [
+        "budget"
+      ]
+    },
+    {
+      "left": "P2",
+      "right": "P3",
+      "verdict": "noncomparable",
+      "differing_axes": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "unreported_axes": [
+        "budget"
+      ]
+    }
+  ],
+  "synthesis": {
+    "performed": false,
+    "reason": "quantitative synthesis is blocked until every pair is comparable on all six axes",
+    "comparable_pairs": [
+      {
+        "left": "P1",
+        "right": "P2",
+        "verdict": "comparable",
+        "differing_axes": [],
+        "unreported_axes": []
+      }
+    ],
+    "blocked_pairs": [
+      {
+        "left": "P1",
+        "right": "P3",
+        "verdict": "noncomparable",
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ]
+      },
+      {
+        "left": "P2",
+        "right": "P3",
+        "verdict": "noncomparable",
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ]
+      }
+    ],
+    "pooled_values": []
+  },
+  "conflicts": [
+    {
+      "pair": [
+        "P1",
+        "P3"
+      ],
+      "kind": "noncomparable_conditions",
+      "attribution": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "note": "numbers from these papers are retained and not pooled"
+    },
+    {
+      "pair": [
+        "P2",
+        "P3"
+      ],
+      "kind": "noncomparable_conditions",
+      "attribution": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "note": "numbers from these papers are retained and not pooled"
+    }
+  ],
+  "reading_result": {
+    "documents": [
+      {
+        "source_document_id": "P1",
+        "path": "corpus/P1.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "P2",
+        "path": "corpus/P2.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "P3",
+        "path": "corpus/P3.txt",
+        "parse_status": "ok"
+      }
+    ],
+    "axes": [
+      "task",
+      "metric",
+      "units",
+      "material",
+      "pollutant",
+      "budget"
+    ]
+  },
+  "evidence": [
+    {
+      "source_document_id": "P1",
+      "axis": "task",
+      "paragraph_id": "P02",
+      "locator": "corpus/P1.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+    },
+    {
+      "source_document_id": "P1",
+      "axis": "metric",
+      "paragraph_id": "P02",
+      "locator": "corpus/P1.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+    },
+    {
+      "source_document_id": "P1",
+      "axis": "units",
+      "paragraph_id": "P02",
+      "locator": "corpus/P1.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+    },
+    {
+      "source_document_id": "P1",
+      "axis": "material",
+      "paragraph_id": "P02",
+      "locator": "corpus/P1.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+    },
+    {
+      "source_document_id": "P1",
+      "axis": "pollutant",
+      "paragraph_id": "P02",
+      "locator": "corpus/P1.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+    },
+    {
+      "source_document_id": "P1",
+      "axis": "budget",
+      "paragraph_id": "P02",
+      "locator": "corpus/P1.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+    },
+    {
+      "source_document_id": "P2",
+      "axis": "task",
+      "paragraph_id": "P02",
+      "locator": "corpus/P2.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+    },
+    {
+      "source_document_id": "P2",
+      "axis": "metric",
+      "paragraph_id": "P02",
+      "locator": "corpus/P2.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+    },
+    {
+      "source_document_id": "P2",
+      "axis": "units",
+      "paragraph_id": "P02",
+      "locator": "corpus/P2.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+    },
+    {
+      "source_document_id": "P2",
+      "axis": "material",
+      "paragraph_id": "P02",
+      "locator": "corpus/P2.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+    },
+    {
+      "source_document_id": "P2",
+      "axis": "pollutant",
+      "paragraph_id": "P02",
+      "locator": "corpus/P2.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+    },
+    {
+      "source_document_id": "P2",
+      "axis": "budget",
+      "paragraph_id": "P02",
+      "locator": "corpus/P2.txt:3",
+      "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+    },
+    {
+      "source_document_id": "P3",
+      "axis": "task",
+      "paragraph_id": "P02",
+      "locator": "corpus/P3.txt:3",
+      "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+    },
+    {
+      "source_document_id": "P3",
+      "axis": "metric",
+      "paragraph_id": "P02",
+      "locator": "corpus/P3.txt:3",
+      "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+    },
+    {
+      "source_document_id": "P3",
+      "axis": "units",
+      "paragraph_id": "P02",
+      "locator": "corpus/P3.txt:3",
+      "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+    },
+    {
+      "source_document_id": "P3",
+      "axis": "material",
+      "paragraph_id": "P02",
+      "locator": "corpus/P3.txt:3",
+      "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+    },
+    {
+      "source_document_id": "P3",
+      "axis": "pollutant",
+      "paragraph_id": "P02",
+      "locator": "corpus/P3.txt:3",
+      "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+    },
+    {
+      "source_document_id": "P3",
+      "axis": "budget",
+      "paragraph_id": "P02",
+      "locator": "corpus/P3.txt:3",
+      "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+    }
+  ],
+  "sources": [
+    {
+      "source_document_id": "P1",
+      "path": "corpus/P1.txt",
+      "parse_status": "ok"
+    },
+    {
+      "source_document_id": "P2",
+      "path": "corpus/P2.txt",
+      "parse_status": "ok"
+    },
+    {
+      "source_document_id": "P3",
+      "path": "corpus/P3.txt",
+      "parse_status": "ok"
+    }
+  ],
+  "uncertainty": [
+    {
+      "source_document_id": "P3",
+      "axis": "budget",
+      "status": "unreported"
+    }
+  ],
+  "change_records": [],
+  "limits": [
+    "Unlike dyes, metrics, or budgets are retained and not pooled.",
+    "A conflict is attributed to differing or unreported axes when those axes are known."
+  ],
+  "comparison_matrix": [
+    {
+      "field": "task",
+      "cells": [
+        {
+          "source_document_id": "P1",
+          "value": "dye removal from water",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P2",
+          "value": "dye removal from water",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P3",
+          "value": "dye uptake from water",
+          "paragraph_id": "P02",
+          "status": "reported"
+        }
+      ]
+    },
+    {
+      "field": "metric",
+      "cells": [
+        {
+          "source_document_id": "P1",
+          "value": "removal efficiency",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P2",
+          "value": "removal efficiency",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P3",
+          "value": "adsorption capacity",
+          "paragraph_id": "P02",
+          "status": "reported"
+        }
+      ]
+    },
+    {
+      "field": "units",
+      "cells": [
+        {
+          "source_document_id": "P1",
+          "value": "percent",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P2",
+          "value": "percent",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P3",
+          "value": "mg/g",
+          "paragraph_id": "P02",
+          "status": "reported"
+        }
+      ]
+    },
+    {
+      "field": "material",
+      "cells": [
+        {
+          "source_document_id": "P1",
+          "value": "activated carbon",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P2",
+          "value": "activated carbon",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P3",
+          "value": "biochar",
+          "paragraph_id": "P02",
+          "status": "reported"
+        }
+      ]
+    },
+    {
+      "field": "pollutant",
+      "cells": [
+        {
+          "source_document_id": "P1",
+          "value": "methylene blue",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P2",
+          "value": "methylene blue",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P3",
+          "value": "rhodamine B",
+          "paragraph_id": "P02",
+          "status": "reported"
+        }
+      ]
+    },
+    {
+      "field": "budget",
+      "cells": [
+        {
+          "source_document_id": "P1",
+          "value": "40 flasks",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P2",
+          "value": "40 flasks",
+          "paragraph_id": "P02",
+          "status": "reported"
+        },
+        {
+          "source_document_id": "P3",
+          "value": null,
+          "paragraph_id": "P02",
+          "status": "unreported"
+        }
+      ]
+    }
+  ],
+  "output_contract": {
+    "comparability": {
+      "task": {
+        "verdict": "noncomparable",
+        "groups": [
+          {
+            "value": "dye removal from water",
+            "source_document_ids": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "value": "dye uptake from water",
+            "source_document_ids": [
+              "P3"
+            ]
+          }
+        ],
+        "unreported_source_document_ids": []
+      },
+      "metric": {
+        "verdict": "noncomparable",
+        "groups": [
+          {
+            "value": "removal efficiency",
+            "source_document_ids": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "value": "adsorption capacity",
+            "source_document_ids": [
+              "P3"
+            ]
+          }
+        ],
+        "unreported_source_document_ids": []
+      },
+      "units": {
+        "verdict": "noncomparable",
+        "groups": [
+          {
+            "value": "percent",
+            "source_document_ids": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "value": "mg/g",
+            "source_document_ids": [
+              "P3"
+            ]
+          }
+        ],
+        "unreported_source_document_ids": []
+      },
+      "material": {
+        "verdict": "noncomparable",
+        "groups": [
+          {
+            "value": "activated carbon",
+            "source_document_ids": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "value": "biochar",
+            "source_document_ids": [
+              "P3"
+            ]
+          }
+        ],
+        "unreported_source_document_ids": []
+      },
+      "pollutant": {
+        "verdict": "noncomparable",
+        "groups": [
+          {
+            "value": "methylene blue",
+            "source_document_ids": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "value": "rhodamine b",
+            "source_document_ids": [
+              "P3"
+            ]
+          }
+        ],
+        "unreported_source_document_ids": []
+      },
+      "budget": {
+        "verdict": "comparable_subset",
+        "groups": [
+          {
+            "value": "40 flasks",
+            "source_document_ids": [
+              "P1",
+              "P2"
+            ]
+          }
+        ],
+        "unreported_source_document_ids": [
+          "P3"
+        ]
+      }
+    },
+    "pair_gates": [
+      {
+        "left": "P1",
+        "right": "P2",
+        "verdict": "comparable",
+        "differing_axes": [],
+        "unreported_axes": []
+      },
+      {
+        "left": "P1",
+        "right": "P3",
+        "verdict": "noncomparable",
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ]
+      },
+      {
+        "left": "P2",
+        "right": "P3",
+        "verdict": "noncomparable",
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ]
+      }
+    ],
+    "synthesis": {
+      "performed": false,
+      "reason": "quantitative synthesis is blocked until every pair is comparable on all six axes",
+      "comparable_pairs": [
+        {
+          "left": "P1",
+          "right": "P2",
+          "verdict": "comparable",
+          "differing_axes": [],
+          "unreported_axes": []
+        }
+      ],
+      "blocked_pairs": [
+        {
+          "left": "P1",
+          "right": "P3",
+          "verdict": "noncomparable",
+          "differing_axes": [
+            "task",
+            "metric",
+            "units",
+            "material",
+            "pollutant"
+          ],
+          "unreported_axes": [
+            "budget"
+          ]
+        },
+        {
+          "left": "P2",
+          "right": "P3",
+          "verdict": "noncomparable",
+          "differing_axes": [
+            "task",
+            "metric",
+            "units",
+            "material",
+            "pollutant"
+          ],
+          "unreported_axes": [
+            "budget"
+          ]
+        }
+      ],
+      "pooled_values": []
+    },
+    "conflicts": [
+      {
+        "pair": [
+          "P1",
+          "P3"
+        ],
+        "kind": "noncomparable_conditions",
+        "attribution": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "note": "numbers from these papers are retained and not pooled"
+      },
+      {
+        "pair": [
+          "P2",
+          "P3"
+        ],
+        "kind": "noncomparable_conditions",
+        "attribution": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "note": "numbers from these papers are retained and not pooled"
+      }
+    ],
+    "comparison_matrix": [
+      {
+        "field": "task",
+        "cells": [
+          {
+            "source_document_id": "P1",
+            "value": "dye removal from water",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P2",
+            "value": "dye removal from water",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P3",
+            "value": "dye uptake from water",
+            "paragraph_id": "P02",
+            "status": "reported"
+          }
+        ]
+      },
+      {
+        "field": "metric",
+        "cells": [
+          {
+            "source_document_id": "P1",
+            "value": "removal efficiency",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P2",
+            "value": "removal efficiency",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P3",
+            "value": "adsorption capacity",
+            "paragraph_id": "P02",
+            "status": "reported"
+          }
+        ]
+      },
+      {
+        "field": "units",
+        "cells": [
+          {
+            "source_document_id": "P1",
+            "value": "percent",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P2",
+            "value": "percent",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P3",
+            "value": "mg/g",
+            "paragraph_id": "P02",
+            "status": "reported"
+          }
+        ]
+      },
+      {
+        "field": "material",
+        "cells": [
+          {
+            "source_document_id": "P1",
+            "value": "activated carbon",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P2",
+            "value": "activated carbon",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P3",
+            "value": "biochar",
+            "paragraph_id": "P02",
+            "status": "reported"
+          }
+        ]
+      },
+      {
+        "field": "pollutant",
+        "cells": [
+          {
+            "source_document_id": "P1",
+            "value": "methylene blue",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P2",
+            "value": "methylene blue",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P3",
+            "value": "rhodamine B",
+            "paragraph_id": "P02",
+            "status": "reported"
+          }
+        ]
+      },
+      {
+        "field": "budget",
+        "cells": [
+          {
+            "source_document_id": "P1",
+            "value": "40 flasks",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P2",
+            "value": "40 flasks",
+            "paragraph_id": "P02",
+            "status": "reported"
+          },
+          {
+            "source_document_id": "P3",
+            "value": null,
+            "paragraph_id": "P02",
+            "status": "unreported"
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source_document_id": "P1",
+        "axis": "task",
+        "paragraph_id": "P02",
+        "locator": "corpus/P1.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+      },
+      {
+        "source_document_id": "P1",
+        "axis": "metric",
+        "paragraph_id": "P02",
+        "locator": "corpus/P1.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+      },
+      {
+        "source_document_id": "P1",
+        "axis": "units",
+        "paragraph_id": "P02",
+        "locator": "corpus/P1.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+      },
+      {
+        "source_document_id": "P1",
+        "axis": "material",
+        "paragraph_id": "P02",
+        "locator": "corpus/P1.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+      },
+      {
+        "source_document_id": "P1",
+        "axis": "pollutant",
+        "paragraph_id": "P02",
+        "locator": "corpus/P1.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+      },
+      {
+        "source_document_id": "P1",
+        "axis": "budget",
+        "paragraph_id": "P02",
+        "locator": "corpus/P1.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 91% of methylene blue."
+      },
+      {
+        "source_document_id": "P2",
+        "axis": "task",
+        "paragraph_id": "P02",
+        "locator": "corpus/P2.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+      },
+      {
+        "source_document_id": "P2",
+        "axis": "metric",
+        "paragraph_id": "P02",
+        "locator": "corpus/P2.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+      },
+      {
+        "source_document_id": "P2",
+        "axis": "units",
+        "paragraph_id": "P02",
+        "locator": "corpus/P2.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+      },
+      {
+        "source_document_id": "P2",
+        "axis": "material",
+        "paragraph_id": "P02",
+        "locator": "corpus/P2.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+      },
+      {
+        "source_document_id": "P2",
+        "axis": "pollutant",
+        "paragraph_id": "P02",
+        "locator": "corpus/P2.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+      },
+      {
+        "source_document_id": "P2",
+        "axis": "budget",
+        "paragraph_id": "P02",
+        "locator": "corpus/P2.txt:3",
+        "quote": "Task: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 40 flasks\nMain conclusion: The carbon removed 84% of methylene blue."
+      },
+      {
+        "source_document_id": "P3",
+        "axis": "task",
+        "paragraph_id": "P02",
+        "locator": "corpus/P3.txt:3",
+        "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+      },
+      {
+        "source_document_id": "P3",
+        "axis": "metric",
+        "paragraph_id": "P02",
+        "locator": "corpus/P3.txt:3",
+        "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+      },
+      {
+        "source_document_id": "P3",
+        "axis": "units",
+        "paragraph_id": "P02",
+        "locator": "corpus/P3.txt:3",
+        "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+      },
+      {
+        "source_document_id": "P3",
+        "axis": "material",
+        "paragraph_id": "P02",
+        "locator": "corpus/P3.txt:3",
+        "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+      },
+      {
+        "source_document_id": "P3",
+        "axis": "pollutant",
+        "paragraph_id": "P02",
+        "locator": "corpus/P3.txt:3",
+        "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+      },
+      {
+        "source_document_id": "P3",
+        "axis": "budget",
+        "paragraph_id": "P02",
+        "locator": "corpus/P3.txt:3",
+        "quote": "Task: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 105 mg/g rhodamine B capacity."
+      }
+    ],
+    "sources": [
+      {
+        "source_document_id": "P1",
+        "path": "corpus/P1.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "P2",
+        "path": "corpus/P2.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "P3",
+        "path": "corpus/P3.txt",
+        "parse_status": "ok"
+      }
+    ],
+    "uncertainty": [
+      {
+        "source_document_id": "P3",
+        "axis": "budget",
+        "status": "unreported"
+      }
+    ],
+    "change_records": []
+  }
+}

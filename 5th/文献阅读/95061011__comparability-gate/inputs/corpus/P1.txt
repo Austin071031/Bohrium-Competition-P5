@@ -1,0 +1,9 @@
+Synthetic gate paper P1
+
+Task: dye removal from water
+Metric: removal efficiency
+Units: percent
+Material: activated carbon
+Pollutant: methylene blue
+Budget: 40 flasks
+Main conclusion: The carbon removed 91% of methylene blue.

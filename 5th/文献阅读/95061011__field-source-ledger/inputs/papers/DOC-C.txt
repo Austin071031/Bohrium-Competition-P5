@@ -1,0 +1,14 @@
+Synthetic Paper C: Biochar Uptake of Rhodamine B
+
+Research object: rhodamine B uptake by biochar
+Data source: isotherm set BC-RB-1
+Method: batch isotherm
+Conditions: pH 6, 30 C, 24 h
+Task: dye uptake from water
+Metric: adsorption capacity
+Units: mg/g
+Material: biochar
+Pollutant: Rhodamine B
+Budget: unreported
+Main conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.
+Limitations: Removal percent was not reported.

@@ -1,0 +1,9 @@
+Synthetic gate paper P3
+
+Task: dye uptake from water
+Metric: adsorption capacity
+Units: mg/g
+Material: biochar
+Pollutant: rhodamine B
+Budget: unreported
+Main conclusion: Biochar reached 105 mg/g rhodamine B capacity.

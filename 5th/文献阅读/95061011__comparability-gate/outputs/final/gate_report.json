@@ -1,0 +1,119 @@
+{
+  "pairs": [
+    {
+      "left": "P1",
+      "right": "P2",
+      "verdict": "comparable",
+      "differing_axes": [],
+      "unreported_axes": []
+    },
+    {
+      "left": "P1",
+      "right": "P3",
+      "verdict": "noncomparable",
+      "differing_axes": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "unreported_axes": [
+        "budget"
+      ]
+    },
+    {
+      "left": "P2",
+      "right": "P3",
+      "verdict": "noncomparable",
+      "differing_axes": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "unreported_axes": [
+        "budget"
+      ]
+    }
+  ],
+  "synthesis": {
+    "performed": false,
+    "reason": "quantitative synthesis is blocked until every pair is comparable on all six axes",
+    "comparable_pairs": [
+      {
+        "left": "P1",
+        "right": "P2",
+        "verdict": "comparable",
+        "differing_axes": [],
+        "unreported_axes": []
+      }
+    ],
+    "blocked_pairs": [
+      {
+        "left": "P1",
+        "right": "P3",
+        "verdict": "noncomparable",
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ]
+      },
+      {
+        "left": "P2",
+        "right": "P3",
+        "verdict": "noncomparable",
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ]
+      }
+    ],
+    "pooled_values": []
+  },
+  "conflicts": [
+    {
+      "pair": [
+        "P1",
+        "P3"
+      ],
+      "kind": "noncomparable_conditions",
+      "attribution": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "note": "numbers from these papers are retained and not pooled"
+    },
+    {
+      "pair": [
+        "P2",
+        "P3"
+      ],
+      "kind": "noncomparable_conditions",
+      "attribution": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "note": "numbers from these papers are retained and not pooled"
+    }
+  ]
+}

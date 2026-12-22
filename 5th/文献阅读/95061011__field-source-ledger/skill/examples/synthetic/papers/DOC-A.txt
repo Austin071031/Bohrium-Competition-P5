@@ -1,0 +1,14 @@
+Synthetic Paper A: Activated Carbon Removal of Methylene Blue
+
+Research object: methylene blue removal by activated carbon
+Data source: batch flask set AC-MB-1
+Method: batch adsorption
+Conditions: pH 7, 25 C, 120 min
+Task: dye removal from water
+Metric: removal efficiency
+Units: percent
+Material: activated carbon
+Pollutant: methylene blue
+Budget: 48 flasks
+Main conclusion: Activated carbon removed 92% of methylene blue under pH 7.
+Limitations: Only one initial concentration was tested.

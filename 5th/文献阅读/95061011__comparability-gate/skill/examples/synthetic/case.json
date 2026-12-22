@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-comparability-gate-001",
+  "synthetic": true,
+  "output_contract": {
+    "required": [
+      "comparability",
+      "pair_gates",
+      "synthesis",
+      "conflicts",
+      "comparison_matrix",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

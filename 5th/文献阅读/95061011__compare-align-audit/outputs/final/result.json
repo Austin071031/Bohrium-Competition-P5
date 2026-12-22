@@ -1,0 +1,2642 @@
+{
+  "case_id": "synthetic-compare-align-001",
+  "status": "partial",
+  "status_reason": "some documents sit outside a comparable subset; they were not pooled",
+  "comparison_matrix": [
+    {
+      "field": "research_object",
+      "cells": [
+        {
+          "value": "methylene blue removal",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "research_object",
+          "audit": "accepted"
+        },
+        {
+          "value": "methylene blue removal",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "research_object",
+          "audit": "accepted"
+        },
+        {
+          "value": "rhodamine B uptake",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "research_object",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "data_source",
+      "cells": [
+        {
+          "value": "flask series A",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "data_source",
+          "audit": "accepted"
+        },
+        {
+          "value": "flask series B",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "data_source",
+          "audit": "accepted"
+        },
+        {
+          "value": "isotherm series C",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "data_source",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "method",
+      "cells": [
+        {
+          "value": "batch adsorption",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "method",
+          "audit": "accepted"
+        },
+        {
+          "value": "batch adsorption",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "method",
+          "audit": "accepted"
+        },
+        {
+          "value": "batch isotherm",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "method",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "conditions",
+      "cells": [
+        {
+          "value": "pH 7 and 25 C",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "conditions",
+          "audit": "accepted"
+        },
+        {
+          "value": "pH 7 and 25 C",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "conditions",
+          "audit": "accepted"
+        },
+        {
+          "value": "pH 5 and 30 C",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "conditions",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "task",
+      "cells": [
+        {
+          "value": "dye removal from water",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "task",
+          "audit": "accepted"
+        },
+        {
+          "value": "dye removal from water",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "task",
+          "audit": "accepted"
+        },
+        {
+          "value": "dye uptake from water",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "task",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "metric",
+      "cells": [
+        {
+          "value": "removal efficiency",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "metric",
+          "audit": "accepted"
+        },
+        {
+          "value": "removal efficiency",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "metric",
+          "audit": "accepted"
+        },
+        {
+          "value": "adsorption capacity",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "metric",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "units",
+      "cells": [
+        {
+          "value": "percent",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "units",
+          "audit": "accepted"
+        },
+        {
+          "value": "percent",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "units",
+          "audit": "accepted"
+        },
+        {
+          "value": "mg/g",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "units",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "material",
+      "cells": [
+        {
+          "value": "activated carbon",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "material",
+          "audit": "accepted"
+        },
+        {
+          "value": "activated carbon",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "material",
+          "audit": "accepted"
+        },
+        {
+          "value": "biochar",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "material",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "pollutant",
+      "cells": [
+        {
+          "value": "methylene blue",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "pollutant",
+          "audit": "accepted"
+        },
+        {
+          "value": "methylene blue",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "pollutant",
+          "audit": "accepted"
+        },
+        {
+          "value": "rhodamine B",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "pollutant",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "budget",
+      "cells": [
+        {
+          "value": "24 flasks",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "budget",
+          "audit": "accepted"
+        },
+        {
+          "value": "24 flasks",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "budget",
+          "audit": "accepted"
+        },
+        {
+          "value": null,
+          "status": "unreported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "budget",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "main_conclusion",
+      "cells": [
+        {
+          "value": "Carbon removed 90% of methylene blue.",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "main_conclusion",
+          "audit": "accepted"
+        },
+        {
+          "value": "Carbon removed 86% of methylene blue.",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "main_conclusion",
+          "audit": "accepted"
+        },
+        {
+          "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "main_conclusion",
+          "audit": "accepted"
+        }
+      ]
+    },
+    {
+      "field": "limitations",
+      "cells": [
+        {
+          "value": "One dose was tested.",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3",
+          "source_document_id": "A1",
+          "field": "limitations",
+          "audit": "accepted"
+        },
+        {
+          "value": "Natural water was not tested.",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3",
+          "source_document_id": "A2",
+          "field": "limitations",
+          "audit": "accepted"
+        },
+        {
+          "value": "Removal percent was not reported.",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3",
+          "source_document_id": "B1",
+          "field": "limitations",
+          "audit": "accepted"
+        }
+      ]
+    }
+  ],
+  "comparability": {
+    "groups": [
+      {
+        "axes": {
+          "task": "dye removal from water",
+          "metric": "removal efficiency",
+          "units": "percent",
+          "material": "activated carbon",
+          "pollutant": "methylene blue",
+          "budget": "24 flasks"
+        },
+        "source_document_ids": [
+          "A1",
+          "A2"
+        ],
+        "comparable": true
+      },
+      {
+        "axes": {},
+        "source_document_ids": [
+          "B1"
+        ],
+        "comparable": false,
+        "reason": "unreported axis"
+      }
+    ],
+    "axes": [
+      "task",
+      "metric",
+      "units",
+      "material",
+      "pollutant",
+      "budget"
+    ]
+  },
+  "evidence_cards": [
+    {
+      "card_id": "A1:research_object",
+      "source_document_id": "A1",
+      "field": "research_object",
+      "value": "methylene blue removal",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:research_object",
+      "source_document_id": "A2",
+      "field": "research_object",
+      "value": "methylene blue removal",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:research_object",
+      "source_document_id": "B1",
+      "field": "research_object",
+      "value": "rhodamine B uptake",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:data_source",
+      "source_document_id": "A1",
+      "field": "data_source",
+      "value": "flask series A",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:data_source",
+      "source_document_id": "A2",
+      "field": "data_source",
+      "value": "flask series B",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:data_source",
+      "source_document_id": "B1",
+      "field": "data_source",
+      "value": "isotherm series C",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:method",
+      "source_document_id": "A1",
+      "field": "method",
+      "value": "batch adsorption",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:method",
+      "source_document_id": "A2",
+      "field": "method",
+      "value": "batch adsorption",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:method",
+      "source_document_id": "B1",
+      "field": "method",
+      "value": "batch isotherm",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:conditions",
+      "source_document_id": "A1",
+      "field": "conditions",
+      "value": "pH 7 and 25 C",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:conditions",
+      "source_document_id": "A2",
+      "field": "conditions",
+      "value": "pH 7 and 25 C",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:conditions",
+      "source_document_id": "B1",
+      "field": "conditions",
+      "value": "pH 5 and 30 C",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:task",
+      "source_document_id": "A1",
+      "field": "task",
+      "value": "dye removal from water",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:task",
+      "source_document_id": "A2",
+      "field": "task",
+      "value": "dye removal from water",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:task",
+      "source_document_id": "B1",
+      "field": "task",
+      "value": "dye uptake from water",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:metric",
+      "source_document_id": "A1",
+      "field": "metric",
+      "value": "removal efficiency",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:metric",
+      "source_document_id": "A2",
+      "field": "metric",
+      "value": "removal efficiency",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:metric",
+      "source_document_id": "B1",
+      "field": "metric",
+      "value": "adsorption capacity",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:units",
+      "source_document_id": "A1",
+      "field": "units",
+      "value": "percent",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:units",
+      "source_document_id": "A2",
+      "field": "units",
+      "value": "percent",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:units",
+      "source_document_id": "B1",
+      "field": "units",
+      "value": "mg/g",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:material",
+      "source_document_id": "A1",
+      "field": "material",
+      "value": "activated carbon",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:material",
+      "source_document_id": "A2",
+      "field": "material",
+      "value": "activated carbon",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:material",
+      "source_document_id": "B1",
+      "field": "material",
+      "value": "biochar",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:pollutant",
+      "source_document_id": "A1",
+      "field": "pollutant",
+      "value": "methylene blue",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:pollutant",
+      "source_document_id": "A2",
+      "field": "pollutant",
+      "value": "methylene blue",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:pollutant",
+      "source_document_id": "B1",
+      "field": "pollutant",
+      "value": "rhodamine B",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:budget",
+      "source_document_id": "A1",
+      "field": "budget",
+      "value": "24 flasks",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:budget",
+      "source_document_id": "A2",
+      "field": "budget",
+      "value": "24 flasks",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:main_conclusion",
+      "source_document_id": "A1",
+      "field": "main_conclusion",
+      "value": "Carbon removed 90% of methylene blue.",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:main_conclusion",
+      "source_document_id": "A2",
+      "field": "main_conclusion",
+      "value": "Carbon removed 86% of methylene blue.",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:main_conclusion",
+      "source_document_id": "B1",
+      "field": "main_conclusion",
+      "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:limitations",
+      "source_document_id": "A1",
+      "field": "limitations",
+      "value": "One dose was tested.",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:limitations",
+      "source_document_id": "A2",
+      "field": "limitations",
+      "value": "Natural water was not tested.",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:limitations",
+      "source_document_id": "B1",
+      "field": "limitations",
+      "value": "Removal percent was not reported.",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    }
+  ],
+  "conflicts": [
+    {
+      "pair": [
+        "A1",
+        "B1"
+      ],
+      "differing_axes": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "unreported_axes": [
+        "budget"
+      ],
+      "left_conclusion": {
+        "value": "Carbon removed 90% of methylene blue.",
+        "status": "reported",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3"
+      },
+      "right_conclusion": {
+        "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+        "status": "reported",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3"
+      },
+      "explanation": "difference attributed to task, metric, units, material, pollutant"
+    },
+    {
+      "pair": [
+        "A2",
+        "B1"
+      ],
+      "differing_axes": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant"
+      ],
+      "unreported_axes": [
+        "budget"
+      ],
+      "left_conclusion": {
+        "value": "Carbon removed 86% of methylene blue.",
+        "status": "reported",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3"
+      },
+      "right_conclusion": {
+        "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+        "status": "reported",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3"
+      },
+      "explanation": "difference attributed to task, metric, units, material, pollutant"
+    }
+  ],
+  "synthesis": {
+    "groups": [
+      {
+        "axes": {
+          "task": "dye removal from water",
+          "metric": "removal efficiency",
+          "units": "percent",
+          "material": "activated carbon",
+          "pollutant": "methylene blue",
+          "budget": "24 flasks"
+        },
+        "source_document_ids": [
+          "A1",
+          "A2"
+        ],
+        "comparable": true,
+        "synthesis": {
+          "members": [
+            {
+              "source_document_id": "A1",
+              "conclusion": "Carbon removed 90% of methylene blue.",
+              "paragraph_id": "S02",
+              "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested."
+            },
+            {
+              "source_document_id": "A2",
+              "conclusion": "Carbon removed 86% of methylene blue.",
+              "paragraph_id": "S02",
+              "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested."
+            }
+          ],
+          "pooled_across_groups": false
+        }
+      },
+      {
+        "axes": {},
+        "source_document_ids": [
+          "B1"
+        ],
+        "comparable": false,
+        "reason": "unreported axis",
+        "synthesis": null,
+        "note": "subset is not comparable; values retained separately"
+      }
+    ],
+    "pooled_unlike": false
+  },
+  "reading_result": {
+    "documents": [
+      {
+        "source_document_id": "A1",
+        "path": "docs/A1.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "A2",
+        "path": "docs/A2.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "B1",
+        "path": "docs/B1.txt",
+        "parse_status": "ok"
+      }
+    ],
+    "fields": [
+      "research_object",
+      "data_source",
+      "method",
+      "conditions",
+      "task",
+      "metric",
+      "units",
+      "material",
+      "pollutant",
+      "budget",
+      "main_conclusion",
+      "limitations"
+    ]
+  },
+  "evidence": [
+    {
+      "card_id": "A1:research_object",
+      "source_document_id": "A1",
+      "field": "research_object",
+      "value": "methylene blue removal",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:research_object",
+      "source_document_id": "A2",
+      "field": "research_object",
+      "value": "methylene blue removal",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:research_object",
+      "source_document_id": "B1",
+      "field": "research_object",
+      "value": "rhodamine B uptake",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:data_source",
+      "source_document_id": "A1",
+      "field": "data_source",
+      "value": "flask series A",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:data_source",
+      "source_document_id": "A2",
+      "field": "data_source",
+      "value": "flask series B",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:data_source",
+      "source_document_id": "B1",
+      "field": "data_source",
+      "value": "isotherm series C",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:method",
+      "source_document_id": "A1",
+      "field": "method",
+      "value": "batch adsorption",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:method",
+      "source_document_id": "A2",
+      "field": "method",
+      "value": "batch adsorption",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:method",
+      "source_document_id": "B1",
+      "field": "method",
+      "value": "batch isotherm",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:conditions",
+      "source_document_id": "A1",
+      "field": "conditions",
+      "value": "pH 7 and 25 C",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:conditions",
+      "source_document_id": "A2",
+      "field": "conditions",
+      "value": "pH 7 and 25 C",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:conditions",
+      "source_document_id": "B1",
+      "field": "conditions",
+      "value": "pH 5 and 30 C",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:task",
+      "source_document_id": "A1",
+      "field": "task",
+      "value": "dye removal from water",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:task",
+      "source_document_id": "A2",
+      "field": "task",
+      "value": "dye removal from water",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:task",
+      "source_document_id": "B1",
+      "field": "task",
+      "value": "dye uptake from water",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:metric",
+      "source_document_id": "A1",
+      "field": "metric",
+      "value": "removal efficiency",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:metric",
+      "source_document_id": "A2",
+      "field": "metric",
+      "value": "removal efficiency",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:metric",
+      "source_document_id": "B1",
+      "field": "metric",
+      "value": "adsorption capacity",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:units",
+      "source_document_id": "A1",
+      "field": "units",
+      "value": "percent",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:units",
+      "source_document_id": "A2",
+      "field": "units",
+      "value": "percent",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:units",
+      "source_document_id": "B1",
+      "field": "units",
+      "value": "mg/g",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:material",
+      "source_document_id": "A1",
+      "field": "material",
+      "value": "activated carbon",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:material",
+      "source_document_id": "A2",
+      "field": "material",
+      "value": "activated carbon",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:material",
+      "source_document_id": "B1",
+      "field": "material",
+      "value": "biochar",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:pollutant",
+      "source_document_id": "A1",
+      "field": "pollutant",
+      "value": "methylene blue",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:pollutant",
+      "source_document_id": "A2",
+      "field": "pollutant",
+      "value": "methylene blue",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:pollutant",
+      "source_document_id": "B1",
+      "field": "pollutant",
+      "value": "rhodamine B",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:budget",
+      "source_document_id": "A1",
+      "field": "budget",
+      "value": "24 flasks",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:budget",
+      "source_document_id": "A2",
+      "field": "budget",
+      "value": "24 flasks",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:main_conclusion",
+      "source_document_id": "A1",
+      "field": "main_conclusion",
+      "value": "Carbon removed 90% of methylene blue.",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:main_conclusion",
+      "source_document_id": "A2",
+      "field": "main_conclusion",
+      "value": "Carbon removed 86% of methylene blue.",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:main_conclusion",
+      "source_document_id": "B1",
+      "field": "main_conclusion",
+      "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A1:limitations",
+      "source_document_id": "A1",
+      "field": "limitations",
+      "value": "One dose was tested.",
+      "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A1.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "A2:limitations",
+      "source_document_id": "A2",
+      "field": "limitations",
+      "value": "Natural water was not tested.",
+      "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+      "paragraph_id": "S02",
+      "locator": "docs/A2.txt:3",
+      "audit": "accepted"
+    },
+    {
+      "card_id": "B1:limitations",
+      "source_document_id": "B1",
+      "field": "limitations",
+      "value": "Removal percent was not reported.",
+      "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+      "paragraph_id": "S02",
+      "locator": "docs/B1.txt:3",
+      "audit": "accepted"
+    }
+  ],
+  "sources": [
+    {
+      "source_document_id": "A1",
+      "path": "docs/A1.txt",
+      "parse_status": "ok"
+    },
+    {
+      "source_document_id": "A2",
+      "path": "docs/A2.txt",
+      "parse_status": "ok"
+    },
+    {
+      "source_document_id": "B1",
+      "path": "docs/B1.txt",
+      "parse_status": "ok"
+    }
+  ],
+  "uncertainty": [
+    {
+      "source_document_id": "B1",
+      "field": "budget",
+      "status": "unreported"
+    }
+  ],
+  "change_records": [],
+  "limits": [
+    "Unlike subsets are not pooled.",
+    "A card is kept only when its quote is present in the source document."
+  ],
+  "audit": {
+    "accepted_cards": 35,
+    "rejected_cards": 0
+  },
+  "output_contract": {
+    "comparison_matrix": [
+      {
+        "field": "research_object",
+        "cells": [
+          {
+            "value": "methylene blue removal",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "research_object",
+            "audit": "accepted"
+          },
+          {
+            "value": "methylene blue removal",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "research_object",
+            "audit": "accepted"
+          },
+          {
+            "value": "rhodamine B uptake",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "research_object",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "data_source",
+        "cells": [
+          {
+            "value": "flask series A",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "data_source",
+            "audit": "accepted"
+          },
+          {
+            "value": "flask series B",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "data_source",
+            "audit": "accepted"
+          },
+          {
+            "value": "isotherm series C",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "data_source",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "method",
+        "cells": [
+          {
+            "value": "batch adsorption",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "method",
+            "audit": "accepted"
+          },
+          {
+            "value": "batch adsorption",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "method",
+            "audit": "accepted"
+          },
+          {
+            "value": "batch isotherm",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "method",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "conditions",
+        "cells": [
+          {
+            "value": "pH 7 and 25 C",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "conditions",
+            "audit": "accepted"
+          },
+          {
+            "value": "pH 7 and 25 C",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "conditions",
+            "audit": "accepted"
+          },
+          {
+            "value": "pH 5 and 30 C",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "conditions",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "task",
+        "cells": [
+          {
+            "value": "dye removal from water",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "task",
+            "audit": "accepted"
+          },
+          {
+            "value": "dye removal from water",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "task",
+            "audit": "accepted"
+          },
+          {
+            "value": "dye uptake from water",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "task",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "metric",
+        "cells": [
+          {
+            "value": "removal efficiency",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "metric",
+            "audit": "accepted"
+          },
+          {
+            "value": "removal efficiency",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "metric",
+            "audit": "accepted"
+          },
+          {
+            "value": "adsorption capacity",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "metric",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "units",
+        "cells": [
+          {
+            "value": "percent",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "units",
+            "audit": "accepted"
+          },
+          {
+            "value": "percent",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "units",
+            "audit": "accepted"
+          },
+          {
+            "value": "mg/g",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "units",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "material",
+        "cells": [
+          {
+            "value": "activated carbon",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "material",
+            "audit": "accepted"
+          },
+          {
+            "value": "activated carbon",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "material",
+            "audit": "accepted"
+          },
+          {
+            "value": "biochar",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "material",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "pollutant",
+        "cells": [
+          {
+            "value": "methylene blue",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "pollutant",
+            "audit": "accepted"
+          },
+          {
+            "value": "methylene blue",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "pollutant",
+            "audit": "accepted"
+          },
+          {
+            "value": "rhodamine B",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "pollutant",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "budget",
+        "cells": [
+          {
+            "value": "24 flasks",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "budget",
+            "audit": "accepted"
+          },
+          {
+            "value": "24 flasks",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "budget",
+            "audit": "accepted"
+          },
+          {
+            "value": null,
+            "status": "unreported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "budget",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "main_conclusion",
+        "cells": [
+          {
+            "value": "Carbon removed 90% of methylene blue.",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "main_conclusion",
+            "audit": "accepted"
+          },
+          {
+            "value": "Carbon removed 86% of methylene blue.",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "main_conclusion",
+            "audit": "accepted"
+          },
+          {
+            "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "main_conclusion",
+            "audit": "accepted"
+          }
+        ]
+      },
+      {
+        "field": "limitations",
+        "cells": [
+          {
+            "value": "One dose was tested.",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A1.txt:3",
+            "source_document_id": "A1",
+            "field": "limitations",
+            "audit": "accepted"
+          },
+          {
+            "value": "Natural water was not tested.",
+            "status": "reported",
+            "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+            "paragraph_id": "S02",
+            "locator": "docs/A2.txt:3",
+            "source_document_id": "A2",
+            "field": "limitations",
+            "audit": "accepted"
+          },
+          {
+            "value": "Removal percent was not reported.",
+            "status": "reported",
+            "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+            "paragraph_id": "S02",
+            "locator": "docs/B1.txt:3",
+            "source_document_id": "B1",
+            "field": "limitations",
+            "audit": "accepted"
+          }
+        ]
+      }
+    ],
+    "comparability": {
+      "groups": [
+        {
+          "axes": {
+            "task": "dye removal from water",
+            "metric": "removal efficiency",
+            "units": "percent",
+            "material": "activated carbon",
+            "pollutant": "methylene blue",
+            "budget": "24 flasks"
+          },
+          "source_document_ids": [
+            "A1",
+            "A2"
+          ],
+          "comparable": true
+        },
+        {
+          "axes": {},
+          "source_document_ids": [
+            "B1"
+          ],
+          "comparable": false,
+          "reason": "unreported axis"
+        }
+      ],
+      "axes": [
+        "task",
+        "metric",
+        "units",
+        "material",
+        "pollutant",
+        "budget"
+      ]
+    },
+    "evidence_cards": [
+      {
+        "card_id": "A1:research_object",
+        "source_document_id": "A1",
+        "field": "research_object",
+        "value": "methylene blue removal",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:research_object",
+        "source_document_id": "A2",
+        "field": "research_object",
+        "value": "methylene blue removal",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:research_object",
+        "source_document_id": "B1",
+        "field": "research_object",
+        "value": "rhodamine B uptake",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:data_source",
+        "source_document_id": "A1",
+        "field": "data_source",
+        "value": "flask series A",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:data_source",
+        "source_document_id": "A2",
+        "field": "data_source",
+        "value": "flask series B",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:data_source",
+        "source_document_id": "B1",
+        "field": "data_source",
+        "value": "isotherm series C",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:method",
+        "source_document_id": "A1",
+        "field": "method",
+        "value": "batch adsorption",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:method",
+        "source_document_id": "A2",
+        "field": "method",
+        "value": "batch adsorption",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:method",
+        "source_document_id": "B1",
+        "field": "method",
+        "value": "batch isotherm",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:conditions",
+        "source_document_id": "A1",
+        "field": "conditions",
+        "value": "pH 7 and 25 C",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:conditions",
+        "source_document_id": "A2",
+        "field": "conditions",
+        "value": "pH 7 and 25 C",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:conditions",
+        "source_document_id": "B1",
+        "field": "conditions",
+        "value": "pH 5 and 30 C",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:task",
+        "source_document_id": "A1",
+        "field": "task",
+        "value": "dye removal from water",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:task",
+        "source_document_id": "A2",
+        "field": "task",
+        "value": "dye removal from water",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:task",
+        "source_document_id": "B1",
+        "field": "task",
+        "value": "dye uptake from water",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:metric",
+        "source_document_id": "A1",
+        "field": "metric",
+        "value": "removal efficiency",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:metric",
+        "source_document_id": "A2",
+        "field": "metric",
+        "value": "removal efficiency",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:metric",
+        "source_document_id": "B1",
+        "field": "metric",
+        "value": "adsorption capacity",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:units",
+        "source_document_id": "A1",
+        "field": "units",
+        "value": "percent",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:units",
+        "source_document_id": "A2",
+        "field": "units",
+        "value": "percent",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:units",
+        "source_document_id": "B1",
+        "field": "units",
+        "value": "mg/g",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:material",
+        "source_document_id": "A1",
+        "field": "material",
+        "value": "activated carbon",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:material",
+        "source_document_id": "A2",
+        "field": "material",
+        "value": "activated carbon",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:material",
+        "source_document_id": "B1",
+        "field": "material",
+        "value": "biochar",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:pollutant",
+        "source_document_id": "A1",
+        "field": "pollutant",
+        "value": "methylene blue",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:pollutant",
+        "source_document_id": "A2",
+        "field": "pollutant",
+        "value": "methylene blue",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:pollutant",
+        "source_document_id": "B1",
+        "field": "pollutant",
+        "value": "rhodamine B",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:budget",
+        "source_document_id": "A1",
+        "field": "budget",
+        "value": "24 flasks",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:budget",
+        "source_document_id": "A2",
+        "field": "budget",
+        "value": "24 flasks",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:main_conclusion",
+        "source_document_id": "A1",
+        "field": "main_conclusion",
+        "value": "Carbon removed 90% of methylene blue.",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:main_conclusion",
+        "source_document_id": "A2",
+        "field": "main_conclusion",
+        "value": "Carbon removed 86% of methylene blue.",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:main_conclusion",
+        "source_document_id": "B1",
+        "field": "main_conclusion",
+        "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:limitations",
+        "source_document_id": "A1",
+        "field": "limitations",
+        "value": "One dose was tested.",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:limitations",
+        "source_document_id": "A2",
+        "field": "limitations",
+        "value": "Natural water was not tested.",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:limitations",
+        "source_document_id": "B1",
+        "field": "limitations",
+        "value": "Removal percent was not reported.",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      }
+    ],
+    "conflicts": [
+      {
+        "pair": [
+          "A1",
+          "B1"
+        ],
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ],
+        "left_conclusion": {
+          "value": "Carbon removed 90% of methylene blue.",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A1.txt:3"
+        },
+        "right_conclusion": {
+          "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3"
+        },
+        "explanation": "difference attributed to task, metric, units, material, pollutant"
+      },
+      {
+        "pair": [
+          "A2",
+          "B1"
+        ],
+        "differing_axes": [
+          "task",
+          "metric",
+          "units",
+          "material",
+          "pollutant"
+        ],
+        "unreported_axes": [
+          "budget"
+        ],
+        "left_conclusion": {
+          "value": "Carbon removed 86% of methylene blue.",
+          "status": "reported",
+          "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+          "paragraph_id": "S02",
+          "locator": "docs/A2.txt:3"
+        },
+        "right_conclusion": {
+          "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+          "status": "reported",
+          "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "S02",
+          "locator": "docs/B1.txt:3"
+        },
+        "explanation": "difference attributed to task, metric, units, material, pollutant"
+      }
+    ],
+    "synthesis": {
+      "groups": [
+        {
+          "axes": {
+            "task": "dye removal from water",
+            "metric": "removal efficiency",
+            "units": "percent",
+            "material": "activated carbon",
+            "pollutant": "methylene blue",
+            "budget": "24 flasks"
+          },
+          "source_document_ids": [
+            "A1",
+            "A2"
+          ],
+          "comparable": true,
+          "synthesis": {
+            "members": [
+              {
+                "source_document_id": "A1",
+                "conclusion": "Carbon removed 90% of methylene blue.",
+                "paragraph_id": "S02",
+                "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested."
+              },
+              {
+                "source_document_id": "A2",
+                "conclusion": "Carbon removed 86% of methylene blue.",
+                "paragraph_id": "S02",
+                "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested."
+              }
+            ],
+            "pooled_across_groups": false
+          }
+        },
+        {
+          "axes": {},
+          "source_document_ids": [
+            "B1"
+          ],
+          "comparable": false,
+          "reason": "unreported axis",
+          "synthesis": null,
+          "note": "subset is not comparable; values retained separately"
+        }
+      ],
+      "pooled_unlike": false
+    },
+    "evidence": [
+      {
+        "card_id": "A1:research_object",
+        "source_document_id": "A1",
+        "field": "research_object",
+        "value": "methylene blue removal",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:research_object",
+        "source_document_id": "A2",
+        "field": "research_object",
+        "value": "methylene blue removal",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:research_object",
+        "source_document_id": "B1",
+        "field": "research_object",
+        "value": "rhodamine B uptake",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:data_source",
+        "source_document_id": "A1",
+        "field": "data_source",
+        "value": "flask series A",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:data_source",
+        "source_document_id": "A2",
+        "field": "data_source",
+        "value": "flask series B",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:data_source",
+        "source_document_id": "B1",
+        "field": "data_source",
+        "value": "isotherm series C",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:method",
+        "source_document_id": "A1",
+        "field": "method",
+        "value": "batch adsorption",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:method",
+        "source_document_id": "A2",
+        "field": "method",
+        "value": "batch adsorption",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:method",
+        "source_document_id": "B1",
+        "field": "method",
+        "value": "batch isotherm",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:conditions",
+        "source_document_id": "A1",
+        "field": "conditions",
+        "value": "pH 7 and 25 C",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:conditions",
+        "source_document_id": "A2",
+        "field": "conditions",
+        "value": "pH 7 and 25 C",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:conditions",
+        "source_document_id": "B1",
+        "field": "conditions",
+        "value": "pH 5 and 30 C",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:task",
+        "source_document_id": "A1",
+        "field": "task",
+        "value": "dye removal from water",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:task",
+        "source_document_id": "A2",
+        "field": "task",
+        "value": "dye removal from water",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:task",
+        "source_document_id": "B1",
+        "field": "task",
+        "value": "dye uptake from water",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:metric",
+        "source_document_id": "A1",
+        "field": "metric",
+        "value": "removal efficiency",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:metric",
+        "source_document_id": "A2",
+        "field": "metric",
+        "value": "removal efficiency",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:metric",
+        "source_document_id": "B1",
+        "field": "metric",
+        "value": "adsorption capacity",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:units",
+        "source_document_id": "A1",
+        "field": "units",
+        "value": "percent",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:units",
+        "source_document_id": "A2",
+        "field": "units",
+        "value": "percent",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:units",
+        "source_document_id": "B1",
+        "field": "units",
+        "value": "mg/g",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:material",
+        "source_document_id": "A1",
+        "field": "material",
+        "value": "activated carbon",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:material",
+        "source_document_id": "A2",
+        "field": "material",
+        "value": "activated carbon",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:material",
+        "source_document_id": "B1",
+        "field": "material",
+        "value": "biochar",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:pollutant",
+        "source_document_id": "A1",
+        "field": "pollutant",
+        "value": "methylene blue",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:pollutant",
+        "source_document_id": "A2",
+        "field": "pollutant",
+        "value": "methylene blue",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:pollutant",
+        "source_document_id": "B1",
+        "field": "pollutant",
+        "value": "rhodamine B",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:budget",
+        "source_document_id": "A1",
+        "field": "budget",
+        "value": "24 flasks",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:budget",
+        "source_document_id": "A2",
+        "field": "budget",
+        "value": "24 flasks",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:main_conclusion",
+        "source_document_id": "A1",
+        "field": "main_conclusion",
+        "value": "Carbon removed 90% of methylene blue.",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:main_conclusion",
+        "source_document_id": "A2",
+        "field": "main_conclusion",
+        "value": "Carbon removed 86% of methylene blue.",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:main_conclusion",
+        "source_document_id": "B1",
+        "field": "main_conclusion",
+        "value": "Biochar reached 99 mg/g rhodamine B capacity.",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A1:limitations",
+        "source_document_id": "A1",
+        "field": "limitations",
+        "value": "One dose was tested.",
+        "quote": "Research object: methylene blue removal\nData source: flask series A\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 90% of methylene blue.\nLimitations: One dose was tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A1.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "A2:limitations",
+        "source_document_id": "A2",
+        "field": "limitations",
+        "value": "Natural water was not tested.",
+        "quote": "Research object: methylene blue removal\nData source: flask series B\nMethod: batch adsorption\nConditions: pH 7 and 25 C\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 24 flasks\nMain conclusion: Carbon removed 86% of methylene blue.\nLimitations: Natural water was not tested.",
+        "paragraph_id": "S02",
+        "locator": "docs/A2.txt:3",
+        "audit": "accepted"
+      },
+      {
+        "card_id": "B1:limitations",
+        "source_document_id": "B1",
+        "field": "limitations",
+        "value": "Removal percent was not reported.",
+        "quote": "Research object: rhodamine B uptake\nData source: isotherm series C\nMethod: batch isotherm\nConditions: pH 5 and 30 C\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 99 mg/g rhodamine B capacity.\nLimitations: Removal percent was not reported.",
+        "paragraph_id": "S02",
+        "locator": "docs/B1.txt:3",
+        "audit": "accepted"
+      }
+    ],
+    "sources": [
+      {
+        "source_document_id": "A1",
+        "path": "docs/A1.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "A2",
+        "path": "docs/A2.txt",
+        "parse_status": "ok"
+      },
+      {
+        "source_document_id": "B1",
+        "path": "docs/B1.txt",
+        "parse_status": "ok"
+      }
+    ],
+    "uncertainty": [
+      {
+        "source_document_id": "B1",
+        "field": "budget",
+        "status": "unreported"
+      }
+    ],
+    "change_records": []
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "axes": ["task", "metric", "units", "material", "pollutant", "budget"],
+  "rule": "A pair is comparable only when every axis is reported and equal after case-folding. Unlike dyes or metrics stay unpooled."
+}

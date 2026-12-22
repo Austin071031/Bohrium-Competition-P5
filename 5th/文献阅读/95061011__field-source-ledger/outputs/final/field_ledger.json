@@ -1,0 +1,780 @@
+{
+  "fields": [
+    "research_object",
+    "data_source",
+    "method",
+    "conditions",
+    "task",
+    "metric",
+    "units",
+    "material",
+    "pollutant",
+    "budget",
+    "main_conclusion",
+    "limitations"
+  ],
+  "matrix": [
+    {
+      "field": "research_object",
+      "cells": [
+        {
+          "value": "methylene blue removal by activated carbon",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "methylene blue removal by activated carbon",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "rhodamine B uptake by biochar",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "data_source",
+      "cells": [
+        {
+          "value": "batch flask set AC-MB-1",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "batch flask set AC-MB-2",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "isotherm set BC-RB-1",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "method",
+      "cells": [
+        {
+          "value": "batch adsorption",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "batch adsorption",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "batch isotherm",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "conditions",
+      "cells": [
+        {
+          "value": "pH 7, 25 C, 120 min",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "pH 7, 25 C, 120 min",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "pH 6, 30 C, 24 h",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "task",
+      "cells": [
+        {
+          "value": "dye removal from water",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "dye removal from water",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "dye uptake from water",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "metric",
+      "cells": [
+        {
+          "value": "removal efficiency",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "removal efficiency",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "adsorption capacity",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "units",
+      "cells": [
+        {
+          "value": "percent",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "percent",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "mg/g",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "material",
+      "cells": [
+        {
+          "value": "activated carbon",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "activated carbon",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "biochar",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "pollutant",
+      "cells": [
+        {
+          "value": "methylene blue",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "methylene blue",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "Rhodamine B",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "budget",
+      "cells": [
+        {
+          "value": "48 flasks",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "36 flasks",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": null,
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "unreported",
+          "note": "source marks this field as unreported",
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "main_conclusion",
+      "cells": [
+        {
+          "value": "Activated carbon removed 92% of methylene blue under pH 7.",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "Activated carbon removed 87% of methylene blue under pH 7.",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "Biochar reached 118 mg/g rhodamine B capacity at pH 6.",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    },
+    {
+      "field": "limitations",
+      "cells": [
+        {
+          "value": "Only one initial concentration was tested.",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-A.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-1"
+          },
+          "source_document_id": "DOC-A"
+        },
+        {
+          "value": "Ionic strength was not varied.",
+          "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-B.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "percent",
+            "metric": "removal efficiency",
+            "data_source": "batch flask set AC-MB-2"
+          },
+          "source_document_id": "DOC-B"
+        },
+        {
+          "value": "Removal percent was not reported.",
+          "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported.",
+          "paragraph_id": "p2",
+          "locator": "papers/DOC-C.txt:3",
+          "status": "reported",
+          "companions": {
+            "units": "mg/g",
+            "metric": "adsorption capacity",
+            "data_source": "isotherm set BC-RB-1"
+          },
+          "source_document_id": "DOC-C"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "field": "research_object",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "research_object",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "research_object",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "data_source",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "data_source",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "data_source",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "method",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "method",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "method",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "conditions",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "conditions",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "conditions",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "task",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "task",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "task",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "metric",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "metric",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "metric",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "units",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "units",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "units",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "material",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "material",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "material",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "pollutant",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "pollutant",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "pollutant",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "budget",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "budget",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "main_conclusion",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "main_conclusion",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "main_conclusion",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    },
+    {
+      "field": "limitations",
+      "source_document_id": "DOC-A",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-A.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-1\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 48 flasks\nMain conclusion: Activated carbon removed 92% of methylene blue under pH 7.\nLimitations: Only one initial concentration was tested."
+    },
+    {
+      "field": "limitations",
+      "source_document_id": "DOC-B",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-B.txt:3",
+      "quote": "Research object: methylene blue removal by activated carbon\nData source: batch flask set AC-MB-2\nMethod: batch adsorption\nConditions: pH 7, 25 C, 120 min\nTask: dye removal from water\nMetric: removal efficiency\nUnits: percent\nMaterial: activated carbon\nPollutant: methylene blue\nBudget: 36 flasks\nMain conclusion: Activated carbon removed 87% of methylene blue under pH 7.\nLimitations: Ionic strength was not varied."
+    },
+    {
+      "field": "limitations",
+      "source_document_id": "DOC-C",
+      "paragraph_id": "p2",
+      "locator": "papers/DOC-C.txt:3",
+      "quote": "Research object: rhodamine B uptake by biochar\nData source: isotherm set BC-RB-1\nMethod: batch isotherm\nConditions: pH 6, 30 C, 24 h\nTask: dye uptake from water\nMetric: adsorption capacity\nUnits: mg/g\nMaterial: biochar\nPollutant: Rhodamine B\nBudget: unreported\nMain conclusion: Biochar reached 118 mg/g rhodamine B capacity at pH 6.\nLimitations: Removal percent was not reported."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "synthetic-field-ledger-001",
+  "task": "Build a common-field comparison matrix with exact source_document_id and paragraph_id.",
+  "documents": [
+    {"source_document_id": "DOC-A", "path": "papers/DOC-A.txt"},
+    {"source_document_id": "DOC-B", "path": "papers/DOC-B.txt"},
+    {"source_document_id": "DOC-C", "path": "papers/DOC-C.txt"}
+  ],
+  "common_fields": [
+    "research_object",
+    "data_source",
+    "method",
+    "conditions",
+    "task",
+    "metric",
+    "units",
+    "material",
+    "pollutant",
+    "budget",
+    "main_conclusion",
+    "limitations"
+  ]
+}
