@@ -4,11 +4,12 @@
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID | 待提交后回填 |
+| Attempt ID | 175609 |
 | 挑战 | `challenge-1233bebf` |
-| 状态 | 待提交 |
+| 提交时间（北京时间） | 2026-12-22 09:31 |
+| 状态 | 已提交（queued，scoreIsFinal false；返回的 score 0 是排队占位） |
 | 得分 | 待出分 |
-| 查询命令 | `playground status --attempt-id <id> --json` |
+| 查询命令 | `playground status --attempt-id 175609 --json` |
 
 ## 好任务
 
