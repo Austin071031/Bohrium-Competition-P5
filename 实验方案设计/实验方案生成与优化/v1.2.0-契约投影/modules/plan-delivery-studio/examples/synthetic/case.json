@@ -1,0 +1,11 @@
+{
+  "case_id": "SYN-DELIVERY-001",
+  "synthetic": true,
+  "title": "Synthetic recycled-paper abrasion delivery",
+  "output_contract": [
+    "experiment_plan",
+    "schedule_summary",
+    "budget_summary",
+    "risk_summary"
+  ]
+}

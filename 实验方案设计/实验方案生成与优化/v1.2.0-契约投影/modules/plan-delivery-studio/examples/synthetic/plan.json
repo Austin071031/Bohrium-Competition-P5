@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "objective": "Deliver a synthetic within-scenario comparison of one versus three abrasion passes on recycled-paper strip mass change.",
+  "hypotheses": [
+    {"id": "H1", "statement": "Within this synthetic setup, three passes change strip mass relative to one pass; report direction and dispersion without external generalization."}
+  ],
+  "variables": [
+    {"id": "V-PASSES", "name": "abrasion passes", "role": "independent", "value": "1 and 3", "unit": "passes", "measurement": "assigned by randomized strip order", "notes": "Two explicit levels."},
+    {"id": "V-MASS", "name": "conditioned strip mass change", "role": "dependent", "value": "post-pre mass difference", "unit": "mg", "measurement": "same balance after conditioning; mean and dispersion by level", "notes": "No empirical values supplied."},
+    {"id": "V-LOAD", "name": "applied mass", "role": "controlled", "value": 100, "unit": "g", "notes": "Exact synthetic scenario input."}
+  ],
+  "controls": [
+    {"id": "C-BASE", "name": "unabraded baseline strips", "value": 0, "unit": "passes", "notes": "Separates conditioning and handling change from abrasion exposure."}
+  ],
+  "steps": [
+    {"id": "S-PREP", "title": "Prepare and baseline", "description": "Condition strips, record baseline mass, randomize allocation, and reserve unabraded controls.", "duration_minutes": 20, "depends_on": [], "parameters": [{"id": "P-N", "name": "strips per exposed level", "value": 3, "unit": "strips", "notes": "Synthetic task input."}]},
+    {"id": "S-EXPOSE", "title": "Expose strips", "description": "Apply one or three passes under the same confirmed mass; retain baseline strips unabraded.", "duration_minutes": 30, "depends_on": ["S-PREP"], "parameters": [{"id": "P-PASSES", "name": "abrasion levels", "value": "1;3", "unit": "passes", "notes": "Do not add levels."}]},
+    {"id": "S-MEASURE", "title": "Measure and summarize", "description": "Condition and reweigh strips, calculate mass change, and summarize by level with baseline and dispersion.", "duration_minutes": 15, "depends_on": ["S-EXPOSE"], "parameters": [{"id": "P-OUTCOME", "name": "outcome", "value": "post-pre", "unit": "mg", "notes": "Blank values are not measurements."}]}
+  ],
+  "resources": [
+    {"id": "R-STRIPS", "name": "synthetic test strip pack", "quantity": 2, "unit": "pack", "unit_price": 7.50, "currency": "CNY", "notes": "Prospective synthetic scenario price, not a vendor quote."},
+    {"id": "R-TIMER", "name": "supplied timer", "quantity": 1, "unit": "item", "unit_price": 0, "currency": "CNY", "notes": "Zero incremental cost is explicitly supplied."}
+  ],
+  "risks": [
+    {"id": "K-MASS", "description": "Incorrect common mass setting.", "trigger": "Setup differs from the supplied 100 g mass.", "likelihood": "unknown", "impact": "Exposure cannot be reproduced.", "mitigation": "Record the 100 g setting in the setup checklist.", "stop_criterion": "Do not expose strips until the 100 g setting is confirmed.", "diagnostic": "Inspect the setup record and supplied mass.", "contingency": "Pause execution and correct the setting before exposure.", "owner": "equipment operator", "status": "monitored"},
+    {"id": "K-STRIP", "description": "Strip damage outside the test region.", "trigger": "Visible tear or handling damage.", "likelihood": "unknown", "impact": "Mass change may not represent abrasion.", "mitigation": "Handle strips by marked edges.", "stop_criterion": "Flag the affected strip before measurement.", "diagnostic": "Compare handling log and baseline record.", "contingency": "Retain the flag and narrow inference; do not invent a replacement measurement.", "owner": "operator", "status": "monitored"}
+  ],
+  "sources": [
+    {"id": "SRC-TASK", "title": "Synthetic recycled-paper task", "locator": "task.md lines 3-10", "verification_status": "verified", "notes": "Read synthetic scenario only; no external performance claim."}
+  ],
+  "uncertainty": ["No measured mass change is supplied; the plan does not claim an observed material effect."],
+  "change_records": [
+    {"version": "synthetic-draft", "change": "Added an unabraded baseline and explicit exposure dependency.", "reason": "The task requires baseline interpretation and ordered steps.", "effect": "Conditioning/handling effects are separated more clearly; schedule makespan is 65 minutes."}
+  ],
+  "deliverable_bindings": [
+    {"from": "/hypotheses", "to": "/experiment_plan/hypotheses"},
+    {"from": "/variables", "to": "/experiment_plan/variables"},
+    {"from": "/controls", "to": "/experiment_plan/controls"},
+    {"from": "/steps", "to": "/experiment_plan/steps"},
+    {"from": "/resources", "to": "/experiment_plan/resources"},
+    {"from": "/risks", "to": "/risk_summary/risks"}
+  ],
+  "deliverable": {
+    "experiment_plan": {
+      "hypothesis_id": "H1",
+      "comparison": "1 versus 3 passes with unabraded baseline",
+      "replication": "3 strips per exposed level",
+      "outcome": "post-pre conditioned mass in mg; mean and dispersion",
+      "interpretation_limit": "Synthetic scenario only; no external material-performance claim."
+    },
+    "schedule_summary": {"makespan_minutes": 65, "basis": "S-PREP 20 + S-EXPOSE 30 + S-MEASURE 15; relative minutes"},
+    "budget_summary": {"CNY": 15, "basis": "2 packs × 7.50 CNY + one supplied timer at 0 CNY"},
+    "risk_summary": {"precondition": "verify the supplied 100 g setting", "execution_rule": "stop exposure if the setting differs"},
+    "output_contract": ["experiment_plan", "schedule_summary", "budget_summary", "risk_summary"]
+  }
+}
