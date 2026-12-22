@@ -79,6 +79,8 @@
 - 守成：`examples/minimal` 父版本与本版输出逐文件相同，退出码 0，`status: success`。
 - 失败夹具（合成，标注示例）：`output_contract.figure` 为 `{type, value: figure.png}`，输入只有 `current.png` 与 `reference.png` 和 `versions.json`。父版本退出码 2，写出 `edited.svg`，契约里留下整个对象。本版退出码 2，不写 `edited.svg`、不写假 PNG，`output_contract.figure` 为 `figure.png`，并列出两个位图候选和 `versions_json_present`，不选最新文件。
 
+本次提交 attempt **175604**，北京时间 2026-12-22 09:29。`status: submitted`，`scoringState.state: queued`，`scoreIsFinal: false`。返回里的 `score: 0` 是排队占位，不是成绩。包 sha256 `2d0e4d1b60b8f2604fcd78b20ce34095b64d3e43e6678e09283ce13937ff2803`，23 个文件。查询：`playground status --attempt-id 175604 --json`。
+
 ## 平台结果（attempt 158307）
 
 - 查询命令：`playground status --attempt-id 158307 --json`
