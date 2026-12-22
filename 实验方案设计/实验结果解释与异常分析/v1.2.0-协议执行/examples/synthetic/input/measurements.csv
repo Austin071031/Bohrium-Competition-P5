@@ -1,0 +1,13 @@
+sample_id,batch,channel,time_min,response_mV,replicate,device_id,range_max_mV
+C1,B1,ch1,0,10.0,1,SYN-D01,100
+C1,B1,ch1,60,12.0,1,SYN-D01,100
+C2,B1,ch2,0,10.2,2,SYN-D01,100
+C2,B1,ch2,60,12.1,2,SYN-D01,100
+T1,B2,ch1,0,11.0,1,SYN-D01,100
+T1,B2,ch1,60,14.0,1,SYN-D01,100
+T2,B2,ch2,0,11.1,2,SYN-D01,100
+T2,B2,ch2,60,14.2,2,SYN-D01,100
+T3,B2,ch3,0,10.9,3,SYN-D01,100
+T3,B2,ch3,60,13.9,3,SYN-D01,100
+T4,B2,ch4,0,10.0,4,SYN-D01,100
+T4,B2,ch4,60,24.0,4,SYN-D01,100

@@ -1,0 +1,172 @@
+{
+  "case_id": "synthetic-provenance-001",
+  "checks": {
+    "computed_anomalies": [
+      {
+        "batch": "B2",
+        "calculation_status": "robust_z",
+        "channel": "ch4",
+        "deviation": 10.0,
+        "entity": "T4",
+        "observation_id": "T4_60",
+        "robust_z": 67.44897501960841,
+        "rule_id": "R_TREATED_60",
+        "threshold": 3.5
+      }
+    ],
+    "contract_fields": [
+      "trends",
+      "anomalies",
+      "cause_candidates",
+      "verification_steps",
+      "followup_experiments",
+      "hypotheses",
+      "variables",
+      "controls",
+      "parameters",
+      "resources",
+      "time_cost",
+      "risks",
+      "confirmation_items",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ],
+    "coverage": [
+      {
+        "accounted": 12,
+        "basis": "measurements.csv physical rows 2-13 are each represented by exactly one observation.",
+        "expected": 12,
+        "id": "synthetic_measurements",
+        "unit": "readings",
+        "unresolved": []
+      }
+    ],
+    "paired_calculations": [],
+    "source_anchors": [
+      {
+        "actual": "10.0",
+        "detail": "source locator and expected value agree",
+        "label": "C1_0.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "12.0",
+        "detail": "source locator and expected value agree",
+        "label": "C1_60.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "10.2",
+        "detail": "source locator and expected value agree",
+        "label": "C2_0.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "12.1",
+        "detail": "source locator and expected value agree",
+        "label": "C2_60.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "11.0",
+        "detail": "source locator and expected value agree",
+        "label": "T1_0.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "14.0",
+        "detail": "source locator and expected value agree",
+        "label": "T1_60.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "11.1",
+        "detail": "source locator and expected value agree",
+        "label": "T2_0.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "14.2",
+        "detail": "source locator and expected value agree",
+        "label": "T2_60.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "10.9",
+        "detail": "source locator and expected value agree",
+        "label": "T3_0.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "13.9",
+        "detail": "source locator and expected value agree",
+        "label": "T3_60.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "10.0",
+        "detail": "source locator and expected value agree",
+        "label": "T4_0.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "24.0",
+        "detail": "source locator and expected value agree",
+        "label": "T4_60.evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "T4",
+        "detail": "source locator and expected value agree",
+        "label": "T4_60.evidence[1]",
+        "status": "pass"
+      },
+      {
+        "actual": "ch4",
+        "detail": "source locator and expected value agree",
+        "label": "C_DEVICE_CH4.supporting_evidence[1].evidence[0]",
+        "status": "pass"
+      },
+      {
+        "actual": "T4",
+        "detail": "source locator and expected value agree",
+        "label": "C_DEVICE_CH4.supporting_evidence[1].evidence[1]",
+        "status": "pass"
+      }
+    ],
+    "trend_calculations": [
+      {
+        "claim_id": "trend_treatment_T1",
+        "deltas": [
+          3.0
+        ],
+        "observation_ids": [
+          "T1_0",
+          "T1_60"
+        ],
+        "percent_deltas": [
+          27.27272727272727
+        ]
+      },
+      {
+        "claim_id": "trend_control_C1",
+        "deltas": [
+          2.0
+        ],
+        "observation_ids": [
+          "C1_0",
+          "C1_60"
+        ],
+        "percent_deltas": [
+          20.0
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "requested_status": "complete",
+  "scientific_scope": "Mechanical agreement does not establish scientific truth or causation; the Agent remains responsible for reading actual materials and recording limitations.",
+  "status": "pass",
+  "warnings": []
+}
