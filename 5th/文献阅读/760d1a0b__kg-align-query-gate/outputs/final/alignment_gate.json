@@ -1,0 +1,108 @@
+{
+  "policy": "fail_closed_alignment",
+  "merged": [
+    {
+      "decision": "merge_alias",
+      "source_id": "syn-paper-a",
+      "members": [
+        "syn-paper-a::phe",
+        "syn-paper-a::we-studied-photocatalytic-hydrogen-evolution"
+      ],
+      "basis": "abbreviation defined in the same paper paragraph",
+      "paragraph_id": "p1",
+      "quote": "We studied photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets."
+    },
+    {
+      "decision": "merge_alias",
+      "source_id": "syn-paper-a",
+      "members": [
+        "syn-paper-a::xrd",
+        "syn-paper-a::the-tio2-nanosheets-were-characterized-by-x-ray-diffraction"
+      ],
+      "basis": "abbreviation defined in the same paper paragraph",
+      "paragraph_id": "p2",
+      "quote": "The TiO2 nanosheets were characterized by X-ray diffraction (XRD)."
+    },
+    {
+      "decision": "merge_alias",
+      "source_id": "syn-paper-b",
+      "members": [
+        "syn-paper-b::xrd",
+        "syn-paper-b::perovskite-films-were-characterized-by-x-ray-diffraction"
+      ],
+      "basis": "abbreviation defined in the same paper paragraph",
+      "paragraph_id": "p1",
+      "quote": "Perovskite films were characterized by X-ray diffraction (XRD)."
+    },
+    {
+      "decision": "merge_alias",
+      "source_id": "syn-paper-b",
+      "members": [
+        "syn-paper-b::pce",
+        "syn-paper-b::the-power-conversion-efficiency"
+      ],
+      "basis": "abbreviation defined in the same paper paragraph",
+      "paragraph_id": "p2",
+      "quote": "The power conversion efficiency (PCE) of the champion device was 18.2 %."
+    }
+  ],
+  "kept_apart": [
+    {
+      "decision": "kept_apart",
+      "label": "tio2",
+      "source_ids": [
+        "syn-paper-a",
+        "syn-paper-b"
+      ],
+      "entity_ids": [
+        "syn-paper-a::tio2",
+        "syn-paper-b::tio2"
+      ],
+      "reason": "same generic method or material term does not prove the same sample, dataset, or condition"
+    },
+    {
+      "decision": "kept_apart",
+      "label": "xrd",
+      "source_ids": [
+        "syn-paper-a",
+        "syn-paper-b"
+      ],
+      "entity_ids": [
+        "syn-paper-a::xrd",
+        "syn-paper-b::xrd"
+      ],
+      "reason": "same generic method or material term does not prove the same sample, dataset, or condition"
+    },
+    {
+      "decision": "kept_apart",
+      "label": "perovskite",
+      "source_ids": [
+        "syn-paper-a",
+        "syn-paper-b"
+      ],
+      "entity_ids": [
+        "syn-paper-a::perovskite",
+        "syn-paper-b::perovskite"
+      ],
+      "reason": "same generic method or material term does not prove the same sample, dataset, or condition"
+    }
+  ],
+  "rejected_merges": [
+    {
+      "candidate": "tio2",
+      "decision": "reject_cross_paper_merge",
+      "reason": "no shared DOI and no cross-paper identity statement"
+    },
+    {
+      "candidate": "xrd",
+      "decision": "reject_cross_paper_merge",
+      "reason": "no shared DOI and no cross-paper identity statement"
+    },
+    {
+      "candidate": "perovskite",
+      "decision": "reject_cross_paper_merge",
+      "reason": "no shared DOI and no cross-paper identity statement"
+    }
+  ],
+  "numeric_policy": "do not combine values, samples, or conditions across papers"
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "synthetic-kg-align-query-gate-001",
+  "synthetic": true,
+  "doi": "10.0000/synthetic.kg.a",
+  "title": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets",
+  "authors": [
+    "Lin Wei"
+  ],
+  "materials": {
+    "manifest": "corpus-manifest.json",
+    "material": "material.json",
+    "primary": "primary-material.json",
+    "secondary": "secondary-material.json",
+    "secondary_publisher_xml": "secondary-publisher.xml"
+  },
+  "queries": [
+    "What are the title, DOI, and authors of each paper, listed separately?",
+    "Which surface forms appear in both papers but must not be merged?",
+    "Which numeric results does each paper report, and under what conditions?"
+  ],
+  "output_contract": {
+    "required": [
+      "papers",
+      "entities",
+      "relations",
+      "alignment",
+      "queries",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

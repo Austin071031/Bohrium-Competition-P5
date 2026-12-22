@@ -155,6 +155,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | Nanopublication | assertion-source-ledger | 5th/文献阅读/0e8befd4__assertion-source-ledger/skill | 176180 | 上游数据真实性：复合句拆分、逐字引文与原文定位账本（待出分） |
 | 文献阅读 | Nanopublication | assertion-quality-gate | 5th/文献阅读/0e8befd4__assertion-quality-gate/skill | 176181 | 过程质量控制：Q1–Q6 失败即停，过宽句进入 rejected_spans（待出分） |
 | 文献阅读 | Nanopublication | nanopub-export-audit | 5th/文献阅读/0e8befd4__nanopub-export-audit/skill | 176182 | 整合方向：拆分 + 闸门 + JSON-LD/TriG 导出（待出分） |
+| 文献阅读 | 文献知识图谱构建 | kg-source-ledger | 5th/文献阅读/760d1a0b__kg-source-ledger/skill | 176183 | 上游数据真实性：节点与边绑定 source_id、JATS paragraph_id 与原文短引（待出分） |
+| 文献阅读 | 文献知识图谱构建 | kg-align-query-gate | 5th/文献阅读/760d1a0b__kg-align-query-gate/skill | 176185 | 过程质量控制：同篇缩写可合并，跨篇同名术语保持分开，查询须带回证据（待出分） |
+| 文献阅读 | 文献知识图谱构建 | kg-graph-audit | 5th/文献阅读/760d1a0b__kg-graph-audit/skill | 176186 | 整合方向：来源账本 + 对齐闸门 + 定位审计（待出分） |
 
 | 文献阅读 | 文献数据清洗与标准化 | v1.0.0-探针 | `文献阅读/文献数据清洗与标准化/v1.0.0-探针` | 137669 | 能跑通的最小清洗骨架，不加方向检查（得分 69.3333，已出分） |
 | 文献检索 | 最新文献发现与追踪 | v1.0.0-探针 | 文献检索/最新文献发现与追踪/v1.0.0-探针 | 137632 | 本地快照比对与去重，不加方向检查（得分 68，已出分） |

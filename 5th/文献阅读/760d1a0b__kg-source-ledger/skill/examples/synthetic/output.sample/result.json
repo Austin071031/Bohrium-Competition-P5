@@ -1,0 +1,834 @@
+{
+  "case_id": "synthetic-kg-source-ledger-001",
+  "status": "success",
+  "status_reason": "Both papers inventoried; every node and edge carries a paper-local locator.",
+  "papers": [
+    {
+      "source_id": "syn-paper-a",
+      "title": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets",
+      "doi": "10.0000/synthetic.kg.a",
+      "authors": [
+        "Lin Wei"
+      ],
+      "license": "CC-BY-4.0",
+      "metadata_basis": "primary-material.json"
+    },
+    {
+      "source_id": "syn-paper-b",
+      "title": "Synthetic XRD characterization of perovskite films",
+      "doi": "10.0000/synthetic.kg.b",
+      "authors": [
+        "Chen Hao"
+      ],
+      "license": "CC-BY-4.0",
+      "metadata_basis": "secondary-material.json"
+    }
+  ],
+  "entities": [
+    {
+      "id": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "type": "paper",
+      "label": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "metadata",
+      "quote": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets",
+      "voice": "author_metadata",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:doi:10-0000-synthetic-kg-a",
+      "type": "identifier",
+      "label": "10.0000/synthetic.kg.a",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "metadata",
+      "quote": "10.0000/synthetic.kg.a",
+      "voice": "author_metadata",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:author:lin-wei",
+      "type": "researcher",
+      "label": "Lin Wei",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "metadata",
+      "quote": "Lin Wei",
+      "voice": "author_metadata",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:paper:synthetic-xrd-characterization-of-perovs",
+      "type": "paper",
+      "label": "Synthetic XRD characterization of perovskite films",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "metadata",
+      "quote": "Synthetic XRD characterization of perovskite films",
+      "voice": "author_metadata",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:doi:10-0000-synthetic-kg-b",
+      "type": "identifier",
+      "label": "10.0000/synthetic.kg.b",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "metadata",
+      "quote": "10.0000/synthetic.kg.b",
+      "voice": "author_metadata",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:author:chen-hao",
+      "type": "researcher",
+      "label": "Chen Hao",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "metadata",
+      "quote": "Chen Hao",
+      "voice": "author_metadata",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:term:we-studied-photocatalytic-hydrogen-evolu",
+      "type": "method_or_metric",
+      "label": "We studied photocatalytic hydrogen evolution",
+      "aliases": [
+        "PHE"
+      ],
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p1",
+      "quote": "We studied photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:abbr:phe",
+      "type": "abbreviation",
+      "label": "PHE",
+      "expands_to": "We studied photocatalytic hydrogen evolution",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p1",
+      "quote": "…died photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:mention:tio2",
+      "type": "material_or_method",
+      "label": "TiO2",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p1",
+      "quote": "…tocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:mention:phe",
+      "type": "material_or_method",
+      "label": "PHE",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p1",
+      "quote": "…died photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:term:the-tio2-nanosheets-were-characterized-b",
+      "type": "method_or_metric",
+      "label": "The TiO2 nanosheets were characterized by X-ray diffraction",
+      "aliases": [
+        "XRD"
+      ],
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p2",
+      "quote": "The TiO2 nanosheets were characterized by X-ray diffraction (XRD).",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:abbr:xrd",
+      "type": "abbreviation",
+      "label": "XRD",
+      "expands_to": "The TiO2 nanosheets were characterized by X-ray diffraction",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p2",
+      "quote": "…ere characterized by X-ray diffraction (XRD).",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:mention:xrd",
+      "type": "material_or_method",
+      "label": "XRD",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p2",
+      "quote": "…ere characterized by X-ray diffraction (XRD).",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:measure:p3-25-c",
+      "type": "numeric_result",
+      "label": "25 C",
+      "value": "25",
+      "unit": "C",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p3",
+      "quote": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id",
+      "condition_text": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h."
+    },
+    {
+      "id": "syn-paper-a:measure:p3-12-4-mmol-g-h",
+      "type": "numeric_result",
+      "label": "12.4 mmol/g/h",
+      "value": "12.4",
+      "unit": "mmol/g/h",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p3",
+      "quote": "…nlight, the hydrogen evolution rate was 12.4 mmol/g/h.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id",
+      "condition_text": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h."
+    },
+    {
+      "id": "syn-paper-a:mention:perovskite",
+      "type": "material_or_method",
+      "label": "perovskite",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p4",
+      "quote": "Previous reports by Chen Hao described perovskite films, which we do not reuse here.",
+      "voice": "cited_other",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-a:cited:chen-hao",
+      "type": "cited_researcher",
+      "label": "Chen Hao",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p4",
+      "quote": "Previous reports by Chen Hao described perovskite films, which we do not reuse here.",
+      "voice": "cited_other",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:term:perovskite-films-were-characterized-by-x",
+      "type": "method_or_metric",
+      "label": "Perovskite films were characterized by X-ray diffraction",
+      "aliases": [
+        "XRD"
+      ],
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p1",
+      "quote": "Perovskite films were characterized by X-ray diffraction (XRD).",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:abbr:xrd",
+      "type": "abbreviation",
+      "label": "XRD",
+      "expands_to": "Perovskite films were characterized by X-ray diffraction",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p1",
+      "quote": "…ere characterized by X-ray diffraction (XRD).",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:mention:xrd",
+      "type": "material_or_method",
+      "label": "XRD",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p1",
+      "quote": "…ere characterized by X-ray diffraction (XRD).",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:mention:perovskite",
+      "type": "material_or_method",
+      "label": "perovskite",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p1",
+      "quote": "Perovskite films were characterized by X-ray diffraction (XRD).",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:term:the-power-conversion-efficiency",
+      "type": "method_or_metric",
+      "label": "The power conversion efficiency",
+      "aliases": [
+        "PCE"
+      ],
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p2",
+      "quote": "The power conversion efficiency (PCE) of the champion device was 18.2 %.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:abbr:pce",
+      "type": "abbreviation",
+      "label": "PCE",
+      "expands_to": "The power conversion efficiency",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p2",
+      "quote": "The power conversion efficiency (PCE) of the champion device was 18.2 %.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:mention:pce",
+      "type": "material_or_method",
+      "label": "PCE",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p2",
+      "quote": "The power conversion efficiency (PCE) of the champion device was 18.2 %.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    },
+    {
+      "id": "syn-paper-b:measure:p2-18-2",
+      "type": "numeric_result",
+      "label": "18.2 %",
+      "value": "18.2",
+      "unit": "%",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p2",
+      "quote": "…ciency (PCE) of the champion device was 18.2 %.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id",
+      "condition_text": "The power conversion efficiency (PCE) of the champion device was 18.2 %."
+    },
+    {
+      "id": "syn-paper-b:mention:tio2",
+      "type": "material_or_method",
+      "label": "TiO2",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p3",
+      "quote": "TiO2 was used as an electron transport layer in this device stack.",
+      "voice": "author_self",
+      "locator_kind": "jats_paragraph_id"
+    }
+  ],
+  "relations": [
+    {
+      "id": "syn-paper-a:authored_by:syn-paper-a:author:lin-wei",
+      "type": "authored_by",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:author:lin-wei",
+      "direction": "paper_to_researcher",
+      "condition": "listed author of this paper only",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "metadata",
+      "quote": "Lin Wei",
+      "evidence_strength": "metadata"
+    },
+    {
+      "id": "syn-paper-b:authored_by:syn-paper-b:author:chen-hao",
+      "type": "authored_by",
+      "source": "syn-paper-b:paper:synthetic-xrd-characterization-of-perovs",
+      "target": "syn-paper-b:author:chen-hao",
+      "direction": "paper_to_researcher",
+      "condition": "listed author of this paper only",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "metadata",
+      "quote": "Chen Hao",
+      "evidence_strength": "metadata"
+    },
+    {
+      "id": "syn-paper-a:alias:syn-paper-a:abbr:phe:syn-paper-a:term:we-studied-photocatalytic-hydrogen-evolu",
+      "type": "abbreviation_of",
+      "source": "syn-paper-a:abbr:phe",
+      "target": "syn-paper-a:term:we-studied-photocatalytic-hydrogen-evolu",
+      "direction": "abbr_to_full",
+      "condition": "defined in the same paragraph of this paper",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p1",
+      "quote": "We studied photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+      "evidence_strength": "same_paragraph_definition"
+    },
+    {
+      "id": "syn-paper-a:mentions:syn-paper-a:mention:tio2:p1",
+      "type": "used_or_studied",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:mention:tio2",
+      "direction": "paper_to_object",
+      "condition": "stated in this paragraph; sample identity is paper-local",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p1",
+      "quote": "…tocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+      "evidence_strength": "same_paragraph_verb"
+    },
+    {
+      "id": "syn-paper-a:mentions:syn-paper-a:mention:phe:p1",
+      "type": "used_or_studied",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:mention:phe",
+      "direction": "paper_to_object",
+      "condition": "stated in this paragraph; sample identity is paper-local",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p1",
+      "quote": "…died photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+      "evidence_strength": "same_paragraph_verb"
+    },
+    {
+      "id": "syn-paper-a:alias:syn-paper-a:abbr:xrd:syn-paper-a:term:the-tio2-nanosheets-were-characterized-b",
+      "type": "abbreviation_of",
+      "source": "syn-paper-a:abbr:xrd",
+      "target": "syn-paper-a:term:the-tio2-nanosheets-were-characterized-b",
+      "direction": "abbr_to_full",
+      "condition": "defined in the same paragraph of this paper",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p2",
+      "quote": "The TiO2 nanosheets were characterized by X-ray diffraction (XRD).",
+      "evidence_strength": "same_paragraph_definition"
+    },
+    {
+      "id": "syn-paper-a:mentions:syn-paper-a:mention:tio2:p2",
+      "type": "used_or_studied",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:mention:tio2",
+      "direction": "paper_to_object",
+      "condition": "stated in this paragraph; sample identity is paper-local",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p2",
+      "quote": "The TiO2 nanosheets were characterized by X-ray diffraction (XRD).",
+      "evidence_strength": "same_paragraph_verb"
+    },
+    {
+      "id": "syn-paper-a:mentions:syn-paper-a:mention:xrd:p2",
+      "type": "used_or_studied",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:mention:xrd",
+      "direction": "paper_to_object",
+      "condition": "stated in this paragraph; sample identity is paper-local",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p2",
+      "quote": "…ere characterized by X-ray diffraction (XRD).",
+      "evidence_strength": "same_paragraph_verb"
+    },
+    {
+      "id": "syn-paper-a:reports:syn-paper-a:measure:p3-25-c",
+      "type": "reports",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:measure:p3-25-c",
+      "direction": "paper_to_result",
+      "condition": "numeric result kept inside this paper",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p3",
+      "quote": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h.",
+      "evidence_strength": "same_paragraph_number"
+    },
+    {
+      "id": "syn-paper-a:reports:syn-paper-a:measure:p3-12-4-mmol-g-h",
+      "type": "reports",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:measure:p3-12-4-mmol-g-h",
+      "direction": "paper_to_result",
+      "condition": "numeric result kept inside this paper",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p3",
+      "quote": "…nlight, the hydrogen evolution rate was 12.4 mmol/g/h.",
+      "evidence_strength": "same_paragraph_number"
+    },
+    {
+      "id": "syn-paper-a:cites:syn-paper-a:cited:chen-hao",
+      "type": "cites",
+      "source": "syn-paper-a:paper:synthetic-photocatalytic-hydrogen-evolut",
+      "target": "syn-paper-a:cited:chen-hao",
+      "direction": "paper_to_cited_person",
+      "condition": "citation, not authorship of this paper",
+      "source_id": "syn-paper-a",
+      "paragraph_id": "p4",
+      "quote": "Previous reports by Chen Hao described perovskite films, which we do not reuse here.",
+      "evidence_strength": "citation_cue"
+    },
+    {
+      "id": "syn-paper-b:alias:syn-paper-b:abbr:xrd:syn-paper-b:term:perovskite-films-were-characterized-by-x",
+      "type": "abbreviation_of",
+      "source": "syn-paper-b:abbr:xrd",
+      "target": "syn-paper-b:term:perovskite-films-were-characterized-by-x",
+      "direction": "abbr_to_full",
+      "condition": "defined in the same paragraph of this paper",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p1",
+      "quote": "Perovskite films were characterized by X-ray diffraction (XRD).",
+      "evidence_strength": "same_paragraph_definition"
+    },
+    {
+      "id": "syn-paper-b:mentions:syn-paper-b:mention:xrd:p1",
+      "type": "used_or_studied",
+      "source": "syn-paper-b:paper:synthetic-xrd-characterization-of-perovs",
+      "target": "syn-paper-b:mention:xrd",
+      "direction": "paper_to_object",
+      "condition": "stated in this paragraph; sample identity is paper-local",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p1",
+      "quote": "…ere characterized by X-ray diffraction (XRD).",
+      "evidence_strength": "same_paragraph_verb"
+    },
+    {
+      "id": "syn-paper-b:mentions:syn-paper-b:mention:perovskite:p1",
+      "type": "used_or_studied",
+      "source": "syn-paper-b:paper:synthetic-xrd-characterization-of-perovs",
+      "target": "syn-paper-b:mention:perovskite",
+      "direction": "paper_to_object",
+      "condition": "stated in this paragraph; sample identity is paper-local",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p1",
+      "quote": "Perovskite films were characterized by X-ray diffraction (XRD).",
+      "evidence_strength": "same_paragraph_verb"
+    },
+    {
+      "id": "syn-paper-b:alias:syn-paper-b:abbr:pce:syn-paper-b:term:the-power-conversion-efficiency",
+      "type": "abbreviation_of",
+      "source": "syn-paper-b:abbr:pce",
+      "target": "syn-paper-b:term:the-power-conversion-efficiency",
+      "direction": "abbr_to_full",
+      "condition": "defined in the same paragraph of this paper",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p2",
+      "quote": "The power conversion efficiency (PCE) of the champion device was 18.2 %.",
+      "evidence_strength": "same_paragraph_definition"
+    },
+    {
+      "id": "syn-paper-b:reports:syn-paper-b:measure:p2-18-2",
+      "type": "reports",
+      "source": "syn-paper-b:paper:synthetic-xrd-characterization-of-perovs",
+      "target": "syn-paper-b:measure:p2-18-2",
+      "direction": "paper_to_result",
+      "condition": "numeric result kept inside this paper",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p2",
+      "quote": "…ciency (PCE) of the champion device was 18.2 %.",
+      "evidence_strength": "same_paragraph_number"
+    },
+    {
+      "id": "syn-paper-b:mentions:syn-paper-b:mention:tio2:p3",
+      "type": "used_or_studied",
+      "source": "syn-paper-b:paper:synthetic-xrd-characterization-of-perovs",
+      "target": "syn-paper-b:mention:tio2",
+      "direction": "paper_to_object",
+      "condition": "stated in this paragraph; sample identity is paper-local",
+      "source_id": "syn-paper-b",
+      "paragraph_id": "p3",
+      "quote": "TiO2 was used as an electron transport layer in this device stack.",
+      "evidence_strength": "same_paragraph_verb"
+    }
+  ],
+  "alignment": {
+    "policy": "paper_scoped_no_cross_paper_merge",
+    "merged": [],
+    "kept_apart": [
+      {
+        "label": "chen hao",
+        "entity_ids": [
+          "syn-paper-b:author:chen-hao",
+          "syn-paper-a:cited:chen-hao"
+        ],
+        "reason": "same surface form in different papers is not identity"
+      },
+      {
+        "label": "tio2",
+        "entity_ids": [
+          "syn-paper-a:mention:tio2",
+          "syn-paper-b:mention:tio2"
+        ],
+        "reason": "same surface form in different papers is not identity"
+      },
+      {
+        "label": "xrd",
+        "entity_ids": [
+          "syn-paper-a:abbr:xrd",
+          "syn-paper-a:mention:xrd",
+          "syn-paper-b:abbr:xrd",
+          "syn-paper-b:mention:xrd"
+        ],
+        "reason": "same surface form in different papers is not identity"
+      },
+      {
+        "label": "perovskite",
+        "entity_ids": [
+          "syn-paper-a:mention:perovskite",
+          "syn-paper-b:mention:perovskite"
+        ],
+        "reason": "same surface form in different papers is not identity"
+      }
+    ],
+    "note": "This skill records mentions. Cross-paper identity is left unmerged."
+  },
+  "queries": [
+    {
+      "query_id": "q1",
+      "question": "What are the title, DOI, and authors of each paper, listed separately?",
+      "status": "answered",
+      "result": [
+        {
+          "source_id": "syn-paper-a",
+          "title": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets",
+          "doi": "10.0000/synthetic.kg.a",
+          "authors": [
+            "Lin Wei"
+          ]
+        },
+        {
+          "source_id": "syn-paper-b",
+          "title": "Synthetic XRD characterization of perovskite films",
+          "doi": "10.0000/synthetic.kg.b",
+          "authors": [
+            "Chen Hao"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "metadata",
+          "quote": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets"
+        },
+        {
+          "source_id": "syn-paper-b",
+          "paragraph_id": "metadata",
+          "quote": "Synthetic XRD characterization of perovskite films"
+        }
+      ],
+      "undetermined": []
+    },
+    {
+      "query_id": "q2",
+      "question": "Which surface forms appear in both papers but must not be merged?",
+      "status": "answered",
+      "result": [
+        {
+          "label": "chen hao",
+          "source_ids": [
+            "syn-paper-a",
+            "syn-paper-b"
+          ],
+          "decision": "kept_apart"
+        },
+        {
+          "label": "perovskite",
+          "source_ids": [
+            "syn-paper-a",
+            "syn-paper-b"
+          ],
+          "decision": "kept_apart"
+        },
+        {
+          "label": "tio2",
+          "source_ids": [
+            "syn-paper-a",
+            "syn-paper-b"
+          ],
+          "decision": "kept_apart"
+        },
+        {
+          "label": "xrd",
+          "source_ids": [
+            "syn-paper-a",
+            "syn-paper-b"
+          ],
+          "decision": "kept_apart"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "syn-paper-b",
+          "paragraph_id": "metadata",
+          "quote": "Chen Hao"
+        },
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "p1",
+          "quote": "…tocatalytic hydrogen evolution (PHE) on TiO2 nanosheets."
+        },
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "p2",
+          "quote": "…ere characterized by X-ray diffraction (XRD)."
+        },
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "p2",
+          "quote": "…ere characterized by X-ray diffraction (XRD)."
+        },
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "p4",
+          "quote": "Previous reports by Chen Hao described perovskite films, which we do not reuse here."
+        },
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "p4",
+          "quote": "Previous reports by Chen Hao described perovskite films, which we do not reuse here."
+        },
+        {
+          "source_id": "syn-paper-b",
+          "paragraph_id": "p1",
+          "quote": "…ere characterized by X-ray diffraction (XRD)."
+        },
+        {
+          "source_id": "syn-paper-b",
+          "paragraph_id": "p1",
+          "quote": "…ere characterized by X-ray diffraction (XRD)."
+        },
+        {
+          "source_id": "syn-paper-b",
+          "paragraph_id": "p1",
+          "quote": "Perovskite films were characterized by X-ray diffraction (XRD)."
+        },
+        {
+          "source_id": "syn-paper-b",
+          "paragraph_id": "p3",
+          "quote": "TiO2 was used as an electron transport layer in this device stack."
+        }
+      ],
+      "undetermined": []
+    },
+    {
+      "query_id": "q3",
+      "question": "Which numeric results does each paper report, and under what conditions?",
+      "status": "answered",
+      "result": [
+        {
+          "source_id": "syn-paper-a",
+          "label": "25 C",
+          "paragraph_id": "p3",
+          "condition_text": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h."
+        },
+        {
+          "source_id": "syn-paper-a",
+          "label": "12.4 mmol/g/h",
+          "paragraph_id": "p3",
+          "condition_text": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h."
+        },
+        {
+          "source_id": "syn-paper-b",
+          "label": "18.2 %",
+          "paragraph_id": "p2",
+          "condition_text": "The power conversion efficiency (PCE) of the champion device was 18.2 %."
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "p3",
+          "quote": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h."
+        },
+        {
+          "source_id": "syn-paper-a",
+          "paragraph_id": "p3",
+          "quote": "…nlight, the hydrogen evolution rate was 12.4 mmol/g/h."
+        },
+        {
+          "source_id": "syn-paper-b",
+          "paragraph_id": "p2",
+          "quote": "…ciency (PCE) of the champion device was 18.2 %."
+        }
+      ],
+      "undetermined": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "syn-paper-a",
+      "doi": "10.0000/synthetic.kg.a",
+      "files": {
+        "manifest": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/corpus-manifest.json",
+        "material": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/material.json",
+        "primary": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/primary-material.json",
+        "secondary": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/secondary-material.json",
+        "xml": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/secondary-publisher.xml"
+      }
+    },
+    {
+      "source_id": "syn-paper-b",
+      "doi": "10.0000/synthetic.kg.b",
+      "files": {
+        "manifest": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/corpus-manifest.json",
+        "material": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/material.json",
+        "primary": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/primary-material.json",
+        "secondary": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/secondary-material.json",
+        "xml": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/760d1a0b__kg-source-ledger/inputs/secondary-publisher.xml"
+      }
+    }
+  ],
+  "uncertainty": [
+    "Root DOI/title/authors on material.json belong to the first paper only.",
+    "Root DOI/title/authors on case.json belong to the first paper only.",
+    "secondary-publisher.xml is a check file for the second paper, not a third paper.",
+    "extra text file observed: README.md",
+    "Locations are organizer JATS paragraph IDs, not PDF page numbers.",
+    "Mechanical extraction is incomplete relative to a full named-entity model."
+  ],
+  "change_records": [
+    {
+      "action": "ledger_built",
+      "detail": "26 entities, 17 relations"
+    }
+  ],
+  "limits": [
+    "No cross-paper merge is performed.",
+    "No PDF page numbers are invented.",
+    "Numeric results are not combined across papers."
+  ],
+  "artifacts": [
+    "result.json",
+    "source_ledger.json",
+    "graph.json"
+  ],
+  "output_contract": {
+    "required": [
+      "papers",
+      "entities",
+      "relations",
+      "alignment",
+      "queries",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  },
+  "xml_check": {
+    "present": true,
+    "matches": [
+      "syn-paper-b:p1",
+      "syn-paper-b:p2",
+      "syn-paper-b:p3",
+      "syn-paper-b:p4"
+    ],
+    "mismatches": [
+      {
+        "source_id": "syn-paper-a",
+        "paragraph_id": "p1",
+        "json_text": "We studied photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets.",
+        "xml_text": "Perovskite films were characterized by X-ray diffraction (XRD)."
+      },
+      {
+        "source_id": "syn-paper-a",
+        "paragraph_id": "p2",
+        "json_text": "The TiO2 nanosheets were characterized by X-ray diffraction (XRD).",
+        "xml_text": "The power conversion efficiency (PCE) of the champion device was 18.2 %."
+      },
+      {
+        "source_id": "syn-paper-a",
+        "paragraph_id": "p3",
+        "json_text": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h.",
+        "xml_text": "TiO2 was used as an electron transport layer in this device stack."
+      },
+      {
+        "source_id": "syn-paper-a",
+        "paragraph_id": "p4",
+        "json_text": "Previous reports by Chen Hao described perovskite films, which we do not reuse here.",
+        "xml_text": "Sample identity and synthesis conditions differ from other TiO2 studies."
+      }
+    ]
+  },
+  "reading_result": {
+    "entities": 26,
+    "relations": 17,
+    "queries": 3
+  }
+}

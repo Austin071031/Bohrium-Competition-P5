@@ -1,0 +1,23 @@
+{
+  "papers": [
+    {
+      "source_id": "syn-paper-a",
+      "doi": "10.0000/synthetic.kg.a",
+      "authors": [
+        "Lin Wei"
+      ],
+      "title": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "syn-paper-b",
+      "doi": "10.0000/synthetic.kg.b",
+      "authors": [
+        "Chen Hao"
+      ],
+      "title": "Synthetic XRD characterization of perovskite films",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "bundle": "kg-graph-audit"
+}

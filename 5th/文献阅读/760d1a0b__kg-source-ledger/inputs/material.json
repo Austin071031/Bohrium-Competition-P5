@@ -1,0 +1,60 @@
+{
+  "doi": "10.0000/synthetic.kg.a",
+  "title": "Synthetic photocatalytic hydrogen evolution on TiO2 nanosheets",
+  "authors": [
+    "Lin Wei"
+  ],
+  "papers": [
+    {
+      "source_id": "syn-paper-a",
+      "paragraphs": [
+        {
+          "paragraph_id": "p1",
+          "section": "Abstract",
+          "text": "We studied photocatalytic hydrogen evolution (PHE) on TiO2 nanosheets."
+        },
+        {
+          "paragraph_id": "p2",
+          "section": "Methods",
+          "text": "The TiO2 nanosheets were characterized by X-ray diffraction (XRD)."
+        },
+        {
+          "paragraph_id": "p3",
+          "section": "Results",
+          "text": "Under 25 C and simulated sunlight, the hydrogen evolution rate was 12.4 mmol/g/h."
+        },
+        {
+          "paragraph_id": "p4",
+          "section": "Discussion",
+          "text": "Previous reports by Chen Hao described perovskite films, which we do not reuse here."
+        }
+      ]
+    },
+    {
+      "source_id": "syn-paper-b",
+      "paragraphs": [
+        {
+          "paragraph_id": "p1",
+          "section": "Abstract",
+          "text": "Perovskite films were characterized by X-ray diffraction (XRD)."
+        },
+        {
+          "paragraph_id": "p2",
+          "section": "Results",
+          "text": "The power conversion efficiency (PCE) of the champion device was 18.2 %."
+        },
+        {
+          "paragraph_id": "p3",
+          "section": "Methods",
+          "text": "TiO2 was used as an electron transport layer in this device stack."
+        },
+        {
+          "paragraph_id": "p4",
+          "section": "Discussion",
+          "text": "Sample identity and synthesis conditions differ from other TiO2 studies."
+        }
+      ]
+    }
+  ],
+  "bundle": "kg-source-ledger"
+}
