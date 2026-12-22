@@ -11,6 +11,7 @@
 | v1.0.0-资源证据核验 | v1.0.0-资源证据核验 | 168661 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 85.6667 | 上游证据真实性、资源合同匹配、样本/成本/时间复算与版本链 |
 | v1.0.0-风险门控修订 | v1.0.0-风险门控修订 | 168662 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 83 | 下游有限参数域、风险门控、异常恢复与相邻版本重评 |
 | v1.1.0-结论一致性 | v1.1.0-结论一致性 | 174158 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 78.3333 | 单点结果正确性：未解决维度/资源禁止 go，契约投影与审查决定一致 |
+| v1.2.0-参数域溯源 | v1.2.0-参数域溯源 | 175635 | submitted；queued；scoreIsFinal=false | 待出分 | 单点结果可核验性：参数值与有限域双 JSON Pointer 绑定及 Decimal 独立复算 |
 
 ## 榜单
 
@@ -21,7 +22,7 @@
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 0 |
+| 待出分次数 | 1 |
 | 最高终分 | 85.6667 |
 | 榜单分 | 85.67 |
 | rank | 3 |

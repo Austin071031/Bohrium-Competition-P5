@@ -55,4 +55,5 @@ Agent 沿用父版的 `prepare → 实际材料审查 → finalize` 流程，保
 - 包自检：dry-run 后删除重复 `results/`、`logs/`，替换占位 reproduce 与待独立表征项；21 个包文件均为 UTF-8 文本，主 Skill 资源 9 个、61,470 字节；JSON、Python 编译、无符号链接、native/raw 轨迹逐字节一致均通过。`src/reproduce.py` 实际回归退出 0（守成 0、错误参数通过 1）。
 - 清洗 bundle：33,273 字节，SHA-256 `12d156f93a67be6a691f9564aad32408b4bb77208d7132d75454d4e649b190a8`。
 - 已推送版本内容 commit：`6fe1b7d3f2f7036c9e87c238075dc4546a78ccf3`（变基后）；本登记行随后单独提交。
+- Playground attempt：175635；首次提交返回 `submitted/queued`，本题额度 4/5；未重复提交、未轮询成绩。
 - 本地合成测试不代表隐藏案例表现；正式结果由平台三案例、三次重复运行产生。
