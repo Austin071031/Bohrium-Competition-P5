@@ -9,10 +9,22 @@
 | 父版 | v1.3.0（attempt 163322，预检失败未出分）；实际出分最高 v1.2.0（attempt 161836，74 分） |
 | 挑战 ID | `challenge-c6011c12` |
 | 提交时间（北京时间） | 2026-12-16 16:35 |
-| 提交时状态 | `submitted`；`scoringState.state: evaluating`（已入站评测中） |
-| 得分 | 待出分 |
+| 提交时状态 | `submitted`；入站后评测（提交时 `evaluating`） |
+| 得分 | **75.25**（已出分，`scored` / `final`，`scoreIsFinal: true`；出分时间 2026-12-16 17:23 北京时间） |
 | 包 | `build/final-v140.zip`；bundle 25 条目 / 2,188,669 字节，sha256 `9e8f6417c49d85e412fa111f24dd774bdeb2a9e184c6c7a42bc4e27cfdf61eda`；技能载荷 13 个纯文本文件 / 175,125 字节；`native_trace/native_trace.jsonl` 恰好一份；配额 4/5 |
 | 查询命令 | `playground status --attempt-id 166365 --json` |
+
+<!-- platform-verbatim attempt=166365 -->
+- 查询时间：2026-12-22 09:13（北京时间）
+- status：scored；score：75.25；outcome：partial
+- resultsJson.harbor_status：scored；resultsJson.non_scored_subtype：无此字段
+- resultsJson.harbor_score：75.25；harbor_reward：0.7525；harbor_errors：0
+- scoringState.scoreIsFinal：true；scoringState.state：final
+- scoringDetails.summary：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+- execLog：无
+- 出分时间（北京时间）：2026-12-16 17:23（updatedAt 2026-12-16T09:23:48+00:00）
+- 提交时间（北京时间）：2026-12-16 16:35（createdAt 2026-12-16T08:35:43+00:00）
+<!-- /platform-verbatim attempt=166365 -->
 
 ### 父版 v1.3.0 预检失败原因（已在本版修复）
 
