@@ -1,0 +1,27 @@
+{
+  "candidate_count": 12,
+  "case_id": "synthetic-coating-drying-001",
+  "checks": [
+    "actual input files read and hashed",
+    "partial result written before validation",
+    "finite Cartesian product within hard cap",
+    "observation settings and response units verified",
+    "nonnegative costs and valid normalization verified",
+    "evidence JSON Pointers/line anchors verified against actual files",
+    "all remaining candidates scored deterministically",
+    "strict batch cost/minute budgets checked",
+    "all original output_contract fields populated",
+    "stopping state reviewed even when next_batch is empty"
+  ],
+  "contract_fields": [
+    "experiment_plan",
+    "evidence_and_risks",
+    "confirmation_items"
+  ],
+  "errors": [],
+  "finalized": true,
+  "remaining_candidate_count": 9,
+  "status": "complete",
+  "synthetic": true,
+  "valid": true
+}

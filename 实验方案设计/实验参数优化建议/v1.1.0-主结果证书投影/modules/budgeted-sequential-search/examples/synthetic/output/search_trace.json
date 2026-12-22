@@ -1,0 +1,389 @@
+{
+  "case_id": "synthetic-coating-drying-001",
+  "current_round": {
+    "candidate_count_before_exclusions": 12,
+    "excluded_evaluated_settings": 3,
+    "round": 2,
+    "scored_candidates": [
+      {
+        "acquisition": 0.651008908929,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":1,\"temperature_c\":70}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.235702260396,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.558333333333,
+          "residual_solvent_pct": 0.69231884058
+        },
+        "parameters": {
+          "airflow_m_s": 1,
+          "temperature_c": 70
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.233333333333
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 3.076811594203
+          }
+        },
+        "predicted_utility": 0.638724637681,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.649422943674,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":1.5,\"temperature_c\":50}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.424918292799,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.554678362573,
+          "residual_solvent_pct": 0.654269005848
+        },
+        "parameters": {
+          "airflow_m_s": 1.5,
+          "temperature_c": 50
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.218713450292
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 3.45730994152
+          }
+        },
+        "predicted_utility": 0.614432748538,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.644474066104,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":0.5,\"temperature_c\":70}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.424918292799,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.614516129032,
+          "residual_solvent_pct": 0.606129032258
+        },
+        "parameters": {
+          "airflow_m_s": 0.5,
+          "temperature_c": 70
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.458064516129
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 3.938709677419
+          }
+        },
+        "predicted_utility": 0.609483870968,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.64312928277,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":1.5,\"temperature_c\":40}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.589255650989,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.610465116279,
+          "residual_solvent_pct": 0.573720930233
+        },
+        "parameters": {
+          "airflow_m_s": 1.5,
+          "temperature_c": 40
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.441860465116
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 4.262790697674
+          }
+        },
+        "predicted_utility": 0.588418604651,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.636441574618,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":1.5,\"temperature_c\":60}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.235702260396,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.455617977528,
+          "residual_solvent_pct": 0.736516853933
+        },
+        "parameters": {
+          "airflow_m_s": 1.5,
+          "temperature_c": 60
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 2.822471910112
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 2.634831460674
+          }
+        },
+        "predicted_utility": 0.624157303371,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.626204606677,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":1,\"temperature_c\":50}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.235702260396,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.642190775681,
+          "residual_solvent_pct": 0.595073375262
+        },
+        "parameters": {
+          "airflow_m_s": 1,
+          "temperature_c": 50
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.568763102725
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 4.049266247379
+          }
+        },
+        "predicted_utility": 0.61392033543,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.616915917361,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":0.5,\"temperature_c\":60}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.353553390593,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.661188811189,
+          "residual_solvent_pct": 0.543356643357
+        },
+        "parameters": {
+          "airflow_m_s": 0.5,
+          "temperature_c": 60
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.644755244755
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 4.566433566434
+          }
+        },
+        "predicted_utility": 0.59048951049,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.56288030758,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":1,\"temperature_c\":40}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.353553390593,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.721453900709,
+          "residual_solvent_pct": 0.413120567376
+        },
+        "parameters": {
+          "airflow_m_s": 1,
+          "temperature_c": 40
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 3.885815602837
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 5.868794326241
+          }
+        },
+        "predicted_utility": 0.536453900709,
+        "record_type": "prediction_not_measurement"
+      },
+      {
+        "acquisition": 0.517839826803,
+        "already_evaluated": false,
+        "candidate_key": "{\"airflow_m_s\":0.5,\"temperature_c\":50}",
+        "cost_fraction": 0.2,
+        "nearest_normalized_distance": 0.235702260396,
+        "normalized_response_scores": {
+          "adhesion_mpa": 0.772222222222,
+          "residual_solvent_pct": 0.327777777778
+        },
+        "parameters": {
+          "airflow_m_s": 0.5,
+          "temperature_c": 50
+        },
+        "predicted_responses": {
+          "adhesion_mpa": {
+            "record_type": "prediction",
+            "unit": "MPa",
+            "value": 4.088888888889
+          },
+          "residual_solvent_pct": {
+            "record_type": "prediction",
+            "unit": "% w/w",
+            "value": 6.722222222222
+          }
+        },
+        "predicted_utility": 0.505555555556,
+        "record_type": "prediction_not_measurement"
+      }
+    ],
+    "selection_events": [
+      {
+        "base_acquisition": 0.651008908929,
+        "candidate_key": "{\"airflow_m_s\":1,\"temperature_c\":70}",
+        "diversity_adjusted_acquisition": 0.651008908929,
+        "diversity_penalty": 0,
+        "event": "selected",
+        "nearest_selected_distance": null,
+        "slot": 1
+      },
+      {
+        "base_acquisition": 0.64312928277,
+        "candidate_key": "{\"airflow_m_s\":1.5,\"temperature_c\":40}",
+        "diversity_adjusted_acquisition": 0.622186224274,
+        "diversity_penalty": 0.020943058496,
+        "event": "selected",
+        "nearest_selected_distance": 0.790569415042,
+        "slot": 2
+      }
+    ],
+    "stop_decision": {
+      "best_measured_utility": 0.664,
+      "reasons": [],
+      "should_stop": false,
+      "target_reached": false
+    }
+  },
+  "historical_observations": [
+    {
+      "cost": 10,
+      "evidence_ids": [
+        "synthetic-history"
+      ],
+      "id": "SYN-H1",
+      "measured_utility": 0.448,
+      "minutes": 30,
+      "parameters": {
+        "airflow_m_s": 0.5,
+        "temperature_c": 40
+      },
+      "record_type": "historical_measured_observation",
+      "responses": {
+        "adhesion_mpa": {
+          "unit": "MPa",
+          "value": 4.4
+        },
+        "residual_solvent_pct": {
+          "unit": "% w/w",
+          "value": 8.2
+        }
+      },
+      "round": 0
+    },
+    {
+      "cost": 10,
+      "evidence_ids": [
+        "synthetic-history"
+      ],
+      "id": "SYN-H2",
+      "measured_utility": 0.664,
+      "minutes": 30,
+      "parameters": {
+        "airflow_m_s": 1,
+        "temperature_c": 60
+      },
+      "record_type": "historical_measured_observation",
+      "responses": {
+        "adhesion_mpa": {
+          "unit": "MPa",
+          "value": 3.5
+        },
+        "residual_solvent_pct": {
+          "unit": "% w/w",
+          "value": 3.1
+        }
+      },
+      "round": 0
+    },
+    {
+      "cost": 10,
+      "evidence_ids": [
+        "synthetic-history"
+      ],
+      "id": "SYN-H3",
+      "measured_utility": 0.62,
+      "minutes": 30,
+      "parameters": {
+        "airflow_m_s": 1.5,
+        "temperature_c": 70
+      },
+      "record_type": "historical_measured_observation",
+      "responses": {
+        "adhesion_mpa": {
+          "unit": "MPa",
+          "value": 2.4
+        },
+        "residual_solvent_pct": {
+          "unit": "% w/w",
+          "value": 2
+        }
+      },
+      "round": 0
+    }
+  ],
+  "previous_rounds": [
+    {
+      "cost": 30,
+      "decision": "Start round 1 with the remaining finite-domain candidates; no prediction is treated as measured.",
+      "minutes": 90,
+      "observation_ids": [
+        "SYN-H1",
+        "SYN-H2",
+        "SYN-H3"
+      ],
+      "record_type": "synthetic_historical_round",
+      "round": 0
+    }
+  ],
+  "synthetic": true
+}

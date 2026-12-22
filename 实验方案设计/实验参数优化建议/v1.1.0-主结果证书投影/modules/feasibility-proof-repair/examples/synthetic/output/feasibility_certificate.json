@@ -1,0 +1,418 @@
+{
+  "arithmetic": {
+    "context_precision": 500,
+    "float_used": false,
+    "type": "Decimal"
+  },
+  "case_id": "synthetic-ec02b694-feasibility-001",
+  "parameter_domains": [
+    {
+      "evidence": [
+        "C-DOM-TEMP"
+      ],
+      "id": "temperature_C",
+      "kind": "numeric",
+      "max": "65",
+      "max_inclusive": true,
+      "min": "50",
+      "min_inclusive": true,
+      "origin": "50",
+      "step": "1",
+      "unit": "degC"
+    },
+    {
+      "evidence": [
+        "C-DOM-FLOW"
+      ],
+      "id": "flow_mL_min",
+      "kind": "numeric",
+      "max": "10",
+      "max_inclusive": true,
+      "min": "5",
+      "min_inclusive": true,
+      "origin": "5",
+      "step": "1",
+      "unit": "mL/min"
+    },
+    {
+      "allowed": [
+        "A",
+        "B"
+      ],
+      "evidence": [
+        "C-DOM-MIXER"
+      ],
+      "id": "mixer_head",
+      "kind": "enum",
+      "unit": "1"
+    }
+  ],
+  "plan_evaluations": [
+    {
+      "budget_checks": [
+        {
+          "actual": "149.00",
+          "budget_id": "total_cost",
+          "limit": "200.00",
+          "status": "pass",
+          "unit": "SYN"
+        },
+        {
+          "actual": "265",
+          "budget_id": "total_minutes",
+          "limit": "300",
+          "status": "pass",
+          "unit": "min"
+        },
+        {
+          "actual": "4",
+          "budget_id": "quantity:blend_run",
+          "limit": "4",
+          "status": "pass",
+          "unit": "run"
+        },
+        {
+          "actual": "8",
+          "budget_id": "quantity:reference_tile",
+          "limit": "10",
+          "status": "pass",
+          "unit": "tile"
+        }
+      ],
+      "currency": "SYN",
+      "linear_checks": [
+        {
+          "constraint_id": "synthetic_thermal_interlock",
+          "lhs": "106.0",
+          "reason": "linear constraint violated",
+          "rhs": "90",
+          "sense": "<=",
+          "signed_lhs_minus_rhs": "16.0",
+          "status": "fail",
+          "unit": "load_unit"
+        }
+      ],
+      "plan_id": "v1",
+      "reasons": [
+        "scalar:temperature_C:above inclusive maximum 65",
+        "linear:synthetic_thermal_interlock:106.0<=90 load_unit"
+      ],
+      "resource_breakdown": [
+        {
+          "applied_setup_cost": "25.00",
+          "extended_cost": "97.00",
+          "minutes": "180",
+          "quantity": "4",
+          "resource_id": "blend_run",
+          "unit": "run",
+          "unit_cost": "18.00"
+        },
+        {
+          "applied_setup_cost": "0.00",
+          "extended_cost": "52.00",
+          "minutes": "80",
+          "quantity": "8",
+          "resource_id": "reference_tile",
+          "unit": "tile",
+          "unit_cost": "6.50"
+        }
+      ],
+      "scalar_checks": [
+        {
+          "parameter_id": "temperature_C",
+          "reason": "above inclusive maximum 65",
+          "status": "fail",
+          "unit": "degC",
+          "value": "70"
+        },
+        {
+          "parameter_id": "flow_mL_min",
+          "reason": "within certified scalar domain",
+          "status": "pass",
+          "unit": "mL/min",
+          "value": "10"
+        },
+        {
+          "parameter_id": "mixer_head",
+          "reason": "allowed value",
+          "status": "pass",
+          "unit": "1",
+          "value": "A"
+        }
+      ],
+      "state": "infeasible",
+      "total_cost": "149.00",
+      "total_minutes": "265",
+      "unknowns": [],
+      "version": "1.0"
+    },
+    {
+      "budget_checks": [
+        {
+          "actual": "149.00",
+          "budget_id": "total_cost",
+          "limit": "200.00",
+          "status": "pass",
+          "unit": "SYN"
+        },
+        {
+          "actual": "265",
+          "budget_id": "total_minutes",
+          "limit": "300",
+          "status": "pass",
+          "unit": "min"
+        },
+        {
+          "actual": "4",
+          "budget_id": "quantity:blend_run",
+          "limit": "4",
+          "status": "pass",
+          "unit": "run"
+        },
+        {
+          "actual": "8",
+          "budget_id": "quantity:reference_tile",
+          "limit": "10",
+          "status": "pass",
+          "unit": "tile"
+        }
+      ],
+      "currency": "SYN",
+      "linear_checks": [
+        {
+          "constraint_id": "synthetic_thermal_interlock",
+          "lhs": "99.6",
+          "reason": "linear constraint violated",
+          "rhs": "90",
+          "sense": "<=",
+          "signed_lhs_minus_rhs": "9.6",
+          "status": "fail",
+          "unit": "load_unit"
+        }
+      ],
+      "plan_id": "v2",
+      "reasons": [
+        "linear:synthetic_thermal_interlock:99.6<=90 load_unit"
+      ],
+      "resource_breakdown": [
+        {
+          "applied_setup_cost": "25.00",
+          "extended_cost": "97.00",
+          "minutes": "180",
+          "quantity": "4",
+          "resource_id": "blend_run",
+          "unit": "run",
+          "unit_cost": "18.00"
+        },
+        {
+          "applied_setup_cost": "0.00",
+          "extended_cost": "52.00",
+          "minutes": "80",
+          "quantity": "8",
+          "resource_id": "reference_tile",
+          "unit": "tile",
+          "unit_cost": "6.50"
+        }
+      ],
+      "scalar_checks": [
+        {
+          "parameter_id": "temperature_C",
+          "reason": "within certified scalar domain",
+          "status": "pass",
+          "unit": "degC",
+          "value": "62"
+        },
+        {
+          "parameter_id": "flow_mL_min",
+          "reason": "within certified scalar domain",
+          "status": "pass",
+          "unit": "mL/min",
+          "value": "10"
+        },
+        {
+          "parameter_id": "mixer_head",
+          "reason": "allowed value",
+          "status": "pass",
+          "unit": "1",
+          "value": "A"
+        }
+      ],
+      "state": "infeasible",
+      "total_cost": "149.00",
+      "total_minutes": "265",
+      "unknowns": [],
+      "version": "2.0"
+    },
+    {
+      "budget_checks": [
+        {
+          "actual": "118.00",
+          "budget_id": "total_cost",
+          "limit": "200.00",
+          "status": "pass",
+          "unit": "SYN"
+        },
+        {
+          "actual": "200",
+          "budget_id": "total_minutes",
+          "limit": "300",
+          "status": "pass",
+          "unit": "min"
+        },
+        {
+          "actual": "3",
+          "budget_id": "quantity:blend_run",
+          "limit": "4",
+          "status": "pass",
+          "unit": "run"
+        },
+        {
+          "actual": "6",
+          "budget_id": "quantity:reference_tile",
+          "limit": "10",
+          "status": "pass",
+          "unit": "tile"
+        }
+      ],
+      "currency": "SYN",
+      "linear_checks": [
+        {
+          "constraint_id": "synthetic_thermal_interlock",
+          "lhs": "89.6",
+          "reason": "linear constraint satisfied",
+          "rhs": "90",
+          "sense": "<=",
+          "signed_lhs_minus_rhs": "-0.4",
+          "status": "pass",
+          "unit": "load_unit"
+        }
+      ],
+      "plan_id": "v3",
+      "reasons": [
+        "all scalar domains, linear constraints, and resource budgets pass"
+      ],
+      "resource_breakdown": [
+        {
+          "applied_setup_cost": "25.00",
+          "extended_cost": "79.00",
+          "minutes": "135",
+          "quantity": "3",
+          "resource_id": "blend_run",
+          "unit": "run",
+          "unit_cost": "18.00"
+        },
+        {
+          "applied_setup_cost": "0.00",
+          "extended_cost": "39.00",
+          "minutes": "60",
+          "quantity": "6",
+          "resource_id": "reference_tile",
+          "unit": "tile",
+          "unit_cost": "6.50"
+        }
+      ],
+      "scalar_checks": [
+        {
+          "parameter_id": "temperature_C",
+          "reason": "within certified scalar domain",
+          "status": "pass",
+          "unit": "degC",
+          "value": "62"
+        },
+        {
+          "parameter_id": "flow_mL_min",
+          "reason": "within certified scalar domain",
+          "status": "pass",
+          "unit": "mL/min",
+          "value": "8"
+        },
+        {
+          "parameter_id": "mixer_head",
+          "reason": "allowed value",
+          "status": "pass",
+          "unit": "1",
+          "value": "B"
+        }
+      ],
+      "state": "feasible",
+      "total_cost": "118.00",
+      "total_minutes": "200",
+      "unknowns": [],
+      "version": "3.0"
+    }
+  ],
+  "repair_policy": "proposed_not_adopted; cross constraints rechecked separately",
+  "repairs": [
+    {
+      "cross_constraint_recheck": {
+        "checks": [
+          {
+            "constraint_id": "synthetic_thermal_interlock",
+            "lhs": "102.0",
+            "reason": "linear constraint violated",
+            "rhs": "90",
+            "sense": "<=",
+            "signed_lhs_minus_rhs": "12.0",
+            "status": "fail",
+            "unit": "load_unit"
+          }
+        ],
+        "note": "single-parameter what-if only; not adopted and not a new selected plan",
+        "state": "infeasible"
+      },
+      "current_value": "70",
+      "distance": "5",
+      "parameter_id": "temperature_C",
+      "plan_id": "v1",
+      "proposed_value": "65",
+      "scalar_domain_certified": true,
+      "status": "proposed_not_adopted",
+      "unit": "degC"
+    }
+  ],
+  "requested_selected_plan": "v3",
+  "scientific_no_feasible_solution": false,
+  "selected_plan": "v3",
+  "synthetic": true,
+  "version_comparisons": [
+    {
+      "computed_parameter_changes": {
+        "temperature_C": {
+          "from": "70",
+          "to": "62",
+          "unit": "degC"
+        }
+      },
+      "cost_change": "0.00",
+      "declared_parameter_changes_match": true,
+      "from_plan": "v1",
+      "from_state": "infeasible",
+      "minutes_change": "0",
+      "reason": "Scalar-domain correction only; flow remains 10 mL/min.",
+      "to_plan": "v2",
+      "to_state": "infeasible"
+    },
+    {
+      "computed_parameter_changes": {
+        "flow_mL_min": {
+          "from": "10",
+          "to": "8",
+          "unit": "mL/min"
+        },
+        "mixer_head": {
+          "from": "A",
+          "to": "B",
+          "unit": "1"
+        }
+      },
+      "cost_change": "-31.00",
+      "declared_parameter_changes_match": true,
+      "from_plan": "v2",
+      "from_state": "infeasible",
+      "minutes_change": "-65",
+      "reason": "Interlock-load reduction and declared mixer-head change.",
+      "to_plan": "v3",
+      "to_state": "feasible"
+    }
+  ]
+}

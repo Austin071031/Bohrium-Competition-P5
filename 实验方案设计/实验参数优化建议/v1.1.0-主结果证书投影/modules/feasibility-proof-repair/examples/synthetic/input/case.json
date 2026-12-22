@@ -1,0 +1,62 @@
+{
+  "case_id": "synthetic-ec02b694-feasibility-001",
+  "synthetic": true,
+  "scenario": "SYNTHETIC ONLY: a fictional benign bench-scale colorant blending study; not a real laboratory protocol, vendor quotation, safety approval, or measured result.",
+  "output_contract": {
+    "optimization_summary": {"shape": "object", "required": true},
+    "parameters": {"shape": "array", "required": true},
+    "response_metrics": {"shape": "array", "required": true},
+    "search_strategy": {"shape": "object", "required": true},
+    "cost": {"shape": "object", "required": true},
+    "controls": {"shape": "array", "required": true},
+    "resources": {"shape": "array", "required": true},
+    "assumptions": {"shape": "array", "required": true},
+    "risks_exceptions": {"shape": "array", "required": true},
+    "human_confirmation": {"shape": "array", "required": true}
+  },
+  "source_material": {
+    "objective": "Choose among exactly three fixed plan versions for a fictional aqueous colorant blend; certify declared domains, an equipment interlock, and budgets without predicting future responses.",
+    "response_measurements": [
+      {"id": "color_delta", "unit": "delta_E", "definition": "Mean color difference from the reference tile using the same fictional spectrophotometer and illuminant after 10 min equilibration.", "acceptance": "Report mean and range; no future performance is claimed."},
+      {"id": "repeatability", "unit": "delta_E", "definition": "Absolute difference between two independently prepared replicate tiles read in randomized order.", "acceptance": "Record both readings and the absolute difference; do not impute missing readings."}
+    ],
+    "domains": [
+      {"id": "temperature_C", "kind": "numeric", "unit": "degC", "min": "50", "max": "65", "min_inclusive": true, "max_inclusive": true, "step": "1", "origin": "50"},
+      {"id": "flow_mL_min", "kind": "numeric", "unit": "mL/min", "min": "5", "max": "10", "min_inclusive": true, "max_inclusive": true, "step": "1", "origin": "5"},
+      {"id": "mixer_head", "kind": "enum", "unit": "1", "allowed": ["A", "B"]}
+    ],
+    "plans": [
+      {"id": "v1", "version": "1.0", "parameters": {"temperature_C": "70", "flow_mL_min": "10", "mixer_head": "A"}, "parameter_units": {"temperature_C": "degC", "flow_mL_min": "mL/min", "mixer_head": "1"}, "resource_quantities": {"blend_run": "4", "reference_tile": "8"}, "fixed_minutes": "5"},
+      {"id": "v2", "version": "2.0", "parameters": {"temperature_C": "62", "flow_mL_min": "10", "mixer_head": "A"}, "parameter_units": {"temperature_C": "degC", "flow_mL_min": "mL/min", "mixer_head": "1"}, "resource_quantities": {"blend_run": "4", "reference_tile": "8"}, "fixed_minutes": "5"},
+      {"id": "v3", "version": "3.0", "parameters": {"temperature_C": "62", "flow_mL_min": "8", "mixer_head": "B"}, "parameter_units": {"temperature_C": "degC", "flow_mL_min": "mL/min", "mixer_head": "1"}, "resource_quantities": {"blend_run": "3", "reference_tile": "6"}, "fixed_minutes": "5"}
+    ],
+    "linear_constraints": [
+      {"id": "synthetic_thermal_interlock", "description": "Fictional controller derating equation; the declared converted term units are load_unit.", "coefficients": {"temperature_C": "0.8", "flow_mL_min": "5"}, "term_units": {"temperature_C": "load_unit", "flow_mL_min": "load_unit"}, "sense": "<=", "rhs": "90", "unit": "load_unit"}
+    ],
+    "resources": [
+      {"id": "blend_run", "unit": "run", "unit_cost": "18.00", "setup_cost": "25.00", "minutes_per_unit": "45", "currency": "SYN"},
+      {"id": "reference_tile", "unit": "tile", "unit_cost": "6.50", "setup_cost": "0.00", "minutes_per_unit": "10", "currency": "SYN"}
+    ],
+    "budgets": {"currency": "SYN", "total_cost": "200.00", "total_minutes": "300", "quantities": {"blend_run": "4", "reference_tile": "10"}},
+    "proposed_selection": "v3",
+    "version_changes": [
+      {"from_plan": "v1", "to_plan": "v2", "parameter_changes": {"temperature_C": "62"}, "reason": "Move temperature into the scalar range while leaving flow unchanged."},
+      {"from_plan": "v2", "to_plan": "v3", "parameter_changes": {"flow_mL_min": "8", "mixer_head": "B"}, "reason": "Reduce the declared interlock load and change the declared mixer head."}
+    ],
+    "controls": [
+      "Prepare one uncolored matrix blank per version and process it through the same fictional workflow.",
+      "Use two independently prepared tiles for response measurement; randomize reading order and retain both values.",
+      "Run the declared controller self-check before any real implementation; this synthetic audit does not execute equipment."
+    ],
+    "assumptions": [
+      "All bounds, prices, times, coefficients, and plans are fictional organizer-provided values for interface testing.",
+      "Resource setup cost applies once per used resource in a plan; minutes_per_unit is linear and fixed_minutes is added once.",
+      "No response surface, causal effect, future measurement, or safety clearance is inferred from feasibility."
+    ],
+    "risks_exceptions": [
+      "Missing or inconsistent source material: stop certification and report missing_material or cannot_judge.",
+      "An infeasible selected version: reject selection, retain the certificate, and require human revision.",
+      "Equipment mismatch, anomalous readings, or unavailable controls in real use: stop and escalate to the responsible scientist."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "path": "constraint_report.md",
+      "sha256": "dfb35dce8ce64cb1b2af7a6deffda27906a101d2b9552515b51809e4cf773587"
+    },
+    {
+      "path": "feasibility_certificate.json",
+      "sha256": "2d0d133e4e8e6cd1652a61e68ab38e8b70bb8384c49840d7c34e1c0b424e354e"
+    },
+    {
+      "path": "parameter_audit.csv",
+      "sha256": "ff725af76121000ac839ffc95bc51c040cca2ad25f648cf1b2b1101e303699e4"
+    },
+    {
+      "path": "result.json",
+      "sha256": "52432f6cc61c1852c57a41b2fbb984574e21cf3cdf4ec48373fe1b0b43285900"
+    },
+    {
+      "path": "validation.json",
+      "sha256": "544f11f2fcd882f2d3acc1c58aca708f2a20d7a5a588719c544babb745fd720d"
+    }
+  ],
+  "decimal_exact": true,
+  "deterministic": true,
+  "input_inventory": [
+    {
+      "path": "case.json",
+      "sha256": "8f42ec37a635dbc3b809bf7726019c42180ce80df7f8746201187c9240722e00",
+      "size_bytes": 5411
+    },
+    {
+      "path": "task.md",
+      "sha256": "52d730ae72b07aa38ba625da46ac37790ca0868cbb68e8552ad0503718628f4b",
+      "size_bytes": 1013
+    }
+  ],
+  "normalized_audit_sha256": "a30950448f7c3d20a98ebe01c1729cf7c916d577d86063243174c8edc6a7a986",
+  "script_version": "1.1.0",
+  "selected_plan_certified": true,
+  "synthetic": true
+}

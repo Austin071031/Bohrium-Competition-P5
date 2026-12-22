@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-coating-drying-001",
+  "synthetic": true,
+  "title": "SYNTHETIC fictional coating-drying sequential search",
+  "objective": "SYNTHETIC: choose two affordable fictional coating-drying settings that reduce residual solvent while preserving adhesion.",
+  "parameters": [
+    {
+      "name": "temperature_c",
+      "type": "number",
+      "unit": "degC",
+      "allowed_values": [40, 50, 60, 70]
+    },
+    {
+      "name": "airflow_m_s",
+      "type": "number",
+      "unit": "m/s",
+      "allowed_values": [0.5, 1.0, 1.5]
+    }
+  ],
+  "responses": [
+    {
+      "name": "residual_solvent_pct",
+      "direction": "minimize",
+      "unit": "% w/w",
+      "measurement": "SYNTHETIC: dry a coated coupon for 20 min, cool it in a desiccator for 10 min, then measure solvent mass by the declared gravimetric loss-on-drying procedure; report percent of dry coating mass.",
+      "normalization": {"min": 0, "max": 10},
+      "weight": 0.6
+    },
+    {
+      "name": "adhesion_mpa",
+      "direction": "maximize",
+      "unit": "MPa",
+      "measurement": "SYNTHETIC: after 24 h conditioning at 23 degC, perform a pull-off adhesion test on three coupon locations and report their arithmetic mean in MPa.",
+      "normalization": {"min": 1, "max": 5},
+      "weight": 0.4
+    }
+  ],
+  "observations": [
+    {
+      "id": "SYN-H1",
+      "record_type": "historical_measured_observation",
+      "parameters": {"temperature_c": 40, "airflow_m_s": 0.5},
+      "responses": {
+        "residual_solvent_pct": {"value": 8.2, "unit": "% w/w"},
+        "adhesion_mpa": {"value": 4.4, "unit": "MPa"}
+      },
+      "cost": 10,
+      "minutes": 30,
+      "round": 0,
+      "evidence_ids": ["synthetic-history"]
+    },
+    {
+      "id": "SYN-H2",
+      "record_type": "historical_measured_observation",
+      "parameters": {"temperature_c": 60, "airflow_m_s": 1.0},
+      "responses": {
+        "residual_solvent_pct": {"value": 3.1, "unit": "% w/w"},
+        "adhesion_mpa": {"value": 3.5, "unit": "MPa"}
+      },
+      "cost": 10,
+      "minutes": 30,
+      "round": 0,
+      "evidence_ids": ["synthetic-history"]
+    },
+    {
+      "id": "SYN-H3",
+      "record_type": "historical_measured_observation",
+      "parameters": {"temperature_c": 70, "airflow_m_s": 1.5},
+      "responses": {
+        "residual_solvent_pct": {"value": 2.0, "unit": "% w/w"},
+        "adhesion_mpa": {"value": 2.4, "unit": "MPa"}
+      },
+      "cost": 10,
+      "minutes": 30,
+      "round": 0,
+      "evidence_ids": ["synthetic-history"]
+    }
+  ],
+  "budget": {
+    "per_run_cost": 10,
+    "per_run_minutes": 30,
+    "max_cost": 50,
+    "max_minutes": 150,
+    "spent_cost": 30,
+    "spent_minutes": 90,
+    "batch_size": 2,
+    "rounds_run": 1,
+    "max_rounds": 3,
+    "exploration_weight": 0.12,
+    "cost_weight": 0.08,
+    "acquisition_threshold": 0.2,
+    "target_utility": 0.98,
+    "diversity_penalty": 0.1
+  },
+  "candidate_cap": 100,
+  "replication_requested": false,
+  "previous_rounds": [
+    {
+      "round": 0,
+      "record_type": "synthetic_historical_round",
+      "observation_ids": ["SYN-H1", "SYN-H2", "SYN-H3"],
+      "cost": 30,
+      "minutes": 90,
+      "decision": "Start round 1 with the remaining finite-domain candidates; no prediction is treated as measured."
+    }
+  ],
+  "controls": [
+    "SYNTHETIC: include an uncoated coupon blank for gravimetric correction and a fixed 40 degC, 0.5 m/s reference coupon in each round.",
+    "SYNTHETIC: hold wet film thickness, coating formulation, substrate, coupon area, drying duration, and conditioning duration constant."
+  ],
+  "execution_steps": [
+    "SYNTHETIC: confirm the oven and airflow setpoints, prepare identical coupons, and run the reference control alongside each selected setting.",
+    "SYNTHETIC: measure both responses exactly as specified, append actual units/cost/minutes to observations, and only then prepare the next round.",
+    "SYNTHETIC: stop without a new batch when any declared stopping reason is active; do not substitute predictions for measurements."
+  ],
+  "resources": [
+    "SYNTHETIC: one programmable convection oven with calibrated temperature and airflow readouts, analytical balance, desiccator, pull-off tester, matched coupons, and timer.",
+    "SYNTHETIC: two additional runs fit the remaining 20 cost units and 60 min; no vendor quote or real equipment availability is claimed."
+  ],
+  "assumptions": [
+    "SYNTHETIC: the three historical records are measured, comparable, and use the same coating and methods; all values are fictional.",
+    "SYNTHETIC: one future run has the same declared cost and duration as a historical run; IDW is only a local ranking surrogate.",
+    "SYNTHETIC: response normalization bounds are decision scales, not safety limits or confidence bounds."
+  ],
+  "risks": [
+    "SYNTHETIC: high temperature may reduce adhesion while lowering residual solvent; the opposite response directions make this trade-off explicit.",
+    "SYNTHETIC: sparse observations can make interpolation misleading, especially far from measured points; nearest-distance exploration does not quantify statistical uncertainty.",
+    "SYNTHETIC: gravimetric loss may include non-solvent volatiles and pull-off adhesion has coupon-to-coupon variation."
+  ],
+  "exceptions": [
+    "SYNTHETIC: on unit mismatch, out-of-domain observation, normalization reversal, missing response, or excessive Cartesian product, return nonzero and preserve partial outputs.",
+    "SYNTHETIC: on instrument fault or an abnormal control, quarantine the affected record, mark it for expert review, and do not silently impute a response.",
+    "SYNTHETIC: if no affordable candidate remains, finish with a stop decision and an empty next_batch rather than exceeding budget."
+  ],
+  "expert_confirmation": [
+    "SYNTHETIC: a coating scientist must confirm formulation compatibility, thermal safety, measurement suitability, and the declared normalization bounds before any real experiment.",
+    "SYNTHETIC: a laboratory responsible person must confirm equipment calibration, operator authorization, ventilation, waste handling, and actual resource availability.",
+    "SYNTHETIC: replication is not requested; an expert must explicitly request it before an already evaluated setting can be repeated."
+  ],
+  "uncertainty": [
+    "SYNTHETIC: fictional measurements demonstrate arithmetic only and provide no evidence about a real coating.",
+    "SYNTHETIC: no variance estimate, confidence interval, statistical model convergence, or future response guarantee is available."
+  ],
+  "evidence": [
+    {
+      "id": "synthetic-domains",
+      "file": "search_plan.json",
+      "json_pointer": "/parameters",
+      "note": "Synthetic finite parameter domains embedded in the example input."
+    },
+    {
+      "id": "synthetic-history",
+      "file": "search_plan.json",
+      "json_pointer": "/observations",
+      "note": "Three explicitly fictional measured observations."
+    },
+    {
+      "id": "synthetic-task",
+      "file": "task.md",
+      "line_start": 1,
+      "line_end": 12,
+      "note": "Synthetic task objective and required output contract."
+    }
+  ]
+}

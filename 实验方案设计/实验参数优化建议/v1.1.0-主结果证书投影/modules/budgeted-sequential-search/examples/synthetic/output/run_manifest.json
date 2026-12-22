@@ -1,0 +1,28 @@
+{
+  "artifact_hashes": {
+    "candidate_scores.csv": "2bfcd560930703b26a63626ce499d5c792d452453374c73cce7f18273bf10249",
+    "next_batch.json": "3771d971f3871ddef6e522891684e34bb5b959b33cd66d6d2615c61a77a2e8de",
+    "optimization_report.md": "518f81dc9df12564819581e54ee67cad4cc9f3ccbec5e9f17a9230a0e22d4289",
+    "result.json": "f900edac486b52679d58774073238108b6a198534938521d08ab8c2a2df64238",
+    "search_trace.json": "18938772b3082f48f3e2851690663c8e32cabe88fd047abbf43ae7e62de22851",
+    "validation.json": "ba720ca4b19662bd9e8c264e0145ea831736a0c977d62a903e72f892459c0644"
+  },
+  "case_id": "synthetic-coating-drying-001",
+  "deterministic": true,
+  "implementation": {
+    "external_dependencies": [],
+    "file": "sequential_search.py",
+    "sha256": "af58366e60d1f25f6b291dbd4649c5e5a0cecf9114e492ab9a34f414c71094e6"
+  },
+  "input_hashes": {
+    "case.json": "28869ac84ff7b114575829cb4c0e35f0e72fba74688944dce845c6809cf44355",
+    "task.md": "adc9d2d24f0b6bc7f196fff624ff2f3a626103bff57a34360e8fe1fa8bb015d2"
+  },
+  "normalized_search_plan": {
+    "file": "search_plan.json",
+    "sha256": "3e81b330abccad8340e363336b2fbd6bf30a9ba5a93b526afb69b9983f8d627a"
+  },
+  "phase": "finalized_complete",
+  "random_seed": null,
+  "synthetic": true
+}

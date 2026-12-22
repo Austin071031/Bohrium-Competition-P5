@@ -1,0 +1,99 @@
+{
+  "budget": {
+    "batch_committed_cost": 20,
+    "batch_committed_minutes": 60,
+    "max_cost": 50,
+    "max_minutes": 150,
+    "max_rounds": 3,
+    "per_run_cost": 10,
+    "per_run_minutes": 30,
+    "remaining_cost_after_batch": 0,
+    "remaining_cost_before_batch": 20,
+    "remaining_minutes_after_batch": 0,
+    "remaining_minutes_before_batch": 60,
+    "rounds_run": 1,
+    "spent_cost": 30,
+    "spent_minutes": 90
+  },
+  "case_id": "synthetic-coating-drying-001",
+  "next_batch": [
+    {
+      "base_acquisition": 0.651008908929,
+      "candidate_key": "{\"airflow_m_s\":1,\"temperature_c\":70}",
+      "diversity_adjusted_acquisition": 0.651008908929,
+      "estimated_cost": 10,
+      "estimated_minutes": 30,
+      "parameters": {
+        "airflow_m_s": 1,
+        "temperature_c": 70
+      },
+      "predicted_responses": {
+        "adhesion_mpa": {
+          "record_type": "prediction",
+          "unit": "MPa",
+          "value": 3.233333333333
+        },
+        "residual_solvent_pct": {
+          "record_type": "prediction",
+          "unit": "% w/w",
+          "value": 3.076811594203
+        }
+      },
+      "predicted_utility": 0.638724637681,
+      "record_type": "planned_prediction_requires_measurement"
+    },
+    {
+      "base_acquisition": 0.64312928277,
+      "candidate_key": "{\"airflow_m_s\":1.5,\"temperature_c\":40}",
+      "diversity_adjusted_acquisition": 0.622186224274,
+      "estimated_cost": 10,
+      "estimated_minutes": 30,
+      "parameters": {
+        "airflow_m_s": 1.5,
+        "temperature_c": 40
+      },
+      "predicted_responses": {
+        "adhesion_mpa": {
+          "record_type": "prediction",
+          "unit": "MPa",
+          "value": 3.441860465116
+        },
+        "residual_solvent_pct": {
+          "record_type": "prediction",
+          "unit": "% w/w",
+          "value": 4.262790697674
+        }
+      },
+      "predicted_utility": 0.588418604651,
+      "record_type": "planned_prediction_requires_measurement"
+    }
+  ],
+  "selection_events": [
+    {
+      "base_acquisition": 0.651008908929,
+      "candidate_key": "{\"airflow_m_s\":1,\"temperature_c\":70}",
+      "diversity_adjusted_acquisition": 0.651008908929,
+      "diversity_penalty": 0,
+      "event": "selected",
+      "nearest_selected_distance": null,
+      "slot": 1
+    },
+    {
+      "base_acquisition": 0.64312928277,
+      "candidate_key": "{\"airflow_m_s\":1.5,\"temperature_c\":40}",
+      "diversity_adjusted_acquisition": 0.622186224274,
+      "diversity_penalty": 0.020943058496,
+      "event": "selected",
+      "nearest_selected_distance": 0.790569415042,
+      "slot": 2
+    }
+  ],
+  "status": "complete",
+  "stop_decision": {
+    "best_measured_utility": 0.664,
+    "reasons": [],
+    "should_stop": false,
+    "target_reached": false
+  },
+  "synthetic": true
+}
