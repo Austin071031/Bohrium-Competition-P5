@@ -21,6 +21,7 @@
 | 174305 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 53.3333 |
 | 175712 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 76.3333 |
 | 175829 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 79.0 |
+| 176227 | `v1.2.0-协议执行` | submitted；queued | 待出分 |
 
 三个版本目录的 `SUBMISSION.md` 均没有 Attempt ID 表，因此本次提交总表统一标记为“待人工确认版本”，未向任何版本目录写入分数。
 
@@ -33,7 +34,7 @@
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 0 |
+| 待出分次数 | 1（attempt 176227） |
 | 最高终分 | 79.0 |
 | 榜单分 | 79.0 |
 | rank | 2 |
