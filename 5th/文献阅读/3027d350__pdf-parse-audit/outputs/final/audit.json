@@ -1,0 +1,114 @@
+{
+  "checked": 18,
+  "failed": 0,
+  "items": [
+    {
+      "page": 1,
+      "quote": "1 Introduction",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "LEFTCOL audited sentence stays left.",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "2 Results",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "Condition n Mean",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "Control 12 3.40",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "Treatment 12 5.10",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "E = m c^2 (1)",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "RIGHTCOL audited sentence stays right.",
+      "ok": true,
+      "kind": "reading_line"
+    },
+    {
+      "page": 1,
+      "quote": "Condition",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "n",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "Mean",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "Control",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "12",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "3.40",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "Treatment",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "12",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "5.10",
+      "ok": true,
+      "kind": "table_cell"
+    },
+    {
+      "page": 1,
+      "quote": "E = m c^2 (1)",
+      "ok": true,
+      "kind": "formula"
+    }
+  ]
+}

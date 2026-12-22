@@ -1,0 +1,12 @@
+[page 1]
+Two Column Reading Order Example
+LEFTCOL alpha paragraph starts here.
+LEFTCOL continues without joining the right.
+LEFTCOL third line stays in column one.
+RIGHTCOL beta paragraph starts here.
+RIGHTCOL continues as a separate stream.
+RIGHTCOL third line stays in column two.
+
+[page 2]
+LEFTCOL page two still left.
+RIGHTCOL page two still right.

@@ -1,0 +1,15 @@
+{
+  "case_id": "synthetic-column-order-001",
+  "synthetic": true,
+  "materials": {"pdf": "paper.pdf"},
+  "output_contract": {
+    "required": [
+      "document",
+      "pages",
+      "reading_order",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

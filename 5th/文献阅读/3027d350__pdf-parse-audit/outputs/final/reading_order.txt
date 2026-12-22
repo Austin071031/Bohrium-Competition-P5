@@ -1,0 +1,8 @@
+1 Introduction
+LEFTCOL audited sentence stays left.
+2 Results
+Condition n Mean
+Control 12 3.40
+Treatment 12 5.10
+E = m c^2 (1)
+RIGHTCOL audited sentence stays right.

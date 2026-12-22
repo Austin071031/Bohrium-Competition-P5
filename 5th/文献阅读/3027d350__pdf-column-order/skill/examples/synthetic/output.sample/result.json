@@ -1,0 +1,314 @@
+{
+  "case_id": "synthetic-column-order-001",
+  "status": "success",
+  "status_reason": "column-order parse finished",
+  "document": {
+    "title_guess": "Two Column Reading Order Example",
+    "page_count": 2,
+    "reading_text": "[page 1]\nTwo Column Reading Order Example\nLEFTCOL alpha paragraph starts here.\nLEFTCOL continues without joining the right.\nLEFTCOL third line stays in column one.\nRIGHTCOL beta paragraph starts here.\nRIGHTCOL continues as a separate stream.\nRIGHTCOL third line stays in column two.\n\n[page 2]\nLEFTCOL page two still left.\nRIGHTCOL page two still right.",
+    "method": "word-box column split, header/footer isolation, verbatim tokens"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "columns": 2,
+      "split_x": 318.23,
+      "headers": [
+        "SYNTHETIC-HEADER Journal of Fake Parsing"
+      ],
+      "footers": [
+        "SYNTHETIC-FOOTER page 1"
+      ],
+      "blocks": [
+        {
+          "role": "body",
+          "column": 1,
+          "text": "Two Column Reading Order Example",
+          "bbox": [
+            72.0,
+            51.95,
+            304.62,
+            64.9
+          ]
+        },
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL alpha paragraph starts here.",
+          "bbox": [
+            72.0,
+            94.1,
+            262.75,
+            104.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL continues without joining the right.",
+          "bbox": [
+            72.0,
+            110.1,
+            290.26,
+            120.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL third line stays in column one.",
+          "bbox": [
+            72.0,
+            126.1,
+            269.46,
+            136.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL beta paragraph starts here.",
+          "bbox": [
+            330.0,
+            94.1,
+            522.58,
+            104.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL continues as a separate stream.",
+          "bbox": [
+            330.0,
+            110.1,
+            546.41,
+            120.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL third line stays in column two.",
+          "bbox": [
+            330.0,
+            126.1,
+            533.55,
+            136.28
+          ]
+        }
+      ],
+      "text": "Two Column Reading Order Example\nLEFTCOL alpha paragraph starts here.\nLEFTCOL continues without joining the right.\nLEFTCOL third line stays in column one.\nRIGHTCOL beta paragraph starts here.\nRIGHTCOL continues as a separate stream.\nRIGHTCOL third line stays in column two.",
+      "word_count": 49,
+      "backend_words": 49,
+      "pdf": "paper.pdf",
+      "backend": "pdftotext-bbox"
+    },
+    {
+      "page": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "columns": 2,
+      "split_x": 279.25,
+      "headers": [
+        "SYNTHETIC-HEADER Journal of Fake Parsing"
+      ],
+      "footers": [
+        "SYNTHETIC-FOOTER page 2"
+      ],
+      "blocks": [
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL page two still left.",
+          "bbox": [
+            72.0,
+            84.1,
+            208.94,
+            94.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL page two still right.",
+          "bbox": [
+            330.0,
+            84.1,
+            480.99,
+            94.28
+          ]
+        }
+      ],
+      "text": "LEFTCOL page two still left.\nRIGHTCOL page two still right.",
+      "word_count": 18,
+      "backend_words": 18,
+      "pdf": "paper.pdf",
+      "backend": "pdftotext-bbox"
+    }
+  ],
+  "reading_order": [
+    {
+      "page": 1,
+      "columns": 2,
+      "blocks": [
+        {
+          "role": "body",
+          "column": 1,
+          "text": "Two Column Reading Order Example",
+          "bbox": [
+            72.0,
+            51.95,
+            304.62,
+            64.9
+          ]
+        },
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL alpha paragraph starts here.",
+          "bbox": [
+            72.0,
+            94.1,
+            262.75,
+            104.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL continues without joining the right.",
+          "bbox": [
+            72.0,
+            110.1,
+            290.26,
+            120.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL third line stays in column one.",
+          "bbox": [
+            72.0,
+            126.1,
+            269.46,
+            136.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL beta paragraph starts here.",
+          "bbox": [
+            330.0,
+            94.1,
+            522.58,
+            104.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL continues as a separate stream.",
+          "bbox": [
+            330.0,
+            110.1,
+            546.41,
+            120.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL third line stays in column two.",
+          "bbox": [
+            330.0,
+            126.1,
+            533.55,
+            136.28
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "columns": 2,
+      "blocks": [
+        {
+          "role": "body",
+          "column": 1,
+          "text": "LEFTCOL page two still left.",
+          "bbox": [
+            72.0,
+            84.1,
+            208.94,
+            94.28
+          ]
+        },
+        {
+          "role": "body",
+          "column": 2,
+          "text": "RIGHTCOL page two still right.",
+          "bbox": [
+            330.0,
+            84.1,
+            480.99,
+            94.28
+          ]
+        }
+      ]
+    }
+  ],
+  "unreadable": [],
+  "limits": [
+    "Does not rebuild table cells or formula trees.",
+    "Scanned pages without a text layer are marked unreadable.",
+    "Encrypted PDFs are refused as undetermined."
+  ],
+  "sources": [
+    {
+      "pdf": "paper.pdf",
+      "page": 1,
+      "quote": "Two Column Reading Order Example",
+      "locator": "paper.pdf:page:1"
+    },
+    {
+      "pdf": "paper.pdf",
+      "page": 2,
+      "quote": "LEFTCOL page two still left.",
+      "locator": "paper.pdf:page:2"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "step": "extract_bbox",
+      "pdf": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/3027d350__pdf-column-order/inputs/paper.pdf",
+      "backend": "pdftotext-bbox",
+      "error": null
+    },
+    {
+      "step": "column_order",
+      "pdf": "paper.pdf",
+      "two_column_pages": 2,
+      "headers_isolated": [
+        "SYNTHETIC-HEADER Journal of Fake Parsing"
+      ],
+      "footers_isolated": []
+    }
+  ],
+  "output_contract": {
+    "required": [
+      "document",
+      "pages",
+      "reading_order",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  },
+  "skill": "pdf-column-order"
+}

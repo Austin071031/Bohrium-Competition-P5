@@ -1,0 +1,262 @@
+{
+  "case_id": "synthetic-parse-audit-001",
+  "status": "success",
+  "status_reason": "integrated parse and audit finished",
+  "document": {
+    "page_count": 1,
+    "reading_text": "1 Introduction\nLEFTCOL audited sentence stays left.\n2 Results\nCondition n Mean\nControl 12 3.40\nTreatment 12 5.10\nE = m c^2 (1)\nRIGHTCOL audited sentence stays right.",
+    "section_count": 2,
+    "table_count": 1,
+    "formula_count": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "columns": 2,
+      "headers": [
+        "SYNTHETIC-HEADER Audit Example"
+      ],
+      "footers": [
+        "SYNTHETIC-FOOTER page 1"
+      ],
+      "lines": [
+        "1 Introduction",
+        "LEFTCOL audited sentence stays left.",
+        "2 Results",
+        "Condition n Mean",
+        "Control 12 3.40",
+        "Treatment 12 5.10",
+        "E = m c^2 (1)",
+        "RIGHTCOL audited sentence stays right."
+      ],
+      "text": "1 Introduction\nLEFTCOL audited sentence stays left.\n2 Results\nCondition n Mean\nControl 12 3.40\nTreatment 12 5.10\nE = m c^2 (1)\nRIGHTCOL audited sentence stays right.",
+      "backend": "pdftotext-bbox",
+      "pdf": "paper.pdf"
+    }
+  ],
+  "reading_order": [
+    {
+      "page": 1,
+      "columns": 2,
+      "lines": [
+        "1 Introduction",
+        "LEFTCOL audited sentence stays left.",
+        "2 Results",
+        "Condition n Mean",
+        "Control 12 3.40",
+        "Treatment 12 5.10",
+        "E = m c^2 (1)",
+        "RIGHTCOL audited sentence stays right."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "lines": [
+        "LEFTCOL audited sentence stays left."
+      ]
+    },
+    {
+      "title": "Results",
+      "number": "2",
+      "page": 1,
+      "lines": [
+        "RIGHTCOL audited sentence stays right."
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "T1",
+      "page": 1,
+      "cells": [
+        [
+          "Condition",
+          "n",
+          "Mean"
+        ],
+        [
+          "Control",
+          "12",
+          "3.40"
+        ],
+        [
+          "Treatment",
+          "12",
+          "5.10"
+        ]
+      ],
+      "markdown": "| Condition | n | Mean |\n| --- | --- | --- |\n| Control | 12 | 3.40 |\n| Treatment | 12 | 5.10 |",
+      "html": "<table><tr><th>Condition</th><th>n</th><th>Mean</th></tr><tr><td>Control</td><td>12</td><td>3.40</td></tr><tr><td>Treatment</td><td>12</td><td>5.10</td></tr></table>",
+      "locator": "page:1:T1"
+    }
+  ],
+  "formulas": [
+    {
+      "formula_id": "F1",
+      "page": 1,
+      "text": "E = m c^2 (1)",
+      "locator": "page:1:F1"
+    }
+  ],
+  "audit": {
+    "checked": 18,
+    "failed": 0,
+    "items": [
+      {
+        "page": 1,
+        "quote": "1 Introduction",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "LEFTCOL audited sentence stays left.",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "2 Results",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "Condition n Mean",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "Control 12 3.40",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "Treatment 12 5.10",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "E = m c^2 (1)",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "RIGHTCOL audited sentence stays right.",
+        "ok": true,
+        "kind": "reading_line"
+      },
+      {
+        "page": 1,
+        "quote": "Condition",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "n",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "Mean",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "Control",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "12",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "3.40",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "Treatment",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "12",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "5.10",
+        "ok": true,
+        "kind": "table_cell"
+      },
+      {
+        "page": 1,
+        "quote": "E = m c^2 (1)",
+        "ok": true,
+        "kind": "formula"
+      }
+    ]
+  },
+  "unreadable": [],
+  "limits": [
+    "OCR is not run; image-only pages stay unreadable.",
+    "Quote audit checks extracted tokens against the page word stream.",
+    "A failed audit lowers status to partial and keeps the quote."
+  ],
+  "sources": [
+    {
+      "pdf": "paper.pdf",
+      "page": 1,
+      "quote": "1 Introduction",
+      "locator": "paper.pdf:page:1"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "step": "extract_words",
+      "backend": "pdftotext-bbox",
+      "error": null,
+      "pdf": "paper.pdf"
+    },
+    {
+      "step": "audit",
+      "checked": 18,
+      "failed": 0
+    }
+  ],
+  "output_contract": {
+    "required": [
+      "document",
+      "pages",
+      "reading_order",
+      "sections",
+      "tables",
+      "formulas",
+      "audit",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  },
+  "skill": "pdf-parse-audit"
+}

@@ -9,6 +9,9 @@
 | 版本 | 路径 | Attempt ID | 状态 | 得分 | 一句话方向 |
 | --- | --- | --- | --- | --- | --- |
 | v1.0.0-探针 | `文献阅读/文献文档解析/v1.0.0-探针` | 137432 | 已出分 | 50.6667 | 能跑通的最小探针骨架：按页提取 PDF 文本层并预填 result.json，不加方向检查 |
+| pdf-column-order | `5th/文献阅读/3027d350__pdf-column-order/skill` | 175749 | 待出分 |  | 上游数据真实性：词框恢复双栏阅读顺序并隔离页眉页脚 |
+| pdf-structure-layout | `5th/文献阅读/3027d350__pdf-structure-layout/skill` | 175751 | 待出分 |  | 下游渲染工程：章节、表格单元格与公式编号还原为 Markdown/HTML |
+| pdf-parse-audit | `5th/文献阅读/3027d350__pdf-parse-audit/skill` | 175752 | 待出分 |  | 整合方向：双栏顺序 + 结构还原 + 原文词流核对 |
 
 ## 榜单
 

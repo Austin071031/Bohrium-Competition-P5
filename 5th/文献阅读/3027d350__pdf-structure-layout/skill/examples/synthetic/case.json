@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-structure-layout-001",
+  "synthetic": true,
+  "materials": {"pdf": "paper.pdf"},
+  "output_contract": {
+    "required": [
+      "document",
+      "sections",
+      "tables",
+      "formulas",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

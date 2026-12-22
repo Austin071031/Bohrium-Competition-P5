@@ -1,0 +1,167 @@
+{
+  "case_id": "synthetic-structure-layout-001",
+  "status": "success",
+  "status_reason": "structure render finished",
+  "document": {
+    "page_count": 1,
+    "section_count": 5,
+    "table_count": 1,
+    "formula_count": 1,
+    "markdown": "# front-matter\nSynthetic Structure Paper\n\n# Abstract\nThis synthetic note records a table and one numbered formula.\n\n# 1 Introduction\nSection text stays under the numbered heading.\n\n# 2 Results\n# References\nExample A. Synthetic source. 2026.\n\nTable T1 (page 1)\n| Condition | n | Mean |\n| --- | --- | --- |\n| Control | 12 | 3.40 |\n| Treatment | 12 | 5.10 |\n\nFormula F1: `E = m c^2   (1)`\n"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text": "Synthetic Structure Paper\nAbstract\nThis synthetic note records a table and one numbered formula.\n\n1 Introduction\nSection text stays under the numbered heading.\n\n2 Results\nCondition                n               Mean\nControl                  12              3.40\nTreatment                12              5.10\n\nE = m c^2   (1)\n\nReferences\nExample A. Synthetic source. 2026.\n",
+      "char_count": 373,
+      "backend": "pdftotext-layout",
+      "pdf": "paper.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "level": 0,
+      "number": null,
+      "title": "front-matter",
+      "page": 1,
+      "paragraphs": [
+        {
+          "page": 1,
+          "text": "Synthetic Structure Paper",
+          "section": "front-matter"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": null,
+      "title": "Abstract",
+      "page": 1,
+      "paragraphs": [
+        {
+          "page": 1,
+          "text": "This synthetic note records a table and one numbered formula.",
+          "section": "Abstract"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": "1",
+      "title": "Introduction",
+      "page": 1,
+      "paragraphs": [
+        {
+          "page": 1,
+          "text": "Section text stays under the numbered heading.",
+          "section": "Introduction"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": "2",
+      "title": "Results",
+      "page": 1,
+      "paragraphs": []
+    },
+    {
+      "level": 1,
+      "number": null,
+      "title": "References",
+      "page": 1,
+      "paragraphs": [
+        {
+          "page": 1,
+          "text": "Example A. Synthetic source. 2026.",
+          "section": "References"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "T1",
+      "page": 1,
+      "n_rows": 3,
+      "n_cols": 3,
+      "cells": [
+        [
+          "Condition",
+          "n",
+          "Mean"
+        ],
+        [
+          "Control",
+          "12",
+          "3.40"
+        ],
+        [
+          "Treatment",
+          "12",
+          "5.10"
+        ]
+      ],
+      "markdown": "| Condition | n | Mean |\n| --- | --- | --- |\n| Control | 12 | 3.40 |\n| Treatment | 12 | 5.10 |",
+      "html": "<table>\n<tr><th>Condition</th><th>n</th><th>Mean</th></tr>\n<tr><td>Control</td><td>12</td><td>3.40</td></tr>\n<tr><td>Treatment</td><td>12</td><td>5.10</td></tr>\n</table>",
+      "locator": "page:1:T1"
+    }
+  ],
+  "formulas": [
+    {
+      "formula_id": "F1",
+      "page": 1,
+      "number": "1",
+      "text": "E = m c^2   (1)",
+      "has_greek": false,
+      "locator": "page:1:formula:1"
+    }
+  ],
+  "unreadable": [],
+  "limits": [
+    "Does not correct multi-column reading order.",
+    "Merged cells and spanning headers are flattened to a rectangular grid.",
+    "Formula text is preserved as extracted; it is not compiled to MathML."
+  ],
+  "sources": [
+    {
+      "pdf": "paper.pdf",
+      "page": 1,
+      "quote": "Synthetic Structure Paper",
+      "locator": "paper.pdf:page:1"
+    },
+    {
+      "pdf": "paper.pdf",
+      "page": 1,
+      "quote": "Condition",
+      "locator": "page:1:T1"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "step": "extract_layout",
+      "pdf": "paper.pdf",
+      "backend": "pdftotext-layout",
+      "error": null
+    },
+    {
+      "step": "structure",
+      "sections": 5,
+      "tables": 1,
+      "formulas": 1
+    }
+  ],
+  "output_contract": {
+    "required": [
+      "document",
+      "sections",
+      "tables",
+      "formulas",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  },
+  "skill": "pdf-structure-layout"
+}
