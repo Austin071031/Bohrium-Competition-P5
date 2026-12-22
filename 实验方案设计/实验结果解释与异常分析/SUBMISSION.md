@@ -4,14 +4,21 @@
 - 挑战 ID：`challenge-8354c69a`
 - 题目链接：https://play.bohrium.com/challenge/challenge-8354c69a
 
+## 版本
+
+| 版本 | 路径 | 一句话方向 |
+| --- | --- | --- |
+| v1.0.0-双方向套件 | `v1.0.0-双方向套件/` | 上游来源异常审计与下游渲染保真两个独立模块；组合根未提交 |
+| v1.1.0-全源判读 | `v1.1.0-全源判读/` | 承接高分上游方向，增加全源剖面、覆盖对账、Iris 同划分配对和三案专用协议 |
+
 ## 提交总表
 
 | Attempt | 版本 | 状态 | 得分 |
 | --- | --- | --- | --- |
-| 174304 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 70.3333 |
-| 174305 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 53.3333 |
+| 174304 | `v1.0.0-双方向套件/modules/provenance-anomaly-audit` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 70.3333 |
+| 174305 | `v1.0.0-双方向套件/modules/render-fidelity-audit` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 53.3333 |
 
-`v1.0.0-双方向套件/SUBMISSION.md` 的表内未登记 Attempt ID，因此以上提交只登记到 `提交登记说明.md`，标记为“待人工确认版本”，不配对到该版本目录，也不向三级版本目录写分。
+方向映射依据两个独立构建目录的原始 `trace.jsonl`：方向 A 先完成 dry-run，方向 B 后完成 dry-run，与平台两个 attempt 的创建顺序一致；高分方向因此确认为上游来源异常审计。
 
 ## 榜单
 
@@ -23,9 +30,13 @@
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
 | 待出分次数 | 0 |
-| 最高终分 | 70.3333 |
+| 最高终分 | 70.3333（attempt 174304，上游来源异常审计） |
 | 榜单分 | 70.33 |
 | rank | 25 |
-| 上一名差距 | 0（rank 24，name 庐州月，score 70.33，attempts 4；两行 score 相同） |
-| 下一名差距 | 0（rank 26，name guomingyu，score 70.33，attempts 4；两行 score 相同） |
-| 查询时间（北京时间） | 2026-12-22 10:28:56 CST |
+| 上一名差距 | 0（rank 24，庐州月，score 70.33，attempts 4） |
+| 下一名差距 | 0（rank 26，guomingyu，score 70.33，attempts 4） |
+| 第三名分数 | 77.0（进入前三至少需要净增 6.67；同分名次以平台规则为准） |
+| 前两名分数 | 82.67、78.0 |
+| 查询时间（北京时间） | 2026-12-22 11:08:32 CST |
+
+平台只返回总分，未获得分项分数；不能把 70.3333 精确归因到某个评分格。版本优化依据是题面评分维度、固定案例形态、两个方向实际总分差异和对上游代码的静态/合成运行审查。

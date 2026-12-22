@@ -1,0 +1,36 @@
+{
+  "analysis_sha256": "fa572bc8ddad54c65684d24b9b7518b36cc3a833391b7078969c84d45cc4d017",
+  "case_sha256": "83d8aeaf7416d94d9690c931dbb3f47704840a7deb3da6ea7ad8f7cf0d267684",
+  "input_sha256": {
+    "case.json": "83d8aeaf7416d94d9690c931dbb3f47704840a7deb3da6ea7ad8f7cf0d267684",
+    "device_log.json": "8038766d62891495450a150650d1530d7c06218817130eafcbeb88d1f2f31969",
+    "measurements.csv": "e8af1732b970752c33e50cd1dfb91ffb4fc9567557a409575a456a77b5ee9cdf",
+    "task.md": "99e17fd180cfc611c830207ffffe5190264a14bb1db12ca2f945d800366e9156"
+  },
+  "outputs": {
+    "anomaly_calculations.csv": {
+      "bytes": 803,
+      "sha256": "d0ffa1f9e5edfd64b196eee1a0daf2f88682d6781a2bbad829dbaa3df34b68d9"
+    },
+    "cause_matrix.csv": {
+      "bytes": 434,
+      "sha256": "e3fe7939d11b00e3ca1a04d6f3e348913bce0f842716a535766717bcd2be32e6"
+    },
+    "provenance_audit.json": {
+      "bytes": 4443,
+      "sha256": "a2d3d2de9b28a451a520c737abbcb86c50e6daf538831a4f4d7c78bce8833ba0"
+    },
+    "result.json": {
+      "bytes": 5854,
+      "sha256": "f12622e50d8467513738b11f6d9f24acf1c6a3ab54ffbe405de11ffa91231e56"
+    },
+    "review.md": {
+      "bytes": 4614,
+      "sha256": "afef5a48e71a51f940f6f2944aa715f4884159ef00d25b59f6b571cb0f487d58"
+    },
+    "source_inventory.json": {
+      "bytes": 1235,
+      "sha256": "3c5783043a477645d4174d3f7a0ec09870d541a34b58fd22313c446ca33ea68d"
+    }
+  }
+}

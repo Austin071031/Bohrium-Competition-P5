@@ -1,0 +1,53 @@
+{
+  "file_count": 4,
+  "files": [
+    {
+      "json_type": "dict",
+      "kind": "json",
+      "path": "case.json",
+      "sha256": "83d8aeaf7416d94d9690c931dbb3f47704840a7deb3da6ea7ad8f7cf0d267684",
+      "size_bytes": 993,
+      "top_level_keys": [
+        "case_id",
+        "output_contract"
+      ]
+    },
+    {
+      "json_type": "dict",
+      "kind": "json",
+      "path": "device_log.json",
+      "sha256": "8038766d62891495450a150650d1530d7c06218817130eafcbeb88d1f2f31969",
+      "size_bytes": 214,
+      "top_level_keys": [
+        "device_id",
+        "events",
+        "synthetic"
+      ]
+    },
+    {
+      "columns": [
+        "sample_id",
+        "batch",
+        "channel",
+        "time_min",
+        "response_mV",
+        "replicate",
+        "device_id",
+        "range_max_mV"
+      ],
+      "kind": "delimited",
+      "path": "measurements.csv",
+      "rows_including_header": 13,
+      "sha256": "e8af1732b970752c33e50cd1dfb91ffb4fc9567557a409575a456a77b5ee9cdf",
+      "size_bytes": 456
+    },
+    {
+      "kind": "text",
+      "lines": 5,
+      "path": "task.md",
+      "sha256": "99e17fd180cfc611c830207ffffe5190264a14bb1db12ca2f945d800366e9156",
+      "size_bytes": 606
+    }
+  ],
+  "input_root": "/input"
+}

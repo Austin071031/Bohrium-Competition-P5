@@ -1,0 +1,5 @@
+rule_id,observation_id,entity,batch,channel,metric,unit,value,baseline_n,baseline_median,baseline_mad,deviation,relative_deviation,robust_z,threshold,leave_one_out,calculation_status,flagged
+R_TREATED_60,T1_60,T1,B2,ch1,response,mV,14.0,3,14.2,0.29999999999999893,-0.1999999999999993,-0.014084507042253471,-0.44965983346405447,3.5,True,robust_z,False
+R_TREATED_60,T2_60,T2,B2,ch2,response,mV,14.2,3,14.0,0.09999999999999964,0.1999999999999993,0.014285714285714235,1.3489795003921634,3.5,True,robust_z,False
+R_TREATED_60,T3_60,T3,B2,ch3,response,mV,13.9,3,14.2,0.1999999999999993,-0.29999999999999893,-0.02112676056338021,-1.0117346252941226,3.5,True,robust_z,False
+R_TREATED_60,T4_60,T4,B2,ch4,response,mV,24.0,3,14.0,0.09999999999999964,10.0,0.7142857142857143,67.44897501960841,3.5,True,robust_z,True

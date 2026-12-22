@@ -1,0 +1,21 @@
+{
+  "case_id": "synthetic-provenance-001",
+  "output_contract": {
+    "trends": "Consecutive changes with observation and source support",
+    "anomalies": "Entity-bound anomalies with baseline, deviation and threshold",
+    "cause_candidates": "Ranked hypotheses with supporting and excluding evidence",
+    "verification_steps": "Executable source and instrument checks",
+    "followup_experiments": "Discriminating follow-up experiments",
+    "hypotheses": "Testable hypotheses",
+    "variables": "Operational variables",
+    "controls": "Controls and replication units",
+    "parameters": "Analysis and experimental parameter domains",
+    "resources": "Equipment, files and material records",
+    "time_cost": "Time and cost constraints",
+    "risks": "Risks and anomaly handling",
+    "confirmation_items": "Safety, ethics, equipment and expert checks",
+    "sources": "Input source inventory",
+    "uncertainty": "Residual limitations",
+    "change_records": "Analysis revisions"
+  }
+}
