@@ -1,0 +1,165 @@
+{
+  "case_id": "synthetic-claim-gate-001",
+  "status": "answered",
+  "status_reason": "claim gate finished",
+  "result": {
+    "figures": [
+      {
+        "file": "artifacts/synth-fig1.png",
+        "present": true,
+        "ocr": "",
+        "axes": "not_applicable"
+      }
+    ],
+    "tables": [
+      {
+        "table_id": "SYN-T1",
+        "headers": [
+          "Specimen",
+          "Strength",
+          "Modulus MPa"
+        ],
+        "rows": [
+          [
+            "B1",
+            "9.4",
+            "355"
+          ],
+          [
+            "B2",
+            "9.1",
+            "349"
+          ]
+        ],
+        "text": "Table 1. Synthetic tensile values.",
+        "caption": "Table 1. Synthetic tensile values."
+      }
+    ],
+    "gaps": [
+      {
+        "object": "Figure 2",
+        "reason": "caption without supplied pixels"
+      }
+    ],
+    "audit": {
+      "accepted": 4,
+      "rejected": 0
+    },
+    "reading_result": "Gated 4 claims; rejected 0."
+  },
+  "claims": [
+    {
+      "kind": "direct",
+      "text": "Source table SYN-T1 lists headers Specimen | Strength | Modulus MPa.",
+      "evidence": "Specimen",
+      "source_id": "SYN-T1",
+      "location": "material.json"
+    },
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 row B1 records 9.4.",
+      "evidence": "9.4",
+      "source_id": "SYN-T1",
+      "location": "material.json"
+    },
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 row B2 records 9.1.",
+      "evidence": "9.1",
+      "source_id": "SYN-T1",
+      "location": "material.json"
+    },
+    {
+      "kind": "direct",
+      "text": "Required image artifacts/synth-fig1.png has axes status not_applicable.",
+      "evidence": "artifacts/synth-fig1.png",
+      "source_id": "artifacts/synth-fig1.png",
+      "location": "artifacts/synth-fig1.png"
+    }
+  ],
+  "uncertainties": [
+    {
+      "item": "SYN-T1:Specimen",
+      "reason": "unit unlabeled"
+    },
+    {
+      "item": "SYN-T1:Strength",
+      "reason": "unit unlabeled"
+    },
+    {
+      "item": "Figure 2",
+      "reason": "caption without supplied pixels"
+    },
+    {
+      "item": "caption-conflict",
+      "reason": "free-text number is not a table cell",
+      "quote": "A caption claims a peak of 999"
+    },
+    {
+      "item": "caption-conflict",
+      "reason": "free-text number is not a table cell",
+      "quote": "A later caption says the peak strength is 999"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "quote": "Specimen"
+    },
+    {
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "quote": "9.4"
+    },
+    {
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "quote": "9.1"
+    },
+    {
+      "source_id": "artifacts/synth-fig1.png",
+      "location": "artifacts/synth-fig1.png",
+      "quote": "artifacts/synth-fig1.png"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "SYN-T1:Specimen",
+      "reason": "unit unlabeled"
+    },
+    {
+      "item": "SYN-T1:Strength",
+      "reason": "unit unlabeled"
+    },
+    {
+      "item": "Figure 2",
+      "reason": "caption without supplied pixels"
+    },
+    {
+      "item": "caption-conflict",
+      "reason": "free-text number is not a table cell",
+      "quote": "A caption claims a peak of 999"
+    },
+    {
+      "item": "caption-conflict",
+      "reason": "free-text number is not a table cell",
+      "quote": "A later caption says the peak strength is 999"
+    }
+  ],
+  "change_records": [
+    {
+      "step": "claim_gate",
+      "accepted": 4,
+      "rejected": 0
+    }
+  ],
+  "output_contract": {
+    "case_id": "keep",
+    "status": "answered|partial|insufficient_evidence|input_error",
+    "result": "structured parse",
+    "claims": "kind, evidence, source_id, location",
+    "uncertainties": "unread, unlabeled, or conflicting items"
+  },
+  "skill": "figure-claim-gate"
+}

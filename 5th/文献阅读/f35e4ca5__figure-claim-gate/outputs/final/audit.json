@@ -1,0 +1,41 @@
+{
+  "accepted": [
+    {
+      "kind": "direct",
+      "text": "Source table SYN-T1 lists headers Specimen | Strength | Modulus MPa.",
+      "evidence": "Specimen",
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "gate": "pass",
+      "gate_reasons": []
+    },
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 row B1 records 9.4.",
+      "evidence": "9.4",
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "gate": "pass",
+      "gate_reasons": []
+    },
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 row B2 records 9.1.",
+      "evidence": "9.1",
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "gate": "pass",
+      "gate_reasons": []
+    },
+    {
+      "kind": "direct",
+      "text": "Required image artifacts/synth-fig1.png has axes status not_applicable.",
+      "evidence": "artifacts/synth-fig1.png",
+      "source_id": "artifacts/synth-fig1.png",
+      "location": "artifacts/synth-fig1.png",
+      "gate": "pass",
+      "gate_reasons": []
+    }
+  ],
+  "rejected": []
+}

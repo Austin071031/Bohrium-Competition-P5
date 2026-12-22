@@ -1,0 +1,55 @@
+{
+  "figures": [
+    {
+      "file": "artifacts/synth-fig1.png",
+      "present": true,
+      "sha256": "f045ffaf3dd17b7845db778a1080a5739b520c5cb6e1c26d1db29600e4952131",
+      "width": 360,
+      "height": 220,
+      "ocr_excerpt": "nn",
+      "kind": "photo_or_schematic",
+      "quantitative_axes": "not_applicable",
+      "pixel_readings": []
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "SYN-T1",
+      "headers": [
+        "Bar",
+        "Height",
+        "Width mm"
+      ],
+      "rows": [
+        [
+          "C1",
+          "8.2",
+          "4"
+        ],
+        [
+          "C2",
+          "12.6",
+          "4"
+        ],
+        [
+          "C3",
+          "6.1",
+          "4"
+        ]
+      ],
+      "caption": "Table 1. Synthetic bar values.",
+      "unlabeled_headers": [
+        "Bar",
+        "Height"
+      ],
+      "verbatim": true,
+      "source": "material.json"
+    }
+  ],
+  "gaps": [
+    {
+      "object": "Figure 2",
+      "reason": "caption without pixels"
+    }
+  ]
+}

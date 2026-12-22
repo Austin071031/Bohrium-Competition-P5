@@ -1,0 +1,17 @@
+{
+  "paragraphs": [
+    {
+      "id": "SYN-T1",
+      "caption": "Table 1. Synthetic tensile values.",
+      "headers": ["Specimen", "Strength", "Modulus MPa"],
+      "rows": [
+        ["A1", "12.3", "410"],
+        ["A2", "11.8", "398"]
+      ]
+    },
+    {
+      "id": "SYN-P9",
+      "text": "Figure 2 shows a later comparison. Pixels for Figure 2 are not supplied."
+    }
+  ]
+}

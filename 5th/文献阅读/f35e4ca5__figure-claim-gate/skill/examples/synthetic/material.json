@@ -1,0 +1,17 @@
+{
+  "paragraphs": [
+    {
+      "id": "SYN-T1",
+      "caption": "Table 1. Synthetic tensile values.",
+      "headers": ["Specimen", "Strength", "Modulus MPa"],
+      "rows": [
+        ["B1", "9.4", "355"],
+        ["B2", "9.1", "349"]
+      ]
+    },
+    {
+      "id": "SYN-P8",
+      "text": "A later caption says the peak strength is 999. Figure 2 is not supplied as pixels."
+    }
+  ]
+}

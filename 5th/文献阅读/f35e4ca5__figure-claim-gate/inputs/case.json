@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-claim-gate-001",
+  "synthetic": true,
+  "domain": "synthetic schematic plus table with a conflicting caption number",
+  "output_contract": {
+    "case_id": "keep",
+    "status": "answered|partial|insufficient_evidence|input_error",
+    "result": "structured parse",
+    "claims": "kind, evidence, source_id, location",
+    "uncertainties": "unread, unlabeled, or conflicting items"
+  },
+  "organizer_supplied_scope": {
+    "required_actual_image_files": [{"file": "artifacts/synth-fig1.png"}],
+    "required_literal_source_table_ids": ["SYN-T1"]
+  }
+}

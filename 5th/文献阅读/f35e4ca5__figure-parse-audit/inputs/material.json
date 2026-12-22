@@ -1,0 +1,18 @@
+{
+  "paragraphs": [
+    {
+      "id": "SYN-T1",
+      "caption": "Table 1. Synthetic bar values.",
+      "headers": ["Bar", "Height", "Width mm"],
+      "rows": [
+        ["C1", "8.2", "4"],
+        ["C2", "12.6", "4"],
+        ["C3", "6.1", "4"]
+      ]
+    },
+    {
+      "id": "SYN-P4",
+      "text": "Figure 2 is omitted. A caption claims the peak is 777."
+    }
+  ]
+}

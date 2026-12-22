@@ -1,0 +1,75 @@
+{
+  "figures": [
+    {
+      "file": "artifacts/synth-fig1.png",
+      "sha256": "db95dc2b45a950e5daf5c87afc5c234f00c0d89b78c3ae56c4840385164274d7",
+      "bytes": 1223,
+      "width": 360,
+      "height": 220,
+      "ocr_backend": "tesseract",
+      "kind": "photo_or_schematic",
+      "quantitative_axes": "not_applicable",
+      "axis_scale": "not_applicable",
+      "units_seen": [],
+      "ocr_excerpt": "",
+      "pixel_readings": [],
+      "note": "Photo or schematic without axes is not digitized. Chart ticks stay unread unless OCR recovered labels."
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "SYN-T1",
+      "source": "material.json",
+      "headers": [
+        "Specimen",
+        "Strength",
+        "Modulus MPa"
+      ],
+      "rows": [
+        [
+          "A1",
+          "12.3",
+          "410"
+        ],
+        [
+          "A2",
+          "11.8",
+          "398"
+        ]
+      ],
+      "literal": "Table 1. Synthetic tensile values.\n{\"headers\": [\"Specimen\", \"Strength\", \"Modulus MPa\"], \"rows\": [[\"A1\", \"12.3\", \"410\"], [\"A2\", \"11.8\", \"398\"]]}",
+      "format": "json",
+      "units": [
+        {
+          "header": "Specimen",
+          "unit": null,
+          "status": "unlabeled"
+        },
+        {
+          "header": "Strength",
+          "unit": null,
+          "status": "unlabeled"
+        },
+        {
+          "header": "Modulus MPa",
+          "unit": "MPa",
+          "status": "labeled"
+        }
+      ],
+      "unlabeled_headers": [
+        "Specimen",
+        "Strength"
+      ],
+      "n_rows": 2,
+      "verbatim": true
+    }
+  ],
+  "gaps": [
+    {
+      "object": "Figure 2",
+      "reason": "caption present, pixels not in the required image list",
+      "source": "task.md",
+      "quote": "Figure 2"
+    }
+  ]
+}

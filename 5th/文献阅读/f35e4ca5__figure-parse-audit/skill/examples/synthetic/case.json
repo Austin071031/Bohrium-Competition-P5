@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-parse-audit-001",
+  "synthetic": true,
+  "domain": "synthetic bar chart plus table",
+  "output_contract": {
+    "case_id": "keep",
+    "status": "answered|partial|insufficient_evidence|input_error",
+    "result": "structured parse",
+    "claims": "kind, evidence, source_id, location",
+    "uncertainties": "gaps, unlabeled units, conflicts"
+  },
+  "organizer_supplied_scope": {
+    "required_actual_image_files": [{"file": "artifacts/synth-fig1.png"}],
+    "required_literal_source_table_ids": ["SYN-T1"]
+  }
+}

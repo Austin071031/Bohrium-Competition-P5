@@ -1,0 +1,5 @@
+{
+  "actual_scientific_domain": "synthetic schematic photo and table",
+  "required_actual_image_files": [{"file": "artifacts/synth-fig1.png"}],
+  "required_literal_source_table_ids": ["SYN-T1"]
+}

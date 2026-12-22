@@ -1,0 +1,50 @@
+{
+  "accepted": [
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 headers: Bar | Height | Width mm.",
+      "evidence": "Bar",
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "audit": "pass",
+      "audit_reasons": []
+    },
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 row C1 value 8.2.",
+      "evidence": "8.2",
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "audit": "pass",
+      "audit_reasons": []
+    },
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 row C2 value 12.6.",
+      "evidence": "12.6",
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "audit": "pass",
+      "audit_reasons": []
+    },
+    {
+      "kind": "direct",
+      "text": "Table SYN-T1 row C3 value 6.1.",
+      "evidence": "6.1",
+      "source_id": "SYN-T1",
+      "location": "material.json",
+      "audit": "pass",
+      "audit_reasons": []
+    },
+    {
+      "kind": "direct",
+      "text": "Image artifacts/synth-fig1.png kind photo_or_schematic, axes not_applicable.",
+      "evidence": "artifacts/synth-fig1.png",
+      "source_id": "artifacts/synth-fig1.png",
+      "location": "artifacts/synth-fig1.png",
+      "audit": "pass",
+      "audit_reasons": []
+    }
+  ],
+  "rejected": []
+}
