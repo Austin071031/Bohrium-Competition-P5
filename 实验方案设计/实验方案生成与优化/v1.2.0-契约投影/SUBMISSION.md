@@ -65,5 +65,7 @@ attempt 168664 为 74.0。两次总分差为 0.6667，不能把引文锚点描�
 - 真实轨迹：`bohrium/cf1995b5-v1.2.0/trace.jsonl`，10/10 事件通过 CLI 校验。
 - 本次模型与 Harness：SciMaster / SciMaster；认证邮箱：austin0710@163.com。
 - 包自检：24 个 UTF-8 文本文件、175,909 字节；JSON、Python 编译、路径和符号链接检查通过。
-- 已提交版本内容 commit：`61fcd166d873427a689192778fecc65bdc63eff6`；本登记行随后单独提交。
+- 提交前版本 commit：`8ea72634ccfe4fe16a24cd0dff31555eea9f183e`，已推送且公开目录匿名访问为 HTTP 200。
+- Playground attempt：175607；首次提交返回 `submitted/queued`，未重复提交、未轮询成绩。
+- 清洗 bundle：76,073 字节，SHA-256 `31b03c1af37b3ed94ef203f164422055846edf76c1821ebdf1e1ac38a27a5e14`。
 - 本地验证不访问隐藏案例，不生成正式答案，不声称科学真值或安全审批已经通过。
