@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-clean-audit-001",
+  "synthetic": true,
+  "output_contract": {
+    "required": [
+      "reading_result",
+      "sources",
+      "status",
+      "uncertainty",
+      "changes",
+      "cleaned_table",
+      "change_log",
+      "pending_review"
+    ]
+  }
+}

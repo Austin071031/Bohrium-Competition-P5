@@ -1,0 +1,10 @@
+row_id,identity,source_id,material,condition,canonical_field,original_value,original_unit,canonical_value,canonical_unit,formula,disposition,locator
+R1,TiO2|300K|band_gap|paperA,paperA,TiO2,300K,band_gap,3.20,eV,3.2,eV,3.20 * 1 eV->eV,keep,paper.md:3
+R2,TiO2|300K|band_gap|paperA,paperA,TiO2,300K,band_gap,3200,meV,3.2,eV,3200 * 0.001 meV->eV,duplicate_extraction,paper.md:4
+R3,TiO2|77K|band_gap|paperB,paperB,TiO2,77K,band_gap,3.05,eV,3.05,eV,3.05 * 1 eV->eV,keep,paper.md:5
+R4,TiO2|77K|band_gap|paperB,paperB,TiO2,77K,band_gap,,eV,,,,missing,paper.md:6
+R5,ZnO|RT|particle_size|paperC,paperC,ZnO,RT,particle_size,12,um,12000,nm,12 * 1000 um->nm,keep,paper.md:7
+R6,ZnO|RT|particle_size|paperC,paperC,ZnO,RT,particle_size,12,micron,,,,unknown_unit,paper.md:8
+R7,ZnO|RT|mobility|paperD,paperD,ZnO,RT,mobility,"1,25",cm2/Vs,1.25,cm2/Vs,1.25 * 1 cm2/Vs->cm2/Vs,keep,paper.md:9
+R8,ZnO|RT|mobility|paperE,paperE,ZnO,RT,mobility,150,mystery_u,,,,unknown_unit,paper.md:10
+R9,ZnO|RT|mobility|paperF,paperF,ZnO,RT,mobility,180,cm2/Vs,180,cm2/Vs,180 * 1 cm2/Vs->cm2/Vs,keep,paper.md:11

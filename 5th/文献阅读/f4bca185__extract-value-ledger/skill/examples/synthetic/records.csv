@@ -1,0 +1,10 @@
+row_id,source_id,page,material,condition,indicator,value,unit,paper_locator
+R1,paperA,3,TiO2,300K,Eg,3.20,eV,paper.md:3
+R2,paperA,3,TiO2,300K,band gap,3200,meV,paper.md:4
+R3,paperB,5,TiO2,77K,E_g,3.05,eV,paper.md:5
+R4,paperB,5,TiO2,77K,bandgap,,eV,paper.md:6
+R5,paperC,2,ZnO,RT,particle size,12,um,paper.md:7
+R6,paperC,2,ZnO,RT,grain size,12,micron,paper.md:8
+R7,paperD,4,ZnO,RT,mobility,"1,25",cm2/Vs,paper.md:9
+R8,paperE,1,ZnO,RT,mobility,150,mystery_u,paper.md:10
+R9,paperF,6,ZnO,RT,mobility,180,cm2/Vs,paper.md:11

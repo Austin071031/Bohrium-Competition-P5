@@ -1,0 +1,44 @@
+{
+  "energy": {
+    "canonical": "eV",
+    "fields": ["band_gap"],
+    "to_canonical": {
+      "eV": 1,
+      "ev": 1,
+      "meV": 0.001,
+      "mev": 0.001,
+      "keV": 1000,
+      "kev": 1000
+    },
+    "formula": "canonical = original * factor"
+  },
+  "length": {
+    "canonical": "nm",
+    "fields": ["particle_size"],
+    "to_canonical": {
+      "nm": 1,
+      "um": 1000,
+      "µm": 1000,
+      "μm": 1000,
+      "micrometer": 1000,
+      "micrometre": 1000,
+      "mm": 1000000,
+      "angstrom": 0.1,
+      "Å": 0.1
+    },
+    "formula": "canonical = original * factor"
+  },
+  "mobility": {
+    "canonical": "cm2/Vs",
+    "fields": ["mobility"],
+    "to_canonical": {
+      "cm2/Vs": 1,
+      "cm2/V/s": 1,
+      "cm^2/Vs": 1,
+      "cm^2 V^-1 s^-1": 1,
+      "m2/Vs": 10000,
+      "m^2/Vs": 10000
+    },
+    "formula": "canonical = original * factor"
+  }
+}

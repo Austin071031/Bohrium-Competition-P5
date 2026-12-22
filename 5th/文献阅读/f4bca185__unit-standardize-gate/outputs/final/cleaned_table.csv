@@ -1,0 +1,10 @@
+row_id,source_id,material,condition,canonical_field,original_value,original_unit,canonical_value,canonical_unit,formula,factor,locator
+R1,paperA,TiO2,300K,band_gap,3.20,eV,3.2,eV,3.20 * 1 eV->eV,1,paper.md:3
+R2,paperA,TiO2,300K,band_gap,3200,meV,3.2,eV,3200 * 0.001 meV->eV,0.001,paper.md:4
+R3,paperB,TiO2,77K,band_gap,3.05,eV,3.05,eV,3.05 * 1 eV->eV,1,paper.md:5
+R4,paperB,TiO2,77K,band_gap,,eV,,,,,paper.md:6
+R5,paperC,ZnO,RT,particle_size,12,um,12000,nm,12 * 1000 um->nm,1000,paper.md:7
+R6,paperC,ZnO,RT,particle_size,12,micron,,,,,paper.md:8
+R7,paperD,ZnO,RT,mobility,"1,25",cm2/Vs,1.25,cm2/Vs,1.25 * 1 cm2/Vs->cm2/Vs,1,paper.md:9
+R8,paperE,ZnO,RT,mobility,150,mystery_u,,,,,paper.md:10
+R9,paperF,ZnO,RT,mobility,180,cm2/Vs,180,cm2/Vs,180 * 1 cm2/Vs->cm2/Vs,1,paper.md:11

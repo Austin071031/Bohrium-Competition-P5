@@ -1,0 +1,11 @@
+{
+  "R1": "TiO2|300K|band_gap|paperA",
+  "R2": "TiO2|300K|band_gap|paperA",
+  "R3": "TiO2|77K|band_gap|paperB",
+  "R4": "TiO2|77K|band_gap|paperB",
+  "R5": "ZnO|RT|particle_size|paperC",
+  "R6": "ZnO|RT|particle_size|paperC",
+  "R7": "ZnO|RT|mobility|paperD",
+  "R8": "ZnO|RT|mobility|paperE",
+  "R9": "ZnO|RT|mobility|paperF"
+}

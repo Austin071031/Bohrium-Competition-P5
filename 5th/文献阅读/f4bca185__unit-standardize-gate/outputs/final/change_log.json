@@ -1,0 +1,95 @@
+[
+  {
+    "row_id": "R1",
+    "rule_id": "U02",
+    "action": "convert_known_unit",
+    "from": "3.20 eV",
+    "to": "3.2 eV",
+    "formula": "3.20 * 1 eV->eV",
+    "factor": "1",
+    "family": "energy",
+    "locator": "paper.md:3"
+  },
+  {
+    "row_id": "R2",
+    "rule_id": "U02",
+    "action": "convert_known_unit",
+    "from": "3200 meV",
+    "to": "3.2 eV",
+    "formula": "3200 * 0.001 meV->eV",
+    "factor": "0.001",
+    "family": "energy",
+    "locator": "paper.md:4"
+  },
+  {
+    "row_id": "R3",
+    "rule_id": "U02",
+    "action": "convert_known_unit",
+    "from": "3.05 eV",
+    "to": "3.05 eV",
+    "formula": "3.05 * 1 eV->eV",
+    "factor": "1",
+    "family": "energy",
+    "locator": "paper.md:5"
+  },
+  {
+    "row_id": "R4",
+    "rule_id": "U04",
+    "action": "keep_missing_empty",
+    "locator": "paper.md:6"
+  },
+  {
+    "row_id": "R5",
+    "rule_id": "U02",
+    "action": "convert_known_unit",
+    "from": "12 um",
+    "to": "12000 nm",
+    "formula": "12 * 1000 um->nm",
+    "factor": "1000",
+    "family": "length",
+    "locator": "paper.md:7"
+  },
+  {
+    "row_id": "R6",
+    "rule_id": "U05",
+    "action": "unknown_unit_pending",
+    "from": "micron",
+    "locator": "paper.md:8"
+  },
+  {
+    "row_id": "R7",
+    "rule_id": "U03",
+    "action": "normalize_number_format",
+    "from": "1,25",
+    "locator": "paper.md:9"
+  },
+  {
+    "row_id": "R7",
+    "rule_id": "U02",
+    "action": "convert_known_unit",
+    "from": "1,25 cm2/Vs",
+    "to": "1.25 cm2/Vs",
+    "formula": "1.25 * 1 cm2/Vs->cm2/Vs",
+    "factor": "1",
+    "family": "mobility",
+    "locator": "paper.md:9"
+  },
+  {
+    "row_id": "R8",
+    "rule_id": "U05",
+    "action": "unknown_unit_pending",
+    "from": "mystery_u",
+    "locator": "paper.md:10"
+  },
+  {
+    "row_id": "R9",
+    "rule_id": "U02",
+    "action": "convert_known_unit",
+    "from": "180 cm2/Vs",
+    "to": "180 cm2/Vs",
+    "formula": "180 * 1 cm2/Vs->cm2/Vs",
+    "factor": "1",
+    "family": "mobility",
+    "locator": "paper.md:11"
+  }
+]

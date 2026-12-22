@@ -1,0 +1,316 @@
+{
+  "case_id": "synthetic-clean-audit-001",
+  "reading_result": {
+    "ledger_rows": 9,
+    "identity_groups": [
+      {
+        "identity": "TiO2|300K|band_gap|paperA",
+        "row_ids": [
+          "R1",
+          "R2"
+        ],
+        "sources": [
+          "paperA"
+        ],
+        "conditions": [
+          "300K"
+        ],
+        "n": 2,
+        "decision": "duplicate_extraction"
+      },
+      {
+        "identity": "TiO2|77K|band_gap|paperB",
+        "row_ids": [
+          "R3",
+          "R4"
+        ],
+        "sources": [
+          "paperB"
+        ],
+        "conditions": [
+          "77K"
+        ],
+        "n": 2,
+        "decision": "incomplete_group"
+      },
+      {
+        "identity": "ZnO|RT|particle_size|paperC",
+        "row_ids": [
+          "R5",
+          "R6"
+        ],
+        "sources": [
+          "paperC"
+        ],
+        "conditions": [
+          "RT"
+        ],
+        "n": 2,
+        "decision": "incomplete_group"
+      },
+      {
+        "identity": "ZnO|RT|mobility|paperD",
+        "row_ids": [
+          "R7"
+        ],
+        "sources": [
+          "paperD"
+        ],
+        "conditions": [
+          "RT"
+        ],
+        "n": 1,
+        "decision": "unique"
+      },
+      {
+        "identity": "ZnO|RT|mobility|paperE",
+        "row_ids": [
+          "R8"
+        ],
+        "sources": [
+          "paperE"
+        ],
+        "conditions": [
+          "RT"
+        ],
+        "n": 1,
+        "decision": "unique"
+      },
+      {
+        "identity": "ZnO|RT|mobility|paperF",
+        "row_ids": [
+          "R9"
+        ],
+        "sources": [
+          "paperF"
+        ],
+        "conditions": [
+          "RT"
+        ],
+        "n": 1,
+        "decision": "unique"
+      }
+    ],
+    "audit_passed": true,
+    "audit_failures": [],
+    "tables": [
+      "records.csv"
+    ],
+    "limits": [
+      "original values stay beside converted values",
+      "duplicate extraction is flagged, not silently dropped",
+      "conflicting values under one identity are kept",
+      "different sources or conditions are never merged",
+      "unknown units are not converted"
+    ]
+  },
+  "sources": [
+    {
+      "row_id": "R1",
+      "locator": "paper.md:3",
+      "source_id": "paperA"
+    },
+    {
+      "row_id": "R2",
+      "locator": "paper.md:4",
+      "source_id": "paperA"
+    },
+    {
+      "row_id": "R3",
+      "locator": "paper.md:5",
+      "source_id": "paperB"
+    },
+    {
+      "row_id": "R4",
+      "locator": "paper.md:6",
+      "source_id": "paperB"
+    },
+    {
+      "row_id": "R5",
+      "locator": "paper.md:7",
+      "source_id": "paperC"
+    },
+    {
+      "row_id": "R6",
+      "locator": "paper.md:8",
+      "source_id": "paperC"
+    },
+    {
+      "row_id": "R7",
+      "locator": "paper.md:9",
+      "source_id": "paperD"
+    },
+    {
+      "row_id": "R8",
+      "locator": "paper.md:10",
+      "source_id": "paperE"
+    },
+    {
+      "row_id": "R9",
+      "locator": "paper.md:11",
+      "source_id": "paperF"
+    }
+  ],
+  "status": {
+    "state": "partial",
+    "reason": "ledger, conversion, identity gate, and audit"
+  },
+  "uncertainty": [
+    {
+      "row_id": "R4",
+      "kind": "missing_value",
+      "detail": "empty; not imputed",
+      "locator": "paper.md:6"
+    },
+    {
+      "row_id": "R6",
+      "kind": "unknown_unit",
+      "detail": "micron",
+      "locator": "paper.md:8"
+    },
+    {
+      "row_id": "R8",
+      "kind": "unknown_unit",
+      "detail": "mystery_u",
+      "locator": "paper.md:10"
+    },
+    {
+      "row_id": "R1,R2",
+      "kind": "duplicate_extraction",
+      "detail": "TiO2|300K|band_gap|paperA",
+      "locator": "paper.md:3"
+    }
+  ],
+  "changes": [
+    {
+      "row_id": "R1",
+      "rule_id": "A01",
+      "action": "map_field_alias",
+      "from": "Eg",
+      "to": "band_gap",
+      "locator": "paper.md:3"
+    },
+    {
+      "row_id": "R1",
+      "rule_id": "A02",
+      "action": "convert_known_unit",
+      "from": "3.20 eV",
+      "to": "3.2 eV",
+      "formula": "3.20 * 1 eV->eV",
+      "family": "energy",
+      "locator": "paper.md:3"
+    },
+    {
+      "row_id": "R2",
+      "rule_id": "A02",
+      "action": "convert_known_unit",
+      "from": "3200 meV",
+      "to": "3.2 eV",
+      "formula": "3200 * 0.001 meV->eV",
+      "family": "energy",
+      "locator": "paper.md:4"
+    },
+    {
+      "row_id": "R3",
+      "rule_id": "A01",
+      "action": "map_field_alias",
+      "from": "E_g",
+      "to": "band_gap",
+      "locator": "paper.md:5"
+    },
+    {
+      "row_id": "R3",
+      "rule_id": "A02",
+      "action": "convert_known_unit",
+      "from": "3.05 eV",
+      "to": "3.05 eV",
+      "formula": "3.05 * 1 eV->eV",
+      "family": "energy",
+      "locator": "paper.md:5"
+    },
+    {
+      "row_id": "R4",
+      "rule_id": "A01",
+      "action": "map_field_alias",
+      "from": "bandgap",
+      "to": "band_gap",
+      "locator": "paper.md:6"
+    },
+    {
+      "row_id": "R4",
+      "rule_id": "A04",
+      "action": "keep_missing_empty",
+      "locator": "paper.md:6"
+    },
+    {
+      "row_id": "R5",
+      "rule_id": "A02",
+      "action": "convert_known_unit",
+      "from": "12 um",
+      "to": "12000 nm",
+      "formula": "12 * 1000 um->nm",
+      "family": "length",
+      "locator": "paper.md:7"
+    },
+    {
+      "row_id": "R6",
+      "rule_id": "A01",
+      "action": "map_field_alias",
+      "from": "grain size",
+      "to": "particle_size",
+      "locator": "paper.md:8"
+    },
+    {
+      "row_id": "R6",
+      "rule_id": "A05",
+      "action": "unknown_unit_pending",
+      "from": "micron",
+      "locator": "paper.md:8"
+    },
+    {
+      "row_id": "R7",
+      "rule_id": "A03",
+      "action": "normalize_number_format",
+      "from": "1,25",
+      "locator": "paper.md:9"
+    },
+    {
+      "row_id": "R7",
+      "rule_id": "A02",
+      "action": "convert_known_unit",
+      "from": "1,25 cm2/Vs",
+      "to": "1.25 cm2/Vs",
+      "formula": "1.25 * 1 cm2/Vs->cm2/Vs",
+      "family": "mobility",
+      "locator": "paper.md:9"
+    },
+    {
+      "row_id": "R8",
+      "rule_id": "A05",
+      "action": "unknown_unit_pending",
+      "from": "mystery_u",
+      "locator": "paper.md:10"
+    },
+    {
+      "row_id": "R9",
+      "rule_id": "A02",
+      "action": "convert_known_unit",
+      "from": "180 cm2/Vs",
+      "to": "180 cm2/Vs",
+      "formula": "180 * 1 cm2/Vs->cm2/Vs",
+      "family": "mobility",
+      "locator": "paper.md:11"
+    },
+    {
+      "row_id": "R2",
+      "rule_id": "A06",
+      "action": "flag_duplicate_extraction",
+      "identity": "TiO2|300K|band_gap|paperA",
+      "kept_row": "R1",
+      "locator": "paper.md:4"
+    }
+  ],
+  "cleaned_table": "cleaned_table.csv",
+  "change_log": "change_log.json",
+  "pending_review": "pending_review.json"
+}

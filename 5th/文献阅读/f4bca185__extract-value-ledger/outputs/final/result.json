@@ -1,0 +1,126 @@
+{
+  "case_id": "synthetic-extract-ledger-001",
+  "reading_result": {
+    "ledger_rows": 9,
+    "tables": [
+      "records.csv"
+    ],
+    "unmapped_fields": [],
+    "missing_rows": [
+      "R4"
+    ],
+    "limits": [
+      "original values and units are never overwritten",
+      "this skill records field aliases; it does not convert units",
+      "missing values stay empty"
+    ]
+  },
+  "sources": [
+    {
+      "row_id": "R1",
+      "locator": "paper.md:3",
+      "source_id": "paperA"
+    },
+    {
+      "row_id": "R2",
+      "locator": "paper.md:4",
+      "source_id": "paperA"
+    },
+    {
+      "row_id": "R3",
+      "locator": "paper.md:5",
+      "source_id": "paperB"
+    },
+    {
+      "row_id": "R4",
+      "locator": "paper.md:6",
+      "source_id": "paperB"
+    },
+    {
+      "row_id": "R5",
+      "locator": "paper.md:7",
+      "source_id": "paperC"
+    },
+    {
+      "row_id": "R6",
+      "locator": "paper.md:8",
+      "source_id": "paperC"
+    },
+    {
+      "row_id": "R7",
+      "locator": "paper.md:9",
+      "source_id": "paperD"
+    },
+    {
+      "row_id": "R8",
+      "locator": "paper.md:10",
+      "source_id": "paperE"
+    },
+    {
+      "row_id": "R9",
+      "locator": "paper.md:11",
+      "source_id": "paperF"
+    }
+  ],
+  "status": {
+    "state": "partial",
+    "reason": "source-value ledger with original cells retained"
+  },
+  "uncertainty": [
+    {
+      "row_id": "R4",
+      "kind": "missing_value",
+      "detail": "original value is empty; not imputed",
+      "locator": "paper.md:6"
+    }
+  ],
+  "changes": [
+    {
+      "row_id": "R1",
+      "rule_id": "L01",
+      "action": "record_field_alias",
+      "from": "Eg",
+      "to": "band_gap",
+      "kept_original": "Eg",
+      "locator": "paper.md:3"
+    },
+    {
+      "row_id": "R3",
+      "rule_id": "L01",
+      "action": "record_field_alias",
+      "from": "E_g",
+      "to": "band_gap",
+      "kept_original": "E_g",
+      "locator": "paper.md:5"
+    },
+    {
+      "row_id": "R4",
+      "rule_id": "L01",
+      "action": "record_field_alias",
+      "from": "bandgap",
+      "to": "band_gap",
+      "kept_original": "bandgap",
+      "locator": "paper.md:6"
+    },
+    {
+      "row_id": "R4",
+      "rule_id": "L04",
+      "action": "keep_missing_empty",
+      "from": "",
+      "to": "",
+      "locator": "paper.md:6"
+    },
+    {
+      "row_id": "R6",
+      "rule_id": "L01",
+      "action": "record_field_alias",
+      "from": "grain size",
+      "to": "particle_size",
+      "kept_original": "grain size",
+      "locator": "paper.md:8"
+    }
+  ],
+  "cleaned_table": "cleaned_table.csv",
+  "change_log": "change_log.json",
+  "pending_review": "pending_review.json"
+}

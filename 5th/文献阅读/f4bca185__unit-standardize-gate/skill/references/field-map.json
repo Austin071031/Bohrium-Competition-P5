@@ -1,0 +1,15 @@
+{
+  "band gap": "band_gap",
+  "bandgap": "band_gap",
+  "band-gap": "band_gap",
+  "eg": "band_gap",
+  "e g": "band_gap",
+  "e_g": "band_gap",
+  "particle size": "particle_size",
+  "particle-size": "particle_size",
+  "grain size": "particle_size",
+  "crystallite size": "particle_size",
+  "mobility": "mobility",
+  "carrier mobility": "mobility",
+  "electron mobility": "mobility"
+}

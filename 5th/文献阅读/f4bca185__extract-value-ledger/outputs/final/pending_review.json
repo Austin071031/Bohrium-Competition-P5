@@ -1,0 +1,8 @@
+[
+  {
+    "row_id": "R4",
+    "kind": "missing_value",
+    "detail": "original value is empty; not imputed",
+    "locator": "paper.md:6"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "row_id": "R4",
+    "kind": "missing_value",
+    "detail": "empty; not imputed",
+    "locator": "paper.md:6"
+  },
+  {
+    "row_id": "R6",
+    "kind": "unknown_unit",
+    "detail": "micron",
+    "locator": "paper.md:8"
+  },
+  {
+    "row_id": "R8",
+    "kind": "unknown_unit",
+    "detail": "mystery_u",
+    "locator": "paper.md:10"
+  }
+]

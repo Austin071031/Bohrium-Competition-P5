@@ -1,0 +1,10 @@
+row_id,identity,source_id,page,material,condition,canonical_field,original_field,original_value,original_unit,locator
+R1,TiO2|300K|band_gap|paperA,paperA,3,TiO2,300K,band_gap,Eg,3.20,eV,paper.md:3
+R2,TiO2|300K|band_gap|paperA,paperA,3,TiO2,300K,band_gap,band gap,3200,meV,paper.md:4
+R3,TiO2|77K|band_gap|paperB,paperB,5,TiO2,77K,band_gap,E_g,3.05,eV,paper.md:5
+R4,TiO2|77K|band_gap|paperB,paperB,5,TiO2,77K,band_gap,bandgap,,eV,paper.md:6
+R5,ZnO|RT|particle_size|paperC,paperC,2,ZnO,RT,particle_size,particle size,12,um,paper.md:7
+R6,ZnO|RT|particle_size|paperC,paperC,2,ZnO,RT,particle_size,grain size,12,micron,paper.md:8
+R7,ZnO|RT|mobility|paperD,paperD,4,ZnO,RT,mobility,mobility,"1,25",cm2/Vs,paper.md:9
+R8,ZnO|RT|mobility|paperE,paperE,1,ZnO,RT,mobility,mobility,150,mystery_u,paper.md:10
+R9,ZnO|RT|mobility|paperF,paperF,6,ZnO,RT,mobility,mobility,180,cm2/Vs,paper.md:11

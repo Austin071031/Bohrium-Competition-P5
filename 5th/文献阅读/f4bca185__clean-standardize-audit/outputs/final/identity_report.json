@@ -1,0 +1,89 @@
+[
+  {
+    "identity": "TiO2|300K|band_gap|paperA",
+    "row_ids": [
+      "R1",
+      "R2"
+    ],
+    "sources": [
+      "paperA"
+    ],
+    "conditions": [
+      "300K"
+    ],
+    "n": 2,
+    "decision": "duplicate_extraction"
+  },
+  {
+    "identity": "TiO2|77K|band_gap|paperB",
+    "row_ids": [
+      "R3",
+      "R4"
+    ],
+    "sources": [
+      "paperB"
+    ],
+    "conditions": [
+      "77K"
+    ],
+    "n": 2,
+    "decision": "incomplete_group"
+  },
+  {
+    "identity": "ZnO|RT|particle_size|paperC",
+    "row_ids": [
+      "R5",
+      "R6"
+    ],
+    "sources": [
+      "paperC"
+    ],
+    "conditions": [
+      "RT"
+    ],
+    "n": 2,
+    "decision": "incomplete_group"
+  },
+  {
+    "identity": "ZnO|RT|mobility|paperD",
+    "row_ids": [
+      "R7"
+    ],
+    "sources": [
+      "paperD"
+    ],
+    "conditions": [
+      "RT"
+    ],
+    "n": 1,
+    "decision": "unique"
+  },
+  {
+    "identity": "ZnO|RT|mobility|paperE",
+    "row_ids": [
+      "R8"
+    ],
+    "sources": [
+      "paperE"
+    ],
+    "conditions": [
+      "RT"
+    ],
+    "n": 1,
+    "decision": "unique"
+  },
+  {
+    "identity": "ZnO|RT|mobility|paperF",
+    "row_ids": [
+      "R9"
+    ],
+    "sources": [
+      "paperF"
+    ],
+    "conditions": [
+      "RT"
+    ],
+    "n": 1,
+    "decision": "unique"
+  }
+]

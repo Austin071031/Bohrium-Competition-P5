@@ -1,0 +1,46 @@
+[
+  {
+    "row_id": "R1",
+    "rule_id": "L01",
+    "action": "record_field_alias",
+    "from": "Eg",
+    "to": "band_gap",
+    "kept_original": "Eg",
+    "locator": "paper.md:3"
+  },
+  {
+    "row_id": "R3",
+    "rule_id": "L01",
+    "action": "record_field_alias",
+    "from": "E_g",
+    "to": "band_gap",
+    "kept_original": "E_g",
+    "locator": "paper.md:5"
+  },
+  {
+    "row_id": "R4",
+    "rule_id": "L01",
+    "action": "record_field_alias",
+    "from": "bandgap",
+    "to": "band_gap",
+    "kept_original": "bandgap",
+    "locator": "paper.md:6"
+  },
+  {
+    "row_id": "R4",
+    "rule_id": "L04",
+    "action": "keep_missing_empty",
+    "from": "",
+    "to": "",
+    "locator": "paper.md:6"
+  },
+  {
+    "row_id": "R6",
+    "rule_id": "L01",
+    "action": "record_field_alias",
+    "from": "grain size",
+    "to": "particle_size",
+    "kept_original": "grain size",
+    "locator": "paper.md:8"
+  }
+]
