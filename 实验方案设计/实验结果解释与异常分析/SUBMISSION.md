@@ -17,6 +17,7 @@
 | --- | --- | --- | --- |
 | 174304 | `v1.0.0-双方向套件/modules/provenance-anomaly-audit` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 70.3333 |
 | 174305 | `v1.0.0-双方向套件/modules/render-fidelity-audit` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 53.3333 |
+| 175712 | `v1.1.0-全源判读` | submitted；queued | 待出分 |
 
 方向映射依据两个独立构建目录的原始 `trace.jsonl`：方向 A 先完成 dry-run，方向 B 后完成 dry-run，与平台两个 attempt 的创建顺序一致；高分方向因此确认为上游来源异常审计。
 
@@ -29,7 +30,7 @@
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 0 |
+| 待出分次数 | 1（attempt 175712） |
 | 最高终分 | 70.3333（attempt 174304，上游来源异常审计） |
 | 榜单分 | 70.33 |
 | rank | 25 |
