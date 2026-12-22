@@ -19,7 +19,7 @@
 | 174304 | `v1.0.0-双方向套件/modules/provenance-anomaly-audit` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 70.3333 |
 | 174305 | `v1.0.0-双方向套件/modules/render-fidelity-audit` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 53.3333 |
 | 175712 | `v1.1.0-全源判读` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 76.3333 |
-| 175829 | `v1.1.1-判读闭环` | submitted；queued | 待出分 |
+| 175829 | `v1.1.1-判读闭环` | scored；harbor_status=scored；scoreIsFinal=true；state=final | 79.0 |
 
 方向映射依据两个独立构建目录的原始 `trace.jsonl`：方向 A 先完成 dry-run，方向 B 后完成 dry-run，与平台两个 attempt 的创建顺序一致；高分方向因此确认为上游来源异常审计。
 
@@ -32,14 +32,14 @@
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 1（attempt 175829） |
-| 最高终分 | 76.3333（attempt 175712，v1.1.0-全源判读） |
-| 榜单分 | 76.33 |
-| rank | 6 |
-| 上一名差距 | 0（rank 5，fc，score 76.33，attempts 9） |
-| 下一名差距 | 待榜单更新后核对 |
-| 第三名分数 | 77.0（当前差 0.6667；同分名次以平台规则为准） |
-| 前两名分数 | 82.67、78.0 |
-| 查询时间（北京时间） | 2026-12-22 11:41:47 CST |
+| 待出分次数 | 0 |
+| 最高终分 | 79.0（attempt 175829，v1.1.1-判读闭环） |
+| 榜单分 | 79.0 |
+| rank | 2 |
+| 上一名差距 | 3.67（rank 1，张正明，score 82.67，attempts 10） |
+| 下一名差距 | 1.0（rank 3，bohr5ba316，score 78.0，attempts 1） |
+| 第三名分数 | 78.0（当前领先 1.0） |
+| 前两名分数 | 82.67、79.0 |
+| 查询时间（北京时间） | 2026-12-22 14:40:48 CST |
 
 平台只返回总分，未获得分项分数；不能把 70.3333 精确归因到某个评分格。版本优化依据是题面评分维度、固定案例形态、两个方向实际总分差异和对上游代码的静态/合成运行审查。
