@@ -1,0 +1,13 @@
+{
+  "device_id": "SYN-D01",
+  "events": [
+    {
+      "time_min": 58,
+      "sample_id": "T4",
+      "batch": "B2",
+      "channel": "ch4",
+      "event": "transient_voltage_spike"
+    }
+  ],
+  "synthetic": true
+}
