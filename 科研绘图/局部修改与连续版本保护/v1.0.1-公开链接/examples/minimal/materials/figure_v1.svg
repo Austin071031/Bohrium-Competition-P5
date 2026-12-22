@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+<rect x="0" y="0" width="600" height="240" fill="#FFFFFF"/>
+<rect id="cell_a" x="40" y="80" width="120" height="70" fill="#CFE3F5" stroke="#39434D" stroke-width="1.5"/>
+<text x="100" y="122" text-anchor="middle" font-family="DejaVu Sans" font-size="12">Cell A</text>
+<rect id="cell_b" x="240" y="80" width="120" height="70" fill="#CFE3F5" stroke="#39434D" stroke-width="1.5"/>
+<text x="300" y="122" text-anchor="middle" font-family="DejaVu Sans" font-size="12">Cell B</text>
+<rect id="cell_c" x="440" y="80" width="120" height="70" fill="#CFE3F5" stroke="#39434D" stroke-width="1.5"/>
+<text x="500" y="122" text-anchor="middle" font-family="DejaVu Sans" font-size="12">Cell C</text>
+<line x1="160" y1="115" x2="240" y2="115" stroke="#4A5568" marker-end="url(#a)"/>
+<line x1="360" y1="115" x2="440" y2="115" stroke="#4A5568" marker-end="url(#a)"/>
+<defs><marker id="a" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5568"/></marker></defs>
+</svg>

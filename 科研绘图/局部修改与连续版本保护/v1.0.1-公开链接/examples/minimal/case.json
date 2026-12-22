@@ -1,0 +1,15 @@
+{
+ "case_id": "example-minimal-g03",
+ "figures": [{"figure_id": "fig1", "path": "materials/figure_v1.svg"}],
+ "rounds": [
+  {
+   "round": 1,
+   "base": "v0",
+   "target": "cell_b",
+   "change": {"color": "#F6C7B0"},
+   "protected": ["cell_a", "cell_c"],
+   "note": "recolour the middle cell only"
+  }
+ ],
+ "output_contract": {"case_id": "example-minimal-g03", "figure": "edited.svg", "edit_log": "edit_log.json", "version_ledger": "version_ledger.json"}
+}
