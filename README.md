@@ -137,6 +137,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 科研图表解析 | figure-source-ledger | 5th/文献阅读/f35e4ca5__figure-source-ledger/skill | 175820 | 上游数据真实性：原图盘点与原表逐字账本，无像素图注列缺口（待出分） |
 | 文献阅读 | 科研图表解析 | figure-claim-gate | 5th/文献阅读/f35e4ca5__figure-claim-gate/skill | 175821 | 过程质量控制：主张须通过来源引文与数字闸门（待出分） |
 | 文献阅读 | 科研图表解析 | figure-parse-audit | 5th/文献阅读/f35e4ca5__figure-parse-audit/skill | 175822 | 整合方向：来源账本 + 主张审计（待出分） |
+| 文献阅读 | 文献翻译 | term-lock-ledger | 5th/文献阅读/5a9928c1__term-lock-ledger/skill | 175825 | 上游术语真实性：从原文建术语账本并全篇锁定同一译名（待出分） |
+| 文献阅读 | 文献翻译 | bilingual-align-render | 5th/文献阅读/5a9928c1__bilingual-align-render/skill | 175826 | 下游渲染工程：段号对齐并输出双语 Markdown/HTML（待出分） |
+| 文献阅读 | 文献翻译 | translation-verify-ledger | 5th/文献阅读/5a9928c1__translation-verify-ledger/skill | 175827 | 整合方向：术语锁定 + 段落对齐 + 数字引用公式否定核验（待出分） |
 
 | 文献阅读 | 文献数据清洗与标准化 | v1.0.0-探针 | `文献阅读/文献数据清洗与标准化/v1.0.0-探针` | 137669 | 能跑通的最小清洗骨架，不加方向检查 |
 | 文献检索 | 最新文献发现与追踪 | v1.0.0-探针 | 文献检索/最新文献发现与追踪/v1.0.0-探针 | 137632 | 本地快照比对与去重，不加方向检查（得分 68，已出分） |

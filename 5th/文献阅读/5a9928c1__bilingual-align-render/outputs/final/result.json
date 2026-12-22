@@ -1,0 +1,263 @@
+{
+  "case_id": "synthetic-bilingual-align-001",
+  "status": "success",
+  "status_reason": "every source paragraph has one aligned translation slot",
+  "reading_result": {
+    "direction": "en-zh",
+    "paragraphs": [
+      {
+        "para_id": "P001",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "Synthetic Example Paper: Graph Neural Networks for Catalyst Screening",
+        "source_sentences": [
+          "Synthetic Example Paper: Graph Neural Networks for Catalyst Screening"
+        ],
+        "translation": "Synthetic Example Paper: 图神经网络用于催化剂筛选",
+        "translation_sentences": [
+          "Synthetic Example Paper: 图神经网络用于催化剂筛选"
+        ],
+        "locator": "p.1 P001",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P002",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "Abstract",
+        "source_sentences": [
+          "Abstract"
+        ],
+        "translation": "Abstract",
+        "translation_sentences": [
+          "Abstract"
+        ],
+        "locator": "p.1 P002",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P003",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "A graph neural network predicts adsorption energy. The graph neural network did not use experimental labels from set B. Mean absolute error was 0.12 eV on 240 molecules [3].",
+        "source_sentences": [
+          "A graph neural network predicts adsorption energy.",
+          "The graph neural network did not use experimental labels from set B.",
+          "Mean absolute error was 0.12 eV on 240 molecules [3]."
+        ],
+        "translation": "图神经网络 预测 吸附能. 图神经网络 未 使用 实验标签从集合 B. 平均绝对误差为 0.12 eV 在 240 分子 [3] .",
+        "translation_sentences": [
+          "图神经网络 预测 吸附能.",
+          "图神经网络 未 使用 实验标签从集合 B.",
+          "平均绝对误差为 0.12 eV 在 240 分子 [3] ."
+        ],
+        "locator": "p.1 P003",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P004",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "1. Introduction",
+        "source_sentences": [
+          "1.",
+          "Introduction"
+        ],
+        "translation": "1 . Introduction",
+        "translation_sentences": [
+          "1 .",
+          "Introduction"
+        ],
+        "locator": "p.1 P004",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P005",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "Catalyst screening needs a graph neural network that keeps atom identities. Equation (1) defines the readout: $E = \\sum_i h_i$.",
+        "source_sentences": [
+          "Catalyst screening needs a graph neural network that keeps atom identities.",
+          "Equation (1) defines the readout: $E = \\sum_i h_i$."
+        ],
+        "translation": "催化剂筛选 需要 图神经网络该保持 原子身份. Equation ( 1 ) 定义 读出: $E = \\sum_i h_i$ .",
+        "translation_sentences": [
+          "催化剂筛选 需要 图神经网络该保持 原子身份.",
+          "Equation ( 1 ) 定义 读出: $E = \\sum_i h_i$ ."
+        ],
+        "locator": "p.1 P005",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P006",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "2. Results",
+        "source_sentences": [
+          "2.",
+          "Results"
+        ],
+        "translation": "2 . Results",
+        "translation_sentences": [
+          "2 .",
+          "Results"
+        ],
+        "locator": "p.1 P006",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P007",
+        "page": 1,
+        "kind": "caption",
+        "source": "Figure 1. Predicted versus DFT adsorption energy of the graph neural network.",
+        "source_sentences": [
+          "Figure 1.",
+          "Predicted versus DFT adsorption energy of the graph neural network."
+        ],
+        "translation": "Figure 1 . 预测 对比 DFT 吸附能的图神经网络.",
+        "translation_sentences": [
+          "Figure 1 .",
+          "预测 对比 DFT 吸附能的图神经网络."
+        ],
+        "locator": "p.1 P007",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P008",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "The graph neural network reduced MAE by 12.4% relative to the fingerprint baseline [3].",
+        "source_sentences": [
+          "The graph neural network reduced MAE by 12.4% relative to the fingerprint baseline [3]."
+        ],
+        "translation": "图神经网络 降低 MAE通过 12.4% 相对于 指纹基线 [3] .",
+        "translation_sentences": [
+          "图神经网络 降低 MAE通过 12.4% 相对于 指纹基线 [3] ."
+        ],
+        "locator": "p.1 P008",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P009",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "3. Conclusion",
+        "source_sentences": [
+          "3.",
+          "Conclusion"
+        ],
+        "translation": "3 . Conclusion",
+        "translation_sentences": [
+          "3 .",
+          "Conclusion"
+        ],
+        "locator": "p.1 P009",
+        "state": "aligned"
+      },
+      {
+        "para_id": "P010",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "The graph neural network is useful for catalyst screening, but it did not replace DFT.",
+        "source_sentences": [
+          "The graph neural network is useful for catalyst screening, but it did not replace DFT."
+        ],
+        "translation": "图神经网络是有用用于催化剂筛选,但it 未 取代 DFT.",
+        "translation_sentences": [
+          "图神经网络是有用用于催化剂筛选,但it 未 取代 DFT."
+        ],
+        "locator": "p.1 P010",
+        "state": "aligned"
+      }
+    ],
+    "render": [
+      "bilingual.md",
+      "bilingual.html"
+    ]
+  },
+  "alignment": {
+    "source_paragraphs": 10,
+    "aligned_slots": 10,
+    "missing": [],
+    "extra": [],
+    "duplicated": [],
+    "empty_translation": [],
+    "order_preserved": true,
+    "complete": true
+  },
+  "evidence": [
+    {
+      "para_id": "P001",
+      "locator": "p.1 P001",
+      "quote": "Synthetic Example Paper: Graph Neural Networks for Catalyst Screening"
+    },
+    {
+      "para_id": "P002",
+      "locator": "p.1 P002",
+      "quote": "Abstract"
+    },
+    {
+      "para_id": "P003",
+      "locator": "p.1 P003",
+      "quote": "A graph neural network predicts adsorption energy. The graph neural network did not use experimental labels from set B. Mean absolute error was 0.12 eV on 240 molecules [3]."
+    },
+    {
+      "para_id": "P004",
+      "locator": "p.1 P004",
+      "quote": "1. Introduction"
+    },
+    {
+      "para_id": "P005",
+      "locator": "p.1 P005",
+      "quote": "Catalyst screening needs a graph neural network that keeps atom identities. Equation (1) defines the readout: $E = \\sum_i h_i$."
+    },
+    {
+      "para_id": "P006",
+      "locator": "p.1 P006",
+      "quote": "2. Results"
+    },
+    {
+      "para_id": "P007",
+      "locator": "p.1 P007",
+      "quote": "Figure 1. Predicted versus DFT adsorption energy of the graph neural network."
+    },
+    {
+      "para_id": "P008",
+      "locator": "p.1 P008",
+      "quote": "The graph neural network reduced MAE by 12.4% relative to the fingerprint baseline [3]."
+    },
+    {
+      "para_id": "P009",
+      "locator": "p.1 P009",
+      "quote": "3. Conclusion"
+    },
+    {
+      "para_id": "P010",
+      "locator": "p.1 P010",
+      "quote": "The graph neural network is useful for catalyst screening, but it did not replace DFT."
+    }
+  ],
+  "sources": [
+    {
+      "path": "../inputs/paper.txt",
+      "extractor": "utf-8-text",
+      "pages": 1
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [],
+  "limits": [
+    "This skill aligns and renders paragraphs. It does not lock a term table.",
+    "Empty PDF text layers stay undetermined."
+  ],
+  "output_contract": {
+    "required": [
+      "reading_result",
+      "alignment",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

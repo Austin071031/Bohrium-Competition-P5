@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-term-lock-001",
+  "synthetic": true,
+  "materials": {"text": "paper.txt"},
+  "task_instruction": "Translate the synthetic paper into Chinese with one locked rendering per term.",
+  "output_contract": {
+    "required": [
+      "reading_result",
+      "term_table",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

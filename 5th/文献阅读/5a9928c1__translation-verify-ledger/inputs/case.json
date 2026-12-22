@@ -1,0 +1,18 @@
+{
+  "case_id": "synthetic-verify-ledger-001",
+  "synthetic": true,
+  "materials": {"text": "paper.txt"},
+  "task_instruction": "Translate the synthetic paper and verify numbers, citations, formulas, and negation.",
+  "output_contract": {
+    "required": [
+      "reading_result",
+      "term_table",
+      "alignment",
+      "review_queue",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

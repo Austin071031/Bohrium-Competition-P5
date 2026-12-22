@@ -1,0 +1,218 @@
+[
+  {
+    "source": "graph neural network",
+    "locked_zh": "图神经网络",
+    "status": "locked",
+    "para_ids": [
+      "P001",
+      "P003",
+      "P005",
+      "P007",
+      "P008",
+      "P010"
+    ],
+    "count": 7
+  },
+  {
+    "source": "fingerprint baseline",
+    "locked_zh": "指纹基线",
+    "status": "locked",
+    "para_ids": [
+      "P008"
+    ],
+    "count": 1
+  },
+  {
+    "source": "mean absolute error",
+    "locked_zh": "平均绝对误差",
+    "status": "locked",
+    "para_ids": [
+      "P003"
+    ],
+    "count": 1
+  },
+  {
+    "source": "experimental labels",
+    "locked_zh": "实验标签",
+    "status": "locked",
+    "para_ids": [
+      "P003"
+    ],
+    "count": 1
+  },
+  {
+    "source": "catalyst screening",
+    "locked_zh": "催化剂筛选",
+    "status": "locked",
+    "para_ids": [
+      "P001",
+      "P005",
+      "P010"
+    ],
+    "count": 3
+  },
+  {
+    "source": "adsorption energy",
+    "locked_zh": "吸附能",
+    "status": "locked",
+    "para_ids": [
+      "P003",
+      "P007"
+    ],
+    "count": 2
+  },
+  {
+    "source": "atom identities",
+    "locked_zh": "原子身份",
+    "status": "locked",
+    "para_ids": [
+      "P005"
+    ],
+    "count": 1
+  },
+  {
+    "source": "molecules",
+    "locked_zh": "分子",
+    "status": "locked",
+    "para_ids": [
+      "P003"
+    ],
+    "count": 1
+  },
+  {
+    "source": "predicted",
+    "locked_zh": "预测",
+    "status": "locked",
+    "para_ids": [
+      "P007"
+    ],
+    "count": 1
+  },
+  {
+    "source": "molecule",
+    "locked_zh": "分子",
+    "status": "locked",
+    "para_ids": [
+      "P003"
+    ],
+    "count": 1
+  },
+  {
+    "source": "predicts",
+    "locked_zh": "预测",
+    "status": "locked",
+    "para_ids": [
+      "P003"
+    ],
+    "count": 1
+  },
+  {
+    "source": "readout",
+    "locked_zh": "读出",
+    "status": "locked",
+    "para_ids": [
+      "P005"
+    ],
+    "count": 1
+  },
+  {
+    "source": "replace",
+    "locked_zh": "取代",
+    "status": "locked",
+    "para_ids": [
+      "P010"
+    ],
+    "count": 1
+  },
+  {
+    "source": "reduced",
+    "locked_zh": "降低",
+    "status": "locked",
+    "para_ids": [
+      "P008"
+    ],
+    "count": 1
+  },
+  {
+    "source": "defines",
+    "locked_zh": "定义",
+    "status": "locked",
+    "para_ids": [
+      "P005"
+    ],
+    "count": 1
+  },
+  {
+    "source": "useful",
+    "locked_zh": "有用",
+    "status": "locked",
+    "para_ids": [
+      "P010"
+    ],
+    "count": 1
+  },
+  {
+    "source": "versus",
+    "locked_zh": "对比",
+    "status": "locked",
+    "para_ids": [
+      "P007"
+    ],
+    "count": 1
+  },
+  {
+    "source": "needs",
+    "locked_zh": "需要",
+    "status": "locked",
+    "para_ids": [
+      "P005"
+    ],
+    "count": 1
+  },
+  {
+    "source": "keeps",
+    "locked_zh": "保持",
+    "status": "locked",
+    "para_ids": [
+      "P005"
+    ],
+    "count": 1
+  },
+  {
+    "source": "MAE",
+    "locked_zh": "MAE",
+    "status": "locked",
+    "para_ids": [
+      "P008"
+    ],
+    "count": 1
+  },
+  {
+    "source": "DFT",
+    "locked_zh": "DFT",
+    "status": "locked",
+    "para_ids": [
+      "P007",
+      "P010"
+    ],
+    "count": 2
+  },
+  {
+    "source": "use",
+    "locked_zh": "使用",
+    "status": "locked",
+    "para_ids": [
+      "P003"
+    ],
+    "count": 1
+  },
+  {
+    "source": "set",
+    "locked_zh": "集合",
+    "status": "locked",
+    "para_ids": [
+      "P003"
+    ],
+    "count": 1
+  }
+]

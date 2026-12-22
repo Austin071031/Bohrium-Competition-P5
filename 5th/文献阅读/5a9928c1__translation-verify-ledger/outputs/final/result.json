@@ -1,0 +1,424 @@
+{
+  "case_id": "synthetic-verify-ledger-001",
+  "status": "success",
+  "status_reason": "locked terms, aligned paragraphs, and fact checks passed",
+  "reading_result": {
+    "direction": "en-zh",
+    "paragraphs": [
+      {
+        "para_id": "P001",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "Synthetic Example Paper: Graph Neural Networks for Catalyst Screening",
+        "translation": "Synthetic Example Paper: 图神经网络用于催化剂筛选",
+        "state": "translated",
+        "locator": "p.1 P001",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P002",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "Abstract",
+        "translation": "Abstract",
+        "state": "translated",
+        "locator": "p.1 P002",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P003",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "A graph neural network predicts adsorption energy. The graph neural network did not use experimental labels from set B. Mean absolute error was 0.12 eV on 240 molecules [3].",
+        "translation": "图神经网络 预测 吸附能. 图神经网络 未 使用 实验标签从集合 B. 平均绝对误差为 0.12 eV 在 240 分子 [3] .",
+        "state": "translated",
+        "locator": "p.1 P003",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P004",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "1. Introduction",
+        "translation": "1 . Introduction",
+        "state": "translated",
+        "locator": "p.1 P004",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P005",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "Catalyst screening needs a graph neural network that keeps atom identities. Equation (1) defines the readout: $E = \\sum_i h_i$.",
+        "translation": "催化剂筛选 需要 图神经网络该保持 原子身份. Equation ( 1 ) 定义 读出: $E = \\sum_i h_i$ .",
+        "state": "translated",
+        "locator": "p.1 P005",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P006",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "2. Results",
+        "translation": "2 . Results",
+        "state": "translated",
+        "locator": "p.1 P006",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P007",
+        "page": 1,
+        "kind": "caption",
+        "source": "Figure 1. Predicted versus DFT adsorption energy of the graph neural network.",
+        "translation": "Figure 1 . 预测 对比 DFT 吸附能的图神经网络.",
+        "state": "translated",
+        "locator": "p.1 P007",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P008",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "The graph neural network reduced MAE by 12.4% relative to the fingerprint baseline [3].",
+        "translation": "图神经网络 降低 MAE通过 12.4% 相对于 指纹基线 [3] .",
+        "state": "translated",
+        "locator": "p.1 P008",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P009",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "3. Conclusion",
+        "translation": "3 . Conclusion",
+        "state": "translated",
+        "locator": "p.1 P009",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      },
+      {
+        "para_id": "P010",
+        "page": 1,
+        "kind": "paragraph",
+        "source": "The graph neural network is useful for catalyst screening, but it did not replace DFT.",
+        "translation": "图神经网络是有用用于催化剂筛选,但it 未 取代 DFT.",
+        "state": "translated",
+        "locator": "p.1 P010",
+        "basis": "locked glossary, aligned slot, then number/citation/formula/negation checks",
+        "issues": []
+      }
+    ],
+    "term_lock": true,
+    "verified": true
+  },
+  "term_table": [
+    {
+      "source": "graph neural network",
+      "locked_zh": "图神经网络",
+      "status": "locked",
+      "para_ids": [
+        "P001",
+        "P003",
+        "P005",
+        "P007",
+        "P008",
+        "P010"
+      ],
+      "count": 7
+    },
+    {
+      "source": "fingerprint baseline",
+      "locked_zh": "指纹基线",
+      "status": "locked",
+      "para_ids": [
+        "P008"
+      ],
+      "count": 1
+    },
+    {
+      "source": "mean absolute error",
+      "locked_zh": "平均绝对误差",
+      "status": "locked",
+      "para_ids": [
+        "P003"
+      ],
+      "count": 1
+    },
+    {
+      "source": "experimental labels",
+      "locked_zh": "实验标签",
+      "status": "locked",
+      "para_ids": [
+        "P003"
+      ],
+      "count": 1
+    },
+    {
+      "source": "catalyst screening",
+      "locked_zh": "催化剂筛选",
+      "status": "locked",
+      "para_ids": [
+        "P001",
+        "P005",
+        "P010"
+      ],
+      "count": 3
+    },
+    {
+      "source": "adsorption energy",
+      "locked_zh": "吸附能",
+      "status": "locked",
+      "para_ids": [
+        "P003",
+        "P007"
+      ],
+      "count": 2
+    },
+    {
+      "source": "atom identities",
+      "locked_zh": "原子身份",
+      "status": "locked",
+      "para_ids": [
+        "P005"
+      ],
+      "count": 1
+    },
+    {
+      "source": "molecules",
+      "locked_zh": "分子",
+      "status": "locked",
+      "para_ids": [
+        "P003"
+      ],
+      "count": 1
+    },
+    {
+      "source": "predicted",
+      "locked_zh": "预测",
+      "status": "locked",
+      "para_ids": [
+        "P007"
+      ],
+      "count": 1
+    },
+    {
+      "source": "molecule",
+      "locked_zh": "分子",
+      "status": "locked",
+      "para_ids": [
+        "P003"
+      ],
+      "count": 1
+    },
+    {
+      "source": "predicts",
+      "locked_zh": "预测",
+      "status": "locked",
+      "para_ids": [
+        "P003"
+      ],
+      "count": 1
+    },
+    {
+      "source": "readout",
+      "locked_zh": "读出",
+      "status": "locked",
+      "para_ids": [
+        "P005"
+      ],
+      "count": 1
+    },
+    {
+      "source": "replace",
+      "locked_zh": "取代",
+      "status": "locked",
+      "para_ids": [
+        "P010"
+      ],
+      "count": 1
+    },
+    {
+      "source": "reduced",
+      "locked_zh": "降低",
+      "status": "locked",
+      "para_ids": [
+        "P008"
+      ],
+      "count": 1
+    },
+    {
+      "source": "defines",
+      "locked_zh": "定义",
+      "status": "locked",
+      "para_ids": [
+        "P005"
+      ],
+      "count": 1
+    },
+    {
+      "source": "useful",
+      "locked_zh": "有用",
+      "status": "locked",
+      "para_ids": [
+        "P010"
+      ],
+      "count": 1
+    },
+    {
+      "source": "versus",
+      "locked_zh": "对比",
+      "status": "locked",
+      "para_ids": [
+        "P007"
+      ],
+      "count": 1
+    },
+    {
+      "source": "needs",
+      "locked_zh": "需要",
+      "status": "locked",
+      "para_ids": [
+        "P005"
+      ],
+      "count": 1
+    },
+    {
+      "source": "keeps",
+      "locked_zh": "保持",
+      "status": "locked",
+      "para_ids": [
+        "P005"
+      ],
+      "count": 1
+    },
+    {
+      "source": "MAE",
+      "locked_zh": "MAE",
+      "status": "locked",
+      "para_ids": [
+        "P008"
+      ],
+      "count": 1
+    },
+    {
+      "source": "DFT",
+      "locked_zh": "DFT",
+      "status": "locked",
+      "para_ids": [
+        "P007",
+        "P010"
+      ],
+      "count": 2
+    },
+    {
+      "source": "use",
+      "locked_zh": "使用",
+      "status": "locked",
+      "para_ids": [
+        "P003"
+      ],
+      "count": 1
+    },
+    {
+      "source": "set",
+      "locked_zh": "集合",
+      "status": "locked",
+      "para_ids": [
+        "P003"
+      ],
+      "count": 1
+    }
+  ],
+  "alignment": {
+    "source_paragraphs": 10,
+    "aligned_slots": 10,
+    "order_preserved": true,
+    "complete": true
+  },
+  "review_queue": [],
+  "evidence": [
+    {
+      "para_id": "P001",
+      "locator": "p.1",
+      "quote": "Synthetic Example Paper: Graph Neural Networks for Catalyst Screening"
+    },
+    {
+      "para_id": "P002",
+      "locator": "p.1",
+      "quote": "Abstract"
+    },
+    {
+      "para_id": "P003",
+      "locator": "p.1",
+      "quote": "A graph neural network predicts adsorption energy. The graph neural network did not use experimental labels from set B. Mean absolute error was 0.12 eV on 240 molecules [3]."
+    },
+    {
+      "para_id": "P004",
+      "locator": "p.1",
+      "quote": "1. Introduction"
+    },
+    {
+      "para_id": "P005",
+      "locator": "p.1",
+      "quote": "Catalyst screening needs a graph neural network that keeps atom identities. Equation (1) defines the readout: $E = \\sum_i h_i$."
+    },
+    {
+      "para_id": "P006",
+      "locator": "p.1",
+      "quote": "2. Results"
+    },
+    {
+      "para_id": "P007",
+      "locator": "p.1",
+      "quote": "Figure 1. Predicted versus DFT adsorption energy of the graph neural network."
+    },
+    {
+      "para_id": "P008",
+      "locator": "p.1",
+      "quote": "The graph neural network reduced MAE by 12.4% relative to the fingerprint baseline [3]."
+    },
+    {
+      "para_id": "P009",
+      "locator": "p.1",
+      "quote": "3. Conclusion"
+    },
+    {
+      "para_id": "P010",
+      "locator": "p.1",
+      "quote": "The graph neural network is useful for catalyst screening, but it did not replace DFT."
+    }
+  ],
+  "sources": [
+    {
+      "path": "../inputs/paper.txt",
+      "extractor": "utf-8-text",
+      "pages": 1
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [],
+  "limits": [
+    "Checks cover numbers, citations, formulas, and negation. Fluency is not scored here.",
+    "No official case answers are stored in this skill."
+  ],
+  "output_contract": {
+    "required": [
+      "reading_result",
+      "term_table",
+      "alignment",
+      "review_queue",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

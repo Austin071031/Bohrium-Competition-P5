@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-bilingual-align-001",
+  "synthetic": true,
+  "materials": {"text": "paper.txt"},
+  "task_instruction": "Produce a paragraph-aligned bilingual rendering of the synthetic paper.",
+  "output_contract": {
+    "required": [
+      "reading_result",
+      "alignment",
+      "evidence",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+Synthetic Example Paper: Graph Neural Networks for Catalyst Screening
+
+Abstract
+A graph neural network predicts adsorption energy. The graph neural network did not use experimental labels from set B. Mean absolute error was 0.12 eV on 240 molecules [3].
+
+1. Introduction
+Catalyst screening needs a graph neural network that keeps atom identities. Equation (1) defines the readout: $E = \sum_i h_i$.
+
+2. Results
+Figure 1. Predicted versus DFT adsorption energy of the graph neural network.
+The graph neural network reduced MAE by 12.4% relative to the fingerprint baseline [3].
+
+3. Conclusion
+The graph neural network is useful for catalyst screening, but it did not replace DFT.
