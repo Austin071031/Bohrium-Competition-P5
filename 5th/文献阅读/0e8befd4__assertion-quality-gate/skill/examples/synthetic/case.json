@@ -1,0 +1,19 @@
+{
+  "case_id": "synthetic-gate-001",
+  "label": "SYNTHETIC EXAMPLE ONLY. Not an official contest case.",
+  "paper_provenance": {
+    "source_id": "synthetic-membrane-flux",
+    "title": "Synthetic Note on Membrane Flux",
+    "authors": ["E. Gate", "F. Check"],
+    "year": 2022,
+    "version": "synthetic-1",
+    "identifiers": null
+  },
+  "materials": {"source": "paper.md"},
+  "output_contract": {
+    "fields": [
+      "answer", "provenance", "assertions", "rejected_spans", "spans",
+      "quality_checks", "sources", "uncertainty", "change_records", "limits"
+    ]
+  }
+}

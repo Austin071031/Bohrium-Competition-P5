@@ -1,0 +1,136 @@
+{
+  "@context": {
+    "np": "https://w3id.org/np/",
+    "Nanopublication": "np:Nanopublication"
+  },
+  "@graph": [
+    {
+      "@id": "np:a1",
+      "@type": "Nanopublication",
+      "hasAssertion": {
+        "subject": "Enzyme E",
+        "relation": "increases",
+        "object": "conversion to 55% at pH 7",
+        "text": "Enzyme E increased conversion to 55% at pH 7."
+      },
+      "hasEvidence": {
+        "quote": "Enzyme E increased conversion to 55% at pH 7.",
+        "locator": {
+          "file": "paper.md",
+          "page": 1,
+          "line": 9,
+          "file_line": "paper.md:9"
+        },
+        "kind": "direct"
+      },
+      "hasProvenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "@id": "np:a2",
+      "@type": "Nanopublication",
+      "hasAssertion": {
+        "subject": "purity",
+        "relation": "measures",
+        "object": "88%",
+        "text": "purity reached 88%."
+      },
+      "hasEvidence": {
+        "quote": "purity reached 88%.",
+        "locator": {
+          "file": "paper.md",
+          "page": 1,
+          "line": 9,
+          "file_line": "paper.md:9"
+        },
+        "kind": "direct"
+      },
+      "hasProvenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "@id": "np:a3",
+      "@type": "Nanopublication",
+      "hasAssertion": {
+        "subject": "Conversion",
+        "relation": "decreases",
+        "object": "at pH 4",
+        "text": "Conversion decreased at pH 4."
+      },
+      "hasEvidence": {
+        "quote": "Conversion decreased at pH 4.",
+        "locator": {
+          "file": "paper.md",
+          "page": 1,
+          "line": 9,
+          "file_line": "paper.md:9"
+        },
+        "kind": "direct"
+      },
+      "hasProvenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "@id": "np:a4",
+      "@type": "Nanopublication",
+      "hasAssertion": {
+        "subject": "The authors",
+        "relation": "not_reported",
+        "object": "enzyme loading",
+        "text": "The authors did not report enzyme loading."
+      },
+      "hasEvidence": {
+        "quote": "The authors did not report enzyme loading.",
+        "locator": {
+          "file": "paper.md",
+          "page": 1,
+          "line": 9,
+          "file_line": "paper.md:9"
+        },
+        "kind": "direct"
+      },
+      "hasProvenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    }
+  ]
+}

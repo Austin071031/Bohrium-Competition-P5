@@ -1,0 +1,235 @@
+{
+  "case_id": "synthetic-ledger-001",
+  "status": "success",
+  "status_reason": "verbatim assertion ledger with original locators",
+  "answer": {
+    "summary": "verbatim assertion ledger with original locators",
+    "assertion_count": 4,
+    "span_count": 4
+  },
+  "provenance": {
+    "source_id": "synthetic-catalyst-yield",
+    "title": "Synthetic Note on Catalyst Yield",
+    "authors": [
+      "C. Synth",
+      "D. Fixture"
+    ],
+    "year": 2023,
+    "version": "synthetic-1",
+    "identifiers": null,
+    "was_derived_from": "paper.md"
+  },
+  "assertions": [
+    {
+      "assertion_id": "a1",
+      "span_id": "s1",
+      "subject": "Catalyst A",
+      "relation": "increased",
+      "object": "yield to 71% at 80 C",
+      "conditions": [],
+      "assertion_text": "Catalyst A increased yield to 71% at 80 C.",
+      "evidence_quote": "Catalyst A increased yield to 71% at 80 C.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "verbatim source clause; locator is original file:line",
+      "provenance": {
+        "source_id": "synthetic-catalyst-yield",
+        "title": "Synthetic Note on Catalyst Yield",
+        "authors": [
+          "C. Synth",
+          "D. Fixture"
+        ],
+        "year": 2023,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "assertion_id": "a2",
+      "span_id": "s2",
+      "subject": "selectivity",
+      "relation": "reached",
+      "object": "90%",
+      "conditions": [],
+      "assertion_text": "selectivity reached 90%.",
+      "evidence_quote": "selectivity reached 90%.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "verbatim source clause; locator is original file:line",
+      "provenance": {
+        "source_id": "synthetic-catalyst-yield",
+        "title": "Synthetic Note on Catalyst Yield",
+        "authors": [
+          "C. Synth",
+          "D. Fixture"
+        ],
+        "year": 2023,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "assertion_id": "a3",
+      "span_id": "s3",
+      "subject": null,
+      "relation": "states",
+      "object": "Yield did not increase at 40 C.",
+      "conditions": [],
+      "assertion_text": "Yield did not increase at 40 C.",
+      "evidence_quote": "Yield did not increase at 40 C.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "medium",
+      "confidence_basis": "verbatim source clause; locator is original file:line",
+      "provenance": {
+        "source_id": "synthetic-catalyst-yield",
+        "title": "Synthetic Note on Catalyst Yield",
+        "authors": [
+          "C. Synth",
+          "D. Fixture"
+        ],
+        "year": 2023,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "assertion_id": "a4",
+      "span_id": "s4",
+      "subject": "The authors",
+      "relation": "did not report",
+      "object": "catalyst loading",
+      "conditions": [],
+      "assertion_text": "The authors did not report catalyst loading.",
+      "evidence_quote": "The authors did not report catalyst loading.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "verbatim source clause; locator is original file:line",
+      "provenance": {
+        "source_id": "synthetic-catalyst-yield",
+        "title": "Synthetic Note on Catalyst Yield",
+        "authors": [
+          "C. Synth",
+          "D. Fixture"
+        ],
+        "year": 2023,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    }
+  ],
+  "rejected_spans": [],
+  "spans": [
+    {
+      "span_id": "s1",
+      "text": "Catalyst A increased yield to 71% at 80 C.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s2",
+      "text": "selectivity reached 90%.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s3",
+      "text": "Yield did not increase at 40 C.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s4",
+      "text": "The authors did not report catalyst loading.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    }
+  ],
+  "quality_checks": [
+    {
+      "check": "evidence_quote_in_source",
+      "passed": true,
+      "detail": "all ledger quotes found in extracted text"
+    }
+  ],
+  "sources": [
+    {
+      "path": "paper.md",
+      "exists": true,
+      "extract_method": "plain-text"
+    },
+    {
+      "provenance": {
+        "source_id": "synthetic-catalyst-yield",
+        "title": "Synthetic Note on Catalyst Yield",
+        "authors": [
+          "C. Synth",
+          "D. Fixture"
+        ],
+        "year": 2023,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "step": "extract",
+      "detail": "plain-text from paper.md"
+    },
+    {
+      "step": "ledger",
+      "detail": "4 rows"
+    }
+  ],
+  "limits": [
+    "Upstream ledger only: split, verbatim quote, original locator, copied provenance.",
+    "No quality rejection beyond quote-in-source. No nanopublication graph export.",
+    "Year, DOI, authors and title come from case metadata only."
+  ]
+}

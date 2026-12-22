@@ -1,0 +1,192 @@
+{
+  "case_id": "synthetic-gate-001",
+  "status": "partial",
+  "status_reason": "2 accepted, 1 rejected by gate",
+  "answer": {
+    "summary": "2 accepted, 1 rejected by gate",
+    "assertion_count": 2,
+    "rejected_count": 1
+  },
+  "provenance": {
+    "source_id": "synthetic-membrane-flux",
+    "title": "Synthetic Note on Membrane Flux",
+    "authors": [
+      "E. Gate",
+      "F. Check"
+    ],
+    "year": 2022,
+    "version": "synthetic-1",
+    "identifiers": null,
+    "was_derived_from": "paper.md"
+  },
+  "assertions": [
+    {
+      "assertion_id": "a1",
+      "span_id": "s1",
+      "subject": "The membrane",
+      "relation": "decreases",
+      "object": "64% of the salt after 20 minutes",
+      "conditions": [],
+      "assertion_text": "The membrane removed 64% of the salt after 20 minutes.",
+      "evidence_quote": "The membrane removed 64% of the salt after 20 minutes.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "passed Q1-Q6 fail-closed gate",
+      "provenance": {
+        "source_id": "synthetic-membrane-flux",
+        "title": "Synthetic Note on Membrane Flux",
+        "authors": [
+          "E. Gate",
+          "F. Check"
+        ],
+        "year": 2022,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "assertion_id": "a2",
+      "span_id": "s3",
+      "subject": "The authors",
+      "relation": "not_reported",
+      "object": "pore size",
+      "conditions": [],
+      "assertion_text": "The authors did not report pore size.",
+      "evidence_quote": "The authors did not report pore size.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "passed Q1-Q6 fail-closed gate",
+      "provenance": {
+        "source_id": "synthetic-membrane-flux",
+        "title": "Synthetic Note on Membrane Flux",
+        "authors": [
+          "E. Gate",
+          "F. Check"
+        ],
+        "year": 2022,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    }
+  ],
+  "rejected_spans": [
+    {
+      "span_id": "s2",
+      "text": "Flux increased and rejection reached 91% when pressure was 3 bar.",
+      "reasons": [
+        "Q1_overwide: sentence holds two independently testable verbs"
+      ],
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    }
+  ],
+  "spans": [
+    {
+      "span_id": "s1",
+      "text": "The membrane removed 64% of the salt after 20 minutes.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s2",
+      "text": "Flux increased and rejection reached 91% when pressure was 3 bar.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s3",
+      "text": "The authors did not report pore size.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    }
+  ],
+  "quality_checks": [
+    {
+      "check": "Q1_overwide",
+      "passed": false,
+      "detail": "compound sentences with two verbs are rejected, not kept"
+    },
+    {
+      "check": "Q2_quote_in_source",
+      "passed": true,
+      "detail": "accepted quotes are source substrings"
+    },
+    {
+      "check": "accepted_count",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "check": "rejected_count",
+      "passed": true,
+      "detail": 1
+    }
+  ],
+  "sources": [
+    {
+      "path": "paper.md",
+      "exists": true,
+      "extract_method": "plain-text"
+    },
+    {
+      "provenance": {
+        "source_id": "synthetic-membrane-flux",
+        "title": "Synthetic Note on Membrane Flux",
+        "authors": [
+          "E. Gate",
+          "F. Check"
+        ],
+        "year": 2022,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "step": "extract",
+      "detail": "plain-text from paper.md"
+    },
+    {
+      "step": "gate",
+      "detail": "accepted=2 rejected=1"
+    }
+  ],
+  "limits": [
+    "Quality gate only: candidates stay sentence-level and are not split.",
+    "Failed candidates are rejected with a named rule. No graph export.",
+    "Provenance is copied from case metadata; missing title or year fails Q6."
+  ]
+}

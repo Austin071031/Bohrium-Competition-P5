@@ -1,0 +1,58 @@
+{
+  "case_id": "synthetic-gate-001",
+  "rows": [
+    {
+      "span_id": "s1",
+      "sentence": "The membrane removed 64% of the salt after 20 minutes.",
+      "accepted": true,
+      "reasons": [],
+      "subject": "The membrane",
+      "relation": "decreases",
+      "raw_relation": "removed",
+      "object": "64% of the salt after 20 minutes",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "quote": "The membrane removed 64% of the salt after 20 minutes."
+    },
+    {
+      "span_id": "s2",
+      "sentence": "Flux increased and rejection reached 91% when pressure was 3 bar.",
+      "accepted": false,
+      "reasons": [
+        "Q1_overwide: sentence holds two independently testable verbs"
+      ],
+      "subject": "Flux",
+      "relation": "increases",
+      "raw_relation": "increased",
+      "object": "and rejection reached 91% when pressure was 3 bar",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "quote": "Flux increased and rejection reached 91% when pressure was 3 bar."
+    },
+    {
+      "span_id": "s3",
+      "sentence": "The authors did not report pore size.",
+      "accepted": true,
+      "reasons": [],
+      "subject": "The authors",
+      "relation": "not_reported",
+      "raw_relation": "did not report",
+      "object": "pore size",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "quote": "The authors did not report pore size."
+    }
+  ]
+}

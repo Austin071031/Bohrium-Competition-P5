@@ -1,0 +1,46 @@
+@prefix np: <https://w3id.org/np/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+np:a1 {
+  np:a1 a np:Nanopublication ;
+    np:subject "Enzyme E" ;
+    np:relation "increases" ;
+    np:object "conversion to 55% at pH 7" ;
+    np:quote "Enzyme E increased conversion to 55% at pH 7." ;
+    np:locator "paper.md:9" ;
+    dct:title "Synthetic Note on Enzyme Conversion" ;
+    dct:issued "2021" .
+}
+
+np:a2 {
+  np:a2 a np:Nanopublication ;
+    np:subject "purity" ;
+    np:relation "measures" ;
+    np:object "88%" ;
+    np:quote "purity reached 88%." ;
+    np:locator "paper.md:9" ;
+    dct:title "Synthetic Note on Enzyme Conversion" ;
+    dct:issued "2021" .
+}
+
+np:a3 {
+  np:a3 a np:Nanopublication ;
+    np:subject "Conversion" ;
+    np:relation "decreases" ;
+    np:object "at pH 4" ;
+    np:quote "Conversion decreased at pH 4." ;
+    np:locator "paper.md:9" ;
+    dct:title "Synthetic Note on Enzyme Conversion" ;
+    dct:issued "2021" .
+}
+
+np:a4 {
+  np:a4 a np:Nanopublication ;
+    np:subject "The authors" ;
+    np:relation "not_reported" ;
+    np:object "enzyme loading" ;
+    np:quote "The authors did not report enzyme loading." ;
+    np:locator "paper.md:9" ;
+    dct:title "Synthetic Note on Enzyme Conversion" ;
+    dct:issued "2021" .
+}

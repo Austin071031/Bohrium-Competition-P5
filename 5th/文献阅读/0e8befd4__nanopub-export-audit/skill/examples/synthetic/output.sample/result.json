@@ -1,0 +1,252 @@
+{
+  "case_id": "synthetic-export-001",
+  "status": "success",
+  "status_reason": "accepted clauses exported as JSON-LD and TriG",
+  "answer": {
+    "summary": "accepted clauses exported as JSON-LD and TriG",
+    "assertion_count": 4,
+    "rejected_count": 0,
+    "exports": [
+      "nanopubs.jsonld",
+      "nanopubs.trig"
+    ]
+  },
+  "provenance": {
+    "source_id": "synthetic-enzyme-conversion",
+    "title": "Synthetic Note on Enzyme Conversion",
+    "authors": [
+      "G. Export",
+      "H. Graph"
+    ],
+    "year": 2021,
+    "version": "synthetic-1",
+    "identifiers": null,
+    "was_derived_from": "paper.md"
+  },
+  "assertions": [
+    {
+      "assertion_id": "a1",
+      "span_id": "s1",
+      "subject": "Enzyme E",
+      "relation": "increases",
+      "object": "conversion to 55% at pH 7",
+      "conditions": [],
+      "assertion_text": "Enzyme E increased conversion to 55% at pH 7.",
+      "evidence_quote": "Enzyme E increased conversion to 55% at pH 7.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "split clause passed quote, locator, relation and provenance gates",
+      "provenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "assertion_id": "a2",
+      "span_id": "s2",
+      "subject": "purity",
+      "relation": "measures",
+      "object": "88%",
+      "conditions": [],
+      "assertion_text": "purity reached 88%.",
+      "evidence_quote": "purity reached 88%.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "split clause passed quote, locator, relation and provenance gates",
+      "provenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "assertion_id": "a3",
+      "span_id": "s3",
+      "subject": "Conversion",
+      "relation": "decreases",
+      "object": "at pH 4",
+      "conditions": [],
+      "assertion_text": "Conversion decreased at pH 4.",
+      "evidence_quote": "Conversion decreased at pH 4.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "split clause passed quote, locator, relation and provenance gates",
+      "provenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    },
+    {
+      "assertion_id": "a4",
+      "span_id": "s4",
+      "subject": "The authors",
+      "relation": "not_reported",
+      "object": "enzyme loading",
+      "conditions": [],
+      "assertion_text": "The authors did not report enzyme loading.",
+      "evidence_quote": "The authors did not report enzyme loading.",
+      "evidence_kind": "direct",
+      "evidence_locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "confidence": "high",
+      "confidence_basis": "split clause passed quote, locator, relation and provenance gates",
+      "provenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    }
+  ],
+  "rejected_spans": [],
+  "spans": [
+    {
+      "span_id": "s1",
+      "text": "Enzyme E increased conversion to 55% at pH 7.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s2",
+      "text": "purity reached 88%.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s3",
+      "text": "Conversion decreased at pH 4.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    },
+    {
+      "span_id": "s4",
+      "text": "The authors did not report enzyme loading.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      }
+    }
+  ],
+  "quality_checks": [
+    {
+      "check": "quote_in_source",
+      "passed": true,
+      "detail": "exported quotes remain source substrings"
+    },
+    {
+      "check": "export_matches_accepted",
+      "passed": true,
+      "detail": {
+        "jsonld": 4,
+        "accepted": 4
+      }
+    },
+    {
+      "check": "rejected_omitted_from_graph",
+      "passed": true,
+      "detail": 0
+    }
+  ],
+  "sources": [
+    {
+      "path": "paper.md",
+      "exists": true,
+      "extract_method": "plain-text"
+    },
+    {
+      "provenance": {
+        "source_id": "synthetic-enzyme-conversion",
+        "title": "Synthetic Note on Enzyme Conversion",
+        "authors": [
+          "G. Export",
+          "H. Graph"
+        ],
+        "year": 2021,
+        "version": "synthetic-1",
+        "identifiers": null,
+        "was_derived_from": "paper.md"
+      }
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "step": "extract",
+      "detail": "plain-text from paper.md"
+    },
+    {
+      "step": "export",
+      "detail": "accepted=4 rejected=0"
+    }
+  ],
+  "limits": [
+    "Integrated path: split clauses, bind quotes, gate, then export JSON-LD and TriG.",
+    "Rejected clauses stay in rejected_spans and are omitted from the graph.",
+    "Provenance is copied from case metadata only."
+  ]
+}

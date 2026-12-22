@@ -1,0 +1,53 @@
+{
+  "case_id": "synthetic-ledger-001",
+  "rows": [
+    {
+      "assertion_id": "a1",
+      "evidence_quote": "Catalyst A increased yield to 71% at 80 C.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "source_sentence": "Catalyst A increased yield to 71% at 80 C, and selectivity reached 90%.",
+      "split_from_compound": true
+    },
+    {
+      "assertion_id": "a2",
+      "evidence_quote": "selectivity reached 90%.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "source_sentence": "Catalyst A increased yield to 71% at 80 C, and selectivity reached 90%.",
+      "split_from_compound": true
+    },
+    {
+      "assertion_id": "a3",
+      "evidence_quote": "Yield did not increase at 40 C.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "source_sentence": "Yield did not increase at 40 C.",
+      "split_from_compound": false
+    },
+    {
+      "assertion_id": "a4",
+      "evidence_quote": "The authors did not report catalyst loading.",
+      "locator": {
+        "file": "paper.md",
+        "page": 1,
+        "line": 9,
+        "file_line": "paper.md:9"
+      },
+      "source_sentence": "The authors did not report catalyst loading.",
+      "split_from_compound": false
+    }
+  ]
+}
