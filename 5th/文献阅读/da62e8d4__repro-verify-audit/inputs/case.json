@@ -1,0 +1,13 @@
+{
+  "case_id": "synthetic-verify-audit-001",
+  "synthetic": true,
+  "output_contract": {
+    "required": [
+      "reading_result",
+      "sources",
+      "status",
+      "uncertainty",
+      "changes"
+    ]
+  }
+}

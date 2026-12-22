@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "label": "Method A accuracy",
+      "value": 0.82,
+      "tolerance": 0.02,
+      "locator": "paper.md:6",
+      "quote": "Method A accuracy 0.82, tolerance 0.02",
+      "basis": "paper_explicit"
+    },
+    {
+      "label": "Method B accuracy",
+      "value": 0.7,
+      "tolerance": 0.02,
+      "locator": "paper.md:7",
+      "quote": "Method B accuracy 0.70, tolerance 0.02",
+      "basis": "paper_explicit"
+    }
+  ],
+  "missing_materials": [
+    {
+      "quote": "The original author repository https://example.invalid/orig-repo is not bundled.",
+      "locator": "paper.md:15"
+    },
+    {
+      "quote": "The original dataset requires application and is missing.",
+      "locator": "paper.md:16"
+    }
+  ],
+  "parameter_conflicts": [
+    {
+      "name": "ALPHA",
+      "paper": {
+        "name": "alpha",
+        "value": 0.25,
+        "basis": "paper_explicit",
+        "locator": "paper.md:10"
+      },
+      "code": {
+        "name": "ALPHA",
+        "value": 0.5,
+        "basis": "inferred_from_code",
+        "locator": "method_a.py:8"
+      },
+      "kept": "both"
+    }
+  ]
+}

@@ -146,6 +146,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 公式解析与数学推理 | formula-mathml-ledger | 5th/文献阅读/7c37626c__formula-mathml-ledger/skill | 175863 | 上游数据真实性：MathML 结构账本，保留来源 ID 与注释差异（待出分） |
 | 文献阅读 | 公式解析与数学推理 | formula-check-gate | 5th/文献阅读/7c37626c__formula-check-gate/skill | 175864 | 过程质量控制：定义须有原文引句，数值核验须有原文数字（待出分） |
 | 文献阅读 | 公式解析与数学推理 | formula-parse-audit | 5th/文献阅读/7c37626c__formula-parse-audit/skill | 175865 | 整合方向：结构账本 + 来源闸门 + 数值核验（待出分） |
+| 文献阅读 | 论文复现与方法验证 | param-source-ledger | 5th/文献阅读/da62e8d4__param-source-ledger/skill | 175866 | 上游数据真实性：论文声明、代码默认值与缺失材料带来源账本（待出分） |
+| 文献阅读 | 论文复现与方法验证 | method-run-compare | 5th/文献阅读/da62e8d4__method-run-compare/skill | 175867 | 下游运行与比较：真实执行两份候选方法并按事前容差对照（待出分） |
+| 文献阅读 | 论文复现与方法验证 | repro-verify-audit | 5th/文献阅读/da62e8d4__repro-verify-audit/skill | 175868 | 整合方向：来源账本 + 真实运行 + 失败即停核验闸门（待出分） |
 
 | 文献阅读 | 文献数据清洗与标准化 | v1.0.0-探针 | `文献阅读/文献数据清洗与标准化/v1.0.0-探针` | 137669 | 能跑通的最小清洗骨架，不加方向检查 |
 | 文献检索 | 最新文献发现与追踪 | v1.0.0-探针 | 文献检索/最新文献发现与追踪/v1.0.0-探针 | 137632 | 本地快照比对与去重，不加方向检查（得分 68，已出分） |

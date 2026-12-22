@@ -1,0 +1,46 @@
+[
+  {
+    "method": "method_a.py",
+    "measured": 0.81,
+    "claim": {
+      "label": "Method A accuracy",
+      "value": 0.82,
+      "tolerance": 0.02,
+      "line": 8,
+      "quote": "Method A accuracy 0.82, tolerance 0.02"
+    },
+    "command": [
+      "/Users/austin/.local/bin/python3.12",
+      "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__method-run-compare/inputs/method_a.py",
+      "--data",
+      "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__method-run-compare/inputs/data.csv",
+      "--out",
+      "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__method-run-compare/outputs/work/runs/method_a.json"
+    ],
+    "delta": 0.009999999999999898,
+    "within_tolerance": true,
+    "reason": "abs(0.81 - 0.82) = 0.009999999999999898 vs tolerance 0.02"
+  },
+  {
+    "method": "method_b.py",
+    "measured": 0.55,
+    "claim": {
+      "label": "Method B accuracy",
+      "value": 0.7,
+      "tolerance": 0.02,
+      "line": 9,
+      "quote": "Method B accuracy 0.70, tolerance 0.02"
+    },
+    "command": [
+      "/Users/austin/.local/bin/python3.12",
+      "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__method-run-compare/inputs/method_b.py",
+      "--data",
+      "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__method-run-compare/inputs/data.csv",
+      "--out",
+      "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__method-run-compare/outputs/work/runs/method_b.json"
+    ],
+    "delta": 0.1499999999999999,
+    "within_tolerance": false,
+    "reason": "abs(0.55 - 0.7) = 0.1499999999999999 vs tolerance 0.02"
+  }
+]

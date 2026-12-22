@@ -1,0 +1,160 @@
+{
+  "inventory": [
+    {
+      "path": "README.md",
+      "sha256": "57dfe62c300fed2167973935af187518ec6a2da14661196ea5cdf334cb7d4c82",
+      "bytes": 70
+    },
+    {
+      "path": "case.json",
+      "sha256": "9b815b7c55b0bc15cf12ce5964316fe7800a143bf8637d08bef9c839849245af",
+      "bytes": 213
+    },
+    {
+      "path": "data.csv",
+      "sha256": "37ce8733d04456dbe30790a477f2bee715c10738827157b95215a2fb84db0ba3",
+      "bytes": 66
+    },
+    {
+      "path": "method_a.py",
+      "sha256": "a40d67cafae37e0c434a5afdaa93565cc80eb17fc412e748c1a85b9031d2eddc",
+      "bytes": 771
+    },
+    {
+      "path": "method_b.py",
+      "sha256": "46d021223945ed0000f24847a3687f4597f18e33756ffd6249bb2bbb97a34b7b",
+      "bytes": 783
+    },
+    {
+      "path": "paper.md",
+      "sha256": "9c1e7083b6af6777eef7d327133783cf0886e7a83bca1e4ac03836f73fbcf3ae",
+      "bytes": 477
+    },
+    {
+      "path": "task.md",
+      "sha256": "6fc0fe3c4e1c62e3cdaadbdf98a0b6bf45a0f3586fc3976b0135f941f9beb1c2",
+      "bytes": 175
+    }
+  ],
+  "claims": [
+    {
+      "label": "Method A accuracy",
+      "value": 0.82,
+      "tolerance": 0.02,
+      "basis": "paper_explicit",
+      "locator": "paper.md:6",
+      "quote": "Method A accuracy 0.82, tolerance 0.02"
+    },
+    {
+      "label": "Method B accuracy",
+      "value": 0.7,
+      "tolerance": 0.02,
+      "basis": "paper_explicit",
+      "locator": "paper.md:7",
+      "quote": "Method B accuracy 0.70, tolerance 0.02"
+    }
+  ],
+  "paper_parameters": [
+    {
+      "name": "alpha",
+      "value": 0.25,
+      "basis": "paper_explicit",
+      "locator": "paper.md:10",
+      "quote": "alpha = 0.25 (paper explicit)"
+    },
+    {
+      "name": "seed",
+      "value": 7.0,
+      "basis": "paper_explicit",
+      "locator": "paper.md:11",
+      "quote": "random seed: 7"
+    }
+  ],
+  "code_defaults": [
+    {
+      "name": "ALPHA",
+      "value": 0.5,
+      "basis": "inferred_from_code",
+      "locator": "method_a.py:8"
+    },
+    {
+      "name": "BASELINE",
+      "value": 0.0,
+      "basis": "inferred_from_code",
+      "locator": "method_b.py:8"
+    }
+  ],
+  "parameter_conflicts": [
+    {
+      "name": "ALPHA",
+      "paper": {
+        "name": "alpha",
+        "value": 0.25,
+        "basis": "paper_explicit",
+        "locator": "paper.md:10",
+        "quote": "alpha = 0.25 (paper explicit)"
+      },
+      "code": {
+        "name": "ALPHA",
+        "value": 0.5,
+        "basis": "inferred_from_code",
+        "locator": "method_a.py:8"
+      },
+      "kept": "both"
+    }
+  ],
+  "missing_materials": [
+    {
+      "quote": "The original author repository https://example.invalid/orig-repo is not bundled.",
+      "locator": "paper.md:15",
+      "present_in_package": false
+    },
+    {
+      "quote": "The original dataset requires application and is missing.",
+      "locator": "paper.md:16",
+      "present_in_package": false
+    }
+  ],
+  "observations": [
+    {
+      "method": "method_a.py",
+      "measured": 0.81,
+      "claim": {
+        "label": "Method A accuracy",
+        "value": 0.82,
+        "tolerance": 0.02,
+        "basis": "paper_explicit",
+        "locator": "paper.md:6",
+        "quote": "Method A accuracy 0.82, tolerance 0.02"
+      },
+      "kind": "package_observation",
+      "delta": 0.009999999999999898,
+      "comparable": true,
+      "within_tolerance": true,
+      "reason": "locator paper.md:6; abs delta 0.009999999999999898 vs tolerance 0.02"
+    },
+    {
+      "method": "method_b.py",
+      "measured": 0.55,
+      "claim": {
+        "label": "Method B accuracy",
+        "value": 0.7,
+        "tolerance": 0.02,
+        "basis": "paper_explicit",
+        "locator": "paper.md:7",
+        "quote": "Method B accuracy 0.70, tolerance 0.02"
+      },
+      "kind": "package_observation",
+      "delta": 0.1499999999999999,
+      "comparable": true,
+      "within_tolerance": false,
+      "reason": "locator paper.md:7; abs delta 0.1499999999999999 vs tolerance 0.02"
+    }
+  ],
+  "limits": [
+    "package candidate methods are organizer-synthetic, not original-author code",
+    "measured numbers are package observations, not paper facts",
+    "original repository or dataset is missing and is registered",
+    "paper and code defaults conflict; both values are kept"
+  ]
+}

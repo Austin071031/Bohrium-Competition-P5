@@ -1,0 +1,275 @@
+{
+  "case_id": "synthetic-verify-audit-001",
+  "reading_result": {
+    "inventory": [
+      {
+        "path": "README.md",
+        "sha256": "1c0addaebc67a5afe38f8ad0de018f39d33d6ca5f2ed0861ca352d67c8440d2d"
+      },
+      {
+        "path": "case.json",
+        "sha256": "9a52684d1a6b0b5a04627a9cfe25364422b00e11d7105b455167161c10edf3c0"
+      },
+      {
+        "path": "data.csv",
+        "sha256": "37ce8733d04456dbe30790a477f2bee715c10738827157b95215a2fb84db0ba3"
+      },
+      {
+        "path": "method_a.py",
+        "sha256": "a40d67cafae37e0c434a5afdaa93565cc80eb17fc412e748c1a85b9031d2eddc"
+      },
+      {
+        "path": "method_b.py",
+        "sha256": "46d021223945ed0000f24847a3687f4597f18e33756ffd6249bb2bbb97a34b7b"
+      },
+      {
+        "path": "paper.md",
+        "sha256": "9c1e7083b6af6777eef7d327133783cf0886e7a83bca1e4ac03836f73fbcf3ae"
+      },
+      {
+        "path": "task.md",
+        "sha256": "399d331e3a35d0507e1375d0f0fab0e7f79f376ea2f1daba654192c887ecbad7"
+      }
+    ],
+    "claims": [
+      {
+        "label": "Method A accuracy",
+        "value": 0.82,
+        "tolerance": 0.02,
+        "locator": "paper.md:6",
+        "quote": "Method A accuracy 0.82, tolerance 0.02",
+        "basis": "paper_explicit"
+      },
+      {
+        "label": "Method B accuracy",
+        "value": 0.7,
+        "tolerance": 0.02,
+        "locator": "paper.md:7",
+        "quote": "Method B accuracy 0.70, tolerance 0.02",
+        "basis": "paper_explicit"
+      }
+    ],
+    "paper_parameters": [
+      {
+        "name": "alpha",
+        "value": 0.25,
+        "basis": "paper_explicit",
+        "locator": "paper.md:10"
+      },
+      {
+        "name": "seed",
+        "value": 7.0,
+        "basis": "paper_explicit",
+        "locator": "paper.md:11"
+      }
+    ],
+    "code_defaults": [
+      {
+        "name": "ALPHA",
+        "value": 0.5,
+        "basis": "inferred_from_code",
+        "locator": "method_a.py:8"
+      },
+      {
+        "name": "BASELINE",
+        "value": 0.0,
+        "basis": "inferred_from_code",
+        "locator": "method_b.py:8"
+      }
+    ],
+    "parameter_conflicts": [
+      {
+        "name": "ALPHA",
+        "paper": {
+          "name": "alpha",
+          "value": 0.25,
+          "basis": "paper_explicit",
+          "locator": "paper.md:10"
+        },
+        "code": {
+          "name": "ALPHA",
+          "value": 0.5,
+          "basis": "inferred_from_code",
+          "locator": "method_a.py:8"
+        },
+        "kept": "both"
+      }
+    ],
+    "missing_materials": [
+      {
+        "quote": "The original author repository https://example.invalid/orig-repo is not bundled.",
+        "locator": "paper.md:15"
+      },
+      {
+        "quote": "The original dataset requires application and is missing.",
+        "locator": "paper.md:16"
+      }
+    ],
+    "environment": {
+      "python": "3.12.13",
+      "platform": "macOS-26.5.1-arm64-arm-64bit",
+      "packages_present": {
+        "numpy": "1.26.4"
+      }
+    },
+    "runs": [
+      {
+        "script": "method_a.py",
+        "command": [
+          "/Users/austin/.local/bin/python3.12",
+          "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__repro-verify-audit/inputs/method_a.py",
+          "--data",
+          "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__repro-verify-audit/inputs/data.csv",
+          "--out",
+          "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__repro-verify-audit/outputs/work/runs/method_a.json"
+        ],
+        "returncode": 0,
+        "parsed": {
+          "method": "method_a",
+          "accuracy": 0.81,
+          "n": 4,
+          "alpha": 0.5
+        },
+        "measured": 0.81,
+        "ran": true,
+        "stdout_tail": "{\"method\": \"method_a\", \"accuracy\": 0.81, \"n\": 4, \"alpha\": 0.5}\n"
+      },
+      {
+        "script": "method_b.py",
+        "command": [
+          "/Users/austin/.local/bin/python3.12",
+          "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__repro-verify-audit/inputs/method_b.py",
+          "--data",
+          "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__repro-verify-audit/inputs/data.csv",
+          "--out",
+          "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/da62e8d4__repro-verify-audit/outputs/work/runs/method_b.json"
+        ],
+        "returncode": 0,
+        "parsed": {
+          "method": "method_b",
+          "accuracy": 0.55,
+          "n": 4,
+          "baseline": 0.0
+        },
+        "measured": 0.55,
+        "ran": true,
+        "stdout_tail": "{\"method\": \"method_b\", \"accuracy\": 0.55, \"n\": 4, \"baseline\": 0.0}\n"
+      }
+    ],
+    "audit": [
+      {
+        "method": "method_a.py",
+        "measured": 0.81,
+        "claim": {
+          "label": "Method A accuracy",
+          "value": 0.82,
+          "tolerance": 0.02,
+          "locator": "paper.md:6",
+          "quote": "Method A accuracy 0.82, tolerance 0.02",
+          "basis": "paper_explicit"
+        },
+        "accepted": true,
+        "delta": 0.009999999999999898,
+        "recomputed": true,
+        "within_tolerance": true,
+        "reason": "gate passed: locator paper.md:6; recomputed delta 0.009999999999999898 <= 0.02"
+      },
+      {
+        "method": "method_b.py",
+        "measured": 0.55,
+        "claim": {
+          "label": "Method B accuracy",
+          "value": 0.7,
+          "tolerance": 0.02,
+          "locator": "paper.md:7",
+          "quote": "Method B accuracy 0.70, tolerance 0.02",
+          "basis": "paper_explicit"
+        },
+        "accepted": false,
+        "delta": 0.1499999999999999,
+        "recomputed": true,
+        "within_tolerance": false,
+        "reason": "gate: recomputed delta 0.1499999999999999 > tolerance 0.02 (paper.md:7)"
+      }
+    ],
+    "attribution": [
+      {
+        "method": "method_a.py",
+        "category": "within_tolerance",
+        "detail": "gate passed: locator paper.md:6; recomputed delta 0.009999999999999898 <= 0.02"
+      },
+      {
+        "method": "method_b.py",
+        "category": "implementation_or_protocol_difference",
+        "detail": "gate: recomputed delta 0.1499999999999999 > tolerance 0.02 (paper.md:7)"
+      },
+      {
+        "method": null,
+        "category": "missing_original_material",
+        "detail": "original repository or dataset is registered, not skipped"
+      },
+      {
+        "method": null,
+        "category": "parameter_conflict",
+        "detail": "paper_explicit and inferred_from_code disagree; both kept"
+      }
+    ],
+    "conclusion": {
+      "grade": "partially_reproducible",
+      "accepted": 1,
+      "audited": 2
+    },
+    "limits": [
+      "package methods are organizer-synthetic, not original-author code",
+      "a within_tolerance grade requires locator, actual run, and recomputed delta"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "paper_claim",
+      "locator": "paper.md:6",
+      "text": "Method A accuracy 0.82, tolerance 0.02"
+    },
+    {
+      "kind": "paper_claim",
+      "locator": "paper.md:7",
+      "text": "Method B accuracy 0.70, tolerance 0.02"
+    },
+    {
+      "kind": "method_run",
+      "locator": "method_a.py",
+      "text": "{\"method\": \"method_a\", \"accuracy\": 0.81, \"n\": 4, \"alpha\": 0.5}"
+    },
+    {
+      "kind": "method_run",
+      "locator": "method_b.py",
+      "text": "{\"method\": \"method_b\", \"accuracy\": 0.55, \"n\": 4, \"baseline\": 0.0}"
+    }
+  ],
+  "status": {
+    "state": "partial",
+    "reason": "integrated ledger, run, and fail-closed gate"
+  },
+  "uncertainty": [
+    {
+      "item": "The original author repository https://example.invalid/orig-repo is not bundled.",
+      "class": "missing_or_unreported",
+      "locator": "paper.md:15"
+    },
+    {
+      "item": "The original dataset requires application and is missing.",
+      "class": "missing_or_unreported",
+      "locator": "paper.md:16"
+    },
+    {
+      "item": "gate: recomputed delta 0.1499999999999999 > tolerance 0.02 (paper.md:7)",
+      "class": "gate_reject",
+      "method": "method_b.py"
+    }
+  ],
+  "changes": [
+    {
+      "what": "rejected any within_tolerance claim that failed locator, run, or recomputed delta"
+    }
+  ]
+}
