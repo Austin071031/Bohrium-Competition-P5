@@ -53,4 +53,5 @@
 - auth 邮箱：`austin0710@163.com`，提交前已由 `playground auth status` 核对。
 - 真实轨迹：`5th/实验方案设计/ec02b694__contract-certificate-projection/trace.jsonl`，不进入 Skill 资源目录。
 - Attempt：提交后登记。
-- Commit：提交后登记。
+- 代码 Commit：`b3271d7`，已推送到期次仓库 `main`。
+- 包自检：38 个 UTF-8 文本文件、349,898 字节；JSON 可解析、Python 可编译、无缓存或符号链接；真实轨迹校验通过；dry-run 后已替换占位复现脚本并实际运行通过。
