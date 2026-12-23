@@ -40,10 +40,17 @@
 - 本次真实 model / harness：`SciMaster` / `SciMaster local tools`。
 - auth 邮箱：`austin0710@163.com`，提交前已由 `playground auth status` 核对。
 - 真实轨迹：`5th/实验方案设计/ec02b694__selection-recovery/trace.jsonl`，不进入 Skill 资源目录。
-- 父版：attempt `175651`，终分 75.3333；本版 Attempt 待首次正式提交返回后填写。
+- 父版：attempt `175651`，终分 75.3333；本版 attempt `178273`，已于 2026-12-23 14:11:09 CST 被平台接收，当前待出分。
 - 代码 Commit：`7a9204ee028f635baf3658f935803eb89350f812`，已推送到期次仓库 `main`；公开版本目录与 `SKILL.md` 未登录访问均返回 HTTP 200。
-- 包自检：39 个 UTF-8 文本文件、375,516 字节；JSON 可解析、Python 可编译、无缓存或符号链接，满足 50 文件/单文件 500KB/总计 2MB 限制；真实轨迹校验通过。首次 dry-run SHA-256 `b1e92ee37d1ff6d1ca90dd2da93017618983089b6aa2aff8147f2264e159eab6`；清洗包真实复现、39 个输出哈希与原生轨迹一致性均通过，最终包哈希在仓库出分卡另行归档。
+- 包自检：39 个 UTF-8 文本文件、375,516 字节；JSON 可解析、Python 可编译、无缓存或符号链接，满足 50 文件/单文件 500KB/总计 2MB 限制；真实轨迹校验通过。首次 dry-run SHA-256 `b1e92ee37d1ff6d1ca90dd2da93017618983089b6aa2aff8147f2264e159eab6`；清洗包真实复现、39 个输出哈希与原生轨迹一致性均通过，最终清洗包为 134,776 字节，SHA-256 `8de83bbd0c0d830159e45418ecc459e468c5caf88ed02669f1a00a8aed96fc0d`，与平台接收哈希一致。
 
 ## 平台记录
 
-本版尚未正式提交，不预写 attempt、成绩或排名。平台只返回总分时，不把分数变化归因到未公开的单项评分。
+- Attempt：`178273`
+- 接收时间：2026-12-23 14:11:09 CST（`createdAt=2026-12-23T06:11:09+00:00`）
+- 提交时状态：`status=submitted`，`scoringState.state=queued`，`scoringQueue.stage=awaiting_receipt`，`scoreIsFinal=false`
+- 提交配额：`limit=5`、`used=5`、`refused=false`，本题最后一次额度已使用
+- Bundle：134,776 字节，SHA-256 `8de83bbd0c0d830159e45418ecc459e468c5caf88ed02669f1a00a8aed96fc0d`，与平台接收哈希一致
+- 后续查询：`playground status --attempt-id 178273 --json`
+
+当前尚未出分，不预写成绩或前三排名；未重复提交，未手动触发评分。平台只返回总分时，不把后续分数变化归因到未公开的单项评分。
