@@ -21,23 +21,23 @@
 | 174305 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 53.3333 |
 | 175712 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 76.3333 |
 | 175829 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 79.0 |
-| 176227 | `v1.2.0-协议执行` | submitted；queued | 待出分 |
+| 176227 | 待人工确认版本 | scored；harbor_status=scored；scoreIsFinal=true；state=final | 71.3333 |
 
-三个版本目录的 `SUBMISSION.md` 均没有 Attempt ID 表，因此本次提交总表统一标记为“待人工确认版本”，未向任何版本目录写入分数。
+四个版本目录的 `SUBMISSION.md` 均没有 Attempt ID 表，因此本次提交总表统一标记为“待人工确认版本”，未向任何版本目录写入分数。
 
 ## 榜单
 
 | 指标 | 值 |
 | --- | --- |
-| 已出分次数（含 0 分） | 4 |
+| 已出分次数（含 0 分） | 5 |
 | evaluation_error 次数 | 0 |
 | 预检失败次数 | 0 |
 | 缺包次数 | 0 |
 | 被取代次数 | 0 |
-| 待出分次数 | 1（attempt 176227） |
+| 待出分次数 | 0 |
 | 最高终分 | 79.0 |
 | 榜单分 | 79.0 |
 | rank | 2 |
 | 上一名差距 | 3.67（rank 1，张正明，score 82.67，attempts 10） |
-| 下一名差距 | 1.0（rank 3，bohr5ba316，score 78.0，attempts 2） |
-| 查询时间（北京时间） | 2026-12-22 15:18:43 CST |
+| 下一名差距 | 1.0（rank 3，bohr5ba316，score 78.0，attempts 3） |
+| 查询时间（北京时间） | 2026-12-23 14:21:45 CST |
