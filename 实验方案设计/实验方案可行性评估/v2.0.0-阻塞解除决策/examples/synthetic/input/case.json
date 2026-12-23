@@ -1,0 +1,43 @@
+{
+  "case_id": "SYN-RES-001",
+  "synthetic": true,
+  "research_goal": "合成示例：比较三个版本的比色筛查方案是否满足给定资源合同。",
+  "output_contract": {
+    "properties": {
+      "feasibility_summary": {"type": "object"},
+      "plan_reviews": {"type": "array"},
+      "resource_ledger": {"type": "array"}
+    }
+  },
+  "plans": [
+    {
+      "version": "v1",
+      "hypothesis": "在合成情形下，处理组读数高于对照组。",
+      "design": "6 组，每组 3 个重复；包含空白对照。",
+      "parameter": {"temperature_c": 25},
+      "sample_source": "SAMPLE-SYN-A"
+    },
+    {
+      "version": "v2",
+      "hypothesis": "在合成情形下，缩短等待不改变组间方向。",
+      "design": "4 组，每组 3 个重复，另备 2 个样本；包含空白对照。",
+      "parameter": {"temperature_c": 30},
+      "sample_source": "SAMPLE-SYN-B"
+    },
+    {
+      "version": "v3",
+      "hypothesis": "在合成情形下，有限温度域内的读数具有可重复性。",
+      "design": "5 组，每组 4 个重复；包含空白与过程对照。",
+      "parameter": {"temperature_c": 25},
+      "sample_source": "SAMPLE-SYN-A"
+    }
+  ],
+  "resources": [
+    {"resource_id": "BAL-01", "kind": "equipment", "capacity": "0.01 g 分度；附件 A", "booking": "第 2 天可用", "operator_h": 0.5, "wait_h": 8, "turnaround_h": 24},
+    {"resource_id": "REAG-01", "kind": "material", "quantity": 20, "unit": "kit", "prospective_unit_price_cny": 12.5, "fixed_fee_cny": 30},
+    {"resource_id": "SAMPLE-SYN-A", "kind": "sample", "quantity": 30, "storage": "2-8 C"},
+    {"resource_id": "SAMPLE-SYN-B", "kind": "sample", "quantity": 10, "storage": "2-8 C"}
+  ],
+  "parameter_contract": {"temperature_c": {"minimum": 20, "maximum": 28}},
+  "approval_contract": {"status": "合成情景批准记录 AP-SYN-01；不代表现实审批"}
+}
