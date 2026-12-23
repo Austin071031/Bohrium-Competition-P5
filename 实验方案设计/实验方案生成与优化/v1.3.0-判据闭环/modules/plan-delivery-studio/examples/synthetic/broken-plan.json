@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "objective": "Synthetic negative fixture for partial delivery.",
+  "hypotheses": [{"id": "H1", "statement": "Same synthetic comparison; this fixture intentionally breaks delivery structure."}],
+  "variables": [{"id": "V1", "name": "passes", "role": "independent", "value": "1;3", "unit": "passes"}],
+  "controls": [{"id": "C1", "name": "baseline", "value": 0, "unit": "passes"}],
+  "steps": [
+    {"id": "S-PREP", "title": "Prepare", "description": "Prepare strips.", "duration_minutes": 20, "depends_on": [], "parameters": []},
+    {"id": "S-MEASURE", "title": "Measure", "description": "This intentionally references a missing exposure step.", "duration_minutes": 15, "depends_on": ["S-MISSING"], "parameters": []}
+  ],
+  "resources": [{"id": "R1", "name": "strip pack", "quantity": 2, "unit": "pack", "unit_price": 7.5, "currency": "CNY"}],
+  "risks": [],
+  "sources": [{"id": "SRC-TASK", "title": "Synthetic task", "locator": "task.md", "verification_status": "verified"}],
+  "uncertainty": ["Intentional missing dependency and contract field."],
+  "change_records": [],
+  "deliverable": {
+    "experiment_plan": {"comparison": "1 versus 3 passes"},
+    "schedule_summary": {"makespan_minutes": null},
+    "risk_summary": {"note": "negative fixture"},
+    "output_contract": ["experiment_plan", "schedule_summary", "budget_summary", "risk_summary"]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "case_id": "SYN-EVIDENCE-001",
+  "status": "success",
+  "synthetic": true,
+  "experiment_plan": {
+    "hypothesis": "Under the stated synthetic scenario, storage temperature changes the blank-corrected 60-minute absorbance reading.",
+    "variables": [
+      {"role": "independent", "name": "storage temperature", "levels": [20, 30], "unit": "°C"},
+      {"role": "dependent", "name": "blank-corrected absorbance", "unit": "AU", "aggregation": "mean and dispersion across three aliquots"},
+      {"role": "controlled", "name": "volume and duration", "value": "100 µL per well; 60 minutes"}
+    ],
+    "controls": ["Three solvent-only blank wells estimate plate and solvent background."],
+    "steps": [
+      "Allocate three independent aliquots to each temperature and randomize well positions.",
+      "Add 100 µL per well, including three solvent-only blanks, and store for 60 minutes.",
+      "Read at the supplied 450 nm capability within the 30-minute window."
+    ],
+    "decision_rule": "Report both temperature groups with dispersion; do not infer a mechanism or generalize beyond this synthetic system.",
+    "sample_count": "2 temperatures × 3 aliquots + 3 blanks = 9 wells",
+    "cost": "1 plate × 40 CNY = 40 CNY"
+  },
+  "evidence": [
+    {"claim_id": "C-CONSTRAINTS", "source_id": "S-TASK"},
+    {"claim_id": "P-RANDOMIZATION", "kind": "proposal"}
+  ],
+  "risk_register": [
+    {"risk": "saturated or missing reading", "trigger": "reader flags or missing value", "action": "retain flags, exclude only by the declared rule, and narrow the conclusion"}
+  ],
+  "validation": {
+    "calculation_ids": ["N-WELLS", "N-COST"],
+    "audit_report": "audit-report.json"
+  },
+  "sources": ["S-TASK"],
+  "uncertainty": ["No empirical absorbance values are supplied; the plan does not claim an observed effect."],
+  "change_records": [
+    {"candidate_id": "p3", "description": "Retained three aliquots and blanks; added explicit randomization and blank-corrected decision rule.", "reason": "These additions define allocation and interpretation without expanding the resource contract.", "sources": ["S-TASK"]}
+  ]
+}

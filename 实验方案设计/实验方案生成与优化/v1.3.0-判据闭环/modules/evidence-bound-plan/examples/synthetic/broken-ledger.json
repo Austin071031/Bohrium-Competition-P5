@@ -1,0 +1,15 @@
+{
+  "case_id": "SYN-EVIDENCE-001",
+  "source_records": [
+    {"id": "S-TASK", "path": "input/task.md", "read": true, "locator": "task.md lines 6-8"}
+  ],
+  "claims": [],
+  "parameters": [
+    {"id": "P-TEMP-BAD", "value": 35, "unit": "°C", "min": 20, "max": 30, "sources": ["S-TASK"]}
+  ],
+  "calculations": [
+    {"id": "N-WELLS-BAD", "expression": "temperatures * aliquots + blanks", "variables": {"temperatures": 2, "aliquots": 3, "blanks": 3}, "reported": 13, "tolerance": 0, "sources": ["S-TASK"]}
+  ],
+  "candidate_revisions": [],
+  "open_questions": []
+}
