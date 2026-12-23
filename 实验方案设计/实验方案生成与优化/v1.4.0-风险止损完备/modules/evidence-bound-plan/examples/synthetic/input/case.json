@@ -1,0 +1,38 @@
+{
+  "case_id": "SYN-EVIDENCE-001",
+  "synthetic": true,
+  "title": "Synthetic dye-storage plan audit",
+  "candidate_plans": [
+    {
+      "candidate_id": "p1",
+      "summary": "Two temperatures, one well per condition, no blank."
+    },
+    {
+      "candidate_id": "p2",
+      "summary": "Two temperatures, three wells per condition, no blank."
+    },
+    {
+      "candidate_id": "p3",
+      "summary": "Two temperatures, three wells per condition, three blank wells."
+    }
+  ],
+  "parameter_domains": {
+    "temperature_c": {"min": 20, "max": 30, "unit": "°C"},
+    "replicates": {"allowed_values": [2, 3, 4], "unit": "dimensionless"},
+    "volume_ul": {"min": 50, "max": 200, "unit": "µL"}
+  },
+  "resource_contract": {
+    "plates_available": 1,
+    "plate_price_cny": 40,
+    "reader_window_minutes": 30,
+    "reader_wavelength_nm": 450
+  },
+  "output_contract": {
+    "fields": {
+      "experiment_plan": {"type": "object"},
+      "evidence": {"type": "array"},
+      "risk_register": {"type": "array"},
+      "validation": {"type": "object"}
+    }
+  }
+}
