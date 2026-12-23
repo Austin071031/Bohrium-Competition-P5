@@ -62,7 +62,7 @@
 - 状态：`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`
 - 终分：75.3333
 - 查询命令：`playground status --attempt-id 175651 --json`
-- 查询时间（北京时间）：2026-12-23 11:44:21 CST
+- 查询时间（北京时间）：2026-12-23 15:32:44 CST
 
 <!-- platform-verbatim attempt=175651 -->
 scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
