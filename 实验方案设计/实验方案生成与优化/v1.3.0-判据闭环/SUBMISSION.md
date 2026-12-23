@@ -6,6 +6,13 @@
 - 题目链接：https://play.bohrium.com/challenge/challenge-cf1995b5
 - 父版本：`v1.2.0-契约投影`，attempt 175607，终分 75.6667
 
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 177967 |
+| 状态 | submitted / queued（待出分，`scoreIsFinal: false`） |
+| 提交时间（北京时间） | 2026-12-23 11:43:38 |
+| 清洗 bundle | 82,361 字节；SHA-256 `d12c157c186874465f8a9d64a4a4ffc9084445b608fa38b985a3bd261c10fa12` |
+
 ## 好任务
 
 实验方案不仅需要列出假设、变量和对照，还需要在获得数据前规定如何判读。父版的规范假设只有
@@ -74,6 +81,6 @@
 - 真实轨迹：`bohrium/cf1995b5-v1.3.0/trace.jsonl`，12/12 事件通过 CLI 校验。
 - 本次模型与 Harness：SciMaster / SciMaster；认证邮箱：austin0710@163.com。
 - 包自检：23 个 UTF-8 文本文件、195,822 字节；JSON、Python 编译、路径和符号链接检查通过；Playground dry-run 成功。
-- 提交前版本 commit：`7f749dd248f361c2637ac145801d40ca39c65239`，已推送到期次仓库默认分支。
-- Playground attempt：待首次提交返回后填写；不重复提交，不在未终分时把排队状态写成成绩。
+- 提交前版本 commit：`fc43d7389cf92a2e803d416febf4fde6a117d2ca`，已推送到期次仓库默认分支。
+- Playground attempt：177967；2026-12-23 首次提交返回 submitted/queued，尚未终分；未重复提交或轮询。
 - 本地验证不访问隐藏案例，不生成正式答案，不声称科学真值、阈值适当性或安全审批已经通过。
