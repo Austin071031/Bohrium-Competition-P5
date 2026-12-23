@@ -9,9 +9,64 @@
 | 项 | 值 |
 | --- | --- |
 | Attempt ID | 177967 |
-| 状态 | submitted / queued（待出分，`scoreIsFinal: false`） |
+| 挑战 ID | challenge-cf1995b5 |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 70.0 / 100（已出分） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 提交时间（北京时间） | 2026-12-23 11:43:38 |
+| 出分时间（北京时间） | 2026-12-23 14:47:42 |
+| 查询时间（北京时间） | 2026-12-23 14:47:53 |
+| 查询命令 | `playground status --attempt-id 177967 --json` |
 | 清洗 bundle | 82,361 字节；SHA-256 `d12c157c186874465f8a9d64a4a4ffc9084445b608fa38b985a3bd261c10fa12` |
+
+<!-- platform-verbatim attempt=177967 -->
+```json
+{
+  "id": 177967,
+  "challengeId": "challenge-cf1995b5",
+  "authorId": "a0516",
+  "author_name": "A0516",
+  "status": "scored",
+  "outcome": "partial",
+  "score": 70,
+  "createdAt": "2026-12-23T03:43:38+00:00",
+  "updatedAt": "2026-12-23T06:47:42+00:00",
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.7,
+    "harbor_score": 70,
+    "harbor_status": "scored",
+    "score_percent": 70,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 70,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": "scored",
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.7,
+    "playground_score": 70,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 70,
+    "viewer_url": "http://47.92.88.121:443/atif-viewer/tasks/challenge-cf1995b5/runs/attempt-177967"
+  },
+  "查询命令": "playground status --attempt-id 177967 --json"
+}
+```
+<!-- /platform-verbatim attempt=177967 -->
 
 ## 好任务
 
@@ -82,5 +137,5 @@
 - 本次模型与 Harness：SciMaster / SciMaster；认证邮箱：austin0710@163.com。
 - 包自检：23 个 UTF-8 文本文件、195,822 字节；JSON、Python 编译、路径和符号链接检查通过；Playground dry-run 成功。
 - 提交前版本 commit：`fc43d7389cf92a2e803d416febf4fde6a117d2ca`，已推送到期次仓库默认分支。
-- Playground attempt：177967；2026-12-23 首次提交返回 submitted/queued，尚未终分；未重复提交或轮询。
+- Playground attempt：177967；2026-12-23 14:47:42 出分 70.0（已出分）；低于父版 75.6667，当前最高终分仍为 v1.2.0-契约投影；未重复提交或轮询。
 - 本地验证不访问隐藏案例，不生成正式答案，不声称科学真值、阈值适当性或安全审批已经通过。
