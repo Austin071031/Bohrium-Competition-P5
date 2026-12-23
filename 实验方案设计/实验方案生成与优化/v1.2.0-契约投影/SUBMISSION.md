@@ -1,5 +1,72 @@
 # SUBMISSION — 契约投影实验方案套件
 
+- 赛道：实验方案设计
+- 题目：实验方案生成与优化
+- 挑战 ID：`challenge-cf1995b5`
+- 题目链接：https://play.bohrium.com/challenge/challenge-cf1995b5
+- 账号：`a0516`（A0516）
+
+| 项 | 值 |
+| --- | --- |
+| Attempt ID | 175607 |
+| 挑战 ID | challenge-cf1995b5 |
+| 状态 | scored（已出分，`scoringState.state: final`，`scoreIsFinal: true`，`harbor_status: scored`） |
+| 得分 | 75.6667 / 100（已出分） |
+| 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
+| 提交时间（北京时间） | 2026-12-22 09:31:07 |
+| 出分时间（北京时间） | 2026-12-23 09:20:56 |
+| 查询时间（北京时间） | 2026-12-23 09:40:23 |
+| 查询命令 | `playground status --attempt-id 175607 --json` |
+
+<!-- platform-verbatim attempt=175607 -->
+```json
+{
+  "id": 175607,
+  "challengeId": "challenge-cf1995b5",
+  "authorId": "a0516",
+  "author_name": "A0516",
+  "status": "scored",
+  "outcome": "partial",
+  "score": 75.6667,
+  "createdAt": "2026-12-22T01:31:07+00:00",
+  "updatedAt": "2026-12-23T01:20:56+00:00",
+  "execLog": null,
+  "resultsJson": {
+    "harbor_errors": 0,
+    "harbor_reward": 0.75666667,
+    "harbor_score": 75.666667,
+    "harbor_status": "scored",
+    "score_percent": 75.666667,
+    "scored_by": "playground-worker/harbor-lbg",
+    "trace_score": null,
+    "trace_score_engine": null
+  },
+  "scoringState": {
+    "actionNeeded": false,
+    "displayScore": 75.6667,
+    "overrideInEffect": false,
+    "provisionalScore": null,
+    "scoreIsFinal": true,
+    "scoreMax": 100,
+    "state": "final",
+    "workerStatus": "scored",
+    "zeroEvidence": {},
+    "zeroReason": null
+  },
+  "scoringDetails": {
+    "gradable": true,
+    "harbor_reward": 0.75666667,
+    "playground_score": 75.666667,
+    "source": "harbor_worker",
+    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+    "total_score": 75.666667,
+    "viewer_url": "http://47.92.88.121:443/atif-viewer/tasks/challenge-cf1995b5/runs/attempt-175607"
+  },
+  "查询命令": "playground status --attempt-id 175607 --json"
+}
+```
+<!-- /platform-verbatim attempt=175607 -->
+
 ## 好任务
 
 实验方案的最终评分字段应与假设、变量、对照、步骤、资源和风险台账来自同一份规范设计。
@@ -66,6 +133,6 @@ attempt 168664 为 74.0。两次总分差为 0.6667，不能把引文锚点描�
 - 本次模型与 Harness：SciMaster / SciMaster；认证邮箱：austin0710@163.com。
 - 包自检：24 个 UTF-8 文本文件、175,909 字节；JSON、Python 编译、路径和符号链接检查通过。
 - 提交前版本 commit：`8ea72634ccfe4fe16a24cd0dff31555eea9f183e`，已推送且公开目录匿名访问为 HTTP 200。
-- Playground attempt：175607；首次提交返回 `submitted/queued`，未重复提交、未轮询成绩。
+- Playground attempt：175607；已终分 75.6667（`scored`，`scoreIsFinal: true`）。
 - 清洗 bundle：76,073 字节，SHA-256 `31b03c1af37b3ed94ef203f164422055846edf76c1821ebdf1e1ac38a27a5e14`。
 - 本地验证不访问隐藏案例，不生成正式答案，不声称科学真值或安全审批已经通过。

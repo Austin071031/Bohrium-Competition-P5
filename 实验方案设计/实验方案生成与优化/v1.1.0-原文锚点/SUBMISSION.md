@@ -14,8 +14,8 @@
 | 得分 | 74.6667 / 100（已出分） |
 | 评语 | Received and graded in full. Solid — refine for a more complete and rigorous solution. |
 | 提交时间（北京时间） | 2026-12-21 15:31:12 |
-| 出分时间（北京时间） | 2026-12-21 15:56:16 |
-| 查询时间（北京时间） | 2026-12-21 17:43:40 |
+| 出分时间（北京时间） | 2026-12-23 09:20:53 |
+| 查询时间（北京时间） | 2026-12-23 09:40:23 |
 | 查询命令 | `playground status --attempt-id 174120 --json` |
 
 <!-- platform-verbatim attempt=174120 -->
