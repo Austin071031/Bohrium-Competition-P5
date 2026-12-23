@@ -37,4 +37,17 @@
 - 版本内容 commit：`8a54dfc`；公开 GitHub 目录未登录访问 HTTP 200。
 - 真实轨迹：13/13 可用事件，`playground trace validate` 通过；包内三处轨迹副本逐字节一致。
 - 清洗 bundle：23 个包条目、11 个 Skill 文件、38,863 字节，SHA-256 `24ffd8dda3a6d3199c50aca029a3885b2e0e2098354ca35b908a5920ca1e9103`；从最终 zip 解包运行 `src/reproduce.py` 通过。
-- Playground attempt：177984；2026-12-23 11:51:47 CST 首次提交返回 `submitted/queued`，平台回传包哈希与本地一致。本题额度已使用 5/5；未重复提交，未轮询成绩。
+- Playground attempt：177984；2026-12-23 11:51:47 CST 首次提交返回 `submitted/queued`，平台回传包哈希与本地一致。本题额度已使用 5/5；未重复提交，未轮询成绩；终分见下节。
+
+## 平台终分
+
+- Attempt：177984
+- 状态：`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`
+- 终分：85
+- 查询命令：`playground status --attempt-id 177984 --json`
+
+<!-- platform-verbatim attempt=177984 -->
+> Received and graded in full. Strong submission.
+>
+> execLog: null
+<!-- /platform-verbatim -->
