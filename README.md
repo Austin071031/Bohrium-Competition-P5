@@ -131,9 +131,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献检索 | 文献研究质量评价 | v1.4.0-锚定判准 | 文献检索/文献研究质量评价/v1.4.0-锚定判准 | 145826 | 产物形状回 v1.2.0 + 五段判准增量，显式 grok-4.7/cursor-agent 提交（得分 75，已出分） |
 | 文献检索 | 文献研究质量评价 | v1.5.0-证据综合作答 | 文献检索/文献研究质量评价/v1.5.0-证据综合作答 | 148320 | 评价行零改动 + 两块新交付物：key_results（效应量/CI/p、比例、倍数、前后变化、阴性结果、样本量、随访、危害，逐条带引文与定位）+ 证据综合（纳入口径、answer、certainty、conflicts、not_poolable；不做定量合并）（得分 52.3333，已出分） |
 | 文献阅读 | 文献文档解析 | v1.0.0-探针 | 文献阅读/文献文档解析/v1.0.0-探针 | 137432 | 能跑通的最小探针骨架：按页提取 PDF 文本层并预填 result.json，不加方向检查（得分 50.6667，已出分） |
-| 文献阅读 | 文献文档解析 | pdf-column-order | 5th/文献阅读/3027d350__pdf-column-order/skill | 175749 | 上游数据真实性：词框恢复双栏阅读顺序并隔离页眉页脚（待出分） |
-| 文献阅读 | 文献文档解析 | pdf-structure-layout | 5th/文献阅读/3027d350__pdf-structure-layout/skill | 175751 | 下游渲染工程：章节、表格单元格与公式编号还原为 Markdown/HTML（待出分） |
-| 文献阅读 | 文献文档解析 | pdf-parse-audit | 5th/文献阅读/3027d350__pdf-parse-audit/skill | 175752 | 整合方向：双栏顺序 + 结构还原 + 原文词流核对（待出分） |
+| 文献阅读 | 文献文档解析 | pdf-column-order | 5th/文献阅读/3027d350__pdf-column-order/skill | 175749 | 上游数据真实性：词框恢复双栏阅读顺序并隔离页眉页脚（得分 57.6667，已出分） |
+| 文献阅读 | 文献文档解析 | pdf-structure-layout | 5th/文献阅读/3027d350__pdf-structure-layout/skill | 175751 | 下游渲染工程：章节、表格单元格与公式编号还原为 Markdown/HTML（得分 54.3333，已出分） |
+| 文献阅读 | 文献文档解析 | pdf-parse-audit | 5th/文献阅读/3027d350__pdf-parse-audit/skill | 175752 | 整合方向：双栏顺序 + 结构还原 + 原文词流核对（得分 54，已出分） |
 | 文献阅读 | 科研图表解析 | figure-source-ledger | 5th/文献阅读/f35e4ca5__figure-source-ledger/skill | 175820 | 上游数据真实性：原图盘点与原表逐字账本，无像素图注列缺口（待出分） |
 | 文献阅读 | 科研图表解析 | figure-claim-gate | 5th/文献阅读/f35e4ca5__figure-claim-gate/skill | 175821 | 过程质量控制：主张须通过来源引文与数字闸门（待出分） |
 | 文献阅读 | 科研图表解析 | figure-parse-audit | 5th/文献阅读/f35e4ca5__figure-parse-audit/skill | 175822 | 整合方向：来源账本 + 主张审计（待出分） |
