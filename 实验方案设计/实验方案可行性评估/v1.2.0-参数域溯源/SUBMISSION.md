@@ -57,3 +57,14 @@ Agent 沿用父版的 `prepare → 实际材料审查 → finalize` 流程，保
 - 已推送版本内容 commit：`6fe1b7d3f2f7036c9e87c238075dc4546a78ccf3`（变基后）；本登记行随后单独提交。
 - Playground attempt：175635；首次提交返回 `submitted/queued`，本题额度 4/5；未重复提交、未轮询成绩。
 - 本地合成测试不代表隐藏案例表现；正式结果由平台三案例、三次重复运行产生。
+
+## 平台终分
+
+- Attempt：175635
+- 状态：`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`
+- 终分：75.6667
+- 查询命令：`playground status --attempt-id 175635 --json`
+
+<!-- platform-verbatim attempt=175635 -->
+> Received and graded in full. Solid — refine for a more complete and rigorous solution.
+<!-- /platform-verbatim -->
