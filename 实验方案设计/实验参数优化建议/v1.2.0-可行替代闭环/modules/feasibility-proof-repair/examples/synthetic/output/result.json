@@ -1,0 +1,1855 @@
+{
+  "assumptions": [
+    {
+      "assumption": "All scientific and accounting values are fictional and supplied solely for interface testing.",
+      "evidence": [
+        "C-ASSUME-FICTION"
+      ]
+    },
+    {
+      "assumption": "Setup cost is incurred once per used resource; linear minutes and fixed minutes follow the declared accounting model.",
+      "evidence": [
+        "C-ASSUME-COST"
+      ]
+    },
+    {
+      "assumption": "Feasibility does not imply a response-surface prediction, causal conclusion, or safety clearance.",
+      "evidence": [
+        "C-ASSUME-NOPREDICT"
+      ]
+    }
+  ],
+  "case_id": "synthetic-ec02b694-feasibility-001",
+  "change_records": [
+    {
+      "action": "partial_result_written",
+      "stage": "prepare"
+    },
+    {
+      "action": "Extracted all values from the supplied synthetic case; no external data added.",
+      "stage": "agent_normalization"
+    },
+    {
+      "action": "exact_audit_and_contract_projection_complete",
+      "stage": "finalize"
+    }
+  ],
+  "contract_field_origins": {
+    "assumptions": "contract_results",
+    "controls": "contract_results",
+    "cost": "contract_results",
+    "human_confirmation": "contract_fields_fallback",
+    "optimization_summary": "contract_results",
+    "parameters": "contract_results",
+    "resources": "contract_results",
+    "response_metrics": "contract_results",
+    "risks_exceptions": "contract_results",
+    "search_strategy": "contract_results"
+  },
+  "contract_results": {
+    "assumptions": [
+      {
+        "assumption": "All scientific and accounting values are fictional and supplied solely for interface testing.",
+        "evidence": [
+          "C-ASSUME-FICTION"
+        ]
+      },
+      {
+        "assumption": "Setup cost is incurred once per used resource; linear minutes and fixed minutes follow the declared accounting model.",
+        "evidence": [
+          "C-ASSUME-COST"
+        ]
+      },
+      {
+        "assumption": "Feasibility does not imply a response-surface prediction, causal conclusion, or safety clearance.",
+        "evidence": [
+          "C-ASSUME-NOPREDICT"
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "control": "One uncolored matrix blank per version through the same fictional workflow.",
+        "evidence": [
+          "C-CONTROL-BLANK"
+        ]
+      },
+      {
+        "control": "Two independently prepared tiles, randomized reading order, both values retained.",
+        "evidence": [
+          "C-CONTROL-REPLICATE"
+        ]
+      },
+      {
+        "control": "Controller self-check before real implementation; this audit executes no equipment.",
+        "evidence": [
+          "C-CONTROL-SELFTEST"
+        ]
+      }
+    ],
+    "cost": {
+      "budget_check": "Check exact total_cost, total_minutes, and declared per-resource quantity ceilings. Generated feasibility_certificate.json is authoritative for arithmetic.",
+      "certificate": {
+        "plan_accounting": [
+          {
+            "budget_checks": [
+              {
+                "actual": "149.00",
+                "budget_id": "total_cost",
+                "limit": "200.00",
+                "status": "pass",
+                "unit": "SYN"
+              },
+              {
+                "actual": "265",
+                "budget_id": "total_minutes",
+                "limit": "300",
+                "status": "pass",
+                "unit": "min"
+              },
+              {
+                "actual": "4",
+                "budget_id": "quantity:blend_run",
+                "limit": "4",
+                "status": "pass",
+                "unit": "run"
+              },
+              {
+                "actual": "8",
+                "budget_id": "quantity:reference_tile",
+                "limit": "10",
+                "status": "pass",
+                "unit": "tile"
+              }
+            ],
+            "currency": "SYN",
+            "plan_id": "v1",
+            "resource_breakdown": [
+              {
+                "applied_setup_cost": "25.00",
+                "extended_cost": "97.00",
+                "minutes": "180",
+                "quantity": "4",
+                "resource_id": "blend_run",
+                "unit": "run",
+                "unit_cost": "18.00"
+              },
+              {
+                "applied_setup_cost": "0.00",
+                "extended_cost": "52.00",
+                "minutes": "80",
+                "quantity": "8",
+                "resource_id": "reference_tile",
+                "unit": "tile",
+                "unit_cost": "6.50"
+              }
+            ],
+            "total_cost": "149.00",
+            "total_minutes": "265"
+          },
+          {
+            "budget_checks": [
+              {
+                "actual": "149.00",
+                "budget_id": "total_cost",
+                "limit": "200.00",
+                "status": "pass",
+                "unit": "SYN"
+              },
+              {
+                "actual": "265",
+                "budget_id": "total_minutes",
+                "limit": "300",
+                "status": "pass",
+                "unit": "min"
+              },
+              {
+                "actual": "4",
+                "budget_id": "quantity:blend_run",
+                "limit": "4",
+                "status": "pass",
+                "unit": "run"
+              },
+              {
+                "actual": "8",
+                "budget_id": "quantity:reference_tile",
+                "limit": "10",
+                "status": "pass",
+                "unit": "tile"
+              }
+            ],
+            "currency": "SYN",
+            "plan_id": "v2",
+            "resource_breakdown": [
+              {
+                "applied_setup_cost": "25.00",
+                "extended_cost": "97.00",
+                "minutes": "180",
+                "quantity": "4",
+                "resource_id": "blend_run",
+                "unit": "run",
+                "unit_cost": "18.00"
+              },
+              {
+                "applied_setup_cost": "0.00",
+                "extended_cost": "52.00",
+                "minutes": "80",
+                "quantity": "8",
+                "resource_id": "reference_tile",
+                "unit": "tile",
+                "unit_cost": "6.50"
+              }
+            ],
+            "total_cost": "149.00",
+            "total_minutes": "265"
+          },
+          {
+            "budget_checks": [
+              {
+                "actual": "118.00",
+                "budget_id": "total_cost",
+                "limit": "200.00",
+                "status": "pass",
+                "unit": "SYN"
+              },
+              {
+                "actual": "200",
+                "budget_id": "total_minutes",
+                "limit": "300",
+                "status": "pass",
+                "unit": "min"
+              },
+              {
+                "actual": "3",
+                "budget_id": "quantity:blend_run",
+                "limit": "4",
+                "status": "pass",
+                "unit": "run"
+              },
+              {
+                "actual": "6",
+                "budget_id": "quantity:reference_tile",
+                "limit": "10",
+                "status": "pass",
+                "unit": "tile"
+              }
+            ],
+            "currency": "SYN",
+            "plan_id": "v3",
+            "resource_breakdown": [
+              {
+                "applied_setup_cost": "25.00",
+                "extended_cost": "79.00",
+                "minutes": "135",
+                "quantity": "3",
+                "resource_id": "blend_run",
+                "unit": "run",
+                "unit_cost": "18.00"
+              },
+              {
+                "applied_setup_cost": "0.00",
+                "extended_cost": "39.00",
+                "minutes": "60",
+                "quantity": "6",
+                "resource_id": "reference_tile",
+                "unit": "tile",
+                "unit_cost": "6.50"
+              }
+            ],
+            "total_cost": "118.00",
+            "total_minutes": "200"
+          }
+        ],
+        "source_artifact": "feasibility_certificate.json"
+      },
+      "currency": "SYN (fictional accounting unit)",
+      "evidence": [
+        "C-RESOURCE-RUN",
+        "C-RESOURCE-TILE",
+        "C-BUDGET",
+        "C-ASSUME-COST"
+      ],
+      "formula": "For each resource, quantity * unit_cost + setup_cost when quantity > 0; total minutes = fixed_minutes + sum(quantity * minutes_per_unit)."
+    },
+    "human_confirmation": [
+      {
+        "evidence": [
+          "C-RISK-EQUIPMENT",
+          "C-CONTROL-SELFTEST"
+        ],
+        "item": "A responsible scientist must independently confirm all real-world sources, units, equipment interlocks, controls, response definitions, availability, prices, safety and ethics before any non-synthetic use."
+      },
+      {
+        "evidence": [
+          "C-RISK-SELECT"
+        ],
+        "item": "A requested selection, fallback recommendation, or proposed repair requires human review before execution; repairs are never adopted and any source edit requires a fresh full audit."
+      }
+    ],
+    "optimization_summary": {
+      "certified_candidate_review": {
+        "candidate_evaluations": [
+          {
+            "currency": "SYN",
+            "plan_id": "v1",
+            "reasons": [
+              "scalar:temperature_C:above inclusive maximum 65",
+              "linear:synthetic_thermal_interlock:106.0<=90 load_unit"
+            ],
+            "state": "infeasible",
+            "total_cost": "149.00",
+            "total_minutes": "265",
+            "version": "1.0"
+          },
+          {
+            "currency": "SYN",
+            "plan_id": "v2",
+            "reasons": [
+              "linear:synthetic_thermal_interlock:99.6<=90 load_unit"
+            ],
+            "state": "infeasible",
+            "total_cost": "149.00",
+            "total_minutes": "265",
+            "version": "2.0"
+          },
+          {
+            "currency": "SYN",
+            "plan_id": "v3",
+            "reasons": [
+              "all scalar domains, linear constraints, and resource budgets pass"
+            ],
+            "state": "feasible",
+            "total_cost": "118.00",
+            "total_minutes": "200",
+            "version": "3.0"
+          }
+        ],
+        "certified_selected_plan": "v3",
+        "fallback_applied": false,
+        "feasible_plan_ids": [
+          "v3"
+        ],
+        "no_feasible_declared_candidate": false,
+        "requested_selected_plan": "v3",
+        "requested_selection_disposition": "accepted",
+        "scientific_no_feasible_solution": false,
+        "selection_basis": "requested_plan_is_feasible",
+        "selection_scope": "Constraint-feasible recommendation among the three declared versions only; not measured-response superiority, global optimality, execution, or safety approval.",
+        "source_artifact": "feasibility_certificate.json"
+      },
+      "evidence": [
+        "C-OBJECTIVE",
+        "C-PLAN-V1",
+        "C-PLAN-V2",
+        "C-PLAN-V3"
+      ],
+      "no_feasible_policy": "If every version is infeasible, report the scientific no-feasible-candidate result with selected_plan null; do not force a recommendation.",
+      "requested_selection": "v3; valid only if the generated certificate computes it feasible.",
+      "scope": "Compare the three fixed versions v1, v2, v3 by exact scalar, interlock, resource, and budget certificates; this is not a sequential surrogate optimization."
+    },
+    "parameters": [
+      {
+        "certificate": {
+          "feasible_domains": {
+            "flow_mL_min": {
+              "evidence": [
+                "C-DOM-FLOW"
+              ],
+              "id": "flow_mL_min",
+              "kind": "numeric",
+              "max": "10",
+              "max_inclusive": true,
+              "min": "5",
+              "min_inclusive": true,
+              "origin": "5",
+              "step": "1",
+              "unit": "mL/min"
+            },
+            "mixer_head": {
+              "allowed": [
+                "A",
+                "B"
+              ],
+              "evidence": [
+                "C-DOM-MIXER"
+              ],
+              "id": "mixer_head",
+              "kind": "enum",
+              "unit": "1"
+            },
+            "temperature_C": {
+              "evidence": [
+                "C-DOM-TEMP"
+              ],
+              "id": "temperature_C",
+              "kind": "numeric",
+              "max": "65",
+              "max_inclusive": true,
+              "min": "50",
+              "min_inclusive": true,
+              "origin": "50",
+              "step": "1",
+              "unit": "degC"
+            }
+          },
+          "is_certified_selection": false,
+          "linear_checks": [
+            {
+              "constraint_id": "synthetic_thermal_interlock",
+              "lhs": "106.0",
+              "reason": "linear constraint violated",
+              "rhs": "90",
+              "sense": "<=",
+              "signed_lhs_minus_rhs": "16.0",
+              "status": "fail",
+              "unit": "load_unit"
+            }
+          ],
+          "reasons": [
+            "scalar:temperature_C:above inclusive maximum 65",
+            "linear:synthetic_thermal_interlock:106.0<=90 load_unit"
+          ],
+          "scalar_checks": [
+            {
+              "parameter_id": "temperature_C",
+              "reason": "above inclusive maximum 65",
+              "status": "fail",
+              "unit": "degC",
+              "value": "70"
+            },
+            {
+              "parameter_id": "flow_mL_min",
+              "reason": "within certified scalar domain",
+              "status": "pass",
+              "unit": "mL/min",
+              "value": "10"
+            },
+            {
+              "parameter_id": "mixer_head",
+              "reason": "allowed value",
+              "status": "pass",
+              "unit": "1",
+              "value": "A"
+            }
+          ],
+          "state": "infeasible"
+        },
+        "evidence": [
+          "C-PLAN-V1",
+          "C-DOM-TEMP",
+          "C-DOM-FLOW",
+          "C-DOM-MIXER"
+        ],
+        "plan_id": "v1",
+        "values": {
+          "flow_mL_min": "10 mL/min",
+          "mixer_head": "A",
+          "temperature_C": "70 degC"
+        },
+        "version": "1.0"
+      },
+      {
+        "certificate": {
+          "feasible_domains": {
+            "flow_mL_min": {
+              "evidence": [
+                "C-DOM-FLOW"
+              ],
+              "id": "flow_mL_min",
+              "kind": "numeric",
+              "max": "10",
+              "max_inclusive": true,
+              "min": "5",
+              "min_inclusive": true,
+              "origin": "5",
+              "step": "1",
+              "unit": "mL/min"
+            },
+            "mixer_head": {
+              "allowed": [
+                "A",
+                "B"
+              ],
+              "evidence": [
+                "C-DOM-MIXER"
+              ],
+              "id": "mixer_head",
+              "kind": "enum",
+              "unit": "1"
+            },
+            "temperature_C": {
+              "evidence": [
+                "C-DOM-TEMP"
+              ],
+              "id": "temperature_C",
+              "kind": "numeric",
+              "max": "65",
+              "max_inclusive": true,
+              "min": "50",
+              "min_inclusive": true,
+              "origin": "50",
+              "step": "1",
+              "unit": "degC"
+            }
+          },
+          "is_certified_selection": false,
+          "linear_checks": [
+            {
+              "constraint_id": "synthetic_thermal_interlock",
+              "lhs": "99.6",
+              "reason": "linear constraint violated",
+              "rhs": "90",
+              "sense": "<=",
+              "signed_lhs_minus_rhs": "9.6",
+              "status": "fail",
+              "unit": "load_unit"
+            }
+          ],
+          "reasons": [
+            "linear:synthetic_thermal_interlock:99.6<=90 load_unit"
+          ],
+          "scalar_checks": [
+            {
+              "parameter_id": "temperature_C",
+              "reason": "within certified scalar domain",
+              "status": "pass",
+              "unit": "degC",
+              "value": "62"
+            },
+            {
+              "parameter_id": "flow_mL_min",
+              "reason": "within certified scalar domain",
+              "status": "pass",
+              "unit": "mL/min",
+              "value": "10"
+            },
+            {
+              "parameter_id": "mixer_head",
+              "reason": "allowed value",
+              "status": "pass",
+              "unit": "1",
+              "value": "A"
+            }
+          ],
+          "state": "infeasible"
+        },
+        "evidence": [
+          "C-PLAN-V2",
+          "C-DOM-TEMP",
+          "C-DOM-FLOW",
+          "C-DOM-MIXER"
+        ],
+        "plan_id": "v2",
+        "values": {
+          "flow_mL_min": "10 mL/min",
+          "mixer_head": "A",
+          "temperature_C": "62 degC"
+        },
+        "version": "2.0"
+      },
+      {
+        "certificate": {
+          "feasible_domains": {
+            "flow_mL_min": {
+              "evidence": [
+                "C-DOM-FLOW"
+              ],
+              "id": "flow_mL_min",
+              "kind": "numeric",
+              "max": "10",
+              "max_inclusive": true,
+              "min": "5",
+              "min_inclusive": true,
+              "origin": "5",
+              "step": "1",
+              "unit": "mL/min"
+            },
+            "mixer_head": {
+              "allowed": [
+                "A",
+                "B"
+              ],
+              "evidence": [
+                "C-DOM-MIXER"
+              ],
+              "id": "mixer_head",
+              "kind": "enum",
+              "unit": "1"
+            },
+            "temperature_C": {
+              "evidence": [
+                "C-DOM-TEMP"
+              ],
+              "id": "temperature_C",
+              "kind": "numeric",
+              "max": "65",
+              "max_inclusive": true,
+              "min": "50",
+              "min_inclusive": true,
+              "origin": "50",
+              "step": "1",
+              "unit": "degC"
+            }
+          },
+          "is_certified_selection": true,
+          "linear_checks": [
+            {
+              "constraint_id": "synthetic_thermal_interlock",
+              "lhs": "89.6",
+              "reason": "linear constraint satisfied",
+              "rhs": "90",
+              "sense": "<=",
+              "signed_lhs_minus_rhs": "-0.4",
+              "status": "pass",
+              "unit": "load_unit"
+            }
+          ],
+          "reasons": [
+            "all scalar domains, linear constraints, and resource budgets pass"
+          ],
+          "scalar_checks": [
+            {
+              "parameter_id": "temperature_C",
+              "reason": "within certified scalar domain",
+              "status": "pass",
+              "unit": "degC",
+              "value": "62"
+            },
+            {
+              "parameter_id": "flow_mL_min",
+              "reason": "within certified scalar domain",
+              "status": "pass",
+              "unit": "mL/min",
+              "value": "8"
+            },
+            {
+              "parameter_id": "mixer_head",
+              "reason": "allowed value",
+              "status": "pass",
+              "unit": "1",
+              "value": "B"
+            }
+          ],
+          "state": "feasible"
+        },
+        "evidence": [
+          "C-PLAN-V3",
+          "C-DOM-TEMP",
+          "C-DOM-FLOW",
+          "C-DOM-MIXER"
+        ],
+        "plan_id": "v3",
+        "values": {
+          "flow_mL_min": "8 mL/min",
+          "mixer_head": "B",
+          "temperature_C": "62 degC"
+        },
+        "version": "3.0"
+      }
+    ],
+    "resources": [
+      {
+        "evidence": [
+          "C-RESOURCE-RUN",
+          "C-BUDGET"
+        ],
+        "id": "blend_run",
+        "minutes_per_unit": "45 min/run",
+        "quantities": "Declared separately for each plan and checked against its ceiling.",
+        "setup_cost": "25.00 SYN when used",
+        "unit": "run",
+        "unit_cost": "18.00 SYN/run"
+      },
+      {
+        "evidence": [
+          "C-RESOURCE-TILE",
+          "C-BUDGET"
+        ],
+        "id": "reference_tile",
+        "minutes_per_unit": "10 min/tile",
+        "quantities": "Declared separately for each plan and checked against its ceiling.",
+        "setup_cost": "0.00 SYN",
+        "unit": "tile",
+        "unit_cost": "6.50 SYN/tile"
+      }
+    ],
+    "response_metrics": [
+      {
+        "acceptance_criterion": "Report mean and range; no numeric accept/reject threshold is declared.",
+        "candidate_response_status": "not_available",
+        "evidence": [
+          "C-RESP-COLOR"
+        ],
+        "id": "color_delta",
+        "measurement_definition": "Mean color difference from the reference tile using the same fictional spectrophotometer and illuminant after 10 min equilibration.",
+        "objective_direction": "not_declared",
+        "parameter_relationships": [
+          {
+            "evidence": [
+              "C-ASSUME-NOPREDICT"
+            ],
+            "evidence_basis": "No response model or candidate measurements are supplied.",
+            "parameter_id": "temperature_C",
+            "relation": "unknown"
+          },
+          {
+            "evidence": [
+              "C-ASSUME-NOPREDICT"
+            ],
+            "evidence_basis": "No response model or candidate measurements are supplied.",
+            "parameter_id": "flow_mL_min",
+            "relation": "unknown"
+          },
+          {
+            "evidence": [
+              "C-ASSUME-NOPREDICT"
+            ],
+            "evidence_basis": "No response model or candidate measurements are supplied.",
+            "parameter_id": "mixer_head",
+            "relation": "unknown"
+          }
+        ],
+        "unit": "delta_E",
+        "validation": "Report mean and range; no future performance is claimed."
+      },
+      {
+        "acceptance_criterion": "Record both readings and the absolute difference; no numeric accept/reject threshold is declared.",
+        "candidate_response_status": "not_available",
+        "evidence": [
+          "C-RESP-REPEAT"
+        ],
+        "id": "repeatability",
+        "measurement_definition": "Absolute difference between two independently prepared replicate tiles read in randomized order.",
+        "objective_direction": "not_declared",
+        "parameter_relationships": [
+          {
+            "evidence": [
+              "C-ASSUME-NOPREDICT"
+            ],
+            "evidence_basis": "No response model or candidate measurements are supplied.",
+            "parameter_id": "temperature_C",
+            "relation": "unknown"
+          },
+          {
+            "evidence": [
+              "C-ASSUME-NOPREDICT"
+            ],
+            "evidence_basis": "No response model or candidate measurements are supplied.",
+            "parameter_id": "flow_mL_min",
+            "relation": "unknown"
+          },
+          {
+            "evidence": [
+              "C-ASSUME-NOPREDICT"
+            ],
+            "evidence_basis": "No response model or candidate measurements are supplied.",
+            "parameter_id": "mixer_head",
+            "relation": "unknown"
+          }
+        ],
+        "unit": "delta_E",
+        "validation": "Retain both readings and their absolute difference; do not impute missing values."
+      }
+    ],
+    "risks_exceptions": [
+      {
+        "evidence": [
+          "C-RISK-MISSING"
+        ],
+        "handling": "Stop certification and report missing_material or cannot_judge with limitations; never invent values.",
+        "risk_or_exception": "Missing or contradictory material"
+      },
+      {
+        "evidence": [
+          "C-RISK-SELECT"
+        ],
+        "handling": "Reject selected_plan, return nonzero validation status, retain partial/certificate artifacts, and require revision.",
+        "risk_or_exception": "Requested selection is infeasible or unknown"
+      },
+      {
+        "evidence": [
+          "C-RISK-EQUIPMENT",
+          "C-CONTROL-SELFTEST"
+        ],
+        "handling": "Stop and escalate to the responsible scientist; do not treat this synthetic certificate as operational approval.",
+        "risk_or_exception": "Real equipment mismatch, unavailable controls, or anomalous readings"
+      }
+    ],
+    "search_strategy": {
+      "certificate": {
+        "audit_rounds": [
+          {
+            "evaluations": [
+              {
+                "plan_id": "v1",
+                "reasons": [
+                  "scalar:temperature_C:above inclusive maximum 65",
+                  "linear:synthetic_thermal_interlock:106.0<=90 load_unit"
+                ],
+                "state": "infeasible"
+              },
+              {
+                "plan_id": "v2",
+                "reasons": [
+                  "linear:synthetic_thermal_interlock:99.6<=90 load_unit"
+                ],
+                "state": "infeasible"
+              },
+              {
+                "plan_id": "v3",
+                "reasons": [
+                  "all scalar domains, linear constraints, and resource budgets pass"
+                ],
+                "state": "feasible"
+              }
+            ],
+            "round": 1,
+            "type": "exhaustive_fixed_candidate_constraint_audit_not_an_experimental_round"
+          }
+        ],
+        "stop_outcome": {
+          "certified_selected_plan": "v3",
+          "fallback_applied": false,
+          "next_fixed_candidate": null,
+          "reason": "Every declared candidate has scalar, linear, resource, and budget outcomes; selection recovery is resolved without hiding a rejected request.",
+          "requested_selection_disposition": "accepted",
+          "selection_basis": "requested_plan_is_feasible"
+        }
+      },
+      "evidence": [
+        "C-OBJECTIVE",
+        "C-CHANGE-12",
+        "C-CHANGE-23"
+      ],
+      "initial_points": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "repair_rule": "Nearest numeric boundary/allowed/step points are optional proposed what-ifs only. Certify the scalar point, recheck cross constraints separately, and never adopt automatically.",
+      "stopping_rule": "Stop after every version has scalar, linear, resource, and budget outcomes and all declared version changes are checked. A feasible requested selection is accepted; an infeasible or unknown request is rejected and the latest feasible declared version is recommended without a response-superiority claim; no feasible version gives a null selection.",
+      "strategy": "Exhaustive audit of the organizer's three fixed candidates; no new candidate generation, sequential surrogate, acquisition function, or performance ranking."
+    }
+  },
+  "controls": [
+    {
+      "control": "One uncolored matrix blank per version through the same fictional workflow.",
+      "evidence": [
+        "C-CONTROL-BLANK"
+      ]
+    },
+    {
+      "control": "Two independently prepared tiles, randomized reading order, both values retained.",
+      "evidence": [
+        "C-CONTROL-REPLICATE"
+      ]
+    },
+    {
+      "control": "Controller self-check before real implementation; this audit executes no equipment.",
+      "evidence": [
+        "C-CONTROL-SELFTEST"
+      ]
+    }
+  ],
+  "cost": {
+    "budget_check": "Check exact total_cost, total_minutes, and declared per-resource quantity ceilings. Generated feasibility_certificate.json is authoritative for arithmetic.",
+    "certificate": {
+      "plan_accounting": [
+        {
+          "budget_checks": [
+            {
+              "actual": "149.00",
+              "budget_id": "total_cost",
+              "limit": "200.00",
+              "status": "pass",
+              "unit": "SYN"
+            },
+            {
+              "actual": "265",
+              "budget_id": "total_minutes",
+              "limit": "300",
+              "status": "pass",
+              "unit": "min"
+            },
+            {
+              "actual": "4",
+              "budget_id": "quantity:blend_run",
+              "limit": "4",
+              "status": "pass",
+              "unit": "run"
+            },
+            {
+              "actual": "8",
+              "budget_id": "quantity:reference_tile",
+              "limit": "10",
+              "status": "pass",
+              "unit": "tile"
+            }
+          ],
+          "currency": "SYN",
+          "plan_id": "v1",
+          "resource_breakdown": [
+            {
+              "applied_setup_cost": "25.00",
+              "extended_cost": "97.00",
+              "minutes": "180",
+              "quantity": "4",
+              "resource_id": "blend_run",
+              "unit": "run",
+              "unit_cost": "18.00"
+            },
+            {
+              "applied_setup_cost": "0.00",
+              "extended_cost": "52.00",
+              "minutes": "80",
+              "quantity": "8",
+              "resource_id": "reference_tile",
+              "unit": "tile",
+              "unit_cost": "6.50"
+            }
+          ],
+          "total_cost": "149.00",
+          "total_minutes": "265"
+        },
+        {
+          "budget_checks": [
+            {
+              "actual": "149.00",
+              "budget_id": "total_cost",
+              "limit": "200.00",
+              "status": "pass",
+              "unit": "SYN"
+            },
+            {
+              "actual": "265",
+              "budget_id": "total_minutes",
+              "limit": "300",
+              "status": "pass",
+              "unit": "min"
+            },
+            {
+              "actual": "4",
+              "budget_id": "quantity:blend_run",
+              "limit": "4",
+              "status": "pass",
+              "unit": "run"
+            },
+            {
+              "actual": "8",
+              "budget_id": "quantity:reference_tile",
+              "limit": "10",
+              "status": "pass",
+              "unit": "tile"
+            }
+          ],
+          "currency": "SYN",
+          "plan_id": "v2",
+          "resource_breakdown": [
+            {
+              "applied_setup_cost": "25.00",
+              "extended_cost": "97.00",
+              "minutes": "180",
+              "quantity": "4",
+              "resource_id": "blend_run",
+              "unit": "run",
+              "unit_cost": "18.00"
+            },
+            {
+              "applied_setup_cost": "0.00",
+              "extended_cost": "52.00",
+              "minutes": "80",
+              "quantity": "8",
+              "resource_id": "reference_tile",
+              "unit": "tile",
+              "unit_cost": "6.50"
+            }
+          ],
+          "total_cost": "149.00",
+          "total_minutes": "265"
+        },
+        {
+          "budget_checks": [
+            {
+              "actual": "118.00",
+              "budget_id": "total_cost",
+              "limit": "200.00",
+              "status": "pass",
+              "unit": "SYN"
+            },
+            {
+              "actual": "200",
+              "budget_id": "total_minutes",
+              "limit": "300",
+              "status": "pass",
+              "unit": "min"
+            },
+            {
+              "actual": "3",
+              "budget_id": "quantity:blend_run",
+              "limit": "4",
+              "status": "pass",
+              "unit": "run"
+            },
+            {
+              "actual": "6",
+              "budget_id": "quantity:reference_tile",
+              "limit": "10",
+              "status": "pass",
+              "unit": "tile"
+            }
+          ],
+          "currency": "SYN",
+          "plan_id": "v3",
+          "resource_breakdown": [
+            {
+              "applied_setup_cost": "25.00",
+              "extended_cost": "79.00",
+              "minutes": "135",
+              "quantity": "3",
+              "resource_id": "blend_run",
+              "unit": "run",
+              "unit_cost": "18.00"
+            },
+            {
+              "applied_setup_cost": "0.00",
+              "extended_cost": "39.00",
+              "minutes": "60",
+              "quantity": "6",
+              "resource_id": "reference_tile",
+              "unit": "tile",
+              "unit_cost": "6.50"
+            }
+          ],
+          "total_cost": "118.00",
+          "total_minutes": "200"
+        }
+      ],
+      "source_artifact": "feasibility_certificate.json"
+    },
+    "currency": "SYN (fictional accounting unit)",
+    "evidence": [
+      "C-RESOURCE-RUN",
+      "C-RESOURCE-TILE",
+      "C-BUDGET",
+      "C-ASSUME-COST"
+    ],
+    "formula": "For each resource, quantity * unit_cost + setup_cost when quantity > 0; total minutes = fixed_minutes + sum(quantity * minutes_per_unit)."
+  },
+  "feasibility_summary": {
+    "fallback_applied": false,
+    "feasible_plan_ids": [
+      "v3"
+    ],
+    "no_feasible_declared_candidate": false,
+    "plan_states": {
+      "v1": "infeasible",
+      "v2": "infeasible",
+      "v3": "feasible"
+    },
+    "scientific_no_feasible_solution": false,
+    "selected_plan_certified": true
+  },
+  "human_confirmation": [
+    {
+      "evidence": [
+        "C-RISK-EQUIPMENT",
+        "C-CONTROL-SELFTEST"
+      ],
+      "item": "A responsible scientist must independently confirm all real-world sources, units, equipment interlocks, controls, response definitions, availability, prices, safety and ethics before any non-synthetic use."
+    },
+    {
+      "evidence": [
+        "C-RISK-SELECT"
+      ],
+      "item": "A requested selection, fallback recommendation, or proposed repair requires human review before execution; repairs are never adopted and any source edit requires a fresh full audit."
+    }
+  ],
+  "optimization_summary": {
+    "certified_candidate_review": {
+      "candidate_evaluations": [
+        {
+          "currency": "SYN",
+          "plan_id": "v1",
+          "reasons": [
+            "scalar:temperature_C:above inclusive maximum 65",
+            "linear:synthetic_thermal_interlock:106.0<=90 load_unit"
+          ],
+          "state": "infeasible",
+          "total_cost": "149.00",
+          "total_minutes": "265",
+          "version": "1.0"
+        },
+        {
+          "currency": "SYN",
+          "plan_id": "v2",
+          "reasons": [
+            "linear:synthetic_thermal_interlock:99.6<=90 load_unit"
+          ],
+          "state": "infeasible",
+          "total_cost": "149.00",
+          "total_minutes": "265",
+          "version": "2.0"
+        },
+        {
+          "currency": "SYN",
+          "plan_id": "v3",
+          "reasons": [
+            "all scalar domains, linear constraints, and resource budgets pass"
+          ],
+          "state": "feasible",
+          "total_cost": "118.00",
+          "total_minutes": "200",
+          "version": "3.0"
+        }
+      ],
+      "certified_selected_plan": "v3",
+      "fallback_applied": false,
+      "feasible_plan_ids": [
+        "v3"
+      ],
+      "no_feasible_declared_candidate": false,
+      "requested_selected_plan": "v3",
+      "requested_selection_disposition": "accepted",
+      "scientific_no_feasible_solution": false,
+      "selection_basis": "requested_plan_is_feasible",
+      "selection_scope": "Constraint-feasible recommendation among the three declared versions only; not measured-response superiority, global optimality, execution, or safety approval.",
+      "source_artifact": "feasibility_certificate.json"
+    },
+    "evidence": [
+      "C-OBJECTIVE",
+      "C-PLAN-V1",
+      "C-PLAN-V2",
+      "C-PLAN-V3"
+    ],
+    "no_feasible_policy": "If every version is infeasible, report the scientific no-feasible-candidate result with selected_plan null; do not force a recommendation.",
+    "requested_selection": "v3; valid only if the generated certificate computes it feasible.",
+    "scope": "Compare the three fixed versions v1, v2, v3 by exact scalar, interlock, resource, and budget certificates; this is not a sequential surrogate optimization."
+  },
+  "output_contract": {
+    "assumptions": {
+      "required": true,
+      "shape": "array"
+    },
+    "controls": {
+      "required": true,
+      "shape": "array"
+    },
+    "cost": {
+      "required": true,
+      "shape": "object"
+    },
+    "human_confirmation": {
+      "required": true,
+      "shape": "array"
+    },
+    "optimization_summary": {
+      "required": true,
+      "shape": "object"
+    },
+    "parameters": {
+      "required": true,
+      "shape": "array"
+    },
+    "resources": {
+      "required": true,
+      "shape": "array"
+    },
+    "response_metrics": {
+      "required": true,
+      "shape": "array"
+    },
+    "risks_exceptions": {
+      "required": true,
+      "shape": "array"
+    },
+    "search_strategy": {
+      "required": true,
+      "shape": "object"
+    }
+  },
+  "parameters": [
+    {
+      "certificate": {
+        "feasible_domains": {
+          "flow_mL_min": {
+            "evidence": [
+              "C-DOM-FLOW"
+            ],
+            "id": "flow_mL_min",
+            "kind": "numeric",
+            "max": "10",
+            "max_inclusive": true,
+            "min": "5",
+            "min_inclusive": true,
+            "origin": "5",
+            "step": "1",
+            "unit": "mL/min"
+          },
+          "mixer_head": {
+            "allowed": [
+              "A",
+              "B"
+            ],
+            "evidence": [
+              "C-DOM-MIXER"
+            ],
+            "id": "mixer_head",
+            "kind": "enum",
+            "unit": "1"
+          },
+          "temperature_C": {
+            "evidence": [
+              "C-DOM-TEMP"
+            ],
+            "id": "temperature_C",
+            "kind": "numeric",
+            "max": "65",
+            "max_inclusive": true,
+            "min": "50",
+            "min_inclusive": true,
+            "origin": "50",
+            "step": "1",
+            "unit": "degC"
+          }
+        },
+        "is_certified_selection": false,
+        "linear_checks": [
+          {
+            "constraint_id": "synthetic_thermal_interlock",
+            "lhs": "106.0",
+            "reason": "linear constraint violated",
+            "rhs": "90",
+            "sense": "<=",
+            "signed_lhs_minus_rhs": "16.0",
+            "status": "fail",
+            "unit": "load_unit"
+          }
+        ],
+        "reasons": [
+          "scalar:temperature_C:above inclusive maximum 65",
+          "linear:synthetic_thermal_interlock:106.0<=90 load_unit"
+        ],
+        "scalar_checks": [
+          {
+            "parameter_id": "temperature_C",
+            "reason": "above inclusive maximum 65",
+            "status": "fail",
+            "unit": "degC",
+            "value": "70"
+          },
+          {
+            "parameter_id": "flow_mL_min",
+            "reason": "within certified scalar domain",
+            "status": "pass",
+            "unit": "mL/min",
+            "value": "10"
+          },
+          {
+            "parameter_id": "mixer_head",
+            "reason": "allowed value",
+            "status": "pass",
+            "unit": "1",
+            "value": "A"
+          }
+        ],
+        "state": "infeasible"
+      },
+      "evidence": [
+        "C-PLAN-V1",
+        "C-DOM-TEMP",
+        "C-DOM-FLOW",
+        "C-DOM-MIXER"
+      ],
+      "plan_id": "v1",
+      "values": {
+        "flow_mL_min": "10 mL/min",
+        "mixer_head": "A",
+        "temperature_C": "70 degC"
+      },
+      "version": "1.0"
+    },
+    {
+      "certificate": {
+        "feasible_domains": {
+          "flow_mL_min": {
+            "evidence": [
+              "C-DOM-FLOW"
+            ],
+            "id": "flow_mL_min",
+            "kind": "numeric",
+            "max": "10",
+            "max_inclusive": true,
+            "min": "5",
+            "min_inclusive": true,
+            "origin": "5",
+            "step": "1",
+            "unit": "mL/min"
+          },
+          "mixer_head": {
+            "allowed": [
+              "A",
+              "B"
+            ],
+            "evidence": [
+              "C-DOM-MIXER"
+            ],
+            "id": "mixer_head",
+            "kind": "enum",
+            "unit": "1"
+          },
+          "temperature_C": {
+            "evidence": [
+              "C-DOM-TEMP"
+            ],
+            "id": "temperature_C",
+            "kind": "numeric",
+            "max": "65",
+            "max_inclusive": true,
+            "min": "50",
+            "min_inclusive": true,
+            "origin": "50",
+            "step": "1",
+            "unit": "degC"
+          }
+        },
+        "is_certified_selection": false,
+        "linear_checks": [
+          {
+            "constraint_id": "synthetic_thermal_interlock",
+            "lhs": "99.6",
+            "reason": "linear constraint violated",
+            "rhs": "90",
+            "sense": "<=",
+            "signed_lhs_minus_rhs": "9.6",
+            "status": "fail",
+            "unit": "load_unit"
+          }
+        ],
+        "reasons": [
+          "linear:synthetic_thermal_interlock:99.6<=90 load_unit"
+        ],
+        "scalar_checks": [
+          {
+            "parameter_id": "temperature_C",
+            "reason": "within certified scalar domain",
+            "status": "pass",
+            "unit": "degC",
+            "value": "62"
+          },
+          {
+            "parameter_id": "flow_mL_min",
+            "reason": "within certified scalar domain",
+            "status": "pass",
+            "unit": "mL/min",
+            "value": "10"
+          },
+          {
+            "parameter_id": "mixer_head",
+            "reason": "allowed value",
+            "status": "pass",
+            "unit": "1",
+            "value": "A"
+          }
+        ],
+        "state": "infeasible"
+      },
+      "evidence": [
+        "C-PLAN-V2",
+        "C-DOM-TEMP",
+        "C-DOM-FLOW",
+        "C-DOM-MIXER"
+      ],
+      "plan_id": "v2",
+      "values": {
+        "flow_mL_min": "10 mL/min",
+        "mixer_head": "A",
+        "temperature_C": "62 degC"
+      },
+      "version": "2.0"
+    },
+    {
+      "certificate": {
+        "feasible_domains": {
+          "flow_mL_min": {
+            "evidence": [
+              "C-DOM-FLOW"
+            ],
+            "id": "flow_mL_min",
+            "kind": "numeric",
+            "max": "10",
+            "max_inclusive": true,
+            "min": "5",
+            "min_inclusive": true,
+            "origin": "5",
+            "step": "1",
+            "unit": "mL/min"
+          },
+          "mixer_head": {
+            "allowed": [
+              "A",
+              "B"
+            ],
+            "evidence": [
+              "C-DOM-MIXER"
+            ],
+            "id": "mixer_head",
+            "kind": "enum",
+            "unit": "1"
+          },
+          "temperature_C": {
+            "evidence": [
+              "C-DOM-TEMP"
+            ],
+            "id": "temperature_C",
+            "kind": "numeric",
+            "max": "65",
+            "max_inclusive": true,
+            "min": "50",
+            "min_inclusive": true,
+            "origin": "50",
+            "step": "1",
+            "unit": "degC"
+          }
+        },
+        "is_certified_selection": true,
+        "linear_checks": [
+          {
+            "constraint_id": "synthetic_thermal_interlock",
+            "lhs": "89.6",
+            "reason": "linear constraint satisfied",
+            "rhs": "90",
+            "sense": "<=",
+            "signed_lhs_minus_rhs": "-0.4",
+            "status": "pass",
+            "unit": "load_unit"
+          }
+        ],
+        "reasons": [
+          "all scalar domains, linear constraints, and resource budgets pass"
+        ],
+        "scalar_checks": [
+          {
+            "parameter_id": "temperature_C",
+            "reason": "within certified scalar domain",
+            "status": "pass",
+            "unit": "degC",
+            "value": "62"
+          },
+          {
+            "parameter_id": "flow_mL_min",
+            "reason": "within certified scalar domain",
+            "status": "pass",
+            "unit": "mL/min",
+            "value": "8"
+          },
+          {
+            "parameter_id": "mixer_head",
+            "reason": "allowed value",
+            "status": "pass",
+            "unit": "1",
+            "value": "B"
+          }
+        ],
+        "state": "feasible"
+      },
+      "evidence": [
+        "C-PLAN-V3",
+        "C-DOM-TEMP",
+        "C-DOM-FLOW",
+        "C-DOM-MIXER"
+      ],
+      "plan_id": "v3",
+      "values": {
+        "flow_mL_min": "8 mL/min",
+        "mixer_head": "B",
+        "temperature_C": "62 degC"
+      },
+      "version": "3.0"
+    }
+  ],
+  "requested_selected_plan": "v3",
+  "requested_selection_disposition": "accepted",
+  "resources": [
+    {
+      "evidence": [
+        "C-RESOURCE-RUN",
+        "C-BUDGET"
+      ],
+      "id": "blend_run",
+      "minutes_per_unit": "45 min/run",
+      "quantities": "Declared separately for each plan and checked against its ceiling.",
+      "setup_cost": "25.00 SYN when used",
+      "unit": "run",
+      "unit_cost": "18.00 SYN/run"
+    },
+    {
+      "evidence": [
+        "C-RESOURCE-TILE",
+        "C-BUDGET"
+      ],
+      "id": "reference_tile",
+      "minutes_per_unit": "10 min/tile",
+      "quantities": "Declared separately for each plan and checked against its ceiling.",
+      "setup_cost": "0.00 SYN",
+      "unit": "tile",
+      "unit_cost": "6.50 SYN/tile"
+    }
+  ],
+  "response_metrics": [
+    {
+      "acceptance_criterion": "Report mean and range; no numeric accept/reject threshold is declared.",
+      "candidate_response_status": "not_available",
+      "evidence": [
+        "C-RESP-COLOR"
+      ],
+      "id": "color_delta",
+      "measurement_definition": "Mean color difference from the reference tile using the same fictional spectrophotometer and illuminant after 10 min equilibration.",
+      "objective_direction": "not_declared",
+      "parameter_relationships": [
+        {
+          "evidence": [
+            "C-ASSUME-NOPREDICT"
+          ],
+          "evidence_basis": "No response model or candidate measurements are supplied.",
+          "parameter_id": "temperature_C",
+          "relation": "unknown"
+        },
+        {
+          "evidence": [
+            "C-ASSUME-NOPREDICT"
+          ],
+          "evidence_basis": "No response model or candidate measurements are supplied.",
+          "parameter_id": "flow_mL_min",
+          "relation": "unknown"
+        },
+        {
+          "evidence": [
+            "C-ASSUME-NOPREDICT"
+          ],
+          "evidence_basis": "No response model or candidate measurements are supplied.",
+          "parameter_id": "mixer_head",
+          "relation": "unknown"
+        }
+      ],
+      "unit": "delta_E",
+      "validation": "Report mean and range; no future performance is claimed."
+    },
+    {
+      "acceptance_criterion": "Record both readings and the absolute difference; no numeric accept/reject threshold is declared.",
+      "candidate_response_status": "not_available",
+      "evidence": [
+        "C-RESP-REPEAT"
+      ],
+      "id": "repeatability",
+      "measurement_definition": "Absolute difference between two independently prepared replicate tiles read in randomized order.",
+      "objective_direction": "not_declared",
+      "parameter_relationships": [
+        {
+          "evidence": [
+            "C-ASSUME-NOPREDICT"
+          ],
+          "evidence_basis": "No response model or candidate measurements are supplied.",
+          "parameter_id": "temperature_C",
+          "relation": "unknown"
+        },
+        {
+          "evidence": [
+            "C-ASSUME-NOPREDICT"
+          ],
+          "evidence_basis": "No response model or candidate measurements are supplied.",
+          "parameter_id": "flow_mL_min",
+          "relation": "unknown"
+        },
+        {
+          "evidence": [
+            "C-ASSUME-NOPREDICT"
+          ],
+          "evidence_basis": "No response model or candidate measurements are supplied.",
+          "parameter_id": "mixer_head",
+          "relation": "unknown"
+        }
+      ],
+      "unit": "delta_E",
+      "validation": "Retain both readings and their absolute difference; do not impute missing values."
+    }
+  ],
+  "risks_exceptions": [
+    {
+      "evidence": [
+        "C-RISK-MISSING"
+      ],
+      "handling": "Stop certification and report missing_material or cannot_judge with limitations; never invent values.",
+      "risk_or_exception": "Missing or contradictory material"
+    },
+    {
+      "evidence": [
+        "C-RISK-SELECT"
+      ],
+      "handling": "Reject selected_plan, return nonzero validation status, retain partial/certificate artifacts, and require revision.",
+      "risk_or_exception": "Requested selection is infeasible or unknown"
+    },
+    {
+      "evidence": [
+        "C-RISK-EQUIPMENT",
+        "C-CONTROL-SELFTEST"
+      ],
+      "handling": "Stop and escalate to the responsible scientist; do not treat this synthetic certificate as operational approval.",
+      "risk_or_exception": "Real equipment mismatch, unavailable controls, or anomalous readings"
+    }
+  ],
+  "search_strategy": {
+    "certificate": {
+      "audit_rounds": [
+        {
+          "evaluations": [
+            {
+              "plan_id": "v1",
+              "reasons": [
+                "scalar:temperature_C:above inclusive maximum 65",
+                "linear:synthetic_thermal_interlock:106.0<=90 load_unit"
+              ],
+              "state": "infeasible"
+            },
+            {
+              "plan_id": "v2",
+              "reasons": [
+                "linear:synthetic_thermal_interlock:99.6<=90 load_unit"
+              ],
+              "state": "infeasible"
+            },
+            {
+              "plan_id": "v3",
+              "reasons": [
+                "all scalar domains, linear constraints, and resource budgets pass"
+              ],
+              "state": "feasible"
+            }
+          ],
+          "round": 1,
+          "type": "exhaustive_fixed_candidate_constraint_audit_not_an_experimental_round"
+        }
+      ],
+      "stop_outcome": {
+        "certified_selected_plan": "v3",
+        "fallback_applied": false,
+        "next_fixed_candidate": null,
+        "reason": "Every declared candidate has scalar, linear, resource, and budget outcomes; selection recovery is resolved without hiding a rejected request.",
+        "requested_selection_disposition": "accepted",
+        "selection_basis": "requested_plan_is_feasible"
+      }
+    },
+    "evidence": [
+      "C-OBJECTIVE",
+      "C-CHANGE-12",
+      "C-CHANGE-23"
+    ],
+    "initial_points": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "repair_rule": "Nearest numeric boundary/allowed/step points are optional proposed what-ifs only. Certify the scalar point, recheck cross constraints separately, and never adopt automatically.",
+    "stopping_rule": "Stop after every version has scalar, linear, resource, and budget outcomes and all declared version changes are checked. A feasible requested selection is accepted; an infeasible or unknown request is rejected and the latest feasible declared version is recommended without a response-superiority claim; no feasible version gives a null selection.",
+    "strategy": "Exhaustive audit of the organizer's three fixed candidates; no new candidate generation, sequential surrogate, acquisition function, or performance ranking."
+  },
+  "selected_plan": "v3",
+  "selection_basis": "requested_plan_is_feasible",
+  "sources": {
+    "evidence_anchors": [
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-OBJECTIVE",
+        "pointer": "/source_material/objective",
+        "verbatim": "Choose among exactly three fixed plan versions for a fictional aqueous colorant blend; certify declared domains, an equipment interlock, and budgets without predicting future responses."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-RESP-COLOR",
+        "pointer": "/source_material/response_measurements/0/definition",
+        "verbatim": "Mean color difference from the reference tile using the same fictional spectrophotometer and illuminant after 10 min equilibration."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-RESP-REPEAT",
+        "pointer": "/source_material/response_measurements/1/definition",
+        "verbatim": "Absolute difference between two independently prepared replicate tiles read in randomized order."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-DOM-TEMP",
+        "pointer": "/source_material/domains/0",
+        "verbatim": "{\"id\":\"temperature_C\",\"kind\":\"numeric\",\"max\":\"65\",\"max_inclusive\":true,\"min\":\"50\",\"min_inclusive\":true,\"origin\":\"50\",\"step\":\"1\",\"unit\":\"degC\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-DOM-FLOW",
+        "pointer": "/source_material/domains/1",
+        "verbatim": "{\"id\":\"flow_mL_min\",\"kind\":\"numeric\",\"max\":\"10\",\"max_inclusive\":true,\"min\":\"5\",\"min_inclusive\":true,\"origin\":\"5\",\"step\":\"1\",\"unit\":\"mL/min\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-DOM-MIXER",
+        "pointer": "/source_material/domains/2",
+        "verbatim": "{\"allowed\":[\"A\",\"B\"],\"id\":\"mixer_head\",\"kind\":\"enum\",\"unit\":\"1\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-INTERLOCK",
+        "pointer": "/source_material/linear_constraints/0",
+        "verbatim": "{\"coefficients\":{\"flow_mL_min\":\"5\",\"temperature_C\":\"0.8\"},\"description\":\"Fictional controller derating equation; the declared converted term units are load_unit.\",\"id\":\"synthetic_thermal_interlock\",\"rhs\":\"90\",\"sense\":\"<=\",\"term_units\":{\"flow_mL_min\":\"load_unit\",\"temperature_C\":\"load_unit\"},\"unit\":\"load_unit\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-PLAN-V1",
+        "pointer": "/source_material/plans/0",
+        "verbatim": "{\"fixed_minutes\":\"5\",\"id\":\"v1\",\"parameter_units\":{\"flow_mL_min\":\"mL/min\",\"mixer_head\":\"1\",\"temperature_C\":\"degC\"},\"parameters\":{\"flow_mL_min\":\"10\",\"mixer_head\":\"A\",\"temperature_C\":\"70\"},\"resource_quantities\":{\"blend_run\":\"4\",\"reference_tile\":\"8\"},\"version\":\"1.0\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-PLAN-V2",
+        "pointer": "/source_material/plans/1",
+        "verbatim": "{\"fixed_minutes\":\"5\",\"id\":\"v2\",\"parameter_units\":{\"flow_mL_min\":\"mL/min\",\"mixer_head\":\"1\",\"temperature_C\":\"degC\"},\"parameters\":{\"flow_mL_min\":\"10\",\"mixer_head\":\"A\",\"temperature_C\":\"62\"},\"resource_quantities\":{\"blend_run\":\"4\",\"reference_tile\":\"8\"},\"version\":\"2.0\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-PLAN-V3",
+        "pointer": "/source_material/plans/2",
+        "verbatim": "{\"fixed_minutes\":\"5\",\"id\":\"v3\",\"parameter_units\":{\"flow_mL_min\":\"mL/min\",\"mixer_head\":\"1\",\"temperature_C\":\"degC\"},\"parameters\":{\"flow_mL_min\":\"8\",\"mixer_head\":\"B\",\"temperature_C\":\"62\"},\"resource_quantities\":{\"blend_run\":\"3\",\"reference_tile\":\"6\"},\"version\":\"3.0\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-RESOURCE-RUN",
+        "pointer": "/source_material/resources/0",
+        "verbatim": "{\"currency\":\"SYN\",\"id\":\"blend_run\",\"minutes_per_unit\":\"45\",\"setup_cost\":\"25.00\",\"unit\":\"run\",\"unit_cost\":\"18.00\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-RESOURCE-TILE",
+        "pointer": "/source_material/resources/1",
+        "verbatim": "{\"currency\":\"SYN\",\"id\":\"reference_tile\",\"minutes_per_unit\":\"10\",\"setup_cost\":\"0.00\",\"unit\":\"tile\",\"unit_cost\":\"6.50\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-BUDGET",
+        "pointer": "/source_material/budgets",
+        "verbatim": "{\"currency\":\"SYN\",\"quantities\":{\"blend_run\":\"4\",\"reference_tile\":\"10\"},\"total_cost\":\"200.00\",\"total_minutes\":\"300\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-CHANGE-12",
+        "pointer": "/source_material/version_changes/0",
+        "verbatim": "{\"from_plan\":\"v1\",\"parameter_changes\":{\"temperature_C\":\"62\"},\"reason\":\"Move temperature into the scalar range while leaving flow unchanged.\",\"to_plan\":\"v2\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-CHANGE-23",
+        "pointer": "/source_material/version_changes/1",
+        "verbatim": "{\"from_plan\":\"v2\",\"parameter_changes\":{\"flow_mL_min\":\"8\",\"mixer_head\":\"B\"},\"reason\":\"Reduce the declared interlock load and change the declared mixer head.\",\"to_plan\":\"v3\"}"
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-CONTROL-BLANK",
+        "pointer": "/source_material/controls/0",
+        "verbatim": "Prepare one uncolored matrix blank per version and process it through the same fictional workflow."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-CONTROL-REPLICATE",
+        "pointer": "/source_material/controls/1",
+        "verbatim": "Use two independently prepared tiles for response measurement; randomize reading order and retain both values."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-CONTROL-SELFTEST",
+        "pointer": "/source_material/controls/2",
+        "verbatim": "Run the declared controller self-check before any real implementation; this synthetic audit does not execute equipment."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-ASSUME-FICTION",
+        "pointer": "/source_material/assumptions/0",
+        "verbatim": "All bounds, prices, times, coefficients, and plans are fictional organizer-provided values for interface testing."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-ASSUME-COST",
+        "pointer": "/source_material/assumptions/1",
+        "verbatim": "Resource setup cost applies once per used resource in a plan; minutes_per_unit is linear and fixed_minutes is added once."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-ASSUME-NOPREDICT",
+        "pointer": "/source_material/assumptions/2",
+        "verbatim": "No response surface, causal effect, future measurement, or safety clearance is inferred from feasibility."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-RISK-MISSING",
+        "pointer": "/source_material/risks_exceptions/0",
+        "verbatim": "Missing or inconsistent source material: stop certification and report missing_material or cannot_judge."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-RISK-SELECT",
+        "pointer": "/source_material/risks_exceptions/1",
+        "verbatim": "An infeasible selected version: reject selection, retain the certificate, and require human revision."
+      },
+      {
+        "checked": true,
+        "file": "case.json",
+        "id": "C-RISK-EQUIPMENT",
+        "pointer": "/source_material/risks_exceptions/2",
+        "verbatim": "Equipment mismatch, anomalous readings, or unavailable controls in real use: stop and escalate to the responsible scientist."
+      }
+    ],
+    "input_inventory": [
+      {
+        "path": "case.json",
+        "sha256": "8f42ec37a635dbc3b809bf7726019c42180ce80df7f8746201187c9240722e00",
+        "size_bytes": 5411
+      },
+      {
+        "path": "task.md",
+        "sha256": "52d730ae72b07aa38ba625da46ac37790ca0868cbb68e8552ad0503718628f4b",
+        "size_bytes": 1013
+      }
+    ],
+    "normalized_audit": {
+      "path": "feasibility_audit.normalized.json",
+      "sha256": "29f4e1dcda34eaca50ef3a781937981cb06965c5389682a812a600ccf4411af4"
+    }
+  },
+  "status": "complete",
+  "synthetic": true,
+  "uncertainty": [
+    "SYNTHETIC uncertainty: no physical experiment was run and no future color response is predicted.",
+    "Feasibility is relative only to the declared fictional domains, interlock, resource model, and budgets.",
+    "Proposed scalar repairs are not adopted and cannot establish overall plan feasibility by themselves.",
+    "Exact arithmetic certifies declared constraints only; it does not establish future response performance or real-world safety approval.",
+    "Scalar repairs are proposed, independently rechecked, and not adopted.",
+    "A fallback selection is the latest feasible declared version, not a measured-response optimum."
+  ]
+}

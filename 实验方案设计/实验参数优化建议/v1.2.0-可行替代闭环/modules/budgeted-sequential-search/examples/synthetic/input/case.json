@@ -1,0 +1,25 @@
+{
+  "case_id": "synthetic-coating-drying-001",
+  "synthetic": true,
+  "title": "SYNTHETIC fictional coating-drying optimization",
+  "task_file": "task.md",
+  "normalized_search_plan_file": "search_plan.json",
+  "scientific_material_notice": "All measurements, resources, costs, equipment, and observations in this example are fictional synthetic data. This is not a formal organizer case or a hidden answer.",
+  "output_contract": {
+    "fields": {
+      "experiment_plan": {
+        "type": "object",
+        "description": "Original executable synthetic experiment plan with assumptions, variables, controls, steps, response measurements, resources, judgement criteria, and next batch."
+      },
+      "evidence_and_risks": {
+        "type": "object",
+        "description": "Original evidence citations, measured-versus-predicted distinction, risks, exceptions, and trace locations."
+      },
+      "confirmation_items": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "Safety, measurement, equipment, resource, and expert confirmation items."
+      }
+    }
+  }
+}
