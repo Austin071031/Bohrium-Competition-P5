@@ -52,6 +52,19 @@
 - 本次真实 model / harness：`SciMaster` / `SciMaster local tools`。
 - auth 邮箱：`austin0710@163.com`，提交前已由 `playground auth status` 核对。
 - 真实轨迹：`5th/实验方案设计/ec02b694__contract-certificate-projection/trace.jsonl`，不进入 Skill 资源目录。
-- Attempt：`175651`，`submitted/queued`，待出分；正式 bundle SHA-256 `413de03f8bf00c9260b373f7fab59aff405a18e679357f17a9b763c59d6abdb7`。
+- Attempt：`175651`，已终分 **75.3333**（`scored`，`scoreIsFinal=true`）；正式 bundle SHA-256 `413de03f8bf00c9260b373f7fab59aff405a18e679357f17a9b763c59d6abdb7`。
 - 代码 Commit：`b3271d7`，已推送到期次仓库 `main`。
 - 包自检：38 个 UTF-8 文本文件、349,898 字节；JSON 可解析、Python 可编译、无缓存或符号链接；真实轨迹校验通过；dry-run 后已替换占位复现脚本并实际运行通过。
+
+## 平台终分
+
+- Attempt：175651
+- 状态：`status=scored`，`harbor_status=scored`，`scoreIsFinal=true`，`state=final`
+- 终分：75.3333
+- 查询命令：`playground status --attempt-id 175651 --json`
+- 查询时间（北京时间）：2026-12-23 11:44:21 CST
+
+<!-- platform-verbatim attempt=175651 -->
+scoringDetails.summary: Received and graded in full. Solid — refine for a more complete and rigorous solution.
+execLog: null
+<!-- /platform-verbatim -->
