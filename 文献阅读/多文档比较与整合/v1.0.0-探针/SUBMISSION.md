@@ -18,8 +18,8 @@
 - 状态：已出分（platform status=scored，harbor_status=scored，scoringState.state=final，scoreIsFinal=true）
 - 得分：66（harbor_reward 0.66，harbor_score 66，outcome=partial）
 - 查询命令：`playground status --attempt-id 137438 --json`
-- 查询时间（北京时间 / Asia/Hong_Kong）：2026-12-03 11:16
-- 本题最高终分（已出分记录最大值）：67（attempt 70205，未绑定版本目录）；本版本 66
+- 查询时间（北京时间 / Asia/Hong_Kong）：2026-12-24 09:37
+- 本题最高终分（已出分记录最大值）：73.6667（attempt 175846，未绑定版本目录）；本版本 66
 
 <!-- platform-verbatim attempt=137438 -->
 评语（原文）：Received and graded in full. Solid — refine for a more complete and rigorous solution.

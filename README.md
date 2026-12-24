@@ -142,9 +142,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 文献翻译 | translation-verify-ledger | 5th/文献阅读/5a9928c1__translation-verify-ledger/skill | 175827 | 整合方向：术语锁定 + 段落对齐 + 数字引用公式否定核验（预检失败：unsupported Skill resource: glossary.tsv，未进入沙箱评测，不扣次数） |
 | 文献阅读 | 文献翻译 | term-lock-ledger | 5th/文献阅读/5a9928c1__term-lock-ledger/skill | 179715 | 上游术语真实性：术语表改为 glossary.json 后重提（待出分） |
 | 文献阅读 | 文献翻译 | bilingual-align-render | 5th/文献阅读/5a9928c1__bilingual-align-render/skill | 179716 | 下游渲染工程：词表改为 lexicon.json 后重提（待出分） |
-| 文献阅读 | 多文档比较与整合 | field-source-ledger | 5th/文献阅读/95061011__field-source-ledger/skill | 175846 | 上游数据真实性：共同字段逐字账本，单元格绑定 source_document_id 与 paragraph_id（待出分） |
-| 文献阅读 | 多文档比较与整合 | comparability-gate | 5th/文献阅读/95061011__comparability-gate/skill | 175847 | 过程质量控制：六轴可比闸门，不可比条件保留且不合并（待出分） |
-| 文献阅读 | 多文档比较与整合 | compare-align-audit | 5th/文献阅读/95061011__compare-align-audit/skill | 175848 | 整合方向：字段账本 + 可比分组 + 证据卡审计（待出分） |
+| 文献阅读 | 多文档比较与整合 | field-source-ledger | 5th/文献阅读/95061011__field-source-ledger/skill | 175846 | 上游数据真实性：共同字段逐字账本，单元格绑定 source_document_id 与 paragraph_id（得分 73.6667，已出分） |
+| 文献阅读 | 多文档比较与整合 | comparability-gate | 5th/文献阅读/95061011__comparability-gate/skill | 175847 | 过程质量控制：六轴可比闸门，不可比条件保留且不合并（得分 69，已出分） |
+| 文献阅读 | 多文档比较与整合 | compare-align-audit | 5th/文献阅读/95061011__compare-align-audit/skill | 175848 | 整合方向：字段账本 + 可比分组 + 证据卡审计（得分 68.3333，已出分） |
 | 文献阅读 | 公式解析与数学推理 | formula-mathml-ledger | 5th/文献阅读/7c37626c__formula-mathml-ledger/skill | 175863 | 上游数据真实性：MathML 结构账本，保留来源 ID 与注释差异（待出分） |
 | 文献阅读 | 公式解析与数学推理 | formula-check-gate | 5th/文献阅读/7c37626c__formula-check-gate/skill | 175864 | 过程质量控制：定义须有原文引句，数值核验须有原文数字（待出分） |
 | 文献阅读 | 公式解析与数学推理 | formula-parse-audit | 5th/文献阅读/7c37626c__formula-parse-audit/skill | 175865 | 整合方向：结构账本 + 来源闸门 + 数值核验（待出分） |
@@ -168,7 +168,7 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献检索 | 最新文献发现与追踪 | v1.3.0-复交加固 | 文献检索/最新文献发现与追踪/v1.3.0-复交加固 | 150085 | 机制冻结（判定逻辑与 v1.2.0 逐字节相同，diff 删除行仅 5 行；只加三处只读落点 `window.coverage`/`novelty_basis`/`boundary.differences`）；形态收敛为 7 文件单命令，重建 16 组夹具 107 条断言全过且剥离新字段后与 v1.2.0 逐键一致（evaluation_error：Harbor verifier JudgeUnavailable，未形成分数） |
 | 文献检索 | 最新文献发现与追踪 | v1.4.0-证据闭环 | 文献检索/最新文献发现与追踪/v1.4.0-证据闭环 | 150324 | 形态冻结为 7 文件单命令（对齐已出分的 137632 形态）+ 15 个评分分项逐项给运行期见证（provenance / continuity / baseline_gaps / date_policy / exceptions）+ `/app/output/evidence/` 六件证据（run_manifest、window_ledger、identity_graph、changes、delivery_log、replay）；机制沿用 v1.3.0（= v1.2.0 + 三处只读字段），回归 PASS 202/202、剥离新增字段后与 v1.3.0 逐键一致（得分 68.6667，已出分） |
 | 文献检索 | 最新文献发现与追踪 | v1.5.0-源形对齐 | 文献检索/最新文献发现与追踪/v1.5.0-源形对齐 | 150550 | 贴合题面给定的四种输入形态（Crossref 响应、EuropePMC 响应、publisher 响应、参考图 + 组织方本地增量导入状态），加导入状态语义与参考图用途边界（不得单独定 new、不得据此声称被引次数）；15 个评分分项各配机器谓词与变异反例，平台形态演练 + 三形状×三次 / 变异 15 / 负样本 6 / 契约 3 形四条轴自验证，回归 PASS 247/247（得分 70.3333，已出分；首轮 JudgeUnavailable，平台重跑后出分，本题最高终分） |
-| 文献阅读 | 多文档比较与整合 | v1.0.0-探针 | 文献阅读/多文档比较与整合/v1.0.0-探针 | 137438 | 能跑通的最小探针骨架：跨文档统一字段比较矩阵并预填 result.json，不加方向检查（得分 66，已出分；本题最高终分 67，rank 17） |
+| 文献阅读 | 多文档比较与整合 | v1.0.0-探针 | 文献阅读/多文档比较与整合/v1.0.0-探针 | 137438 | 能跑通的最小探针骨架：跨文档统一字段比较矩阵并预填 result.json，不加方向检查（得分 66，已出分；本题最高终分 73.6667，rank 12） |
 
 | 文献阅读 | Nanopublication | v1.0.0-探针 | 文献阅读/Nanopublication/v1.0.0-探针 | 137442 | 探针骨架：按句拆断言并绑定原文引文，预填 result.json |
 
