@@ -3,13 +3,18 @@
 | 项 | 内容 |
 | --- | --- |
 | 挑战 ID | `challenge-95061011` |
-| Attempt ID | 待提交 |
+| Attempt ID | 179736 |
 | 方向 | 承接 175846 字段账本：真实论文无标签抽取、同段伴随单位/指标/数据来源、PDF 页码定位、六轴可比检查 |
 | 评分点 | 实际效果 40；使用增益 25；创新增益 15；可靠体验 10；生态贡献 10。GitHub 公开链接附加分按题面提交。 |
 | 父版本 | 175846 field-source-ledger，终分 73.6667 |
 | 本地检查（夹具运行前，脚本可运行） | 0 |
 | 本地检查（夹具运行后退出码） | 0 |
 | 本地对照（不是平台分数） | 带标签合成稿 comparison_matrix 的 value/status/source_document_id/paragraph_id 与父版本差异 0。无标签示例父版本 12 字段全 unreported，本份 P1 main_conclusion 含 92%。真实 PDF 父版本已报告 0/24，本份 16/24，PDF locator 含页码。父版本无 comparability，本份有。 |
+| 提交时间（北京时间） | 2026-12-24 09:59 |
+| 状态 | 待出分（queued，score 0 是排队占位） |
+| 查询命令 | `playground status --attempt-id 179736 --json` |
+| 包 sha256 | `923161bfb03b384744b49bab219cc6cc5396340f47ab5e1a945061790dfc5a6b` |
+| 12 月已接收 | 5/5 |
 
 ## 好任务
 
