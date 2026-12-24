@@ -11,7 +11,7 @@
 | 本地检查（夹具运行后退出码） | 0 |
 | 状态 | evaluation_error |
 | 得分 | 无（未计分） |
-| 查询时间（北京时间） | 2026-12-24 09:09 |
+| 查询时间（北京时间） | 2026-12-24 09:12 |
 
 夹具：`/workspace/bohr-p5-kaohuang/work/challenge-f35e4ca5/fixture/`（`/input/case.json`、`task.md`、原图 `figure1.png`、原表 `table1.csv`）。主产物 `/app/output/result.json` 已写出，含 `case_id` 与 `output_contract`，`status=partial`。
 
