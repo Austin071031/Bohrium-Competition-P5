@@ -84,12 +84,26 @@ def keys_from_contract(case: dict) -> list[str]:
     return list(CANONICAL)
 
 
+def looks_like_formula_markup(path: Path) -> bool:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return False
+    return "<math" in text or "<formula" in text or "MathML" in text or "source-id=" in text
+
+
 def collect_xml(root: Path) -> list[Path]:
     hits = []
     art = root / "artifacts"
     if art.is_dir():
         hits.extend(sorted(art.rglob("*.xml")))
+        for path in sorted(art.rglob("*.txt")):
+            if looks_like_formula_markup(path):
+                hits.append(path)
     hits.extend(sorted(root.glob("*.xml")))
+    for path in sorted(root.glob("*.txt")):
+        if looks_like_formula_markup(path):
+            hits.append(path)
     uniq, seen = [], set()
     for p in hits:
         key = str(p.resolve())
@@ -167,7 +181,7 @@ def formula_id(node: ET.Element) -> str:
 def extract_formulas(paths: list[Path]) -> list[dict]:
     rows = []
     seen = set()
-    ordered = sorted(paths, key=lambda p: (0 if p.name == "source-formulas.xml" else 1, p.name))
+    ordered = sorted(paths, key=lambda p: (0 if p.name.startswith("source-formulas.") else 1, p.name))
     for path in ordered:
         root = xml_root(path)
         if root is None:

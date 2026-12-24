@@ -21,7 +21,8 @@ Install path: `/skills/weekly-skill`.
 | --- | --- |
 | `/input/case.json` | `case_id` and optional `output_contract` |
 | `/input/task.md` | Task wording |
-| `/input/artifacts/*.xml` | Publisher XML and formula subset |
+| `/input/artifacts/*.xml` | Official publisher XML and formula subset |
+| `/input/artifacts/*.txt` | Same markup when stored as text |
 | `/app/work` | Scratch ledger |
 | `/app/output/result.json` | `case_id` plus every `output_contract` field |
 | `/app/output/ledger.json` | Formula rows and identifier inventory |

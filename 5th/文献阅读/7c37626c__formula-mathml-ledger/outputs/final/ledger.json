@@ -14,8 +14,8 @@
         "T"
       ],
       "kind": "formula",
-      "evidence": "source-formulas.xml:3",
-      "file": "source-formulas.xml"
+      "evidence": "source-formulas.txt:3",
+      "file": "source-formulas.txt"
     },
     {
       "source_id": "eq-synth-energy",
@@ -30,8 +30,8 @@
         "v"
       ],
       "kind": "formula",
-      "evidence": "source-formulas.xml:20",
-      "file": "source-formulas.xml"
+      "evidence": "source-formulas.txt:20",
+      "file": "source-formulas.txt"
     }
   ],
   "variables": [
@@ -54,21 +54,21 @@
       "definition": "the volume",
       "definition_kind": "original",
       "unit": null,
-      "evidence": "publisher-source.xml:5"
+      "evidence": "publisher-source.txt:5"
     },
     {
       "symbol": "U",
       "definition": "the internal energy",
       "definition_kind": "original",
       "unit": null,
-      "evidence": "publisher-source.xml:5"
+      "evidence": "publisher-source.txt:5"
     },
     {
       "symbol": "T",
       "definition": "the temperature",
       "definition_kind": "original",
       "unit": null,
-      "evidence": "publisher-source.xml:5"
+      "evidence": "publisher-source.txt:5"
     },
     {
       "symbol": "v^{2}",
@@ -82,21 +82,21 @@
       "definition": "the kinetic energy",
       "definition_kind": "original",
       "unit": null,
-      "evidence": "publisher-source.xml:6"
+      "evidence": "publisher-source.txt:6"
     },
     {
       "symbol": "m",
       "definition": "the mass",
       "definition_kind": "original",
       "unit": null,
-      "evidence": "publisher-source.xml:6"
+      "evidence": "publisher-source.txt:6"
     },
     {
       "symbol": "v",
       "definition": "the speed",
       "definition_kind": "original",
       "unit": null,
-      "evidence": "publisher-source.xml:6"
+      "evidence": "publisher-source.txt:6"
     }
   ]
 }

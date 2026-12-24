@@ -11,7 +11,7 @@
         "m",
         "v"
       ],
-      "evidence": "source-formulas.xml:3"
+      "evidence": "source-formulas.txt:3"
     }
   ],
   "variable_table": [
@@ -20,7 +20,7 @@
       "definition": "the kinetic energy in J",
       "definition_kind": "original",
       "unit": "J",
-      "evidence": "publisher-source.xml:4",
+      "evidence": "publisher-source.txt:4",
       "quote": "E is the kinetic energy in J",
       "gate": "admit"
     },
@@ -29,7 +29,7 @@
       "definition": "the mass in kg",
       "definition_kind": "original",
       "unit": "kg",
-      "evidence": "publisher-source.xml:4",
+      "evidence": "publisher-source.txt:4",
       "quote": "m is the mass in kg",
       "gate": "admit"
     },
@@ -38,7 +38,7 @@
       "definition": "the speed in m/s",
       "definition_kind": "original",
       "unit": "m/s",
-      "evidence": "publisher-source.xml:4",
+      "evidence": "publisher-source.txt:4",
       "quote": "v is the speed in m/s",
       "gate": "admit"
     }
@@ -46,12 +46,12 @@
   "derivation_steps": [
     {
       "step": 1,
-      "text": "Assuming the mass is constant, substituting the source numbers gives the stated energy.",
+      "text": "<p>Assuming the mass is constant, substituting the source numbers gives the stated energy.",
       "status": "quoted",
       "assumptions": [
-        "Assuming the mass is constant, substituting the source numbers gives the stated energy."
+        "<p>Assuming the mass is constant, substituting the source numbers gives the stated energy."
       ],
-      "evidence": "publisher-source.xml:6"
+      "evidence": "publisher-source.txt:6"
     }
   ],
   "verification": {
@@ -69,10 +69,7 @@
   },
   "sources": [
     {
-      "file": "publisher-source.xml"
-    },
-    {
-      "file": "source-formulas.xml"
+      "file": "source-formulas.txt"
     },
     {
       "file": "task.md"

@@ -22,7 +22,8 @@ Install path: `/skills/weekly-skill`.
 | --- | --- |
 | `/input/case.json` | `case_id` and optional `output_contract` |
 | `/input/task.md` | Task wording |
-| `/input/artifacts/*.xml` | Formula XML and publisher text |
+| `/input/artifacts/*.xml` | Official formula XML and publisher text |
+| `/input/artifacts/*.txt` | Same markup when stored as text |
 | `/app/work` | Scratch audit |
 | `/app/output/result.json` | `case_id` plus every `output_contract` field |
 | `/app/output/audit.json` | Rejected definitions and check record |

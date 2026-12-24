@@ -96,15 +96,34 @@ def contract_keys(case: dict) -> list[str]:
     return list(CANONICAL)
 
 
+def looks_like_formula_markup(path: Path) -> bool:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return False
+    return "<math" in text or "<formula" in text or "MathML" in text or "source-id=" in text
+
+
 def xml_files(root: Path) -> list[Path]:
     found: list[Path] = []
-    for name in ("source-formulas.xml", "publisher-source.xml"):
+    names = (
+        "source-formulas.xml",
+        "publisher-source.xml",
+        "source-formulas.txt",
+        "publisher-source.txt",
+    )
+    for name in names:
         p = root / "artifacts" / name
         if p.is_file():
             found.append(p)
+    search_roots = [root]
     if (root / "artifacts").is_dir():
-        found.extend(sorted((root / "artifacts").rglob("*.xml")))
-    found.extend(sorted(root.glob("*.xml")))
+        search_roots.append(root / "artifacts")
+    for base in search_roots:
+        found.extend(sorted(base.rglob("*.xml")))
+        for path in sorted(base.rglob("*.txt")):
+            if looks_like_formula_markup(path):
+                found.append(path)
     out, seen = [], set()
     for p in found:
         key = str(p.resolve())
@@ -261,7 +280,7 @@ def parse_xml(path: Path) -> ET.Element | None:
 def extract_ledger(paths: list[Path]) -> list[dict]:
     rows: list[dict] = []
     seen: set[tuple] = set()
-    ordered = sorted(paths, key=lambda p: (0 if p.name == "source-formulas.xml" else 1, str(p)))
+    ordered = sorted(paths, key=lambda p: (0 if p.name.startswith("source-formulas.") else 1, str(p)))
     for path in ordered:
         root = parse_xml(path)
         if root is None:
@@ -307,7 +326,7 @@ def extract_ledger(paths: list[Path]) -> list[dict]:
         if prev is None:
             by_id[sid] = rec
             kept.append(rec)
-        elif prev.get("file") != "source-formulas.xml" and rec.get("file") == "source-formulas.xml":
+        elif not str(prev.get("file") or "").startswith("source-formulas.") and str(rec.get("file") or "").startswith("source-formulas."):
             kept[kept.index(prev)] = rec
             by_id[sid] = rec
     return kept
