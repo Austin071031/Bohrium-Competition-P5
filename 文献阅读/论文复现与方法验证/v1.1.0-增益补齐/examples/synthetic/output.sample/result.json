@@ -1,0 +1,329 @@
+{
+  "case_id": "synthetic-run-compare-001",
+  "reading_result": {
+    "environment": {
+      "python": "3.12.13",
+      "executable": "/Users/austin/.local/bin/python3.12",
+      "platform": "macOS-26.5.1-arm64-arm-64bit",
+      "packages_present": {
+        "numpy": "1.26.4"
+      },
+      "paper_seed": {
+        "value": 7.0,
+        "locator": "paper.md:11"
+      },
+      "seed_applied": false,
+      "seed_note": "paper seed is recorded; candidate scripts were not rewritten to inject it",
+      "data_file": "data.csv",
+      "data_sha256": "37ce8733d04456dbe30790a477f2bee715c10738827157b95215a2fb84db0ba3"
+    },
+    "runs": [
+      {
+        "script": "method_a.py",
+        "command": [
+          "/Users/austin/.local/bin/python3.12",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/method_a.py",
+          "--data",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/data.csv",
+          "--out",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/work/runs/method_a.json"
+        ],
+        "returncode": 0,
+        "seconds": 0.035,
+        "retried_without_flags": false,
+        "measured": 0.81,
+        "parsed": {
+          "method": "method_a",
+          "accuracy": 0.81,
+          "n": 4,
+          "alpha": 0.5
+        },
+        "log": "runs/method_a.log"
+      },
+      {
+        "script": "method_b.py",
+        "command": [
+          "/Users/austin/.local/bin/python3.12",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/method_b.py",
+          "--data",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/data.csv",
+          "--out",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/work/runs/method_b.json"
+        ],
+        "returncode": 0,
+        "seconds": 0.03,
+        "retried_without_flags": false,
+        "measured": 0.55,
+        "parsed": {
+          "method": "method_b",
+          "accuracy": 0.55,
+          "n": 4,
+          "baseline": 0.0
+        },
+        "log": "runs/method_b.log"
+      }
+    ],
+    "comparisons": [
+      {
+        "method": "method_a.py",
+        "measured": 0.81,
+        "claim": {
+          "label": "Method A accuracy",
+          "value": 0.82,
+          "tolerance": 0.02,
+          "basis": "paper_explicit",
+          "locator": "paper.md:6",
+          "quote": "Method A accuracy 0.82, tolerance 0.02"
+        },
+        "command": [
+          "/Users/austin/.local/bin/python3.12",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/method_a.py",
+          "--data",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/data.csv",
+          "--out",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/work/runs/method_a.json"
+        ],
+        "log": "runs/method_a.log",
+        "delta": 0.009999999999999898,
+        "within_tolerance": true,
+        "reason": "abs(0.81 - 0.82) = 0.009999999999999898 vs tolerance 0.02"
+      },
+      {
+        "method": "method_b.py",
+        "measured": 0.55,
+        "claim": {
+          "label": "Method B accuracy",
+          "value": 0.7,
+          "tolerance": 0.02,
+          "basis": "paper_explicit",
+          "locator": "paper.md:7",
+          "quote": "Method B accuracy 0.70, tolerance 0.02"
+        },
+        "command": [
+          "/Users/austin/.local/bin/python3.12",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/method_b.py",
+          "--data",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/in/data.csv",
+          "--out",
+          "/var/folders/12/6rbtwg4n6dnfkpb3lslhqx7r0000gn/T/tmp.SIxW0cNpqH/work/runs/method_b.json"
+        ],
+        "log": "runs/method_b.log",
+        "delta": 0.1499999999999999,
+        "within_tolerance": false,
+        "reason": "abs(0.55 - 0.7) = 0.1499999999999999 vs tolerance 0.02"
+      }
+    ],
+    "claims": [
+      {
+        "label": "Method A accuracy",
+        "value": 0.82,
+        "tolerance": 0.02,
+        "basis": "paper_explicit",
+        "locator": "paper.md:6",
+        "quote": "Method A accuracy 0.82, tolerance 0.02"
+      },
+      {
+        "label": "Method B accuracy",
+        "value": 0.7,
+        "tolerance": 0.02,
+        "basis": "paper_explicit",
+        "locator": "paper.md:7",
+        "quote": "Method B accuracy 0.70, tolerance 0.02"
+      }
+    ],
+    "parameter_table": [
+      {
+        "name": "alpha",
+        "paper": {
+          "name": "alpha",
+          "value": 0.25,
+          "basis": "paper_explicit",
+          "locator": "paper.md:10",
+          "quote": "alpha = 0.25 (paper explicit)"
+        },
+        "code": {
+          "name": "alpha",
+          "raw_name": "ALPHA",
+          "value": 0.5,
+          "basis": "inferred_from_code",
+          "locator": "method_a.py:8"
+        },
+        "conflict": true,
+        "executable_value": 0.25,
+        "executable_basis": "paper_explicit",
+        "kept": "both"
+      },
+      {
+        "name": "baseline",
+        "paper": null,
+        "code": {
+          "name": "baseline",
+          "raw_name": "BASELINE",
+          "value": 0.0,
+          "basis": "inferred_from_code",
+          "locator": "method_b.py:8"
+        },
+        "conflict": false,
+        "executable_value": 0.0,
+        "executable_basis": "inferred_from_code",
+        "kept": "single"
+      },
+      {
+        "name": "seed",
+        "paper": {
+          "name": "seed",
+          "value": 7.0,
+          "basis": "paper_explicit",
+          "locator": "paper.md:11",
+          "quote": "random seed: 7"
+        },
+        "code": null,
+        "conflict": false,
+        "executable_value": 7.0,
+        "executable_basis": "paper_explicit",
+        "kept": "single"
+      }
+    ],
+    "missing_materials": [
+      {
+        "quote": "The original author repository https://example.invalid/orig-repo is not bundled.",
+        "locator": "paper.md:15",
+        "present_in_package": false,
+        "status": "missing"
+      },
+      {
+        "quote": "The original dataset requires application and is missing.",
+        "locator": "paper.md:16",
+        "present_in_package": false,
+        "status": "missing"
+      }
+    ],
+    "attribution": [
+      {
+        "method": "method_a.py",
+        "category": "within_tolerance",
+        "detail": "abs(0.81 - 0.82) = 0.009999999999999898 vs tolerance 0.02",
+        "log": "runs/method_a.log",
+        "claim_locator": "paper.md:6"
+      },
+      {
+        "method": "method_b.py",
+        "category": "implementation_or_protocol_difference",
+        "detail": "abs(0.55 - 0.7) = 0.1499999999999999 vs tolerance 0.02",
+        "log": "runs/method_b.log",
+        "claim_locator": "paper.md:7"
+      },
+      {
+        "method": null,
+        "category": "missing_original_material",
+        "detail": "original repository or dataset is registered, not skipped",
+        "locators": [
+          "paper.md:15",
+          "paper.md:16"
+        ]
+      },
+      {
+        "method": null,
+        "category": "parameter_conflict",
+        "detail": "paper_explicit and inferred_from_code disagree; both kept",
+        "names": [
+          "alpha"
+        ]
+      },
+      {
+        "method": null,
+        "category": "environment",
+        "detail": "paper seed recorded; runtime did not rewrite candidate scripts to apply it",
+        "locator": "paper.md:11"
+      }
+    ],
+    "conclusion": {
+      "grade": "partially_reproducible",
+      "methods_run": 2,
+      "compared": 2,
+      "within_tolerance": 1,
+      "missing_materials": 2,
+      "parameter_conflicts": 1
+    },
+    "limits": [
+      "environment snapshot is the actual runtime, not a reconstructed author environment",
+      "at least one measured metric is outside the pre-declared tolerance",
+      "original materials declared missing stay registered",
+      "paper and code parameter values disagree; both kept"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "paper_claim",
+      "locator": "paper.md:6",
+      "text": "Method A accuracy 0.82, tolerance 0.02"
+    },
+    {
+      "kind": "paper_claim",
+      "locator": "paper.md:7",
+      "text": "Method B accuracy 0.70, tolerance 0.02"
+    },
+    {
+      "kind": "paper_parameter",
+      "locator": "paper.md:10",
+      "text": "alpha = 0.25 (paper explicit)"
+    },
+    {
+      "kind": "paper_parameter",
+      "locator": "paper.md:11",
+      "text": "random seed: 7"
+    },
+    {
+      "kind": "code_default",
+      "locator": "method_a.py:8",
+      "text": "ALPHA=0.5"
+    },
+    {
+      "kind": "code_default",
+      "locator": "method_b.py:8",
+      "text": "BASELINE=0.0"
+    },
+    {
+      "kind": "missing_material",
+      "locator": "paper.md:15",
+      "text": "The original author repository https://example.invalid/orig-repo is not bundled."
+    },
+    {
+      "kind": "missing_material",
+      "locator": "paper.md:16",
+      "text": "The original dataset requires application and is missing."
+    },
+    {
+      "kind": "method_run",
+      "locator": "runs/method_a.log",
+      "text": "{\"method\": \"method_a\", \"accuracy\": 0.81, \"n\": 4, \"alpha\": 0.5}"
+    },
+    {
+      "kind": "method_run",
+      "locator": "runs/method_b.log",
+      "text": "{\"method\": \"method_b\", \"accuracy\": 0.55, \"n\": 4, \"baseline\": 0.0}"
+    }
+  ],
+  "status": {
+    "state": "partial",
+    "reason": "execution, parameter restore, tolerance comparison, attribution, and graded conclusion"
+  },
+  "uncertainty": [
+    {
+      "item": "The original author repository https://example.invalid/orig-repo is not bundled.",
+      "class": "missing_or_unreported",
+      "locator": "paper.md:15"
+    },
+    {
+      "item": "The original dataset requires application and is missing.",
+      "class": "missing_or_unreported",
+      "locator": "paper.md:16"
+    }
+  ],
+  "changes": [
+    {
+      "what": "passed discovered tabular data via --data/--out",
+      "data": "data.csv"
+    }
+  ]
+}
