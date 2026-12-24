@@ -157,9 +157,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 文献数据清洗与标准化 | extract-value-ledger | 5th/文献阅读/f4bca185__extract-value-ledger/skill | 176166 | 上游数据真实性：来源账本保留原值原单位与 locator（得分 72.3333，已出分） |
 | 文献阅读 | 文献数据清洗与标准化 | unit-standardize-gate | 5th/文献阅读/f4bca185__unit-standardize-gate/skill | 176167 | 下游换算工程：已知单位写公式与 factor，未知单位待确认（得分 74，已出分） |
 | 文献阅读 | 文献数据清洗与标准化 | clean-standardize-audit | 5th/文献阅读/f4bca185__clean-standardize-audit/skill | 176168 | 整合方向：账本 + 换算 + 身份闸门 + 变更审计（得分 69.6667，已出分） |
-| 文献阅读 | Nanopublication | assertion-source-ledger | 5th/文献阅读/0e8befd4__assertion-source-ledger/skill | 176180 | 上游数据真实性：复合句拆分、逐字引文与原文定位账本（待出分） |
-| 文献阅读 | Nanopublication | assertion-quality-gate | 5th/文献阅读/0e8befd4__assertion-quality-gate/skill | 176181 | 过程质量控制：Q1–Q6 失败即停，过宽句进入 rejected_spans（待出分） |
-| 文献阅读 | Nanopublication | nanopub-export-audit | 5th/文献阅读/0e8befd4__nanopub-export-audit/skill | 176182 | 整合方向：拆分 + 闸门 + JSON-LD/TriG 导出（待出分） |
+| 文献阅读 | Nanopublication | assertion-source-ledger | 5th/文献阅读/0e8befd4__assertion-source-ledger/skill | 176180 | 上游数据真实性：复合句拆分、逐字引文与原文定位账本（得分 53，已出分） |
+| 文献阅读 | Nanopublication | assertion-quality-gate | 5th/文献阅读/0e8befd4__assertion-quality-gate/skill | 176181 | 过程质量控制：Q1–Q6 失败即停，过宽句进入 rejected_spans（得分 51，已出分） |
+| 文献阅读 | Nanopublication | nanopub-export-audit | 5th/文献阅读/0e8befd4__nanopub-export-audit/skill | 176182 | 整合方向：拆分 + 闸门 + JSON-LD/TriG 导出（得分 59，已出分） |
 | 文献阅读 | 文献知识图谱构建 | kg-source-ledger | 5th/文献阅读/760d1a0b__kg-source-ledger/skill | 176183 | 上游数据真实性：节点与边绑定 source_id、JATS paragraph_id 与原文短引（待出分） |
 | 文献阅读 | 文献知识图谱构建 | kg-align-query-gate | 5th/文献阅读/760d1a0b__kg-align-query-gate/skill | 176185 | 过程质量控制：同篇缩写可合并，跨篇同名术语保持分开，查询须带回证据（待出分） |
 | 文献阅读 | 文献知识图谱构建 | kg-graph-audit | 5th/文献阅读/760d1a0b__kg-graph-audit/skill | 176186 | 整合方向：来源账本 + 对齐闸门 + 定位审计（待出分） |
@@ -173,7 +173,7 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献检索 | 最新文献发现与追踪 | v1.5.0-源形对齐 | 文献检索/最新文献发现与追踪/v1.5.0-源形对齐 | 150550 | 贴合题面给定的四种输入形态（Crossref 响应、EuropePMC 响应、publisher 响应、参考图 + 组织方本地增量导入状态），加导入状态语义与参考图用途边界（不得单独定 new、不得据此声称被引次数）；15 个评分分项各配机器谓词与变异反例，平台形态演练 + 三形状×三次 / 变异 15 / 负样本 6 / 契约 3 形四条轴自验证，回归 PASS 247/247（得分 70.3333，已出分；首轮 JudgeUnavailable，平台重跑后出分，本题最高终分） |
 | 文献阅读 | 多文档比较与整合 | v1.0.0-探针 | 文献阅读/多文档比较与整合/v1.0.0-探针 | 137438 | 能跑通的最小探针骨架：跨文档统一字段比较矩阵并预填 result.json，不加方向检查（得分 66，已出分；本题最高终分 73.6667，rank 12） |
 
-| 文献阅读 | Nanopublication | v1.0.0-探针 | 文献阅读/Nanopublication/v1.0.0-探针 | 137442 | 探针骨架：按句拆断言并绑定原文引文，预填 result.json |
+| 文献阅读 | Nanopublication | v1.0.0-探针 | 文献阅读/Nanopublication/v1.0.0-探针 | 137442 | 探针骨架：按句拆断言并绑定原文引文，预填 result.json（得分 48，已出分） |
 
 | 文献阅读 | 论文复现与方法验证 | v1.0.0-探针 | 文献阅读/论文复现与方法验证/v1.0.0-探针 | 137452 | 能跑通的最小探针骨架：实际运行包内两份候选数值方法，对照来源、环境与事前容差并预填 result.json，不加方向检查（得分 62，已出分；本题最高终分 73，rank 6） |
 | 文献阅读 | 论文复现与方法验证 | v1.1.0-增益补齐 | 文献阅读/论文复现与方法验证/v1.1.0-增益补齐 | 179755 | 承接 175867 运行比较，补参数表、缺失清单、file:line、日志归因和分级结论（待出分） |
