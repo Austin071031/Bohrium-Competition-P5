@@ -145,6 +145,7 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 多文档比较与整合 | field-source-ledger | 5th/文献阅读/95061011__field-source-ledger/skill | 175846 | 上游数据真实性：共同字段逐字账本，单元格绑定 source_document_id 与 paragraph_id（得分 73.6667，已出分） |
 | 文献阅读 | 多文档比较与整合 | comparability-gate | 5th/文献阅读/95061011__comparability-gate/skill | 175847 | 过程质量控制：六轴可比闸门，不可比条件保留且不合并（得分 69，已出分） |
 | 文献阅读 | 多文档比较与整合 | compare-align-audit | 5th/文献阅读/95061011__compare-align-audit/skill | 175848 | 整合方向：字段账本 + 可比分组 + 证据卡审计（得分 68.3333，已出分） |
+| 文献阅读 | 多文档比较与整合 | v1.1.0-真实抽取 | 文献阅读/多文档比较与整合/v1.1.0-真实抽取 | 待提交 | 承接 175846：无标签论文抽取、PDF 页码定位、六轴可比检查（待提交） |
 | 文献阅读 | 公式解析与数学推理 | formula-mathml-ledger | 5th/文献阅读/7c37626c__formula-mathml-ledger/skill | 175863 | 上游数据真实性：MathML 结构账本，保留来源 ID 与注释差异（预检失败，未进入沙箱评测，不扣次数） |
 | 文献阅读 | 公式解析与数学推理 | formula-check-gate | 5th/文献阅读/7c37626c__formula-check-gate/skill | 175864 | 过程质量控制：定义须有原文引句，数值核验须有原文数字（预检失败，未进入沙箱评测，不扣次数） |
 | 文献阅读 | 公式解析与数学推理 | formula-parse-audit | 5th/文献阅读/7c37626c__formula-parse-audit/skill | 175865 | 整合方向：结构账本 + 来源闸门 + 数值核验（预检失败，未进入沙箱评测，不扣次数） |

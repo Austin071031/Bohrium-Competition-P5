@@ -1,0 +1,65 @@
+{
+  "fields": {
+    "research_object": {
+      "labels": ["Research object", "研究对象", "Study object"],
+      "headings": ["Abstract", "ABSTRACT", "摘要"],
+      "cues": ["this study", "this work", "this paper", "we examine", "we present", "研究对象"]
+    },
+    "data_source": {
+      "labels": ["Data source", "数据来源", "Dataset"],
+      "headings": ["Data", "Dataset", "Data availability", "数据来源"],
+      "cues": ["dataset", "data source", "数据集", "数据来源"]
+    },
+    "method": {
+      "labels": ["Method", "方法", "Method setting"],
+      "headings": ["Method", "Methods", "Methodology", "Experimental", "方法", "实验方法"],
+      "cues": ["batch adsorption", "batch isotherm", "method of lines", "方法"]
+    },
+    "conditions": {
+      "labels": ["Conditions", "实验条件", "Experimental conditions"],
+      "headings": ["Conditions", "Experimental conditions", "实验条件"],
+      "cues": ["pH", "temperature", "contact time"]
+    },
+    "task": {
+      "labels": ["Task", "任务", "Research question"],
+      "headings": ["Abstract", "ABSTRACT", "Introduction", "INTRODUCTION", "摘要"],
+      "cues": ["removal", "adsorption", "prediction", "classification", "任务"]
+    },
+    "metric": {
+      "labels": ["Metric", "指标", "Evaluation metric"],
+      "headings": [],
+      "cues": ["removal efficiency", "adsorption capacity", "maximum adsorption", "accuracy", "评价指标"]
+    },
+    "units": {
+      "labels": ["Units", "单位", "Unit"],
+      "headings": [],
+      "cues": ["mg/g", "mg·g", "mg g-1", "percent", "mg/L"]
+    },
+    "material": {
+      "labels": ["Material", "材料", "Adsorbent"],
+      "headings": [],
+      "cues": ["activated carbon", "biochar", "adsorbent", "granular activated carbon", "材料", "吸附剂"]
+    },
+    "pollutant": {
+      "labels": ["Pollutant", "污染物", "Dye"],
+      "headings": [],
+      "cues": ["methylene blue", "rhodamine B", "rhodamine", "污染物"]
+    },
+    "budget": {
+      "labels": ["Budget", "预算"],
+      "headings": [],
+      "cues": ["budget", "sample size", "预算"]
+    },
+    "main_conclusion": {
+      "labels": ["Main conclusion", "主要结论", "Conclusion"],
+      "headings": ["Conclusion", "Conclusions", "CONCLUSION", "CONCLUSIONS", "结论", "主要结论"],
+      "cues": ["removed", "reached", "maximum adsorption", "we conclude", "主要结论"]
+    },
+    "limitations": {
+      "labels": ["Limitations", "局限性", "Limitation"],
+      "headings": ["Limitation", "Limitations", "LIMITATIONS", "局限性"],
+      "cues": ["limitation", "limitations", "not reported", "only one", "局限性"]
+    }
+  },
+  "comparability_axes": ["task", "metric", "units", "material", "pollutant", "budget"]
+}
