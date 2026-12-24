@@ -14,7 +14,7 @@
 - 提交时间（北京时间 / Asia/Hong_Kong）：2026-12-02 23:31
 - 状态：evaluation_error（评测异常，未出分）
 - 得分：无（`harbor_status = evaluation_error`、`non_scored_subtype = evaluation_error`、`scoreIsFinal = false`，外层 `score = 0` 不作 0 分成绩，本轮不计入已出分次数）
-- 最近查询（北京时间）：2026-12-03 11:15
+- 最近查询（北京时间）：2026-12-24 09:16
 - 查询命令：`playground status --attempt-id 137595 --json`
 
 ## 平台原文（attempt 137595）
