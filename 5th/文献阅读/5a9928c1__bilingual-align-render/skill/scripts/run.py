@@ -20,7 +20,7 @@ from typing import Any
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-LEXICON_PATH = SKILL_ROOT / "references" / "lexicon.tsv"
+LEXICON_PATH = SKILL_ROOT / "references" / "lexicon.json"
 SKIP_NAMES = {"case.json", "task.md"}
 TEXT_SUFFIXES = {".txt", ".md", ".text"}
 CITE_RE = re.compile(r"\[[0-9]+(?:\s*[-,]\s*[0-9]+)*\]")
@@ -205,13 +205,16 @@ def load_lexicon(path: Path) -> list[tuple[str, str]]:
     rows: list[tuple[str, str]] = []
     if not path.is_file():
         return rows
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#") or "\t" not in line:
-            continue
-        src, tgt = line.split("\t", 1)
-        src, tgt = src.strip(), tgt.strip()
-        if src and tgt and src.lower() != "source":
-            rows.append((src, tgt))
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    items = payload.get("terms") if isinstance(payload, dict) else payload
+    if isinstance(items, list):
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            src = str(item.get("source") or "").strip()
+            tgt = str(item.get("zh") or item.get("locked_zh") or "").strip()
+            if src and tgt:
+                rows.append((src, tgt))
     rows.sort(key=lambda item: len(item[0]), reverse=True)
     return rows
 

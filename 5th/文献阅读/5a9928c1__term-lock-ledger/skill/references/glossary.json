@@ -1,0 +1,27 @@
+{
+  "terms": [
+    {"source": "graph neural network", "locked_zh": "图神经网络"},
+    {"source": "adsorption energy", "locked_zh": "吸附能"},
+    {"source": "catalyst screening", "locked_zh": "催化剂筛选"},
+    {"source": "mean absolute error", "locked_zh": "平均绝对误差"},
+    {"source": "fingerprint baseline", "locked_zh": "指纹基线"},
+    {"source": "experimental labels", "locked_zh": "实验标签"},
+    {"source": "atom identities", "locked_zh": "原子身份"},
+    {"source": "readout", "locked_zh": "读出"},
+    {"source": "molecule", "locked_zh": "分子"},
+    {"source": "molecules", "locked_zh": "分子"},
+    {"source": "predicts", "locked_zh": "预测"},
+    {"source": "predicted", "locked_zh": "预测"},
+    {"source": "useful", "locked_zh": "有用"},
+    {"source": "replace", "locked_zh": "取代"},
+    {"source": "reduced", "locked_zh": "降低"},
+    {"source": "needs", "locked_zh": "需要"},
+    {"source": "keeps", "locked_zh": "保持"},
+    {"source": "defines", "locked_zh": "定义"},
+    {"source": "versus", "locked_zh": "对比"},
+    {"source": "MAE", "locked_zh": "MAE"},
+    {"source": "DFT", "locked_zh": "DFT"},
+    {"source": "use", "locked_zh": "使用"},
+    {"source": "set", "locked_zh": "集合"}
+  ]
+}

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.0.1
+
+- 词表改为 `references/lexicon.json`。提交包不再携带 `.tsv`。
+
 ## 1.0.0
 
 - 按页切段并分配稳定 `para_id`。

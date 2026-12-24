@@ -239,7 +239,7 @@
   ],
   "sources": [
     {
-      "path": "../inputs/paper.txt",
+      "path": "/Users/austin/Desktop/玻尔竞赛/02文献阅读/5th/文献阅读/5a9928c1__bilingual-align-render/inputs/paper.txt",
       "extractor": "utf-8-text",
       "pages": 1
     }

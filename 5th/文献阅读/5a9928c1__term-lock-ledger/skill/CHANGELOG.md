@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.0.1
+
+- 术语表改为 `references/glossary.json`。提交包不再携带 `.tsv`。
+
 ## 1.0.0
 
 - 从真实原文建立术语账本并锁定中文译名。

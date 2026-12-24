@@ -23,7 +23,7 @@ Install path: `/skills/weekly-skill`.
 | --- | --- |
 | `/input/case.json` | `case_id`, optional `output_contract`, material paths |
 | `/input/task.md` | Task wording |
-| `/input/**` | Actual PDF or text paper; optional `glossary.tsv` |
+| `/input/**` | Actual PDF or text paper; optional `glossary.json` |
 | `/app/work` | Scratch paragraphs and term ledger |
 | `/app/output/result.json` | `case_id` plus every `output_contract` field |
 | `/app/output/term_ledger.json` | Locked terms, counts, and paragraph ids |
@@ -42,7 +42,7 @@ python3 scripts/run.py --case /input/case.json --input-root /input --work /app/w
 
 1. Load `case.json` and the actual paper. PDF text comes from `pdftotext -layout`. Empty text layers stay empty.
 2. Split pages into paragraphs and keep page locators.
-3. Build a term ledger from `references/glossary.tsv` plus terms that actually occur in the source. Optional `/input/glossary.tsv` overrides the bundled table.
+3. Build a term ledger from `references/glossary.json` plus terms that actually occur in the source. Optional `/input/glossary.json` overrides the bundled table.
 4. Protect numbers, units, citations, and formulas, then translate with the locked glossary.
 5. Scan every paragraph again. If the source contains a locked term and the translation does not, rewrite or backfill the locked Chinese form.
 6. Write `result.json` with bilingual paragraphs, `term_table`, evidence quotes, and honest `partial` when leftover Latin tokens remain.

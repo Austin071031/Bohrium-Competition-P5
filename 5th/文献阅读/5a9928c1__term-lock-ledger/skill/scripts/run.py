@@ -21,7 +21,7 @@ from typing import Any
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-GLOSSARY_PATH = SKILL_ROOT / "references" / "glossary.tsv"
+GLOSSARY_PATH = SKILL_ROOT / "references" / "glossary.json"
 SKIP_NAMES = {"case.json", "task.md"}
 TEXT_SUFFIXES = {".txt", ".md", ".text"}
 CITE_RE = re.compile(r"\[[0-9]+(?:\s*[-,]\s*[0-9]+)*\]")
@@ -251,13 +251,26 @@ def load_glossary(path: Path) -> list[tuple[str, str]]:
     rows: list[tuple[str, str]] = []
     if not path.is_file():
         return rows
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#") or "\t" not in line:
-            continue
-        src, tgt = line.split("\t", 1)
-        src, tgt = src.strip(), tgt.strip()
-        if src and tgt and src.lower() != "source":
-            rows.append((src, tgt))
+    suffix = path.suffix.lower()
+    if suffix == ".json":
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        items = payload.get("terms") if isinstance(payload, dict) else payload
+        if isinstance(items, list):
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                src = str(item.get("source") or "").strip()
+                tgt = str(item.get("locked_zh") or item.get("zh") or "").strip()
+                if src and tgt:
+                    rows.append((src, tgt))
+    else:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#") or "\t" not in line:
+                continue
+            src, tgt = line.split("\t", 1)
+            src, tgt = src.strip(), tgt.strip()
+            if src and tgt and src.lower() != "source":
+                rows.append((src, tgt))
     rows.sort(key=lambda item: len(item[0]), reverse=True)
     return rows
 
@@ -448,8 +461,13 @@ def run(case_path: Path, input_root: Path, work: Path, output: Path) -> dict[str
     fields, raw_contract = contract_fields(case)
     sources, missing = find_sources(case, case_path, input_root)
     glossary = load_glossary(GLOSSARY_PATH)
-    extra_gloss = input_root / "glossary.tsv"
-    if extra_gloss.is_file():
+    extra_gloss = None
+    for name in ("glossary.json",):
+        candidate = input_root / name
+        if candidate.is_file():
+            extra_gloss = candidate
+            break
+    if extra_gloss is not None:
         glossary = load_glossary(extra_gloss) + glossary
         glossary.sort(key=lambda item: len(item[0]), reverse=True)
 
