@@ -151,9 +151,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 公式解析与数学推理 | formula-parse-audit | 5th/文献阅读/7c37626c__formula-parse-audit/skill | 175865 | 整合方向：结构账本 + 来源闸门 + 数值核验（预检失败，未进入沙箱评测，不扣次数） |
 | 文献阅读 | 公式解析与数学推理 | formula-mathml-ledger | 5th/文献阅读/7c37626c__formula-mathml-ledger/skill | 179738 | 上游数据真实性：合成示例改为 .txt 后重提（待出分） |
 | 文献阅读 | 公式解析与数学推理 | formula-check-gate | 5th/文献阅读/7c37626c__formula-check-gate/skill | 179740 | 过程质量控制：合成示例改为 .txt 后重提（待出分） |
-| 文献阅读 | 论文复现与方法验证 | param-source-ledger | 5th/文献阅读/da62e8d4__param-source-ledger/skill | 175866 | 上游数据真实性：论文声明、代码默认值与缺失材料带来源账本（待出分） |
-| 文献阅读 | 论文复现与方法验证 | method-run-compare | 5th/文献阅读/da62e8d4__method-run-compare/skill | 175867 | 下游运行与比较：真实执行两份候选方法并按事前容差对照（待出分） |
-| 文献阅读 | 论文复现与方法验证 | repro-verify-audit | 5th/文献阅读/da62e8d4__repro-verify-audit/skill | 175868 | 整合方向：来源账本 + 真实运行 + 失败即停核验闸门（待出分） |
+| 文献阅读 | 论文复现与方法验证 | param-source-ledger | 5th/文献阅读/da62e8d4__param-source-ledger/skill | 175866 | 上游数据真实性：论文声明、代码默认值与缺失材料带来源账本（得分 72.3333，已出分） |
+| 文献阅读 | 论文复现与方法验证 | method-run-compare | 5th/文献阅读/da62e8d4__method-run-compare/skill | 175867 | 下游运行与比较：真实执行两份候选方法并按事前容差对照（得分 73，已出分；本题最高终分 73，rank 6） |
+| 文献阅读 | 论文复现与方法验证 | repro-verify-audit | 5th/文献阅读/da62e8d4__repro-verify-audit/skill | 175868 | 整合方向：来源账本 + 真实运行 + 失败即停核验闸门（得分 71，已出分） |
 | 文献阅读 | 文献数据清洗与标准化 | extract-value-ledger | 5th/文献阅读/f4bca185__extract-value-ledger/skill | 176166 | 上游数据真实性：来源账本保留原值原单位与 locator（待出分） |
 | 文献阅读 | 文献数据清洗与标准化 | unit-standardize-gate | 5th/文献阅读/f4bca185__unit-standardize-gate/skill | 176167 | 下游换算工程：已知单位写公式与 factor，未知单位待确认（待出分） |
 | 文献阅读 | 文献数据清洗与标准化 | clean-standardize-audit | 5th/文献阅读/f4bca185__clean-standardize-audit/skill | 176168 | 整合方向：账本 + 换算 + 身份闸门 + 变更审计（待出分） |
@@ -175,7 +175,7 @@ README.md                      # 仓库根索引，一行一个版本
 
 | 文献阅读 | Nanopublication | v1.0.0-探针 | 文献阅读/Nanopublication/v1.0.0-探针 | 137442 | 探针骨架：按句拆断言并绑定原文引文，预填 result.json |
 
-| 文献阅读 | 论文复现与方法验证 | v1.0.0-探针 | 文献阅读/论文复现与方法验证/v1.0.0-探针 | 137452 | 能跑通的最小探针骨架：实际运行包内两份候选数值方法，对照来源、环境与事前容差并预填 result.json，不加方向检查 |
+| 文献阅读 | 论文复现与方法验证 | v1.0.0-探针 | 文献阅读/论文复现与方法验证/v1.0.0-探针 | 137452 | 能跑通的最小探针骨架：实际运行包内两份候选数值方法，对照来源、环境与事前容差并预填 result.json，不加方向检查（得分 62，已出分；本题最高终分 73，rank 6） |
 
 开赛后每提交一个版本追加一行；已有行只更新分数和状态，不改 attempt 绑定，也不按时间重排。
 | 文献检索 | 检索覆盖率与遗漏分析 | v1.0.0-探针 | 文献检索/检索覆盖率与遗漏分析/v1.0.0-探针 | 137449 | 最小覆盖率—漏检—本地补检骨架，不加方向检查（得分 75，已出分） |

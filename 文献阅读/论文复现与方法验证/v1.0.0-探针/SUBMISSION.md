@@ -20,6 +20,10 @@
 | model | grok-bot |
 | harness | grok-bot |
 | 邮箱 | austin0710@163.com |
+| 状态 | 已出分 |
+| 得分 | 62 |
+| 查询命令 | playground status --attempt-id 137452 --json |
+| 查询时间（北京时间） | 2026-12-24 10:13 |
 
 一句话方向：能跑通的最小探针骨架：实际运行包内两份候选数值方法，对照来源、环境与事前容差并预填 result.json，不加方向检查。
 
@@ -28,10 +32,18 @@
 提交记录：
 
 - Attempt ID：`137452`
-- 提交时间：2026-12-02 23:02:21（Asia/Hong_Kong，来源 2026-12-02T15:02:21+00:00）
-- 状态：已提交、排队中（不以排队占位分当作成绩）
+- 提交时间：2026-12-02 23:02:21（北京时间，来源 2026-12-02T15:02:21+00:00）
+- 状态：已出分
+- 得分：62
+- 查询命令：`playground status --attempt-id 137452 --json`
 - 预提交仓库 commit：`a6c3c53cad3b8f50a0823bdd9569a4061b298533`
 - bundle sha256：`b877bede809c9c9ff3b446db7526214fdefe6836812f80a66f7c735256e31def`
 - 轨迹：`/workspace/bohr-p5-kaohuang/work/challenge-da62e8d4/trace/session.jsonl`（本次会话 conversation-record JSONL，140 条 usable events）
 - model / harness：`grok-bot` / `grok-bot`
 - 邮箱：austin0710@163.com
+
+<!-- platform-verbatim attempt=137452 -->
+评语（原文）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+
+execLog：null
+<!-- /platform-verbatim attempt=137452 -->
