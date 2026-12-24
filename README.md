@@ -154,9 +154,9 @@ README.md                      # 仓库根索引，一行一个版本
 | 文献阅读 | 论文复现与方法验证 | param-source-ledger | 5th/文献阅读/da62e8d4__param-source-ledger/skill | 175866 | 上游数据真实性：论文声明、代码默认值与缺失材料带来源账本（得分 72.3333，已出分） |
 | 文献阅读 | 论文复现与方法验证 | method-run-compare | 5th/文献阅读/da62e8d4__method-run-compare/skill | 175867 | 下游运行与比较：真实执行两份候选方法并按事前容差对照（得分 73，已出分；本题最高终分 73，rank 6） |
 | 文献阅读 | 论文复现与方法验证 | repro-verify-audit | 5th/文献阅读/da62e8d4__repro-verify-audit/skill | 175868 | 整合方向：来源账本 + 真实运行 + 失败即停核验闸门（得分 71，已出分） |
-| 文献阅读 | 文献数据清洗与标准化 | extract-value-ledger | 5th/文献阅读/f4bca185__extract-value-ledger/skill | 176166 | 上游数据真实性：来源账本保留原值原单位与 locator（待出分） |
-| 文献阅读 | 文献数据清洗与标准化 | unit-standardize-gate | 5th/文献阅读/f4bca185__unit-standardize-gate/skill | 176167 | 下游换算工程：已知单位写公式与 factor，未知单位待确认（待出分） |
-| 文献阅读 | 文献数据清洗与标准化 | clean-standardize-audit | 5th/文献阅读/f4bca185__clean-standardize-audit/skill | 176168 | 整合方向：账本 + 换算 + 身份闸门 + 变更审计（待出分） |
+| 文献阅读 | 文献数据清洗与标准化 | extract-value-ledger | 5th/文献阅读/f4bca185__extract-value-ledger/skill | 176166 | 上游数据真实性：来源账本保留原值原单位与 locator（得分 72.3333，已出分） |
+| 文献阅读 | 文献数据清洗与标准化 | unit-standardize-gate | 5th/文献阅读/f4bca185__unit-standardize-gate/skill | 176167 | 下游换算工程：已知单位写公式与 factor，未知单位待确认（得分 74，已出分） |
+| 文献阅读 | 文献数据清洗与标准化 | clean-standardize-audit | 5th/文献阅读/f4bca185__clean-standardize-audit/skill | 176168 | 整合方向：账本 + 换算 + 身份闸门 + 变更审计（得分 69.6667，已出分） |
 | 文献阅读 | Nanopublication | assertion-source-ledger | 5th/文献阅读/0e8befd4__assertion-source-ledger/skill | 176180 | 上游数据真实性：复合句拆分、逐字引文与原文定位账本（待出分） |
 | 文献阅读 | Nanopublication | assertion-quality-gate | 5th/文献阅读/0e8befd4__assertion-quality-gate/skill | 176181 | 过程质量控制：Q1–Q6 失败即停，过宽句进入 rejected_spans（待出分） |
 | 文献阅读 | Nanopublication | nanopub-export-audit | 5th/文献阅读/0e8befd4__nanopub-export-audit/skill | 176182 | 整合方向：拆分 + 闸门 + JSON-LD/TriG 导出（待出分） |

@@ -17,5 +17,23 @@
 | 父版本 | 无 |
 | 本地检查（夹具跑骨架前）退出码 | （无先前失败；首次夹具即为本次） |
 | 本地检查（夹具跑骨架后）退出码 | 0 |
+| 状态 | 已出分 |
+| 得分 | 69.3333 |
+| 查询命令 | playground status --attempt-id 137669 --json |
+| 查询时间（北京时间） | 2026-12-24 10:46 |
 
 一句话方向：能跑通的最小清洗骨架，按规则编号做字段归一与已知单位换算，保留原值并输出变更记录与待确认清单，不加方向检查。
+
+提交记录：
+
+- Attempt ID：`137669`
+- 提交时间：2026-12-02 23:41:28（北京时间，来源 2026-12-02T15:41:28+00:00）
+- 状态：已出分
+- 得分：69.3333
+- 查询命令：`playground status --attempt-id 137669 --json`
+
+<!-- platform-verbatim attempt=137669 -->
+评语（原文）：Received and graded in full. Solid — refine for a more complete and rigorous solution.
+
+execLog：null
+<!-- /platform-verbatim attempt=137669 -->
