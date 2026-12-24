@@ -6,21 +6,25 @@
 - 题目链接：https://play.bohrium.com/challenge/challenge-da62e8d4
 - 方向：在父版本真实运行与事前容差比较上，补齐参数表、缺失清单、日志归因、证据定位和分级结论
 - 父版本：method-run-compare，attempt 175867，终分 73
-- Attempt ID：待提交
+- Attempt ID：`179755`
 
 | 项 | 值 |
 | --- | --- |
-| Attempt ID | 待提交 |
+| Attempt ID | 179755 |
 | 挑战 ID | challenge-da62e8d4 |
 | 方向 | 父版本运行比较核不动；补可执行参数表、缺失材料、file:line、日志归因、分级结论 |
 | 评分点 | 使用增益与创新增益里父版本尚未写入主产物的能力 |
 | 父版本 | 175867 / 73 |
+| 预提交仓库 commit | 96414d0a402524350fbc1a0f12b4152ff4eed5bb |
+| bundle sha256 | 95f71368f32c45a0aa17d52efda149a1a5ac5bfe7ed9c50aec6b97c178b43902 |
 | model | grok-4.7 |
 | harness | cursor-agent |
 | 邮箱 | austin0710@163.com |
-| 状态 | 待提交 |
+| 状态 | 待出分 |
 | 得分 | 待出分 |
-| 查询命令 | 提交后填写 |
+| 查询命令 | playground status --attempt-id 179755 --json |
+| 提交时间（北京时间） | 2026-12-24 10:45:06 |
+| 查询时状态 | scoring / queued，scoreIsFinal=false；返回的 score 0 是排队占位，不是成绩 |
 
 ## 覆盖表
 
